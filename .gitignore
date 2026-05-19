@@ -37,3 +37,13 @@ build/
 # Local environment files
 backend/.env
 .env
+
+# Local audit/backups
+audit_snapshot/
+audit_snapshot.zip
+*_audit.txt
+backend_calculation_review.txt
+*.backup_*
+__pycache__/
+*.pyc
+_local_backups/
