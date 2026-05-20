@@ -1,9 +1,12 @@
 ﻿import math
 
+from app.services.calculations.cables.voltage_drop import calculate_voltage_drop
+from app.engineering.iec_ampacity.iec_ampacity_tables import get_ampacity_table
+
 
 STANDARD_SECTIONS_MM2 = [
     1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120,
-    150, 185, 240, 300, 400, 500, 630
+    150, 185, 240, 300, 400, 500, 630, 800, 1000
 ]
 
 
@@ -27,286 +30,401 @@ BASE_AMPACITY_COPPER_XLPE = {
     400: 634,
     500: 729,
     630: 843,
+    800: 950,
+    1000: 1080,
 }
 
 
-def calculate_design_current(
-    input_mode: str,
-    voltage_v: float,
-    system_type: str,
-    current_type: str,
-    power_kw: float | None = None,
-    power_kva: float | None = None,
-    current_a: float | None = None,
-    power_factor: float | None = None,
-    efficiency: float | None = None,
-) -> float:
-    input_mode = (input_mode or "kw").lower()
-    system_type = (system_type or "three_phase").lower()
-    current_type = (current_type or "AC").upper()
-    power_factor = power_factor or 1.0
-    efficiency = efficiency or 1.0
+def normalize(value):
+    return str(value or "").strip().lower()
 
-    if input_mode == "current_a":
+
+def calculate_design_current(
+    input_mode="kw",
+    power_kw=None,
+    power_kva=None,
+    current_a=None,
+    voltage_v=400,
+    power_factor=None,
+    system_type="three_phase",
+    current_type="AC",
+    efficiency=None,
+):
+    mode = normalize(input_mode)
+    system = normalize(system_type)
+    ctype = normalize(current_type)
+    pf = power_factor or 1
+    eff = efficiency or 1
+
+    if mode == "current_a":
         return round(float(current_a or 0), 2)
 
-    if input_mode == "kva":
+    if mode == "kva":
         s_va = float(power_kva or 0) * 1000
-        if current_type == "DC":
+        if ctype == "dc":
             return round(s_va / voltage_v, 2)
-        if system_type == "three_phase":
+        if system == "three_phase":
             return round(s_va / (math.sqrt(3) * voltage_v), 2)
         return round(s_va / voltage_v, 2)
 
     p_w = float(power_kw or 0) * 1000
 
-    if current_type == "DC":
-        return round(p_w / (voltage_v * efficiency), 2)
+    if ctype == "dc":
+        return round(p_w / (voltage_v * eff), 2)
 
-    if system_type == "three_phase":
-        return round(p_w / (math.sqrt(3) * voltage_v * power_factor * efficiency), 2)
+    if system == "three_phase":
+        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)
 
-    return round(p_w / (voltage_v * power_factor * efficiency), 2)
+    return round(p_w / (voltage_v * pf * eff), 2)
 
 
 def calculate_apparent_power_kva(
-    power_kw: float | None,
-    power_factor: float | None,
-    current_a: float,
-    voltage_v: float,
-    system_type: str,
-    current_type: str,
-) -> float:
+    power_kw,
+    power_factor,
+    current_a,
+    voltage_v,
+    system_type,
+    current_type,
+):
     if power_kw is not None and power_factor:
         return round(power_kw / power_factor, 2)
 
-    if current_type.upper() == "DC":
-        return round((voltage_v * current_a) / 1000, 2)
+    if normalize(current_type) == "dc":
+        return round(voltage_v * current_a / 1000, 2)
 
-    if system_type == "three_phase":
-        return round((math.sqrt(3) * voltage_v * current_a) / 1000, 2)
+    if normalize(system_type) == "three_phase":
+        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)
 
-    return round((voltage_v * current_a) / 1000, 2)
-
-
-def material_factor(material: str) -> float:
-    return 1.0 if (material or "").lower() == "copper" else 0.78
+    return round(voltage_v * current_a / 1000, 2)
 
 
-def insulation_factor(insulation: str) -> float:
-    insulation = (insulation or "xlpe").lower()
-
-    factors = {
-        "xlpe": 1.00,
-        "epr": 0.98,
-        "hepr": 0.98,
-        "pvc": 0.82,
-        "lszh": 0.82,
-        "pe": 0.90,
-        "rubber": 0.88,
-        "mineral": 1.05,
-        "silicone": 0.95,
-    }
-
-    return factors.get(insulation, 0.90)
+def material_factor(material):
+    return 1.0 if normalize(material) in ["copper", "cuivre", "cu"] else 0.78
 
 
-def ambient_temperature_factor(temperature_c: float, insulation: str) -> float:
-    insulation = (insulation or "xlpe").lower()
-    high_temp = insulation in ["xlpe", "epr", "hepr", "silicone", "mineral"]
+def insulation_factor(insulation):
+    insulation = normalize(insulation)
+    if insulation in ["xlpe", "epr", "hepr"]:
+        return 1.0
+    if insulation in ["pvc", "lszh"]:
+        return 0.82
+    return 0.9
 
-    if high_temp:
-        if temperature_c <= 30:
+
+def temperature_factor(temp_c, insulation):
+    insulation = normalize(insulation)
+
+    if insulation in ["pvc", "lszh"]:
+        if temp_c <= 30:
             return 1.00
-        if temperature_c <= 40:
-            return 0.91
-        if temperature_c <= 50:
-            return 0.82
-        if temperature_c <= 60:
+        if temp_c <= 35:
+            return 0.94
+        if temp_c <= 40:
+            return 0.87
+        if temp_c <= 45:
+            return 0.79
+        if temp_c <= 50:
             return 0.71
         return 0.58
 
-    if temperature_c <= 30:
+    if temp_c <= 30:
         return 1.00
-    if temperature_c <= 40:
+    if temp_c <= 35:
+        return 0.96
+    if temp_c <= 40:
+        return 0.91
+    if temp_c <= 45:
         return 0.87
-    if temperature_c <= 50:
-        return 0.71
-    return 0.50
+    if temp_c <= 50:
+        return 0.82
+    if temp_c <= 55:
+        return 0.76
+    return 0.71
 
 
-def grouping_factor(grouped_circuits: int) -> float:
-    if grouped_circuits <= 1:
+def grouping_factor(circuits):
+    c = int(circuits or 1)
+    if c <= 1:
         return 1.00
-    if grouped_circuits == 2:
+    if c == 2:
         return 0.80
-    if grouped_circuits == 3:
+    if c == 3:
         return 0.70
-    if grouped_circuits <= 6:
+    if c == 4:
+        return 0.65
+    if c == 5:
+        return 0.60
+    if c == 6:
         return 0.57
-    if grouped_circuits <= 9:
+    if c <= 9:
         return 0.52
     return 0.50
 
 
-def installation_factor(method: str) -> float:
-    method = (method or "perforated_tray").lower()
+def installation_factor(method):
+    method = normalize(method)
 
-    factors = {
+    return {
         "free_air": 1.00,
         "perforated_tray": 1.00,
         "ladder": 1.00,
-        "cleats": 1.00,
         "cable_tray": 0.95,
-        "solid_tray": 0.85,
         "conduit": 0.85,
         "trunking": 0.85,
-        "duct": 0.82,
-        "embedded": 0.85,
         "buried": 0.90,
         "underground": 0.90,
         "direct_buried": 0.90,
-        "thermal_insulation": 0.65,
-        "A": 0.89,
-        "B": 0.94,
-        "C": 1.00,
-        "D": 1.12,
         "a": 0.89,
         "b": 0.94,
         "c": 1.00,
-        "d": 1.12,
-    }
-
-    return factors.get(method, 0.85)
+        "d": 0.90,
+    }.get(method, 0.90)
 
 
-def harmonic_factor(thdi_percent: float) -> float:
-    if thdi_percent >= 40:
+def harmonic_factor(thdi_percent):
+    thdi = float(thdi_percent or 0)
+
+    if thdi >= 40:
         return 0.75
-    if thdi_percent >= 25:
+    if thdi >= 25:
         return 0.85
-    if thdi_percent >= 15:
+    if thdi >= 15:
         return 0.92
     return 1.00
 
 
-def voltage_drop_percent(
-    current_a: float,
-    length_m: float,
-    voltage_v: float,
-    section_mm2: float,
-    material: str,
-    power_factor: float,
-    system_type: str,
-    current_type: str,
-) -> float:
-    rho = 0.0225 if (material or "").lower() == "copper" else 0.036
-    resistance_ohm = rho * length_m / section_mm2
-    pf = power_factor or 1.0
+def k_factor(material, insulation):
+    material = normalize(material)
+    insulation = normalize(insulation)
 
-    if current_type.upper() == "DC":
-        drop_v = 2 * current_a * resistance_ohm
-    elif system_type == "three_phase":
-        drop_v = math.sqrt(3) * current_a * resistance_ohm * pf
-    else:
-        drop_v = 2 * current_a * resistance_ohm * pf
+    if material in ["aluminum", "aluminium", "al"]:
+        return 94 if insulation in ["xlpe", "epr", "hepr"] else 76
 
-    return round((drop_v / voltage_v) * 100, 3)
+    return 143 if insulation in ["xlpe", "epr", "hepr"] else 115
 
 
-def short_circuit_withstand_a(
-    section_mm2: float,
-    material: str,
-    insulation: str,
-    fault_duration_s: float,
-) -> float:
-    material = (material or "copper").lower()
-    insulation = (insulation or "xlpe").lower()
-
-    if material == "copper" and insulation in ["xlpe", "epr", "hepr"]:
-        k = 143
-    elif material == "copper":
-        k = 115
-    elif insulation in ["xlpe", "epr", "hepr"]:
-        k = 94
-    else:
-        k = 76
-
-    return round((k * section_mm2) / math.sqrt(fault_duration_s), 2)
+def short_circuit_withstand_ka(section_mm2, parallel_count, material, insulation, fault_duration_s):
+    k = k_factor(material, insulation)
+    total_section = section_mm2 * parallel_count
+    current_a = k * total_section / math.sqrt(fault_duration_s)
+    return round(current_a / 1000, 3)
 
 
-def build_recommendations(
-    selected: dict | None,
-    thdi_percent: float,
-    earthing_system: str,
-    installation_method: str,
-    global_correction_factor: float,
-) -> list[str]:
+
+# =========================================================
+# ENGINEERING OPTIMIZER V1
+# =========================================================
+
+def engineering_score(
+    parallel_count,
+    section_mm2,
+    total_copper_mm2,
+):
+    score = total_copper_mm2
+
+    # Penalize too many parallels
+    if parallel_count == 2:
+        score *= 1.05
+
+    elif parallel_count == 3:
+        score *= 1.20
+
+    elif parallel_count >= 4:
+        score *= 1.45
+
+    # Penalize very small sections in power feeders
+    if section_mm2 < 95:
+        score *= 1.25
+
+    elif section_mm2 < 150:
+        score *= 1.10
+
+    # Favor industrial standard sections
+    if section_mm2 in [185, 240, 300]:
+        score *= 0.92
+
+    return round(score, 2)
+
+
+
+
+
+
+def determine_dominant_constraint(option):
+    margins = {}
+
+    try:
+        margins["ampacity"] = (
+            option["corrected_ampacity_total_a"]
+            - option["required_current_a"]
+        ) / option["required_current_a"]
+
+        vd_limit = 5.0
+
+        margins["voltage_drop"] = (
+            vd_limit - option["voltage_drop_percent"]
+        ) / vd_limit
+
+        margins["short_circuit"] = (
+            option["short_circuit_withstand_ka"]
+            - option["fault_current_ka"]
+        ) / option["fault_current_ka"]
+
+        dominant = min(
+            margins,
+            key=margins.get
+        )
+
+        mapping = {
+            "ampacity": "THERMAL_AMPACITY_LIMIT",
+            "voltage_drop": "VOLTAGE_DROP_LIMIT",
+            "short_circuit": "SHORT_CIRCUIT_LIMIT",
+        }
+
+        return {
+            "dominant_constraint": mapping[dominant],
+            "constraint_margins": {
+                k: round(v, 3)
+                for k, v in margins.items()
+            }
+        }
+
+    except Exception:
+        return {
+            "dominant_constraint": "UNDETERMINED",
+            "constraint_margins": {}
+        }
+
+
+
+
+
+def determine_functional_sizing_driver(option):
+    reasons = []
+
+    if option["voltage_drop_percent"] >= 0.80 * 5.0:
+        reasons.append("VOLTAGE_DROP_SIGNIFICANT")
+
+    if option["corrected_ampacity_total_a"] <= 1.25 * option["required_current_a"]:
+        reasons.append("AMPACITY_SIGNIFICANT")
+
+    if option["short_circuit_withstand_ka"] <= 1.25 * option["fault_current_ka"]:
+        reasons.append("SHORT_CIRCUIT_SIGNIFICANT")
+
+    if not reasons:
+        reasons.append("BALANCED_ENGINEERING_MARGIN")
+
+    return reasons
+
+
+
+def build_comparative_analysis(compliant_options):
+    if not compliant_options:
+        return {
+            "status": "NO_COMPLIANT_OPTION",
+            "message": "Aucune option conforme disponible pour comparaison.",
+            "top_options": [],
+        }
+
+    top = compliant_options[:8]
+
+    analysis = []
+    for option in top:
+        iz_margin_percent = (
+            (option["corrected_ampacity_total_a"] - option["required_current_a"])
+            / option["required_current_a"]
+            * 100
+        )
+
+        vd_margin_percent = (
+            option["voltage_drop_percent"]
+        )
+
+        analysis.append({
+            "solution": option["solution_label"],
+            "parallel_count": option["parallel_count"],
+            "section_mm2": option["section_mm2"],
+            "equivalent_section_mm2": option["equivalent_section_mm2"],
+            "iz_total_a": option["corrected_ampacity_total_a"],
+            "required_current_a": option["required_current_a"],
+            "iz_margin_percent": round(iz_margin_percent, 2),
+            "voltage_drop_percent": vd_margin_percent,
+            "short_circuit_withstand_ka": option["short_circuit_withstand_ka"],
+            "engineering_score": option["optimization_score"],
+            "interpretation": (
+                "Option optimisée recommandée"
+                if option == top[0]
+                else "Option conforme alternative"
+            ),
+        })
+
+    return {
+        "status": "COMPARISON_AVAILABLE",
+        "recommended_solution": analysis[0],
+        "top_options": analysis,
+        "engineering_note": (
+            "La solution retenue est choisie par compromis entre conformité, "
+            "nombre de câbles parallèles, section industrielle et réalisme de pose."
+        ),
+    }
+
+
+def build_recommendations(selected, global_factor):
     recommendations = []
 
     if selected:
         recommendations.append(
-            "La section sélectionnée satisfait les critères principaux : intensité admissible corrigée, chute de tension et tenue thermique au court-circuit."
+            "Solution câble conforme trouvée avec validation ampacité, chute de tension et tenue thermique court-circuit."
         )
+
+        if selected["parallel_count"] > 1:
+            recommendations.append(
+                "Câbles en parallèle : vérifier même section, même longueur, même parcours, même mode de pose et raccordement équilibré."
+            )
     else:
         recommendations.append(
-            "Aucune section normalisée ne satisfait toutes les contraintes. Étudier câbles en parallèle, réduction de longueur, changement de mode de pose ou canalisation préfabriquée."
+            "Aucune solution conforme dans les limites testées. Étudier busbar, section supérieure constructeur, réduction groupement, ventilation ou modification du mode de pose."
         )
 
-    if global_correction_factor < 0.75:
+    if global_factor < 0.75:
         recommendations.append(
-            "Le facteur global de déclassement est sévère. Vérifier température, groupement, mode de pose et ventilation."
-        )
-
-    if thdi_percent >= 15:
-        recommendations.append(
-            "Taux harmonique significatif. Vérifier échauffement supplémentaire, conducteur neutre et déclassement harmonique."
-        )
-
-    if earthing_system.upper() == "TN-C":
-        recommendations.append(
-            "Régime TN-C détecté. Vérifier strictement la continuité et la section du conducteur PEN."
-        )
-
-    if installation_method in ["buried", "underground", "direct_buried"]:
-        recommendations.append(
-            "Pose enterrée détectée. Vérifier résistivité thermique du sol, profondeur, espacement et conditions réelles de pose."
+            "Déclassement global sévère : vérifier température, groupement, ventilation et méthode de pose réelle."
         )
 
     recommendations.append(
-        "Validation finale à confirmer avec les tables normatives applicables, les données constructeur et les règles locales du projet."
+        "Validation finale à confirmer avec tables IEC/NF applicables, fiches constructeur et contraintes réelles du chantier."
     )
 
     return recommendations
 
 
 def run_premium_cable_sizing(
-    input_mode: str = "kw",
-    power_kw: float | None = None,
-    power_kva: float | None = None,
-    current_a: float | None = None,
-    voltage_v: float = 400,
-    power_factor: float | None = None,
-    system_type: str = "three_phase",
-    current_type: str = "AC",
-    conductor_material: str = "copper",
-    insulation_type: str = "xlpe",
-    installation_method: str = "perforated_tray",
-    ambient_temperature_c: float = 30,
-    grouped_circuits: int = 1,
-    cable_length_m: float = 10,
-    max_voltage_drop_percent: float = 5,
-    fault_current_ka: float = 10,
-    fault_duration_s: float = 1,
-    earthing_system: str = "TN-S",
-    load_type: str = "standard",
-    environment: str = "industrial",
-    thdi_percent: float = 0,
-    future_margin_percent: float = 20,
-    efficiency: float | None = None,
-    parallel_cables: int = 1,
+    input_mode="kw",
+    power_kw=None,
+    power_kva=None,
+    current_a=None,
+    voltage_v=400,
+    power_factor=None,
+    system_type="three_phase",
+    current_type="AC",
+    conductor_material="copper",
+    insulation_type="xlpe",
+    installation_method="perforated_tray",
+    ambient_temperature_c=30,
+    grouped_circuits=1,
+    cable_length_m=10,
+    max_voltage_drop_percent=5,
+    fault_current_ka=10,
+    fault_duration_s=1,
+    earthing_system="TN-S",
+    load_type="standard",
+    environment="industrial",
+    thdi_percent=0,
+    future_margin_percent=20,
+    efficiency=None,
+    parallel_cables=1,
 ):
-    design_current = calculate_design_current(
+    ib = calculate_design_current(
         input_mode=input_mode,
         power_kw=power_kw,
         power_kva=power_kva,
@@ -321,132 +439,173 @@ def run_premium_cable_sizing(
     apparent_power_kva = calculate_apparent_power_kva(
         power_kw=power_kw,
         power_factor=power_factor,
-        current_a=design_current,
+        current_a=ib,
         voltage_v=voltage_v,
         system_type=system_type,
         current_type=current_type,
     )
 
-    required_current = design_current * (1 + future_margin_percent / 100)
+    required_current = ib * (1 + future_margin_percent / 100)
+
+    base_ampacity_table = get_ampacity_table(
+        conductor_material=conductor_material,
+        insulation_type=insulation_type,
+        cable_family="multicore",
+        installation_method=installation_method,
+)
 
     factors = {
         "material_factor": material_factor(conductor_material),
         "insulation_factor": insulation_factor(insulation_type),
-        "temperature_factor": ambient_temperature_factor(ambient_temperature_c, insulation_type),
+        "temperature_factor": temperature_factor(ambient_temperature_c, insulation_type),
         "grouping_factor": grouping_factor(grouped_circuits),
         "installation_factor": installation_factor(installation_method),
         "harmonic_factor": harmonic_factor(thdi_percent),
-        "parallel_cables_factor": parallel_cables,
     }
 
-    global_correction_factor = 1.0
+    global_factor = 1.0
     for value in factors.values():
-        global_correction_factor *= value
+        global_factor *= value
 
     evaluated_options = []
-    selected = None
+    compliant_options = []
 
-    for section in STANDARD_SECTIONS_MM2:
-        base_ampacity = BASE_AMPACITY_COPPER_XLPE[section]
-        corrected_ampacity = base_ampacity * global_correction_factor
+    max_parallel = max(int(parallel_cables or 1), 4)
 
-        vd = voltage_drop_percent(
-            current_a=design_current,
-            length_m=cable_length_m,
-            voltage_v=voltage_v,
-            section_mm2=section,
-            material=conductor_material,
-            power_factor=power_factor or 1,
-            system_type=system_type,
-            current_type=current_type,
+    for parallel_count in range(1, max_parallel + 1):
+        for section in STANDARD_SECTIONS_MM2:
+            base_ampacity = base_ampacity_table.get(section, 0)
+            corrected_one = base_ampacity * global_factor
+            corrected_total = corrected_one * parallel_count
+
+            vd = calculate_voltage_drop(
+                current=required_current,
+                voltage=voltage_v,
+                length_m=cable_length_m,
+                section_mm2=section,
+                material=conductor_material,
+                power_factor=power_factor or 1,
+                phase="three" if system_type == "three_phase" else "single",
+                cable_type="multicore",
+                insulation=insulation_type,
+                current_type=current_type,
+                parallel_cables=parallel_count,
+            )
+
+            sc_ka = short_circuit_withstand_ka(
+                section_mm2=section,
+                parallel_count=parallel_count,
+                material=conductor_material,
+                insulation=insulation_type,
+                fault_duration_s=fault_duration_s,
+            )
+
+            checks = {
+                "ampacity_ok": corrected_total >= required_current,
+                "voltage_drop_ok": vd["voltage_drop_percent"] <= max_voltage_drop_percent,
+                "short_circuit_ok": sc_ka >= fault_current_ka,
+            }
+
+            rejection_reasons = []
+            if not checks["ampacity_ok"]:
+                rejection_reasons.append("IZ corrigé total insuffisant")
+            if not checks["voltage_drop_ok"]:
+                rejection_reasons.append("Chute de tension supérieure à la limite")
+            if not checks["short_circuit_ok"]:
+                rejection_reasons.append("Tenue thermique court-circuit insuffisante")
+
+            dominant_constraint_data = determine_dominant_constraint({
+                "corrected_ampacity_total_a": corrected_total,
+                "required_current_a": required_current,
+                "voltage_drop_percent": vd["voltage_drop_percent"],
+                "short_circuit_withstand_ka": sc_ka,
+                "fault_current_ka": fault_current_ka,
+            })
+
+            option = {
+                "parallel_count": parallel_count,
+                "section_mm2": section,
+                "solution_label": f"{parallel_count} x {section} mm2",
+                "equivalent_section_mm2": section * parallel_count,
+                "base_ampacity_a": round(base_ampacity, 2),
+                "corrected_ampacity_one_cable_a": round(corrected_one, 2),
+                "corrected_ampacity_total_a": round(corrected_total, 2),
+                "required_current_a": round(required_current, 2),
+                "current_per_cable_a": round(required_current / parallel_count, 2),
+                "voltage_drop_percent": vd["voltage_drop_percent"],
+                "voltage_drop_details": vd,
+                "short_circuit_withstand_ka": sc_ka,
+                "fault_current_ka": fault_current_ka,
+                "checks": checks,
+                "rejection_reasons": rejection_reasons,
+                "compliant": all(checks.values()),
+                
+"dominant_constraint": dominant_constraint_data["dominant_constraint"],
+                "functional_sizing_drivers": determine_functional_sizing_driver({
+                    "corrected_ampacity_total_a": corrected_total,
+                    "required_current_a": required_current,
+                    "voltage_drop_percent": vd["voltage_drop_percent"],
+                    "short_circuit_withstand_ka": sc_ka,
+                    "fault_current_ka": fault_current_ka,
+                }),
+                "constraint_margins": dominant_constraint_data["constraint_margins"],
+
+                "optimization_score": engineering_score(
+
+                    parallel_count=parallel_count,
+                    section_mm2=section,
+                    total_copper_mm2=section * parallel_count,
+                ),
+            }
+
+            evaluated_options.append(option)
+
+            if option["compliant"]:
+                compliant_options.append(option)
+
+    compliant_options = sorted(
+        compliant_options,
+        key=lambda item: (
+            item["optimization_score"],
+            item["parallel_count"],
+            item["section_mm2"],
         )
-
-        withstand_a = short_circuit_withstand_a(
-            section_mm2=section,
-            material=conductor_material,
-            insulation=insulation_type,
-            fault_duration_s=fault_duration_s,
-        )
-
-        option = {
-            "section_mm2": section,
-            "base_ampacity_a": base_ampacity,
-            "corrected_ampacity_a": round(corrected_ampacity, 2),
-            "voltage_drop_percent": vd,
-            "short_circuit_withstand_a": withstand_a,
-            "short_circuit_withstand_ka": round(withstand_a / 1000, 2),
-            "required_current_a": round(required_current, 2),
-            "fault_current_ka": fault_current_ka,
-            "ampacity_ok": corrected_ampacity >= required_current,
-            "voltage_drop_ok": vd <= max_voltage_drop_percent,
-            "short_circuit_ok": withstand_a >= fault_current_ka * 1000,
-        }
-
-        option["compliant"] = (
-            option["ampacity_ok"]
-            and option["voltage_drop_ok"]
-            and option["short_circuit_ok"]
-        )
-
-        evaluated_options.append(option)
-
-        if option["compliant"] and selected is None:
-            selected = option
-
-    recommendations = build_recommendations(
-        selected=selected,
-        thdi_percent=thdi_percent,
-        earthing_system=earthing_system,
-        installation_method=installation_method,
-        global_correction_factor=global_correction_factor,
     )
 
-    references = [
-        {
-            "type": "NORMATIVE_REFERENCE",
-            "code": "IEC 60364-5-52",
-            "scope": "Selection and erection of wiring systems, installation methods, correction factors and voltage drop.",
-        },
-        {
-            "type": "NORMATIVE_REFERENCE",
-            "code": "IEC 60364-5-54",
-            "scope": "Protective conductors, PE/PEN and earthing arrangements.",
-        },
-        {
-            "type": "NORMATIVE_REFERENCE",
-            "code": "IEC 60949",
-            "scope": "Thermally permissible short-circuit currents of cables.",
-        },
-        {
-            "type": "LOCAL_REFERENCE",
-            "code": "NF C 15-100",
-            "scope": "Low-voltage electrical installations and protection requirements.",
-        },
-    ]
+    selected = compliant_options[0] if compliant_options else None
 
     return {
         "status": "COMPLIANT" if selected else "NON_COMPLIANT",
-        "current": design_current,
-        "design_current_a": design_current,
+        "current": ib,
+        "design_current_a": ib,
         "apparent_power_kva": apparent_power_kva,
         "required_current_with_margin_a": round(required_current, 2),
-        "global_correction_factor": round(global_correction_factor, 3),
+        "global_correction_factor": round(global_factor, 3),
         "correction_factors": factors,
         "selected_cable": selected,
         "optimized_cable": {
             "compliant": selected is not None,
             "selected": selected,
             "message": (
-                "Compliant cable selected."
+                "Compliant optimized cable solution selected."
                 if selected
-                else "No compliant cable found for the provided engineering assumptions."
+                else "No compliant cable solution found."
             ),
             "evaluated_options_count": len(evaluated_options),
+            "compliant_options_count": len(compliant_options),
         },
         "evaluated_options_count": len(evaluated_options),
         "evaluated_options": evaluated_options,
-        "recommendations": recommendations,
-        "references": references,
+        "compliant_options": compliant_options[:20],
+        "comparative_analysis": build_comparative_analysis(compliant_options),
+        "recommendations": build_recommendations(selected, global_factor),
+        "references": [
+            "IEC 60364-5-52",
+            "IEC 60364-5-54",
+            "IEC 60949",
+            "IEC 60947-2",
+            "NF C 15-100",
+        ],
         "input_summary": {
             "input_mode": input_mode,
             "power_kw": power_kw,
@@ -471,6 +630,9 @@ def run_premium_cable_sizing(
             "environment": environment,
             "thdi_percent": thdi_percent,
             "future_margin_percent": future_margin_percent,
-            "parallel_cables": parallel_cables,
+            "max_parallel_tested": max_parallel,
         },
     }
+
+
+

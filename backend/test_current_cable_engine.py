@@ -1,5 +1,7 @@
 ﻿from app.engineering.cable_sizing_premium.cable_sizing_premium_engine import run_premium_cable_sizing
 import json
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
 
 cases = [
     {
@@ -87,3 +89,5 @@ for case in cases:
     })
 
 print(json.dumps(results, indent=2, ensure_ascii=False))
+
+

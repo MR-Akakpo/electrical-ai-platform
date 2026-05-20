@@ -47,3 +47,9 @@ backend_calculation_review.txt
 __pycache__/
 *.pyc
 _local_backups/
+
+# Engineering temp reports
+_engineering_temp/
+__pycache__/
+*.pyc
+*.backup_*
