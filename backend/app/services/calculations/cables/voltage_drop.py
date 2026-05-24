@@ -128,19 +128,19 @@ def calculate_voltage_drop(
 
     if current_type_norm == "dc":
         voltage_drop_v = 2 * current * resistance
-        formula = "DC: ΔU = 2 × I × R"
+        formula = "DC: dU = 2 * I * R"
 
     elif phase_norm in ["three", "three_phase", "3ph", "tri"]:
         voltage_drop_v = math.sqrt(3) * current * (
             resistance * pf + reactance * sin_phi
         )
-        formula = "Three-phase AC: ΔU = √3 × I × (R cosφ + X sinφ)"
+        formula = "Three-phase AC: dU = sqrt(3) * I * (R cosphi + X sinphi)"
 
     else:
         voltage_drop_v = 2 * current * (
             resistance * pf + reactance * sin_phi
         )
-        formula = "Single-phase AC: ΔU = 2 × I × (R cosφ + X sinφ)"
+        formula = "Single-phase AC: dU = 2 * I * (R cosphi + X sinphi)"
 
     voltage_drop_percent = voltage_drop_v / voltage * 100
 

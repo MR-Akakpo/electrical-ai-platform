@@ -215,6 +215,54 @@ def short_circuit_withstand_ka(section_mm2, parallel_count, material, insulation
 # ENGINEERING OPTIMIZER V1
 # =========================================================
 
+
+
+STANDARD_BREAKER_RATINGS_A = [
+    6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100,
+    125, 160, 200, 250, 320, 400, 500, 630,
+    800, 1000, 1250, 1600, 2000, 2500, 3200
+]
+
+STANDARD_BREAKING_CAPACITIES_KA = [
+    6, 10, 16, 25, 36, 50, 65, 70, 85, 100, 150
+]
+
+
+def select_protection_device(required_current_a, corrected_ampacity_total_a, fault_current_ka):
+    selected_in = None
+
+    for rating in STANDARD_BREAKER_RATINGS_A:
+        if rating >= required_current_a and rating <= corrected_ampacity_total_a:
+            selected_in = rating
+            break
+
+    selected_icu = None
+
+    for icu in STANDARD_BREAKING_CAPACITIES_KA:
+        if icu >= fault_current_ka:
+            selected_icu = icu
+            break
+
+    compliant = selected_in is not None and selected_icu is not None
+
+    return {
+        "protection_type": (
+            "MCB" if selected_in and selected_in <= 125
+            else "MCCB" if selected_in and selected_in <= 1600
+            else "ACB" if selected_in
+            else None
+        ),
+        "rated_current_a": selected_in,
+        "breaking_capacity_ka": selected_icu,
+        "rule": "IB_design <= In <= Iz and Icu >= Ik",
+        "ib_le_in": selected_in is not None and required_current_a <= selected_in,
+        "in_le_iz": selected_in is not None and selected_in <= corrected_ampacity_total_a,
+        "icu_ge_ik": selected_icu is not None and selected_icu >= fault_current_ka,
+        "compliant": compliant,
+    }
+
+
+
 def engineering_score(
     parallel_count,
     section_mm2,
@@ -364,7 +412,7 @@ def build_comparative_analysis(compliant_options):
         "top_options": analysis,
         "engineering_note": (
             "La solution retenue est choisie par compromis entre conformité, "
-            "nombre de câbles parallèles, section industrielle et réalisme de pose."
+            "nombre de cables parallèles, section industrielle et réalisme de pose."
         ),
     }
 
@@ -374,21 +422,21 @@ def build_recommendations(selected, global_factor):
 
     if selected:
         recommendations.append(
-            "Solution câble conforme trouvée avec validation ampacité, chute de tension et tenue thermique court-circuit."
+            "Solution cable conforme trouvée avec validation ampacité, chute de tension et tenue thermique court-circuit."
         )
 
         if selected["parallel_count"] > 1:
             recommendations.append(
-                "Câbles en parallèle : vérifier même section, même longueur, même parcours, même mode de pose et raccordement équilibré."
+                "Câbles en parallèle : verifier même section, même longueur, même parcours, même mode de pose et raccordement équilibré."
             )
     else:
         recommendations.append(
-            "Aucune solution conforme dans les limites testées. Étudier busbar, section supérieure constructeur, réduction groupement, ventilation ou modification du mode de pose."
+            "Aucune solution conforme dans les limites testées. Étudier busbar, section superieure constructeur, réduction groupement, ventilation ou modification du mode de pose."
         )
 
     if global_factor < 0.75:
         recommendations.append(
-            "Déclassement global sévère : vérifier température, groupement, ventilation et méthode de pose réelle."
+            "Déclassement global severe : verifier temperature, groupement, ventilation et méthode de pose réelle."
         )
 
     recommendations.append(
@@ -500,19 +548,28 @@ def run_premium_cable_sizing(
                 fault_duration_s=fault_duration_s,
             )
 
+            protection = select_protection_device(
+                required_current_a=required_current,
+                corrected_ampacity_total_a=corrected_total,
+                fault_current_ka=fault_current_ka,
+            )
+
             checks = {
                 "ampacity_ok": corrected_total >= required_current,
                 "voltage_drop_ok": vd["voltage_drop_percent"] <= max_voltage_drop_percent,
                 "short_circuit_ok": sc_ka >= fault_current_ka,
+                "protection_ok": protection["compliant"],
             }
 
             rejection_reasons = []
             if not checks["ampacity_ok"]:
-                rejection_reasons.append("IZ corrigé total insuffisant")
+                rejection_reasons.append("IZ corrige total insuffisant")
             if not checks["voltage_drop_ok"]:
-                rejection_reasons.append("Chute de tension supérieure à la limite")
+                rejection_reasons.append("Chute de tension superieure à la limite")
             if not checks["short_circuit_ok"]:
                 rejection_reasons.append("Tenue thermique court-circuit insuffisante")
+            if not checks["protection_ok"]:
+                rejection_reasons.append("Protection non compatible avec IB, Iz ou Ik")
 
             dominant_constraint_data = determine_dominant_constraint({
                 "corrected_ampacity_total_a": corrected_total,
@@ -536,6 +593,7 @@ def run_premium_cable_sizing(
                 "voltage_drop_details": vd,
                 "short_circuit_withstand_ka": sc_ka,
                 "fault_current_ka": fault_current_ka,
+                "protection": protection,
                 "checks": checks,
                 "rejection_reasons": rejection_reasons,
                 "compliant": all(checks.values()),

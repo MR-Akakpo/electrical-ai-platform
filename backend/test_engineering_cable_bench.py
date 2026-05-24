@@ -148,6 +148,18 @@ for item in TEST_CASES:
         "iz_total_a": selected.get("corrected_ampacity_total_a"),
         "voltage_drop_percent": selected.get("voltage_drop_percent"),
         "short_circuit_withstand_ka": selected.get("short_circuit_withstand_ka"),
+
+        "protection_type": (
+            selected.get("protection", {}).get("protection_type")
+        ),
+
+        "breaker_rating_a": (
+            selected.get("protection", {}).get("rated_current_a")
+        ),
+
+        "breaking_capacity_ka": (
+            selected.get("protection", {}).get("breaking_capacity_ka")
+        ),
         "dominant_constraint": selected.get("dominant_constraint"),
         "constraint_margins": selected.get("constraint_margins"),
         "functional_sizing_drivers": selected.get("functional_sizing_drivers"),
@@ -155,6 +167,7 @@ for item in TEST_CASES:
     })
 
 print(json.dumps(summary, indent=2, ensure_ascii=False))
+
 
 
 
