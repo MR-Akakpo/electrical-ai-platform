@@ -1,0 +1,323 @@
+﻿"""
+Schneider / NF C 15-100 cable sizing reference tables.
+
+Source model:
+- Non-buried circuits: K = K1 x K2 x K3 x Kn x Ks
+- Buried circuits:     K = K4 x K5 x K6 x K7 x Kn x Ks
+- Section selection: choose the first ampacity >= Iz / K
+
+This module is added as a verified reference layer.
+It does not replace the existing cable engine yet.
+"""
+
+from math import inf
+
+
+STANDARD_SECTIONS_CU = [
+    1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95,
+    120, 150, 185, 240, 300, 400, 500, 630
+]
+
+STANDARD_SECTIONS_AL = [
+    2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95,
+    120, 150, 185, 240, 300, 400, 500, 630
+]
+
+
+# =========================================================
+# SELECTION LETTERS
+# =========================================================
+
+SELECTION_LETTERS = {
+    "conduit": "B",
+    "trunking": "B",
+    "embedded_conduit": "B",
+    "false_ceiling": "B",
+    "building_void": "B",
+    "moulding": "B",
+
+    "wall": "C",
+    "ceiling": "C",
+    "non_perforated_tray": "C",
+
+    "perforated_tray_multicore": "E",
+    "ladder_multicore": "E",
+    "brackets_multicore": "E",
+    "free_air_multicore": "E",
+    "suspended_multicore": "E",
+
+    "perforated_tray_single_core": "F",
+    "ladder_single_core": "F",
+    "brackets_single_core": "F",
+    "free_air_single_core": "F",
+    "suspended_single_core": "F",
+
+    "buried": "D",
+    "underground": "D",
+    "direct_buried": "D",
+    "buried_duct": "D",
+}
+
+
+# =========================================================
+# K1 - NON-BURIED INSTALLATION FACTOR
+# =========================================================
+
+K1_INSTALLATION = {
+    "insulated_material_direct_embedded": 0.70,
+    "insulated_material_conduit_embedded": 0.77,
+    "multicore_cable": 0.90,
+    "building_void_or_duct": 0.95,
+    "under_ceiling": 0.95,
+    "other": 1.00,
+}
+
+
+# =========================================================
+# K2 - NON-BURIED GROUPING FACTOR
+# =========================================================
+
+K2_GROUPING = {
+    "embedded_or_enclosed_B_C_F": {
+        1: 1.00, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60,
+        6: 0.55, 7: 0.55, 8: 0.50, 9: 0.50,
+        12: 0.45, 16: 0.40, 20: 0.40,
+    },
+    "single_layer_wall_floor_C": {
+        1: 1.00, 2: 0.85, 3: 0.79, 4: 0.75, 5: 0.73,
+        6: 0.72, 7: 0.72, 8: 0.71, 9: 0.70,
+    },
+    "single_layer_ceiling_C": {
+        1: 1.00, 2: 0.85, 3: 0.76, 4: 0.72, 5: 0.69,
+        6: 0.67, 7: 0.66, 8: 0.65, 9: 0.64,
+    },
+    "perforated_tray_E_F": {
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.75,
+        6: 0.73, 7: 0.73, 8: 0.72, 9: 0.72,
+    },
+    "ladder_brackets_E_F": {
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.80, 5: 0.80,
+        6: 0.79, 7: 0.79, 8: 0.78, 9: 0.78,
+    },
+}
+
+MULTILAYER_FACTOR = {
+    1: 1.00,
+    2: 0.80,
+    3: 0.73,
+    4: 0.70,
+    5: 0.70,
+}
+
+
+# =========================================================
+# K3 - AIR TEMPERATURE FACTOR
+# =========================================================
+
+K3_TEMPERATURE_AIR = {
+    "elastomer": {
+        10: 1.29, 15: 1.22, 20: 1.15, 25: 1.07, 30: 1.00,
+        35: 0.93, 40: 0.82, 45: 0.71, 50: 0.58,
+    },
+    "pvc": {
+        10: 1.22, 15: 1.17, 20: 1.12, 25: 1.06, 30: 1.00,
+        35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71,
+        55: 0.61, 60: 0.50,
+    },
+    "pr": {
+        10: 1.15, 15: 1.12, 20: 1.08, 25: 1.04, 30: 1.00,
+        35: 0.96, 40: 0.91, 45: 0.87, 50: 0.82,
+        55: 0.76, 60: 0.71,
+    },
+}
+
+
+# =========================================================
+# AMPACITY TABLES - NON-BURIED
+# Values indexed as: letter -> material -> insulation/conductors
+# =========================================================
+
+AMPACITY_NON_BURIED = {
+    "B": {
+        "copper": {
+            "PVC3": {1.5: 15.5, 2.5: 21, 4: 28, 6: 36, 10: 50, 16: 68, 25: 89, 35: 110, 50: 134, 70: 171, 95: 207, 120: 239, 150: 299, 185: 341, 240: 403, 300: 464},
+            "PVC2": {1.5: 17.5, 2.5: 24, 4: 32, 6: 41, 10: 57, 16: 76, 25: 96, 35: 119, 50: 144, 70: 184, 95: 223, 120: 259, 150: 319, 185: 364, 240: 430, 300: 497},
+            "PR3":  {1.5: 18.5, 2.5: 25, 4: 34, 6: 43, 10: 60, 16: 80, 25: 101, 35: 126, 50: 153, 70: 196, 95: 238, 120: 276, 150: 344, 185: 392, 240: 461, 300: 530},
+            "PR2":  {1.5: 19.5, 2.5: 27, 4: 36, 6: 48, 10: 63, 16: 85, 25: 112, 35: 138, 50: 168, 70: 213, 95: 258, 120: 299, 150: 371, 185: 424, 240: 500, 300: 576},
+        }
+    },
+    "C": {
+        "copper": {
+            "PVC3": {1.5: 22, 2.5: 30, 4: 40, 6: 51, 10: 70, 16: 94, 25: 119, 35: 147, 50: 179, 70: 229, 95: 278, 120: 322, 150: 395, 185: 450, 240: 538, 300: 621},
+            "PVC2": {1.5: 23, 2.5: 31, 4: 42, 6: 54, 10: 75, 16: 100, 25: 127, 35: 158, 50: 192, 70: 246, 95: 298, 120: 346, 150: 441, 185: 506, 240: 599, 300: 693},
+            "PR3":  {1.5: 24, 2.5: 33, 4: 45, 6: 58, 10: 80, 16: 107, 25: 138, 35: 169, 50: 207, 70: 268, 95: 328, 120: 382, 150: 473, 185: 542, 240: 641, 300: 741},
+            "PR2":  {1.5: 26, 2.5: 36, 4: 49, 6: 63, 10: 86, 16: 115, 25: 149, 35: 185, 50: 225, 70: 289, 95: 352, 120: 410, 150: 504, 185: 575, 240: 679, 300: 783},
+        }
+    },
+    "E": "same_as_C",
+    "F": "same_as_C",
+}
+
+
+# =========================================================
+# K4/K5/K6/K7 - BURIED CIRCUITS
+# =========================================================
+
+K6_SOIL = {
+    "very_wet": 1.21,
+    "wet": 1.13,
+    "normal": 1.05,
+    "dry": 1.00,
+    "very_dry": 0.86,
+}
+
+K7_SOIL_TEMPERATURE = {
+    "pvc": {10: 1.10, 15: 1.05, 20: 1.00, 25: 0.95, 30: 0.89, 35: 0.84, 40: 0.77, 45: 0.71, 50: 0.63, 55: 0.55, 60: 0.45},
+    "pr":  {10: 1.07, 15: 1.04, 20: 1.00, 25: 0.96, 30: 0.93, 35: 0.89, 40: 0.85, 45: 0.80, 50: 0.76, 55: 0.71, 60: 0.65},
+}
+
+AMPACITY_BURIED = {
+    "copper": {
+        "PVC3": {1.5: 26, 2.5: 34, 4: 44, 6: 56, 10: 74, 16: 96, 25: 123, 35: 147, 50: 174, 70: 216, 95: 256, 120: 290, 150: 328, 185: 367, 240: 424, 300: 480},
+        "PVC2": {1.5: 32, 2.5: 42, 4: 54, 6: 67, 10: 90, 16: 116, 25: 148, 35: 178, 50: 211, 70: 261, 95: 308, 120: 351, 150: 397, 185: 445, 240: 514, 300: 581},
+        "PR3":  {1.5: 31, 2.5: 41, 4: 53, 6: 66, 10: 87, 16: 113, 25: 144, 35: 174, 50: 206, 70: 254, 95: 301, 120: 343, 150: 387, 185: 434, 240: 501, 300: 565},
+        "PR2":  {1.5: 37, 2.5: 48, 4: 63, 6: 80, 10: 104, 16: 136, 25: 173, 35: 208, 50: 247, 70: 304, 95: 360, 120: 410, 150: 463, 185: 518, 240: 598, 300: 677},
+    },
+    "aluminium": {
+        "PVC3": {10: 57, 16: 74, 25: 94, 35: 114, 50: 134, 70: 167, 95: 197, 120: 224, 150: 254, 185: 285, 240: 328, 300: 371},
+        "PVC2": {10: 68, 16: 88, 25: 114, 35: 137, 50: 161, 70: 200, 95: 237, 120: 270, 150: 304, 185: 343, 240: 396, 300: 447},
+        "PR3":  {10: 67, 16: 87, 25: 111, 35: 134, 50: 160, 70: 197, 95: 234, 120: 266, 150: 300, 185: 337, 240: 388, 300: 440},
+        "PR2":  {10: 80, 16: 104, 25: 133, 35: 160, 50: 188, 70: 233, 95: 275, 120: 314, 150: 359, 185: 398, 240: 458, 300: 520},
+    },
+}
+
+
+# =========================================================
+# NEUTRAL / HARMONICS AND PARALLEL SYMMETRY
+# =========================================================
+
+def neutral_factor(thdi_percent=None):
+    if thdi_percent is None:
+        return 0.84
+
+    thdi = float(thdi_percent)
+
+    if thdi < 15:
+        return 1.00
+
+    if thdi <= 33:
+        return 0.84
+
+    return 0.84 / 1.45
+
+
+def parallel_symmetry_factor(parallel_count=1, symmetry_respected=True):
+    p = int(parallel_count or 1)
+
+    if p <= 1:
+        return 1.00
+
+    if symmetry_respected and p in [2, 4]:
+        return 1.00
+
+    if p in [2, 3, 4]:
+        return 0.80
+
+    return 0.80
+
+
+# =========================================================
+# HELPERS
+# =========================================================
+
+def nearest_factor(table, value):
+    keys = sorted(table.keys())
+    selected = keys[0]
+    for key in keys:
+        if value >= key:
+            selected = key
+    return table[selected]
+
+
+def get_insulation_key(insulation, loaded_conductors=3):
+    ins = str(insulation or "").lower()
+    n = int(loaded_conductors or 3)
+
+    base = "PR" if ins in ["xlpe", "pr", "epr", "hepr"] else "PVC"
+    return f"{base}{2 if n == 2 else 3}"
+
+
+def ampacity_non_buried(letter, material, insulation, loaded_conductors=3):
+    letter = str(letter).upper()
+    material = str(material).lower()
+    key = get_insulation_key(insulation, loaded_conductors)
+
+    if letter in ["E", "F"]:
+        letter = "C"
+
+    return AMPACITY_NON_BURIED[letter][material][key]
+
+
+def ampacity_buried(material, insulation, loaded_conductors=3):
+    material = str(material).lower()
+    key = get_insulation_key(insulation, loaded_conductors)
+    return AMPACITY_BURIED[material][key]
+
+
+def select_section_from_table(ampacity_table, iz_equivalent):
+    for section in sorted(ampacity_table.keys()):
+        if ampacity_table[section] >= iz_equivalent:
+            return section, ampacity_table[section]
+    return None, None
+
+
+def validate_non_buried_example():
+    """
+    Document example:
+    PR cable, 58 A, perforated tray, 5 grouped circuits,
+    air 40°C, neutral loaded.
+    K = 1 x 0.75 x 0.91 x 0.84 = 0.57
+    Iz equivalent = 63 / 0.57 = 110.5 A
+    Expected copper section = 25 mm2 for E/PR3 table.
+    """
+    iz = 63
+    k = 1.00 * 0.75 * 0.91 * 0.84
+    iz_equiv = iz / k
+    table = ampacity_non_buried("E", "copper", "xlpe", 3)
+    section, ampacity = select_section_from_table(table, iz_equiv)
+
+    return {
+        "case": "SCHNEIDER_NON_BURIED_EXAMPLE",
+        "k": round(k, 3),
+        "iz_equivalent_a": round(iz_equiv, 1),
+        "selected_section_mm2": section,
+        "selected_ampacity_a": ampacity,
+        "expected_section_mm2": 25,
+        "passed": section == 25,
+    }
+
+
+def validate_buried_example():
+    """
+    Document example:
+    PR cable, 58 A, buried duct at 25 cm from another circuit,
+    wet soil, soil temperature 25°C.
+    K = 0.74 x 0.71 x 1.13 x 0.96 = 0.57
+    Iz equivalent = 63 / 0.57 = 110.5 A
+    Expected copper section = 16 mm2 for buried PR3 table.
+    """
+    iz = 63
+    k = 0.74 * 0.71 * 1.13 * 0.96
+    iz_equiv = iz / k
+    table = ampacity_buried("copper", "xlpe", 3)
+    section, ampacity = select_section_from_table(table, iz_equiv)
+
+    return {
+        "case": "SCHNEIDER_BURIED_EXAMPLE",
+        "k": round(k, 3),
+        "iz_equivalent_a": round(iz_equiv, 1),
+        "selected_section_mm2": section,
+        "selected_ampacity_a": ampacity,
+        "expected_section_mm2": 16,
+        "passed": section == 16,
+    }

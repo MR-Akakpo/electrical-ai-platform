@@ -307,7 +307,7 @@ def determine_dominant_constraint(option):
             - option["required_current_a"]
         ) / option["required_current_a"]
 
-        vd_limit = 5.0
+        vd_limit = float(option.get("max_voltage_drop_percent", 5.0) or 5.0)
 
         margins["voltage_drop"] = (
             vd_limit - option["voltage_drop_percent"]
@@ -562,6 +562,19 @@ def run_premium_cable_sizing(
             }
 
             rejection_reasons = []
+
+            # Engineering constructability rules:
+            # - Do not use parallel small conductors for ordinary feeders.
+            # - Parallel conductors are reserved for high-current / large-section applications.
+            if parallel_count > 1 and section < 50:
+                rejection_reasons.append(
+                    "Parallel small-section conductors rejected by constructability rule"
+                )
+
+            if required_current <= 125 and parallel_count > 1:
+                rejection_reasons.append(
+                    "Parallel conductors rejected for small feeder <= 125 A"
+                )
             if not checks["ampacity_ok"]:
                 rejection_reasons.append("IZ corrige total insuffisant")
             if not checks["voltage_drop_ok"]:
@@ -596,7 +609,7 @@ def run_premium_cable_sizing(
                 "protection": protection,
                 "checks": checks,
                 "rejection_reasons": rejection_reasons,
-                "compliant": all(checks.values()),
+                "compliant": all(checks.values()) and len(rejection_reasons) == 0,
                 
 "dominant_constraint": dominant_constraint_data["dominant_constraint"],
                 "functional_sizing_drivers": determine_functional_sizing_driver({
@@ -691,6 +704,8 @@ def run_premium_cable_sizing(
             "max_parallel_tested": max_parallel,
         },
     }
+
+
 
 
 
