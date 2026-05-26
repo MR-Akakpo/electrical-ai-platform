@@ -258,14 +258,30 @@ def get_insulation_key(insulation, loaded_conductors=3):
 
 
 def ampacity_non_buried(letter, material, insulation, loaded_conductors=3):
-    letter = str(letter).upper()
-    material = str(material).lower()
-    key = get_insulation_key(insulation, loaded_conductors)
+    """
+    Legacy compatibility wrapper.
+    Uses official Schneider A39 non-buried tables instead of old incomplete AMPACITY_NON_BURIED.
+    Returns a dict {section_mm2: ampacity_a}.
+    """
+    column = _a39_column(
+        letter=letter,
+        insulation_type=insulation,
+        loaded_conductors=loaded_conductors,
+    )
 
-    if letter in ["E", "F"]:
-        letter = "C"
+    rows = (
+        SCHNEIDER_A39_AL_ROWS
+        if normalize(material) in ["aluminum", "aluminium", "al"]
+        else SCHNEIDER_A39_CU_ROWS
+    )
 
-    return AMPACITY_NON_BURIED[letter][material][key]
+    idx = SCHNEIDER_A39_COLUMNS.index(column)
+
+    return {
+        section: values[idx]
+        for section, values in rows.items()
+        if values[idx] is not None
+    }
 
 
 def ampacity_buried(material, insulation, loaded_conductors=3):
@@ -1206,6 +1222,138 @@ def schneider_buried_k_final(
         "formula": "K = K4 x K5 x K6 x K7 x Kn x Ks",
         "status": "FINAL_BURIED_K",
         "source": "Schneider / NF C 15-100 - buried cables letter D",
+    }
+
+
+# =========================================================
+# SCHNEIDER A39 - NON-BURIED MINIMUM SECTION TABLES
+# Source: Schneider Guide BT/HTA 2009 - page A39
+# Method: Iz_equivalent = Iz / K, then first ampacity >= Iz_equivalent
+# =========================================================
+
+SCHNEIDER_A39_COLUMNS = [
+    "B_PVC3", "B_PVC2",
+    "C_PVC3", "C_PVC2",
+    "E_PVC3", "E_PR3", "E_PR2",
+    "F_PR3", "F_PR2",
+]
+
+SCHNEIDER_A39_CU_ROWS = {
+    1.5:  [15.5, 17.5, 18.5, 19.5, 22, 23, 24, 26, None],
+    2.5:  [21, 24, 25, 27, 30, 31, 33, 36, None],
+    4:    [28, 32, 34, 36, 40, 42, 45, 49, None],
+    6:    [36, 41, 43, 48, 51, 54, 58, 63, None],
+    10:   [50, 57, 60, 63, 70, 75, 80, 86, None],
+    16:   [68, 76, 80, 85, 94, 100, 107, 115, None],
+    25:   [89, 96, 101, 112, 119, 127, 138, 149, 161],
+    35:   [110, 119, 126, 138, 147, 158, 169, 185, 200],
+    50:   [134, 144, 153, 168, 179, 192, 207, 225, 242],
+    70:   [171, 184, 196, 213, 229, 246, 268, 289, 310],
+    95:   [207, 223, 238, 258, 278, 298, 328, 352, 377],
+    120:  [239, 259, 276, 299, 322, 346, 382, 410, 437],
+    150:  [None, None, 299, 319, 344, 371, 395, 441, 504],
+    185:  [None, None, 341, 364, 392, 424, 450, 506, 575],
+    240:  [None, None, 403, 430, 461, 500, 538, 599, 679],
+    300:  [None, None, 464, 497, 530, 576, 621, 693, 783],
+    400:  [None, None, None, None, None, 656, 754, 825, 940],
+    500:  [None, None, None, None, None, 749, 868, 946, 1083],
+    630:  [None, None, None, None, None, 855, 1005, 1088, 1254],
+}
+
+SCHNEIDER_A39_AL_ROWS = {
+    2.5:  [16.5, 18.5, 19.5, 21, 23, 25, 26, 28, None],
+    4:    [22, 25, 26, 28, 31, 33, 35, 38, None],
+    6:    [28, 32, 33, 36, 39, 43, 45, 49, None],
+    10:   [39, 44, 46, 49, 54, 58, 62, 67, None],
+    16:   [53, 59, 61, 66, 73, 77, 84, 91, None],
+    25:   [70, 73, 78, 83, 90, 97, 101, 108, 121],
+    35:   [86, 90, 96, 103, 112, 120, 126, 135, 150],
+    50:   [104, 110, 117, 125, 136, 146, 154, 164, 184],
+    70:   [133, 140, 150, 160, 174, 187, 198, 211, 237],
+    95:   [161, 170, 183, 195, 211, 227, 241, 257, 289],
+    120:  [186, 197, 212, 226, 245, 263, 280, 300, 337],
+    150:  [None, None, 227, 245, 261, 283, 304, 324, 389],
+    185:  [None, None, 259, 280, 298, 323, 347, 371, 447],
+    240:  [None, None, 305, 330, 352, 382, 409, 439, 530],
+    300:  [None, None, 351, 381, 406, 440, 471, 508, 613],
+    400:  [None, None, None, None, None, 526, 600, 663, 740],
+    500:  [None, None, None, None, None, 610, 694, 770, 856],
+    630:  [None, None, None, None, None, 711, 808, 899, 996],
+}
+
+
+def _a39_column(letter, insulation_type, loaded_conductors):
+    letter = normalize(letter).upper()
+    insulation = normalize(insulation_type)
+    loaded = int(loaded_conductors or 3)
+
+    if insulation in ["xlpe", "epr", "hepr", "pr"]:
+        ins = "PR"
+    else:
+        ins = "PVC"
+
+    column = f"{letter}_{ins}{loaded}"
+
+    if column not in SCHNEIDER_A39_COLUMNS:
+        raise ValueError(
+            f"Unsupported Schneider A39 column: {column}. "
+            "Check letter, insulation type and loaded conductors."
+        )
+
+    return column
+
+
+def select_schneider_a39_section(
+    selection_letter,
+    conductor_material,
+    insulation_type,
+    loaded_conductors,
+    iz_equivalent_a,
+):
+    material = normalize(conductor_material)
+
+    table_rows = (
+        SCHNEIDER_A39_AL_ROWS
+        if material in ["aluminum", "aluminium", "al"]
+        else SCHNEIDER_A39_CU_ROWS
+    )
+
+    column = _a39_column(
+        selection_letter,
+        insulation_type,
+        loaded_conductors,
+    )
+
+    column_index = SCHNEIDER_A39_COLUMNS.index(column)
+    iz_required = float(iz_equivalent_a)
+
+    for section, row in table_rows.items():
+        ampacity = row[column_index]
+
+        if ampacity is None:
+            continue
+
+        if ampacity >= iz_required:
+            return {
+                "method": "SCHNEIDER_A39_NON_BURIED",
+                "selection_letter": str(selection_letter).upper(),
+                "column": column,
+                "conductor_material": "aluminium" if table_rows is SCHNEIDER_A39_AL_ROWS else "copper",
+                "insulation_type": insulation_type,
+                "loaded_conductors": int(loaded_conductors or 3),
+                "iz_equivalent_a": round(iz_required, 3),
+                "section_mm2": section,
+                "ampacity_a": ampacity,
+                "source": "Schneider Guide BT/HTA 2009 - A39",
+            }
+
+    return {
+        "method": "SCHNEIDER_A39_NON_BURIED",
+        "selection_letter": str(selection_letter).upper(),
+        "column": column,
+        "status": "NO_SECTION_FOUND",
+        "iz_equivalent_a": round(iz_required, 3),
+        "source": "Schneider Guide BT/HTA 2009 - A39",
     }
 
 
