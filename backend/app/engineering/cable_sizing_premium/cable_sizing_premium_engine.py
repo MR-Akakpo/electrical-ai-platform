@@ -1,8 +1,11 @@
-﻿import math
+import math
 
 from app.services.calculations.cables.voltage_drop import calculate_voltage_drop
 from app.engineering.iec_ampacity.iec_ampacity_tables import get_ampacity_table
-from app.engineering.standards.schneider_nfc.cable_reference_tables import schneider_non_buried_k_final
+from app.engineering.standards.schneider_nfc.cable_reference_tables import (
+    schneider_non_buried_k_final,
+    schneider_buried_k_final,
+)
 
 
 STANDARD_SECTIONS_MM2 = [
@@ -503,27 +506,61 @@ def run_premium_cable_sizing(
         installation_method=installation_method,
 )
 
-    schneider_k = schneider_non_buried_k_final(
-        installation_method=installation_method,
-        cable_family="multicore",
-        grouped_circuits=grouped_circuits,
-        layers=1,
-        ambient_temperature_c=ambient_temperature_c,
-        insulation_type=insulation_type,
-        third_harmonic_percent=thdi_percent,
-        cables_per_phase=parallel_cables or 1,
-        symmetry_respected=True,
-    )
-
-    factors = {
-        "K1": schneider_k["K1"],
-        "K2": schneider_k["K2"],
-        "K3": schneider_k["K3"],
-        "Kn": schneider_k["Kn"],
-        "Ks": schneider_k["Ks"],
+    buried_methods = {
+        "buried",
+        "underground",
+        "direct_buried",
+        "buried_conduit",
+        "underground_conduit",
+        "duct_bank",
+        "conduit_buried",
+        "fourreau",
     }
 
+    if installation_method in buried_methods:
+
+        schneider_k = schneider_buried_k_final(
+            installation_method=installation_method,
+            buried_spacing=locals().get("buried_spacing", "touching"),
+            buried_circuits=grouped_circuits,
+            buried_layers=locals().get("layers", 1),
+            soil_nature=locals().get("soil_nature", "normal"),
+            soil_temperature_c=locals().get("soil_temperature_c", 20),
+            insulation_type=insulation_type,
+            third_harmonic_percent=thdi_percent,
+            cables_per_phase=parallel_cables,
+            symmetry_respected=True,
+        )
+
+    else:
+
+        schneider_k = schneider_non_buried_k_final(
+            installation_method=installation_method,
+            grouped_circuits=grouped_circuits,
+            layers=locals().get("layers", 1),
+            ambient_temperature_c=ambient_temperature_c,
+            insulation_type=insulation_type,
+            third_harmonic_percent=thdi_percent,
+            cables_per_phase=parallel_cables,
+            symmetry_respected=True,
+        )
+
     global_factor = schneider_k["K_final"]
+    factors = {
+        "selection_letter": schneider_k.get("selection_letter"),
+        "K1": schneider_k.get("K1"),
+        "K2": schneider_k.get("K2"),
+        "K3": schneider_k.get("K3"),
+        "K4": schneider_k.get("K4"),
+        "K5": schneider_k.get("K5"),
+        "K6": schneider_k.get("K6"),
+        "K7": schneider_k.get("K7"),
+        "Kn": schneider_k.get("Kn"),
+        "Ks": schneider_k.get("Ks"),
+        "formula": schneider_k.get("formula"),
+        "status": schneider_k.get("status"),
+    }
+
 
     evaluated_options = []
     compliant_options = []
