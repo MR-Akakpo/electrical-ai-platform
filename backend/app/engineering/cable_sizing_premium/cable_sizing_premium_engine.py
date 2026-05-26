@@ -2,6 +2,7 @@
 
 from app.services.calculations.cables.voltage_drop import calculate_voltage_drop
 from app.engineering.iec_ampacity.iec_ampacity_tables import get_ampacity_table
+from app.engineering.standards.schneider_nfc.cable_reference_tables import schneider_non_buried_k_final
 
 
 STANDARD_SECTIONS_MM2 = [
@@ -502,18 +503,27 @@ def run_premium_cable_sizing(
         installation_method=installation_method,
 )
 
+    schneider_k = schneider_non_buried_k_final(
+        installation_method=installation_method,
+        cable_family="multicore",
+        grouped_circuits=grouped_circuits,
+        layers=1,
+        ambient_temperature_c=ambient_temperature_c,
+        insulation_type=insulation_type,
+        third_harmonic_percent=thdi_percent,
+        cables_per_phase=parallel_cables or 1,
+        symmetry_respected=True,
+    )
+
     factors = {
-        "material_factor": 1.0,
-        "insulation_factor": 1.0,
-        "temperature_factor": temperature_factor(ambient_temperature_c, insulation_type),
-        "grouping_factor": grouping_factor(grouped_circuits),
-        "installation_factor": installation_factor(installation_method),
-        "harmonic_factor": harmonic_factor(thdi_percent),
+        "K1": schneider_k["K1"],
+        "K2": schneider_k["K2"],
+        "K3": schneider_k["K3"],
+        "Kn": schneider_k["Kn"],
+        "Ks": schneider_k["Ks"],
     }
 
-    global_factor = 1.0
-    for value in factors.values():
-        global_factor *= value
+    global_factor = schneider_k["K_final"]
 
     evaluated_options = []
     compliant_options = []

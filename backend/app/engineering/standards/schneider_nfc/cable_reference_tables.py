@@ -1,4 +1,8 @@
-﻿"""
+def normalize(value):
+    return str(value or "").strip().lower()
+
+
+"""
 Schneider / NF C 15-100 cable sizing reference tables.
 
 Source model:
@@ -712,5 +716,106 @@ def schneider_non_buried_k1_k2_k3_partial(
         "final_formula": "K = K1 x K2 x K3 x Kn x Ks",
         "status": "PARTIAL_NOT_FINAL",
         "source": "Schneider Guide - K1/K2/K3",
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - Kn + Ks
+# K final non enterre = K1 x K2 x K3 x Kn x Ks
+# =========================================================
+
+def kn_from_neutral_harmonics(third_harmonic_percent=0):
+    h3 = float(third_harmonic_percent or 0)
+
+    if h3 < 15:
+        return {
+            "factor": 1.00,
+            "case": "h3_lt_15_neutral_not_loaded",
+            "neutral_loaded": False,
+            "neutral_section_rule": "Sn = Sph",
+            "source": "NF C 15-100 §523.5.2 - Kn",
+        }
+
+    if h3 <= 33:
+        return {
+            "factor": 0.84,
+            "case": "h3_15_to_33_neutral_loaded",
+            "neutral_loaded": True,
+            "neutral_section_rule": "apply Kn = 0.84",
+            "source": "NF C 15-100 §523.5.2 - Kn",
+        }
+
+    return {
+        "factor": 1.45,
+        "case": "h3_gt_33_neutral_heavily_loaded",
+        "neutral_loaded": True,
+        "neutral_section_rule": "neutral oversizing required",
+        "neutral_oversizing_multiplier": round(1.45 / 0.84, 3),
+        "source": "NF C 15-100 §523.5.2 - Kn",
+    }
+
+
+def ks_from_parallel_symmetry(cables_per_phase=1, symmetry_respected=True):
+    n = int(cables_per_phase or 1)
+
+    if n <= 1:
+        return {
+            "factor": 1.00,
+            "case": "single_cable_per_phase",
+            "source": "NF C 15-105 §B.5.2 - Ks",
+        }
+
+    if symmetry_respected and n in [2, 4]:
+        return {
+            "factor": 1.00,
+            "case": "2_or_4_parallel_cables_symmetry_respected",
+            "source": "NF C 15-105 §B.5.2 - Ks",
+        }
+
+    return {
+        "factor": 0.80,
+        "case": "parallel_cables_symmetry_not_respected",
+        "source": "NF C 15-105 §B.5.2 - Ks",
+    }
+
+
+def schneider_non_buried_k_final(
+    installation_method,
+    cable_family="multicore",
+    grouped_circuits=1,
+    layers=1,
+    ambient_temperature_c=30,
+    insulation_type="xlpe",
+    third_harmonic_percent=0,
+    cables_per_phase=1,
+    symmetry_respected=True,
+):
+    base = schneider_non_buried_k1_k2_k3_partial(
+        installation_method=installation_method,
+        cable_family=cable_family,
+        grouped_circuits=grouped_circuits,
+        layers=layers,
+        ambient_temperature_c=ambient_temperature_c,
+        insulation_type=insulation_type,
+    )
+
+    kn = kn_from_neutral_harmonics(third_harmonic_percent)
+    ks = ks_from_parallel_symmetry(cables_per_phase, symmetry_respected)
+
+    k_final = round(base["K_partial_K1_K2_K3"] * kn["factor"] * ks["factor"], 3)
+
+    return {
+        **base,
+        "Kn": kn["factor"],
+        "Kn_case": kn["case"],
+        "neutral_loaded": kn["neutral_loaded"],
+        "neutral_section_rule": kn["neutral_section_rule"],
+        "neutral_oversizing_multiplier": kn.get("neutral_oversizing_multiplier"),
+        "Ks": ks["factor"],
+        "Ks_case": ks["case"],
+        "K_final": k_final,
+        "formula": "K = K1 x K2 x K3 x Kn x Ks",
+        "status": "FINAL_NON_BURIED_K",
+        "source": "Schneider / NF C 15-100 / NF C 15-105",
     }
 
