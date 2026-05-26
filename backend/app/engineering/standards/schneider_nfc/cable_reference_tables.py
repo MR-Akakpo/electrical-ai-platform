@@ -1357,3 +1357,110 @@ def select_schneider_a39_section(
     }
 
 
+# =========================================================
+# SCHNEIDER A41 - BURIED MINIMUM SECTION TABLES
+# Source: Schneider Guide BT/HTA 2009 - page A41
+# Letter D - buried cables
+# =========================================================
+
+SCHNEIDER_A41_COLUMNS = ["PVC3", "PVC2", "PR3", "PR2"]
+
+SCHNEIDER_A41_CU_ROWS = {
+    1.5:  [26, 32, 31, 37],
+    2.5:  [34, 42, 41, 48],
+    4:    [44, 54, 53, 63],
+    6:    [56, 67, 66, 80],
+    10:   [74, 90, 87, 104],
+    16:   [96, 116, 113, 136],
+    25:   [123, 148, 144, 173],
+    35:   [147, 178, 174, 208],
+    50:   [174, 211, 206, 247],
+    70:   [216, 261, 254, 304],
+    95:   [256, 308, 301, 360],
+    120:  [290, 351, 343, 410],
+    150:  [328, 397, 387, 463],
+    185:  [367, 445, 434, 518],
+    240:  [424, 514, 501, 598],
+    300:  [480, 581, 565, 677],
+}
+
+SCHNEIDER_A41_AL_ROWS = {
+    10:   [57, 68, 67, 80],
+    16:   [74, 88, 87, 104],
+    25:   [94, 114, 111, 133],
+    35:   [114, 137, 134, 160],
+    50:   [134, 161, 160, 188],
+    70:   [167, 200, 197, 233],
+    95:   [197, 237, 234, 275],
+    120:  [224, 270, 266, 314],
+    150:  [254, 304, 300, 359],
+    185:  [285, 343, 337, 398],
+    240:  [328, 396, 388, 458],
+    300:  [371, 447, 440, 520],
+}
+
+
+def _a41_column(insulation_type, loaded_conductors):
+    insulation = normalize(insulation_type)
+    loaded = int(loaded_conductors or 3)
+
+    if loaded not in [2, 3]:
+        raise ValueError("Schneider A41 only supports 2 or 3 loaded conductors.")
+
+    if insulation in ["xlpe", "epr", "hepr", "pr"]:
+        ins = "PR"
+    else:
+        ins = "PVC"
+
+    return f"{ins}{loaded}"
+
+
+def select_schneider_a41_section(
+    conductor_material,
+    insulation_type,
+    loaded_conductors,
+    iz_equivalent_a,
+):
+    material = normalize(conductor_material)
+
+    table_rows = (
+        SCHNEIDER_A41_AL_ROWS
+        if material in ["aluminum", "aluminium", "al"]
+        else SCHNEIDER_A41_CU_ROWS
+    )
+
+    column = _a41_column(
+        insulation_type=insulation_type,
+        loaded_conductors=loaded_conductors,
+    )
+
+    column_index = SCHNEIDER_A41_COLUMNS.index(column)
+    iz_required = float(iz_equivalent_a)
+
+    for section, row in table_rows.items():
+        ampacity = row[column_index]
+
+        if ampacity >= iz_required:
+            return {
+                "method": "SCHNEIDER_A41_BURIED",
+                "selection_letter": "D",
+                "column": column,
+                "conductor_material": "aluminium" if table_rows is SCHNEIDER_A41_AL_ROWS else "copper",
+                "insulation_type": insulation_type,
+                "loaded_conductors": int(loaded_conductors or 3),
+                "iz_equivalent_a": round(iz_required, 3),
+                "section_mm2": section,
+                "ampacity_a": ampacity,
+                "source": "Schneider Guide BT/HTA 2009 - A41",
+            }
+
+    return {
+        "method": "SCHNEIDER_A41_BURIED",
+        "selection_letter": "D",
+        "column": column,
+        "status": "NO_SECTION_FOUND",
+        "iz_equivalent_a": round(iz_required, 3),
+        "source": "Schneider Guide BT/HTA 2009 - A41",
+    }
+
+
