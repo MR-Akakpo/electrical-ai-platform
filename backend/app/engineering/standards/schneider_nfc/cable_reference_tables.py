@@ -321,3 +321,396 @@ def validate_buried_example():
         "expected_section_mm2": 16,
         "passed": section == 16,
     }
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - SELECTION LETTER + K1
+# Source: Guide Schneider A38
+# =========================================================
+
+SELECTION_LETTER_RULES = {
+    "multicore_conduit_trunking_visible_or_embedded": "B",
+    "multicore_building_void_false_ceiling": "B",
+    "multicore_duct_moulding_skirting_architrave": "B",
+
+    "multicore_on_wall_or_ceiling": "C",
+    "multicore_non_perforated_tray": "C",
+
+    "multicore_ladder_perforated_tray": "E",
+    "multicore_spaced_from_wall": "E",
+    "multicore_suspended": "E",
+
+    "singlecore_ladder_perforated_tray": "F",
+    "singlecore_spaced_from_wall": "F",
+    "singlecore_suspended": "F",
+}
+
+INSTALLATION_METHOD_TO_SELECTION_CASE = {
+    "conduit": "multicore_conduit_trunking_visible_or_embedded",
+    "trunking": "multicore_conduit_trunking_visible_or_embedded",
+    "building_void": "multicore_building_void_false_ceiling",
+    "false_ceiling": "multicore_building_void_false_ceiling",
+    "duct": "multicore_duct_moulding_skirting_architrave",
+    "moulding": "multicore_duct_moulding_skirting_architrave",
+    "skirting": "multicore_duct_moulding_skirting_architrave",
+
+    "wall": "multicore_on_wall_or_ceiling",
+    "ceiling": "multicore_on_wall_or_ceiling",
+    "non_perforated_tray": "multicore_non_perforated_tray",
+
+    "perforated_tray": "multicore_ladder_perforated_tray",
+    "ladder": "multicore_ladder_perforated_tray",
+    "cable_tray": "multicore_ladder_perforated_tray",
+    "spaced_from_wall": "multicore_spaced_from_wall",
+    "suspended": "multicore_suspended",
+}
+
+K1_INSTALLATION_EXACT = {
+    "b_thermal_insulating_material_direct": 0.70,
+    "b_conduit_in_thermal_insulating_material": 0.77,
+    "b_multicore_cables": 0.90,
+    "b_building_void_or_duct": 0.95,
+    "c_under_ceiling": 0.95,
+    "other_cases": 1.00,
+}
+
+INSTALLATION_METHOD_TO_K1_CASE = {
+    "thermal_insulating_material_direct": "b_thermal_insulating_material_direct",
+    "insulating_wall_direct": "b_thermal_insulating_material_direct",
+
+    "conduit_in_thermal_insulation": "b_conduit_in_thermal_insulating_material",
+    "embedded_conduit_insulation": "b_conduit_in_thermal_insulating_material",
+
+    "multicore_cable": "b_multicore_cables",
+
+    "building_void": "b_building_void_or_duct",
+    "duct": "b_building_void_or_duct",
+    "caniveau": "b_building_void_or_duct",
+
+    "under_ceiling": "c_under_ceiling",
+    "ceiling": "c_under_ceiling",
+
+    "conduit": "other_cases",
+    "trunking": "other_cases",
+    "wall": "other_cases",
+    "perforated_tray": "other_cases",
+    "ladder": "other_cases",
+    "cable_tray": "other_cases",
+    "free_air": "other_cases",
+}
+
+
+def selection_letter_from_installation(
+    installation_method,
+    cable_family="multicore",
+):
+    method = normalize(installation_method)
+
+    if method in ["buried", "underground", "direct_buried", "d"]:
+        return "D"
+
+    if normalize(cable_family) in ["singlecore", "single_core", "monocore"]:
+        if method in ["perforated_tray", "ladder", "cable_tray"]:
+            return "F"
+        if method in ["spaced_from_wall", "suspended"]:
+            return "F"
+
+    selection_case = INSTALLATION_METHOD_TO_SELECTION_CASE.get(method)
+
+    if selection_case:
+        return SELECTION_LETTER_RULES[selection_case]
+
+    return "C"
+
+
+def k1_from_installation(installation_method):
+    method = normalize(installation_method)
+    case = INSTALLATION_METHOD_TO_K1_CASE.get(method, "other_cases")
+
+    return {
+        "factor": K1_INSTALLATION_EXACT[case],
+        "case": case,
+        "source": "Schneider Guide BT/HTA 2009 A38 - facteur K1",
+    }
+
+
+def schneider_non_buried_selection_and_k1(
+    installation_method,
+    cable_family="multicore",
+):
+    letter = selection_letter_from_installation(
+        installation_method=installation_method,
+        cable_family=cable_family,
+    )
+
+    k1 = k1_from_installation(installation_method)
+
+    return {
+        "selection_letter": letter,
+        "K1": k1["factor"],
+        "K1_case": k1["case"],
+        "source": k1["source"],
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - K2 GROUPING FACTOR
+# Source: Guide Schneider BT/HTA 2009 A38
+# K final non enterré = K1 x K2 x K3 x Kn x Ks
+# =========================================================
+
+K2_GROUPING_EXACT = {
+    "embedded_or_buried_in_walls": {
+        1: 1.00, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60,
+        6: 0.55, 7: 0.55, 8: 0.50, 9: 0.50,
+        12: 0.45, 16: 0.40, 20: 0.40,
+    },
+    "single_layer_wall_floor_non_perforated": {
+        1: 1.00, 2: 0.85, 3: 0.79, 4: 0.75, 5: 0.73,
+        6: 0.72, 7: 0.72, 8: 0.71, 9: 0.70,
+    },
+    "single_layer_ceiling": {
+        1: 1.00, 2: 0.85, 3: 0.76, 4: 0.72, 5: 0.69,
+        6: 0.67, 7: 0.66, 8: 0.65, 9: 0.64,
+    },
+    "perforated_horizontal_or_vertical_tray": {
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.75,
+        6: 0.73, 7: 0.73, 8: 0.72, 9: 0.72, 12: 0.72,
+    },
+    "ladder_supports_cleats": {
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.80, 5: 0.80,
+        6: 0.79, 7: 0.79, 8: 0.78, 9: 0.78,
+    },
+}
+
+K2_MULTILAYER_FACTOR_EXACT = {
+    1: 1.00,
+    2: 0.80,
+    3: 0.73,
+    4: 0.70,
+    5: 0.70,
+}
+
+INSTALLATION_METHOD_TO_K2_CASE = {
+    "conduit": "embedded_or_buried_in_walls",
+    "trunking": "embedded_or_buried_in_walls",
+    "embedded": "embedded_or_buried_in_walls",
+    "buried_in_wall": "embedded_or_buried_in_walls",
+
+    "wall": "single_layer_wall_floor_non_perforated",
+    "floor": "single_layer_wall_floor_non_perforated",
+    "non_perforated_tray": "single_layer_wall_floor_non_perforated",
+
+    "ceiling": "single_layer_ceiling",
+    "under_ceiling": "single_layer_ceiling",
+
+    "perforated_tray": "perforated_horizontal_or_vertical_tray",
+    "vertical_tray": "perforated_horizontal_or_vertical_tray",
+
+    "ladder": "ladder_supports_cleats",
+    "cable_tray": "ladder_supports_cleats",
+    "cleats": "ladder_supports_cleats",
+    "supports": "ladder_supports_cleats",
+}
+
+
+def nearest_k2_circuit_count(table, circuits):
+    c = int(circuits or 1)
+
+    if c in table:
+        return c
+
+    available = sorted(table.keys())
+
+    for value in available:
+        if c <= value:
+            return value
+
+    return available[-1]
+
+
+def k2_from_grouping(
+    installation_method,
+    grouped_circuits=1,
+    layers=1,
+):
+    method = normalize(installation_method)
+
+    case = INSTALLATION_METHOD_TO_K2_CASE.get(
+        method,
+        "embedded_or_buried_in_walls",
+    )
+
+    table = K2_GROUPING_EXACT[case]
+    selected_circuit_count = nearest_k2_circuit_count(table, grouped_circuits)
+
+    base_k2 = table[selected_circuit_count]
+
+    layer_count = int(layers or 1)
+    if layer_count > 5:
+        layer_count = 5
+
+    layer_factor = K2_MULTILAYER_FACTOR_EXACT.get(layer_count, 1.00)
+
+    final_k2 = round(base_k2 * layer_factor, 3)
+
+    return {
+        "factor": final_k2,
+        "base_K2": base_k2,
+        "layer_factor": layer_factor,
+        "case": case,
+        "requested_circuit_count": int(grouped_circuits or 1),
+        "selected_circuit_count": selected_circuit_count,
+        "layers": layer_count,
+        "source": "Schneider Guide BT/HTA 2009 A38 - facteur K2",
+    }
+
+
+def schneider_non_buried_k1_k2_partial(
+    installation_method,
+    cable_family="multicore",
+    grouped_circuits=1,
+    layers=1,
+):
+    base = schneider_non_buried_selection_and_k1(
+        installation_method=installation_method,
+        cable_family=cable_family,
+    )
+
+    k2 = k2_from_grouping(
+        installation_method=installation_method,
+        grouped_circuits=grouped_circuits,
+        layers=layers,
+    )
+
+    k_partial = round(base["K1"] * k2["factor"], 3)
+
+    return {
+        **base,
+        "K2": k2["factor"],
+        "K2_base": k2["base_K2"],
+        "K2_layer_factor": k2["layer_factor"],
+        "K2_case": k2["case"],
+        "K_partial_K1_K2": k_partial,
+        "partial_formula": "K_partiel = K1 x K2",
+        "final_formula": "K = K1 x K2 x K3 x Kn x Ks",
+        "status": "PARTIAL_NOT_FINAL",
+        "source": "Schneider Guide BT/HTA 2009 A38 - K1/K2",
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - K3 AIR TEMPERATURE FACTOR
+# Source: Guide Schneider - facteur K3
+# K final non enterré = K1 x K2 x K3 x Kn x Ks
+# =========================================================
+
+K3_AIR_TEMPERATURE_EXACT = {
+    "rubber": {
+        10: 1.29, 15: 1.22, 20: 1.15, 25: 1.07, 30: 1.00,
+        35: 0.93, 40: 0.82, 45: 0.71, 50: 0.58,
+    },
+    "pvc": {
+        10: 1.22, 15: 1.17, 20: 1.12, 25: 1.06, 30: 1.00,
+        35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71,
+        55: 0.61, 60: 0.50,
+    },
+    "xlpe_epr": {
+        10: 1.15, 15: 1.12, 20: 1.08, 25: 1.04, 30: 1.00,
+        35: 0.96, 40: 0.91, 45: 0.87, 50: 0.82,
+        55: 0.76, 60: 0.71,
+    },
+}
+
+INSULATION_TO_K3_FAMILY = {
+    "rubber": "rubber",
+    "caoutchouc": "rubber",
+    "elastomer": "rubber",
+    "elastomere": "rubber",
+
+    "pvc": "pvc",
+    "polyvinyl_chloride": "pvc",
+    "polychlorure_de_vinyle": "pvc",
+    "lszh": "pvc",
+
+    "xlpe": "xlpe_epr",
+    "pr": "xlpe_epr",
+    "epr": "xlpe_epr",
+    "hepr": "xlpe_epr",
+    "polyethylene_reticule": "xlpe_epr",
+}
+
+
+def nearest_k3_temperature(table, ambient_temperature_c):
+    temp = float(ambient_temperature_c or 30)
+    available = sorted(table.keys())
+
+    if temp in table:
+        return int(temp)
+
+    for value in available:
+        if temp <= value:
+            return value
+
+    return available[-1]
+
+
+def k3_from_air_temperature(
+    ambient_temperature_c=30,
+    insulation_type="xlpe",
+):
+    insulation = normalize(insulation_type)
+    family = INSULATION_TO_K3_FAMILY.get(insulation, "xlpe_epr")
+
+    table = K3_AIR_TEMPERATURE_EXACT[family]
+    selected_temperature = nearest_k3_temperature(
+        table,
+        ambient_temperature_c,
+    )
+
+    return {
+        "factor": table[selected_temperature],
+        "insulation_family": family,
+        "requested_temperature_c": float(ambient_temperature_c or 30),
+        "selected_temperature_c": selected_temperature,
+        "source": "Schneider Guide - facteur K3 temperature ambiante air",
+    }
+
+
+def schneider_non_buried_k1_k2_k3_partial(
+    installation_method,
+    cable_family="multicore",
+    grouped_circuits=1,
+    layers=1,
+    ambient_temperature_c=30,
+    insulation_type="xlpe",
+):
+    base = schneider_non_buried_k1_k2_partial(
+        installation_method=installation_method,
+        cable_family=cable_family,
+        grouped_circuits=grouped_circuits,
+        layers=layers,
+    )
+
+    k3 = k3_from_air_temperature(
+        ambient_temperature_c=ambient_temperature_c,
+        insulation_type=insulation_type,
+    )
+
+    k_partial = round(
+        base["K_partial_K1_K2"] * k3["factor"],
+        3,
+    )
+
+    return {
+        **base,
+        "K3": k3["factor"],
+        "K3_insulation_family": k3["insulation_family"],
+        "K3_requested_temperature_c": k3["requested_temperature_c"],
+        "K3_selected_temperature_c": k3["selected_temperature_c"],
+        "K_partial_K1_K2_K3": k_partial,
+        "partial_formula": "K_partiel = K1 x K2 x K3",
+        "final_formula": "K = K1 x K2 x K3 x Kn x Ks",
+        "status": "PARTIAL_NOT_FINAL",
+        "source": "Schneider Guide - K1/K2/K3",
+    }
+

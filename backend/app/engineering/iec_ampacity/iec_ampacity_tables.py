@@ -1,129 +1,107 @@
 ﻿# =========================================================
-# IEC AMPACITY DATABASE V1
-# CONTROLLED ENGINEERING DEFAULTS
+# IEC AMPACITY ADAPTER V2
+# Source: Schneider / NF C 15-100 reference layer
+# Purpose:
+#   Keep legacy get_ampacity_table() API stable while using
+#   verified Schneider/NF cable ampacity tables.
 # =========================================================
 
-IEC_AMPACITY_TABLES = {
-
-    # =====================================================
-    # COPPER XLPE - MULTICORE
-    # =====================================================
-
-    "copper_xlpe_multicore": {
-
-        # ---------------------------------------------
-        # IEC METHOD C
-        # Clipped direct / perforated tray / free air
-        # ---------------------------------------------
-
-        "method_c": {
-            1.5: 19,
-            2.5: 26,
-            4: 35,
-            6: 45,
-            10: 63,
-            16: 85,
-            25: 112,
-            35: 138,
-            50: 168,
-            70: 213,
-            95: 258,
-            120: 299,
-            150: 344,
-            185: 392,
-            240: 461,
-            300: 530,
-            400: 634,
-            500: 729,
-            630: 843,
-            800: 950,
-            1000: 1080,
-        },
-
-        # ---------------------------------------------
-        # IEC METHOD B
-        # Conduit / trunking
-        # ---------------------------------------------
-
-        "method_b": {
-            1.5: 17,
-            2.5: 23,
-            4: 31,
-            6: 39,
-            10: 54,
-            16: 73,
-            25: 95,
-            35: 117,
-            50: 141,
-            70: 179,
-            95: 216,
-            120: 250,
-            150: 287,
-            185: 328,
-            240: 386,
-            300: 443,
-            400: 530,
-            500: 610,
-            630: 705,
-            800: 795,
-            1000: 905,
-        },
-
-        # ---------------------------------------------
-        # IEC METHOD D
-        # Buried
-        # ---------------------------------------------
-
-        "method_d": {
-            1.5: 24,
-            2.5: 33,
-            4: 43,
-            6: 54,
-            10: 74,
-            16: 99,
-            25: 131,
-            35: 162,
-            50: 195,
-            70: 245,
-            95: 294,
-            120: 338,
-            150: 387,
-            185: 441,
-            240: 514,
-            300: 590,
-            400: 699,
-            500: 800,
-            630: 920,
-            800: 1040,
-            1000: 1180,
-        },
-    }
-}
+from app.engineering.standards.schneider_nfc.cable_reference_tables import (
+    ampacity_non_buried,
+    ampacity_buried,
+)
 
 
 INSTALLATION_METHOD_MAPPING = {
+    # Legacy IEC-like methods
+    "method_b": "B",
+    "method_c": "C",
+    "method_d": "D",
+    "b": "B",
+    "c": "C",
+    "d": "D",
 
-    "free_air": "method_c",
-    "perforated_tray": "method_c",
-    "ladder": "method_c",
-    "cable_tray": "method_c",
+    # Non-buried / enclosed
+    "conduit": "B",
+    "trunking": "B",
+    "embedded_conduit": "B",
+    "false_ceiling": "B",
+    "building_void": "B",
+    "moulding": "B",
 
-    "conduit": "method_b",
-    "trunking": "method_b",
+    # Wall / clipped / non-perforated
+    "wall": "C",
+    "ceiling": "C",
+    "clipped_direct": "C",
+    "non_perforated_tray": "C",
+    "cable_tray": "C",
 
-    "buried": "method_d",
-    "underground": "method_d",
-    "direct_buried": "method_d",
+    # Perforated tray / ladder / free air multicore
+    "free_air": "E",
+    "perforated_tray": "E",
+    "ladder": "E",
+    "brackets": "E",
+    "suspended": "E",
 
-    "a": "method_b",
-    "b": "method_b",
-    "c": "method_c",
-    "d": "method_d",
+    # Single-core variants
+    "free_air_single_core": "F",
+    "perforated_tray_single_core": "F",
+    "ladder_single_core": "F",
+    "brackets_single_core": "F",
+
+    # Buried
+    "buried": "D",
+    "underground": "D",
+    "direct_buried": "D",
+    "buried_duct": "D",
 }
 
 
 def normalize(value):
     return str(value or "").strip().lower()
+
+
+def normalize_material(material):
+    m = normalize(material)
+    if m in ["cu", "cuivre", "copper"]:
+        return "copper"
+    if m in ["al", "alu", "aluminum", "aluminium"]:
+        return "aluminium"
+    return "copper"
+
+
+def normalize_insulation(insulation):
+    i = normalize(insulation)
+    if i in ["xlpe", "pr", "epr", "hepr"]:
+        return "xlpe"
+    if i in ["pvc", "lszh"]:
+        return "pvc"
+    return "xlpe"
+
+
+def infer_loaded_conductors(cable_family="multicore"):
+    family = normalize(cable_family)
+    if "single" in family or "1c" in family:
+        return 3
+    if "2" in family:
+        return 2
+    return 3
+
+
+def resolve_selection_letter(installation_method, cable_family="multicore"):
+    method = normalize(installation_method)
+    family = normalize(cable_family)
+
+    if "single" in family and method in [
+        "free_air",
+        "perforated_tray",
+        "ladder",
+        "brackets",
+        "suspended",
+    ]:
+        return "F"
+
+    return INSTALLATION_METHOD_MAPPING.get(method, "C")
 
 
 def get_ampacity_table(
@@ -132,23 +110,46 @@ def get_ampacity_table(
     cable_family="multicore",
     installation_method="method_c",
 ):
-    material = normalize(conductor_material)
-    insulation = normalize(insulation_type)
-    family = normalize(cable_family)
+    """
+    Legacy-compatible ampacity provider.
 
-    method = INSTALLATION_METHOD_MAPPING.get(
-        normalize(installation_method),
-        normalize(installation_method)
-    )
+    Existing premium engine still calls:
+        get_ampacity_table(material, insulation, cable_family, installation_method)
 
-    key = f"{material}_{insulation}_{family}"
+    This adapter redirects the request to Schneider/NF tables:
+        B/C/E/F for non-buried
+        D for buried
 
-    if key not in IEC_AMPACITY_TABLES:
-        key = "copper_xlpe_multicore"
+    Returned format remains:
+        {section_mm2: ampacity_a}
+    """
 
-    tables = IEC_AMPACITY_TABLES[key]
+    material = normalize_material(conductor_material)
+    insulation = normalize_insulation(insulation_type)
+    loaded_conductors = infer_loaded_conductors(cable_family)
+    letter = resolve_selection_letter(installation_method, cable_family)
 
-    if method not in tables:
-        method = "method_c"
+    try:
+        if letter == "D":
+            return ampacity_buried(
+                material=material,
+                insulation=insulation,
+                loaded_conductors=loaded_conductors,
+            )
 
-    return tables[method]
+        return ampacity_non_buried(
+            letter=letter,
+            material=material,
+            insulation=insulation,
+            loaded_conductors=loaded_conductors,
+        )
+
+    except Exception:
+        # Safe engineering fallback:
+        # copper XLPE multicore, non-buried method C
+        return ampacity_non_buried(
+            letter="C",
+            material="copper",
+            insulation="xlpe",
+            loaded_conductors=3,
+        )

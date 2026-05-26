@@ -503,8 +503,8 @@ def run_premium_cable_sizing(
 )
 
     factors = {
-        "material_factor": material_factor(conductor_material),
-        "insulation_factor": insulation_factor(insulation_type),
+        "material_factor": 1.0,
+        "insulation_factor": 1.0,
         "temperature_factor": temperature_factor(ambient_temperature_c, insulation_type),
         "grouping_factor": grouping_factor(grouped_circuits),
         "installation_factor": installation_factor(installation_method),
