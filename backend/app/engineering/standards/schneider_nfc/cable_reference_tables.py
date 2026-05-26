@@ -176,8 +176,14 @@ K6_SOIL = {
 }
 
 K7_SOIL_TEMPERATURE = {
-    "pvc": {10: 1.10, 15: 1.05, 20: 1.00, 25: 0.95, 30: 0.89, 35: 0.84, 40: 0.77, 45: 0.71, 50: 0.63, 55: 0.55, 60: 0.45},
-    "pr":  {10: 1.07, 15: 1.04, 20: 1.00, 25: 0.96, 30: 0.93, 35: 0.89, 40: 0.85, 45: 0.80, 50: 0.76, 55: 0.71, 60: 0.65},
+    "pvc": {
+        10: 1.10, 15: 1.05, 20: 1.00, 25: 0.95, 30: 0.89,
+        35: 0.84, 40: 0.77, 45: 0.71, 50: 0.63, 55: 0.55, 60: 0.45,
+    },
+    "pr_epr": {
+        10: 1.07, 15: 1.04, 20: 1.00, 25: 0.96, 30: 0.93,
+        35: 0.89, 40: 0.85, 45: 0.80, 50: 0.76, 55: 0.71, 60: 0.65,
+    },
 }
 
 AMPACITY_BURIED = {
@@ -618,7 +624,7 @@ K3_AIR_TEMPERATURE_EXACT = {
         35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71,
         55: 0.61, 60: 0.50,
     },
-    "xlpe_epr": {
+    "pr_epr": {
         10: 1.15, 15: 1.12, 20: 1.08, 25: 1.04, 30: 1.00,
         35: 0.96, 40: 0.91, 45: 0.87, 50: 0.82,
         55: 0.76, 60: 0.71,
@@ -636,11 +642,11 @@ INSULATION_TO_K3_FAMILY = {
     "polychlorure_de_vinyle": "pvc",
     "lszh": "pvc",
 
-    "xlpe": "xlpe_epr",
-    "pr": "xlpe_epr",
-    "epr": "xlpe_epr",
-    "hepr": "xlpe_epr",
-    "polyethylene_reticule": "xlpe_epr",
+    "xlpe": "pr_epr",
+    "pr": "pr_epr",
+    "epr": "pr_epr",
+    "hepr": "pr_epr",
+    "polyethylene_reticule": "pr_epr",
 }
 
 
@@ -663,7 +669,7 @@ def k3_from_air_temperature(
     insulation_type="xlpe",
 ):
     insulation = normalize(insulation_type)
-    family = INSULATION_TO_K3_FAMILY.get(insulation, "xlpe_epr")
+    family = INSULATION_TO_K3_FAMILY.get(insulation, "pr_epr")
 
     table = K3_AIR_TEMPERATURE_EXACT[family]
     selected_temperature = nearest_k3_temperature(
@@ -818,4 +824,388 @@ def schneider_non_buried_k_final(
         "status": "FINAL_NON_BURIED_K",
         "source": "Schneider / NF C 15-100 / NF C 15-105",
     }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - K4 BURIED INSTALLATION FACTOR
+# Lettre de selection D - cables enterres
+# K enterre final = K4 x K5 x K6 x K7 x Kn x Ks
+# =========================================================
+
+K4_BURIED_EXACT = {
+    "in_conduits": {
+        "touching": {1: 1.00, 2: 0.87, 3: 0.77, 4: 0.72, 5: 0.68, 6: 0.65},
+        "0.25m":   {1: 1.00, 2: 0.93, 3: 0.87, 4: 0.84, 5: 0.81, 6: 0.79},
+        "0.5m":    {1: 1.00, 2: 0.95, 3: 0.91, 4: 0.89, 5: 0.87, 6: 0.86},
+        "1m":      {1: 1.00, 2: 0.97, 3: 0.95, 4: 0.94, 5: 0.93, 6: 0.93},
+    },
+    "direct_buried": {
+        "touching":  {1: 1.00, 2: 0.76, 3: 0.64, 4: 0.57, 5: 0.52, 6: 0.49},
+        "1_diameter":{1: 1.00, 2: 0.79, 3: 0.67, 4: 0.61, 5: 0.56, 6: 0.53},
+        "0.25m":     {1: 1.00, 2: 0.84, 3: 0.74, 4: 0.69, 5: 0.65, 6: 0.60},
+        "0.5m":      {1: 1.00, 2: 0.88, 3: 0.79, 4: 0.75, 5: 0.71, 6: 0.69},
+        "1m":        {1: 1.00, 2: 0.92, 3: 0.85, 4: 0.82, 5: 0.80, 6: 0.78},
+    },
+}
+
+BURIED_INSTALLATION_METHOD_TO_K4_CASE = {
+    "buried": "direct_buried",
+    "underground": "direct_buried",
+    "direct_buried": "direct_buried",
+    "in_ground": "direct_buried",
+    "soil": "direct_buried",
+
+    "buried_conduit": "in_conduits",
+    "underground_conduit": "in_conduits",
+    "duct_bank": "in_conduits",
+    "duct": "in_conduits",
+    "conduit_buried": "in_conduits",
+    "fourreau": "in_conduits",
+}
+
+BURIED_SPACING_TO_K4_KEY = {
+    "touching": "touching",
+    "jointif": "touching",
+    "0": "touching",
+    "0m": "touching",
+
+    "1_diameter": "1_diameter",
+    "one_diameter": "1_diameter",
+    "1diameter": "1_diameter",
+
+    "0.25": "0.25m",
+    "0.25m": "0.25m",
+    "25cm": "0.25m",
+
+    "0.5": "0.5m",
+    "0.5m": "0.5m",
+    "50cm": "0.5m",
+
+    "1": "1m",
+    "1m": "1m",
+    "100cm": "1m",
+}
+
+
+def nearest_k4_circuit_count(circuits):
+    n = int(circuits or 1)
+    if n < 1:
+        n = 1
+    if n > 6:
+        n = 6
+    return n
+
+
+def normalize_buried_spacing(spacing, installation_case):
+    s = normalize(spacing)
+
+    if not s:
+        return "touching"
+
+    key = BURIED_SPACING_TO_K4_KEY.get(s, s)
+
+    if installation_case == "in_conduits" and key == "1_diameter":
+        return "touching"
+
+    if key not in K4_BURIED_EXACT[installation_case]:
+        return "touching"
+
+    return key
+
+
+def k4_from_buried_installation(
+    installation_method="direct_buried",
+    buried_spacing="touching",
+    buried_circuits=1,
+):
+    method = normalize(installation_method)
+
+    installation_case = BURIED_INSTALLATION_METHOD_TO_K4_CASE.get(
+        method,
+        "direct_buried",
+    )
+
+    spacing_key = normalize_buried_spacing(
+        buried_spacing,
+        installation_case,
+    )
+
+    circuit_count = nearest_k4_circuit_count(buried_circuits)
+
+    table_factor = K4_BURIED_EXACT[installation_case][spacing_key][circuit_count]
+    general_factor = 0.80 if installation_case == "in_conduits" else 1.00
+    factor = round(general_factor * table_factor, 3)
+
+    return {
+        "factor": factor,
+        "general_factor": general_factor,
+        "table_factor": table_factor,
+        "selection_letter": "D",
+        "installation_case": installation_case,
+        "spacing": spacing_key,
+        "requested_circuits": int(buried_circuits or 1),
+        "selected_circuits": circuit_count,
+        "formula_status": "PARTIAL_K4_ONLY",
+        "final_formula": "K = K4 x K5 x K6 x K7 x Kn x Ks",
+        "source": "Schneider / NF C 15-100 - lettre D - facteur K4",
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - K5
+# Influence mutuelle des circuits dans le meme conduit
+# =========================================================
+
+K5_BURIED_GROUPING = {
+    1: 1.00,
+    2: 0.71,
+    3: 0.58,
+    4: 0.50,
+    5: 0.45,
+    6: 0.41,
+    7: 0.38,
+    8: 0.35,
+    9: 0.33,
+    12: 0.29,
+    16: 0.25,
+}
+
+K5_MULTILAYER_FACTOR = {
+    1: 1.00,
+    2: 0.80,
+    3: 0.73,
+    4: 0.70,
+    5: 0.70,
+    6: 0.68,
+    7: 0.68,
+    8: 0.68,
+}
+
+
+def nearest_k5_circuit_count(circuits):
+    n = int(circuits or 1)
+
+    if n in K5_BURIED_GROUPING:
+        return n
+
+    available = sorted(K5_BURIED_GROUPING.keys())
+
+    for value in available:
+        if n <= value:
+            return value
+
+    return available[-1]
+
+
+def k5_from_buried_grouping(
+    buried_circuits=1,
+    layers=1,
+):
+    selected = nearest_k5_circuit_count(
+        buried_circuits
+    )
+
+    base_k5 = K5_BURIED_GROUPING[selected]
+
+    layer_count = int(layers or 1)
+
+    if layer_count >= 9:
+        layer_factor = 0.66
+    else:
+        layer_factor = K5_MULTILAYER_FACTOR.get(
+            layer_count,
+            1.00,
+        )
+
+    final_k5 = round(
+        base_k5 * layer_factor,
+        3,
+    )
+
+    return {
+        "factor": final_k5,
+        "base_K5": base_k5,
+        "layer_factor": layer_factor,
+        "requested_circuits": int(buried_circuits or 1),
+        "selected_circuits": selected,
+        "layers": layer_count,
+        "formula_status": "PARTIAL_K5_ONLY",
+        "source": "Schneider / NF C 15-100 - facteur K5",
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - K6
+# Influence de la nature du sol
+# =========================================================
+
+K6_SOIL_NATURE = {
+    "very_wet": 1.21,
+    "wet": 1.13,
+    "normal": 1.05,
+    "dry": 1.00,
+    "very_dry": 0.86,
+}
+
+SOIL_NATURE_MAPPING = {
+    "very_wet": "very_wet",
+    "tres_humide": "very_wet",
+    "very_humid": "very_wet",
+
+    "wet": "wet",
+    "humide": "wet",
+
+    "normal": "normal",
+
+    "dry": "dry",
+    "sec": "dry",
+
+    "very_dry": "very_dry",
+    "tres_sec": "very_dry",
+}
+
+def k6_from_soil_nature(soil_nature="normal"):
+
+    key = SOIL_NATURE_MAPPING.get(
+        normalize(soil_nature),
+        "normal"
+    )
+
+    return {
+        "factor": K6_SOIL_NATURE[key],
+        "soil_nature": key,
+        "formula_status": "PARTIAL_K6_ONLY",
+        "source": "Schneider / NF C 15-100 - facteur K6",
+    }
+
+
+
+
+K7_INSULATION_MAPPING = {
+    "pvc": "pvc",
+    "lszh": "pvc",
+    "xlpe": "pr_epr",
+    "epr": "pr_epr",
+    "hepr": "pr_epr",
+    "pr": "pr_epr",
+}
+
+
+def nearest_k7_temperature(temp):
+    available = [10,15,20,25,30,35,40,45,50,55,60]
+    temp = float(temp or 20)
+
+    if temp <= 10:
+        return 10
+    if temp >= 60:
+        return 60
+
+    for value in available:
+        if temp <= value:
+            return value
+
+    return 60
+
+
+def k7_from_soil_temperature(soil_temperature_c=20, insulation_type="xlpe"):
+    family = K7_INSULATION_MAPPING.get(
+        normalize(insulation_type),
+        "pr_epr"
+    )
+
+    selected_temp = nearest_k7_temperature(soil_temperature_c)
+    factor = K7_SOIL_TEMPERATURE[family][selected_temp]
+
+    return {
+        "factor": factor,
+        "insulation_family": family,
+        "requested_temperature_c": float(soil_temperature_c or 20),
+        "selected_temperature_c": selected_temp,
+        "formula_status": "PARTIAL_K7_ONLY",
+        "source": "Schneider / NF C 15-100 - facteur K7",
+    }
+
+
+# =========================================================
+# SCHNEIDER / NF C 15-100 - FINAL BURIED K FACTOR
+# K = K4 x K5 x K6 x K7 x Kn x Ks
+# =========================================================
+
+def schneider_buried_k_final(
+    installation_method="direct_buried",
+    buried_spacing="touching",
+    buried_circuits=1,
+    buried_layers=1,
+    soil_nature="normal",
+    soil_temperature_c=20,
+    insulation_type="xlpe",
+    third_harmonic_percent=0,
+    cables_per_phase=1,
+    symmetry_respected=True,
+):
+    k4 = k4_from_buried_installation(
+        installation_method=installation_method,
+        buried_spacing=buried_spacing,
+        buried_circuits=buried_circuits,
+    )
+
+    k5 = k5_from_buried_grouping(
+        buried_circuits=buried_circuits,
+        layers=buried_layers,
+    )
+
+    k6 = k6_from_soil_nature(
+        soil_nature=soil_nature,
+    )
+
+    k7 = k7_from_soil_temperature(
+        soil_temperature_c=soil_temperature_c,
+        insulation_type=insulation_type,
+    )
+
+    kn = kn_from_neutral_harmonics(
+        third_harmonic_percent=third_harmonic_percent,
+    )
+
+    ks = ks_from_parallel_symmetry(
+        cables_per_phase=cables_per_phase,
+        symmetry_respected=symmetry_respected,
+    )
+
+    k_final = round(
+        k4["factor"]
+        * k5["factor"]
+        * k6["factor"]
+        * k7["factor"]
+        * kn["factor"]
+        * ks["factor"],
+        3,
+    )
+
+    return {
+        "selection_letter": "D",
+        "K4": k4["factor"],
+        "K4_case": k4["installation_case"],
+        "K4_spacing": k4["spacing"],
+        "K5": k5["factor"],
+        "K5_base": k5["base_K5"],
+        "K5_layer_factor": k5["layer_factor"],
+        "K6": k6["factor"],
+        "K6_soil_nature": k6["soil_nature"],
+        "K7": k7["factor"],
+        "K7_insulation_family": k7["insulation_family"],
+        "K7_selected_temperature_c": k7["selected_temperature_c"],
+        "Kn": kn["factor"],
+        "Kn_case": kn["case"],
+        "neutral_loaded": kn["neutral_loaded"],
+        "neutral_section_rule": kn["neutral_section_rule"],
+        "neutral_oversizing_multiplier": kn.get("neutral_oversizing_multiplier"),
+        "Ks": ks["factor"],
+        "Ks_case": ks["case"],
+        "K_final": k_final,
+        "formula": "K = K4 x K5 x K6 x K7 x Kn x Ks",
+        "status": "FINAL_BURIED_K",
+        "source": "Schneider / NF C 15-100 - buried cables letter D",
+    }
+
 
