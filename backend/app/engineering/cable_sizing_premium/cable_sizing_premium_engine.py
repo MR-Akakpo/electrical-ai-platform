@@ -5,6 +5,7 @@ from app.engineering.iec_ampacity.iec_ampacity_tables import get_ampacity_table
 from app.engineering.standards.schneider_nfc.cable_reference_tables import (
     schneider_non_buried_k_final,
     schneider_buried_k_final,
+    schneider_ampacity_table,
 )
 
 
@@ -498,14 +499,6 @@ def run_premium_cable_sizing(
     )
 
     required_current = ib * (1 + future_margin_percent / 100)
-
-    base_ampacity_table = get_ampacity_table(
-        conductor_material=conductor_material,
-        insulation_type=insulation_type,
-        cable_family="multicore",
-        installation_method=installation_method,
-)
-
     buried_methods = {
         "buried",
         "underground",
@@ -517,7 +510,10 @@ def run_premium_cable_sizing(
         "fourreau",
     }
 
-    if installation_method in buried_methods:
+    installation_method_key = str(installation_method or "").strip().lower()
+    is_buried_installation = installation_method_key in buried_methods
+
+    if is_buried_installation:
 
         schneider_k = schneider_buried_k_final(
             installation_method=installation_method,
@@ -546,6 +542,16 @@ def run_premium_cable_sizing(
         )
 
     global_factor = schneider_k["K_final"]
+    loaded_conductors = int(locals().get("loaded_conductors", 3) or 3)
+
+    base_ampacity_table = schneider_ampacity_table(
+        is_buried=is_buried_installation,
+        selection_letter=schneider_k.get("selection_letter"),
+        conductor_material=conductor_material,
+        insulation_type=insulation_type,
+        loaded_conductors=loaded_conductors,
+    )
+
     factors = {
         "selection_letter": schneider_k.get("selection_letter"),
         "K1": schneider_k.get("K1"),

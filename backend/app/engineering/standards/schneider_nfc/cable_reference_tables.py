@@ -259,29 +259,62 @@ def get_insulation_key(insulation, loaded_conductors=3):
 
 def ampacity_non_buried(letter, material, insulation, loaded_conductors=3):
     """
-    Legacy compatibility wrapper.
-    Uses official Schneider A39 non-buried tables instead of old incomplete AMPACITY_NON_BURIED.
-    Returns a dict {section_mm2: ampacity_a}.
+    Schneider non-buried ampacity wrapper.
+
+    Priority:
+    1) Official A39 integrated table when the exact column exists.
+    2) Legacy Schneider table already present in this file for older B/C combinations.
     """
-    column = _a39_column(
-        letter=letter,
-        insulation_type=insulation,
-        loaded_conductors=loaded_conductors,
-    )
+    letter_key = normalize(letter).upper()
+    material_key = "aluminum" if normalize(material) in ["aluminum", "aluminium", "al"] else "copper"
+    insulation_key = "PR" if normalize(insulation) in ["xlpe", "epr", "hepr", "pr"] else "PVC"
+    loaded = int(loaded_conductors or 3)
+    key = f"{insulation_key}{loaded}"
 
-    rows = (
-        SCHNEIDER_A39_AL_ROWS
-        if normalize(material) in ["aluminum", "aluminium", "al"]
-        else SCHNEIDER_A39_CU_ROWS
-    )
+    try:
+        column = _a39_column(
+            letter=letter_key,
+            insulation_type=insulation,
+            loaded_conductors=loaded,
+        )
 
-    idx = SCHNEIDER_A39_COLUMNS.index(column)
+        rows = (
+            SCHNEIDER_A39_AL_ROWS
+            if material_key == "aluminum"
+            else SCHNEIDER_A39_CU_ROWS
+        )
 
-    return {
-        section: values[idx]
-        for section, values in rows.items()
-        if values[idx] is not None
-    }
+        idx = SCHNEIDER_A39_COLUMNS.index(column)
+
+        return {
+            section: values[idx]
+            for section, values in rows.items()
+            if values[idx] is not None
+        }
+
+    except Exception:
+        legacy_letter = AMPACITY_NON_BURIED.get(letter_key)
+
+        if legacy_letter == "same_as_C":
+            legacy_letter = AMPACITY_NON_BURIED.get("C")
+
+        if not legacy_letter:
+            raise
+
+        legacy_material = legacy_letter.get(material_key)
+
+        if not legacy_material:
+            legacy_material = legacy_letter.get("copper")
+
+        table = legacy_material.get(key)
+
+        if not table:
+            raise ValueError(
+                f"Unsupported Schneider non-buried ampacity combination: "
+                f"{letter_key}_{key}_{material_key}"
+            )
+
+        return table
 
 
 def ampacity_buried(material, insulation, loaded_conductors=3):
@@ -1462,5 +1495,91 @@ def select_schneider_a41_section(
         "iz_equivalent_a": round(iz_required, 3),
         "source": "Schneider Guide BT/HTA 2009 - A41",
     }
+
+
+# =========================================================
+# SCHNEIDER SECTION ROUTER - A39 / A41
+# A39: non-buried B/C/E/F
+# A41: buried D
+# =========================================================
+
+def ampacity_buried(material, insulation, loaded_conductors=3):
+    """
+    Schneider A41 buried ampacity table wrapper.
+    Returns {section_mm2: ampacity_a}.
+    """
+    rows = (
+        SCHNEIDER_A41_AL_ROWS
+        if normalize(material) in ["aluminum", "aluminium", "al"]
+        else SCHNEIDER_A41_CU_ROWS
+    )
+
+    column = _a41_column(
+        insulation_type=insulation,
+        loaded_conductors=loaded_conductors,
+    )
+
+    idx = SCHNEIDER_A41_COLUMNS.index(column)
+
+    return {
+        section: values[idx]
+        for section, values in rows.items()
+    }
+
+
+def schneider_ampacity_table(
+    is_buried,
+    selection_letter,
+    conductor_material,
+    insulation_type,
+    loaded_conductors=3,
+):
+    """
+    Returns the official Schneider ampacity table used for section selection.
+    Non-buried -> A39
+    Buried     -> A41
+    """
+    if bool(is_buried):
+        return ampacity_buried(
+            material=conductor_material,
+            insulation=insulation_type,
+            loaded_conductors=loaded_conductors,
+        )
+
+    return ampacity_non_buried(
+        letter=selection_letter,
+        material=conductor_material,
+        insulation=insulation_type,
+        loaded_conductors=loaded_conductors,
+    )
+
+
+def select_schneider_section(
+    is_buried,
+    selection_letter,
+    conductor_material,
+    insulation_type,
+    loaded_conductors,
+    iz_equivalent_a,
+):
+    """
+    Official Schneider section selector.
+    Uses A39 for non-buried and A41 for buried circuits.
+    """
+    if bool(is_buried):
+        return select_schneider_a41_section(
+            conductor_material=conductor_material,
+            insulation_type=insulation_type,
+            loaded_conductors=loaded_conductors,
+            iz_equivalent_a=iz_equivalent_a,
+        )
+
+    return select_schneider_a39_section(
+        selection_letter=selection_letter,
+        conductor_material=conductor_material,
+        insulation_type=insulation_type,
+        loaded_conductors=loaded_conductors,
+        iz_equivalent_a=iz_equivalent_a,
+    )
 
 
