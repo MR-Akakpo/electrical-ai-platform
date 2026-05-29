@@ -1,3 +1,8 @@
+from app.engineering.short_circuit.schneider_icc_engine import (
+    estimate_icc_aval_a50,
+    validate_breaking_capacity,
+)
+
 import math
 
 from app.services.calculations.cables.voltage_drop import calculate_voltage_drop
@@ -698,6 +703,39 @@ def run_premium_cable_sizing(
 
     selected = compliant_options[0] if compliant_options else None
 
+    schneider_icc = None
+    schneider_breaking_capacity_check = None
+
+    if selected:
+        try:
+            schneider_icc = estimate_icc_aval_a50(
+                icc_amont_ka=fault_current_ka,
+                material=conductor_material,
+                section=selected["section_mm2"],
+                length_m=cable_length_m,
+                network_type="three_phase_400v",
+            )
+
+            selected_breaking_capacity = (
+                selected.get("protection", {}).get("breaking_capacity_ka")
+                or selected.get("breaking_capacity_ka")
+                or selected.get("breaker_breaking_capacity_ka")
+            )
+
+            if selected_breaking_capacity is not None:
+                schneider_breaking_capacity_check = validate_breaking_capacity(
+                    icc_ka=schneider_icc["icc_aval_ka"],
+                    breaking_capacity_ka=selected_breaking_capacity,
+                )
+
+        except Exception as exc:
+            schneider_icc = {
+                "method": "SCHNEIDER_A50_TABLE",
+                "status": "ERROR",
+                "error": str(exc),
+            }
+
+
     return {
         "status": "COMPLIANT" if selected else "NON_COMPLIANT",
         "current": ib,
@@ -707,6 +745,9 @@ def run_premium_cable_sizing(
         "global_correction_factor": round(global_factor, 3),
         "correction_factors": factors,
         "selected_cable": selected,
+        "short_circuit_schneider_a50": schneider_icc,
+        "breaking_capacity_schneider_check": schneider_breaking_capacity_check,
+
         "optimized_cable": {
             "compliant": selected is not None,
             "selected": selected,
