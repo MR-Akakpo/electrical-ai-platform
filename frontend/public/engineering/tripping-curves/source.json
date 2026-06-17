@@ -1,0 +1,14 @@
+{
+  "source": "Schneider Electric CA908024E - Tripping curves",
+  "reference_pdf": "C:\\Users\\user\\Documents\\electrical-ai-platform\\docs\\references\\CA908024E_tripping_curves.pdf",
+  "assets": [
+    "iec60898-ac-bcd.png",
+    "iec60947-ac-bcd.png",
+    "iec60947-ac-zk.png",
+    "iec60947-ac-ma.png",
+    "iec60947-dc-bcd.png",
+    "iec60947-dc-zk.png",
+    "coordination-inrush-bcd.png"
+  ],
+  "engineering_notice": "Time-current curves are used for thermal/magnetic zone analysis. For high short-circuit currents and final selectivity, manufacturer I2t, current-limiting and discrimination tables remain required."
+}
