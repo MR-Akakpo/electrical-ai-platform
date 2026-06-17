@@ -1,0 +1,45 @@
+{
+    "project_root":  "C:\\Users\\user\\Documents\\electrical-ai-platform",
+    "generated_at":  "20260616_190002",
+    "operation":  "READ_ONLY_SOURCE_CAPTURE",
+    "source_files_modified":  false,
+    "git_operation_performed":  false,
+    "files":  [
+                  {
+                      "name":  "ENGINE",
+                      "relative_path":  "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+                      "size_bytes":  47493,
+                      "line_count":  1348,
+                      "sha256":  "C5B7E318A4453D7C23DA073519AE97338228AC6F29EDFA1FB7CD35DE1888804C",
+                      "last_write_time":  "2026-06-15 21:50:54"
+                  },
+                  {
+                      "name":  "SCHEMA",
+                      "relative_path":  "backend\\app\\schemas\\premium_cable_sizing_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\premium_cable_sizing_schema.py",
+                      "size_bytes":  2049,
+                      "line_count":  74,
+                      "sha256":  "B04C26FECC6F4F7789647027091FBF02C0CAD827CDFC0A001A4D5E2DF4DDA2C6",
+                      "last_write_time":  "2026-06-15 21:50:54"
+                  },
+                  {
+                      "name":  "FORM",
+                      "relative_path":  "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx",
+                      "size_bytes":  12636,
+                      "line_count":  342,
+                      "sha256":  "3165D01153D738F6EC12CC790B455C2EC59B3592479C4C8E63A00A94FC69E544",
+                      "last_write_time":  "2026-06-15 21:50:54"
+                  },
+                  {
+                      "name":  "PROTECTION_COMPONENT",
+                      "relative_path":  "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\cable-sizing\\protection-section.tsx",
+                      "size_bytes":  21034,
+                      "line_count":  346,
+                      "sha256":  "55F3034626103BCE9BE5397F7338F19F3B018D158867AF0879C05BBB7D32E552",
+                      "last_write_time":  "2026-06-15 21:50:54"
+                  }
+              ]
+}

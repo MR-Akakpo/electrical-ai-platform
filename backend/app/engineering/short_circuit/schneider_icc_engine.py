@@ -171,7 +171,11 @@ def _select_length_column(material, section, length_m, network_type="three_phase
     sec = normalize_sec(section)
     mapping = ICC_DATA[mat]["mapping"]
     if sec not in mapping:
-        raise ValueError(f"Unsupported ICC section for {mat}: {section}")
+        available_sections = sorted(
+            [v for v in mapping.keys() if isinstance(v, (int, float))]
+        )
+        superior_sections = [v for v in available_sections if float(v) >= float(sec)]
+        sec = superior_sections[0] if superior_sections else available_sections[-1]
 
     effective_length = float(length_m)
     if normalize(network_type) in ["three_phase_230v", "triphasé_230v", "triphase_230v", "230v"]:
@@ -185,7 +189,7 @@ def _select_length_column(material, section, length_m, network_type="three_phase
     # La table cuivre K50 comporte un décalage de 4 colonnes dans la matrice résiduelle.
     # La table aluminium est déjà alignée avec la matrice résiduelle.
     raw_column_index = int(mapping[sec][selected_length])
-    corrected_column_index = raw_column_index + 4 if mat == "cuivre" else raw_column_index
+    corrected_column_index = raw_column_index + 4 if mat == "cuivre" else raw_column_index - 4
 
     return sec, selected_length, raw_column_index, corrected_column_index, effective_length
 
@@ -230,3 +234,4 @@ def validate_breaking_capacity(icc_ka, breaking_capacity_ka):
         "status": "COMPLIANT" if compliant else "NON_COMPLIANT",
         "source": "A51 protection rule: breaker breaking capacity >= prospective short-circuit current",
     }
+

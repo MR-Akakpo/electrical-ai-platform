@@ -1,0 +1,18 @@
+﻿{
+  "input_mode": "current_a",
+  "current_a": 10,
+  "voltage_v": 400,
+  "system_type": "three_phase",
+  "current_type": "AC",
+  "conductor_material": "copper",
+  "insulation_type": "xlpe",
+  "installation_method": "perforated_tray",
+  "ambient_temperature_c": 30,
+  "grouped_circuits": 1,
+  "cable_length_m": 20,
+  "max_voltage_drop_percent": 5,
+  "fault_current_ka": 0.5,
+  "fault_duration_s": 1,
+  "future_margin_percent": 0,
+  "parallel_cables": 1
+}

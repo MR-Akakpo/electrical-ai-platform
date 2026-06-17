@@ -1,0 +1,2151 @@
+BLOC 4 - SOURCES ACTIVES EXACTES
+====================================================================================================
+Projet : C:\Users\user\Documents\electrical-ai-platform
+Capture : 20260616_190002
+
+
+====================================================================================================
+FILE_NAME: ENGINE
+RELATIVE_PATH: backend\app\engineering\cable_sizing_premium\cable_sizing_premium_engine.py
+SHA256: C5B7E318A4453D7C23DA073519AE97338228AC6F29EDFA1FB7CD35DE1888804C
+SIZE_BYTES: 47493
+LINE_COUNT: 1348
+====================================================================================================
+from app.engineering.short_circuit.schneider_icc_engine import (
+    estimate_icc_aval_a50,
+    validate_breaking_capacity,
+    upstream_network_impedance,
+    transformer_impedance,
+    cable_impedance as schneider_cable_impedance,
+    calculate_icc_from_components,
+)
+
+import math
+
+from app.services.calculations.cables.voltage_drop import calculate_voltage_drop
+from app.engineering.iec_ampacity.iec_ampacity_tables import get_ampacity_table
+from app.engineering.standards.schneider_nfc.cable_reference_tables import (
+    schneider_non_buried_k_final,
+    schneider_buried_k_final,
+    schneider_ampacity_table,
+)
+
+
+STANDARD_SECTIONS_mm2 = [
+    1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120,
+    150, 185, 240, 300, 400, 500, 630, 800, 1000
+]
+
+
+BASE_AMPACITY_COPPER_XLPE = {
+    1.5: 19,
+    2.5: 26,
+    4: 35,
+    6: 45,
+    10: 63,
+    16: 85,
+    25: 112,
+    35: 138,
+    50: 168,
+    70: 213,
+    95: 258,
+    120: 299,
+    150: 344,
+    185: 392,
+    240: 461,
+    300: 530,
+    400: 634,
+    500: 729,
+    630: 843,
+    800: 950,
+    1000: 1080,
+}
+
+
+def normalize(value):
+    return str(value or "").strip().lower()
+
+
+def calculate_design_current(
+    input_mode,
+    power_kw,
+    power_kva,
+    current_a,
+    voltage_v,
+    power_factor,
+    system_type,
+    current_type,
+    efficiency=None,
+):
+    mode = normalize(input_mode)
+    pf = float(power_factor or 1)
+    u = float(voltage_v)
+
+    if mode in ["current", "current_a", "a"] and current_a is not None:
+        return round(float(current_a), 2)
+
+    if mode == "kva" and power_kva is not None:
+        s_kva = float(power_kva)
+        if normalize(current_type) == "dc":
+            return round((s_kva * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)
+        return round((s_kva * 1000) / u, 2)
+
+    if mode == "kw" and power_kw is not None:
+        # Puissance active absorbée connue : rendement ignoré
+        p_abs_kw = float(power_kw)
+        if normalize(current_type) == "dc":
+            return round((p_abs_kw * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)
+        return round((p_abs_kw * 1000) / (u * pf), 2)
+
+    if mode in ["useful_kw", "motor_kw", "puissance_utile"] and power_kw is not None:
+        eta = float(efficiency or 1)
+        if eta <= 0 or eta > 1:
+            raise ValueError("efficiency must be between 0 and 1 for useful_kw mode")
+        p_abs_kw = float(power_kw) / eta
+        if normalize(current_type) == "dc":
+            return round((p_abs_kw * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)
+        return round((p_abs_kw * 1000) / (u * pf), 2)
+
+    raise ValueError("Invalid input mode or missing electrical input")
+
+
+def calculate_apparent_power_kva(
+    input_mode,
+    power_kw,
+    power_kva,
+    power_factor,
+    current_a,
+    voltage_v,
+    system_type,
+    current_type,
+):
+    mode = normalize(input_mode)
+
+    if mode == "kva" and power_kva is not None:
+        return round(float(power_kva), 2)
+
+    if mode == "kw" and power_kw is not None and power_factor:
+        return round(float(power_kw) / float(power_factor), 2)
+
+    if normalize(current_type) == "dc":
+        return round(voltage_v * current_a / 1000, 2)
+
+    if normalize(system_type) == "three_phase":
+        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)
+
+    return round(voltage_v * current_a / 1000, 2)
+
+
+def material_factor(material):
+    return 1.0 if normalize(material) in ["copper", "cuivre", "cu"] else 0.78
+
+
+def insulation_factor(insulation):
+    insulation = normalize(insulation)
+    if insulation in ["xlpe", "epr", "hepr"]:
+        return 1.0
+    if insulation in ["pvc", "lszh"]:
+        return 0.82
+    return 0.9
+
+
+def temperature_factor(temp_c, insulation):
+    insulation = normalize(insulation)
+
+    if insulation in ["pvc", "lszh"]:
+        if temp_c <= 30:
+            return 1.00
+        if temp_c <= 35:
+            return 0.94
+        if temp_c <= 40:
+            return 0.87
+        if temp_c <= 45:
+            return 0.79
+        if temp_c <= 50:
+            return 0.71
+        return 0.58
+
+    if temp_c <= 30:
+        return 1.00
+    if temp_c <= 35:
+        return 0.96
+    if temp_c <= 40:
+        return 0.91
+    if temp_c <= 45:
+        return 0.87
+    if temp_c <= 50:
+        return 0.82
+    if temp_c <= 55:
+        return 0.76
+    return 0.71
+
+
+def grouping_factor(circuits):
+    c = int(circuits or 1)
+    if c <= 1:
+        return 1.00
+    if c == 2:
+        return 0.80
+    if c == 3:
+        return 0.70
+    if c == 4:
+        return 0.65
+    if c == 5:
+        return 0.60
+    if c == 6:
+        return 0.57
+    if c <= 9:
+        return 0.52
+    return 0.50
+
+
+def installation_factor(method):
+    method = normalize(method)
+
+    return {
+        "free_air": 1.00,
+        "perforated_tray": 1.00,
+        "ladder": 1.00,
+        "cable_tray": 0.95,
+        "conduit": 0.85,
+        "trunking": 0.85,
+        "buried": 0.90,
+        "underground": 0.90,
+        "direct_buried": 0.90,
+        "a": 0.89,
+        "b": 0.94,
+        "c": 1.00,
+        "d": 0.90,
+    }.get(method, 0.90)
+
+
+def harmonic_factor(thdi_percent):
+    thdi = float(thdi_percent or 0)
+
+    if thdi >= 40:
+        return 0.75
+    if thdi >= 25:
+        return 0.85
+    if thdi >= 15:
+        return 0.92
+    return 1.00
+
+
+def k_factor(material, insulation):
+    material = normalize(material)
+    insulation = normalize(insulation)
+
+    if material in ["aluminum", "aluminium", "al"]:
+        return 94 if insulation in ["xlpe", "epr", "hepr"] else 76
+
+    return 143 if insulation in ["xlpe", "epr", "hepr"] else 115
+
+
+def estimate_fault_clearing_time_s(protection_type, rated_current_a, fault_current_ka, default_duration_s):
+    """
+    Estimation de temps de coupure pour contrôle thermique câble.
+    Important : approximation générique.
+    Pour validation finale A51, utiliser les courbes constructeur I²t.
+    """
+    if rated_current_a is None:
+        return default_duration_s
+
+    ptype = str(protection_type or "").upper()
+    ik = float(fault_current_ka or 0)
+    rating = float(rated_current_a)
+
+    if ptype == "MCB":
+        if ik >= 10:
+            return min(default_duration_s, 0.01)
+        if ik >= 3:
+            return min(default_duration_s, 0.02)
+        return min(default_duration_s, 0.10)
+
+    if ptype == "MCCB":
+        if ik >= 10:
+            return min(default_duration_s, 0.02)
+        if rating <= 630:
+            return min(default_duration_s, 0.05)
+        return min(default_duration_s, 0.10)
+
+    if ptype == "ACB":
+        return min(default_duration_s, 0.50)
+
+    return default_duration_s
+
+
+
+def short_circuit_withstand_ka(section_mm2, parallel_count, material, insulation, fault_duration_s):
+    k = k_factor(material, insulation)
+    total_section = section_mm2 * parallel_count
+    current_a = k * total_section / math.sqrt(fault_duration_s)
+    return round(current_a / 1000, 3)
+
+
+
+# =========================================================
+# ENGINEERING OPTIMIZER V1
+# =========================================================
+
+
+
+STANDARD_BREAKER_RATINGS_A = [
+    6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100,
+    125, 160, 200, 250, 320, 400, 500, 630,
+    800, 1000, 1250, 1600, 2000, 2500, 3200
+]
+
+STANDARD_BREAKING_CAPACITIES_KA = [
+    6, 10, 16, 25, 36, 50, 65, 70, 85, 100, 150
+]
+
+
+
+
+# =========================================================
+# SCHNEIDER / IEC TRIPPING-CURVE ENGINEERING
+# Additive analysis only: it does not replace manufacturer I2t,
+# limitation or discrimination tables and does not silently alter
+# the cable thermal fault duration entered by the engineer.
+# =========================================================
+TRIPPING_CURVE_PROFILES = {
+    "iec60898_ac": {
+        "standard": "IEC/EN 60898-1",
+        "current_type": "AC",
+        "instantaneous_max_s": 0.01,
+        "thermal_overload_protection": True,
+        "curves": {"B": (3.0, 5.0), "C": (5.0, 10.0), "D": (10.0, 14.0)},
+    },
+    "iec60947_ac": {
+        "standard": "IEC/EN 60947-2",
+        "current_type": "AC",
+        "instantaneous_max_s": 0.01,
+        "thermal_overload_protection": True,
+        "curves": {
+            "B": (3.2, 4.8), "C": (6.4, 9.6), "D": (9.6, 14.4),
+            "Z": (2.4, 3.6), "K": (9.6, 14.4),
+        },
+    },
+    "iec60947_ma": {
+        "standard": "IEC/EN 60947-2",
+        "current_type": "AC",
+        "instantaneous_max_s": 0.01,
+        "thermal_overload_protection": False,
+        "curves": {"MA": (9.6, 14.4)},
+    },
+    "iec60947_dc": {
+        "standard": "IEC/EN 60947-2",
+        "current_type": "DC",
+        "instantaneous_max_s": 0.01,
+        "thermal_overload_protection": True,
+        "curves": {
+            "B": (4.56, 6.84), "C": (9.04, 13.56), "D": (13.6, 20.4),
+            "Z": (3.36, 5.04), "K": (13.6, 20.4),
+        },
+    },
+}
+
+
+def analyze_tripping_curve(
+    breaker_curve_profile,
+    breaker_curve,
+    rated_current_a,
+    fault_current_ka,
+    design_fault_duration_s,
+    current_type="AC",
+):
+    requested_profile = str(breaker_curve_profile or "").strip().lower()
+    expected_current = str(current_type or "AC").strip().upper()
+
+    profile = TRIPPING_CURVE_PROFILES.get(requested_profile)
+    if profile is None or profile["current_type"] != expected_current:
+        requested_profile = "iec60947_dc" if expected_current == "DC" else "iec60898_ac"
+        profile = TRIPPING_CURVE_PROFILES[requested_profile]
+
+    curve_key = str(breaker_curve or "C").strip().upper()
+    if curve_key not in profile["curves"]:
+        curve_key = next(iter(profile["curves"]))
+
+    multiple_min, multiple_max = profile["curves"][curve_key]
+    rated = float(rated_current_a or 0)
+    fault_a = float(fault_current_ka or 0) * 1000.0
+    design_duration = float(design_fault_duration_s or 0)
+
+    result = {
+        "profile": requested_profile,
+        "standard": profile["standard"],
+        "current_type": profile["current_type"],
+        "curve": curve_key,
+        "multiple_min": multiple_min,
+        "multiple_max": multiple_max,
+        "instantaneous_reference_max_s": profile["instantaneous_max_s"],
+        "thermal_overload_protection": profile["thermal_overload_protection"],
+        "design_fault_duration_s": design_duration,
+        "manufacturer_data_required_for_final_validation": True,
+    }
+
+    if rated <= 0:
+        result.update({
+            "status": "WAITING_FOR_RATED_CURRENT",
+            "magnetic_possible": None,
+            "magnetic_guaranteed": None,
+        })
+        return result
+
+    ratio = fault_a / rated
+    possible = ratio >= multiple_min
+    guaranteed = ratio >= multiple_max
+    above_tcc_precision_range = ratio > 20.0
+
+    if guaranteed:
+        status = "MAGNETIC_TRIP_GUARANTEED"
+    elif possible:
+        status = "MAGNETIC_TOLERANCE_ZONE"
+    else:
+        status = "MAGNETIC_TRIP_NOT_GUARANTEED"
+
+    if above_tcc_precision_range:
+        duration_assessment = "USE_I2T_AND_CURRENT_LIMITING_DATA"
+    elif guaranteed and design_duration >= profile["instantaneous_max_s"]:
+        duration_assessment = "DESIGN_DURATION_CONSERVATIVE_VS_MAGNETIC_REFERENCE"
+    elif guaranteed:
+        duration_assessment = "DURATION_BELOW_REFERENCE_REQUIRES_MANUFACTURER_CONFIRMATION"
+    else:
+        duration_assessment = "FULL_TIME_CURRENT_CURVE_CHECK_REQUIRED"
+
+    result.update({
+        "rated_current_a": round(rated, 3),
+        "fault_current_a": round(fault_a, 3),
+        "fault_current_multiple_in": round(ratio, 3),
+        "magnetic_threshold_min_a": round(multiple_min * rated, 3),
+        "magnetic_threshold_max_a": round(multiple_max * rated, 3),
+        "magnetic_possible": possible,
+        "magnetic_guaranteed": guaranteed,
+        "above_20_in": above_tcc_precision_range,
+        "status": status,
+        "duration_assessment": duration_assessment,
+    })
+    return result
+
+
+def select_protection_device(required_current_a, corrected_ampacity_total_a, fault_current_ka, icu_margin=1.10):
+    selected_in = None
+
+    for rating in STANDARD_BREAKER_RATINGS_A:
+        if rating >= required_current_a and rating <= corrected_ampacity_total_a:
+            selected_in = rating
+            break
+
+    required_icu = float(fault_current_ka or 0) * float(icu_margin or 1)
+
+    selected_icu = None
+    for icu in STANDARD_BREAKING_CAPACITIES_KA:
+        if icu >= required_icu:
+            selected_icu = icu
+            break
+
+    # Cohérence type appareil :
+    # - MCB limité aux petits calibres et pouvoirs de coupure raisonnables.
+    # - Si Icu élevé, basculer MCCB même pour petit courant.
+    if selected_in is None:
+        protection_type = None
+    elif selected_in <= 125 and selected_icu is not None and selected_icu <= 25:
+        protection_type = "MCB"
+    elif selected_in <= 1600:
+        protection_type = "MCCB"
+    else:
+        protection_type = "ACB"
+
+    compliant = selected_in is not None and selected_icu is not None
+
+    return {
+        "protection_type": protection_type,
+        "rated_current_a": selected_in,
+        "breaking_capacity_ka": selected_icu,
+        "required_breaking_capacity_ka": round(required_icu, 3),
+        "rule": "Ib <= In <= Iz and Icu >= Icc at protection installation point",
+        "ib_le_in": selected_in is not None and required_current_a <= selected_in,
+        "in_le_iz": selected_in is not None and selected_in <= corrected_ampacity_total_a,
+        "icu_ge_ik": selected_icu is not None and selected_icu >= required_icu,
+        "compliant": compliant,
+    }
+
+
+
+
+
+def engineering_score(
+    parallel_count,
+    section_mm2,
+    total_copper_mm2,
+    required_current_a=None,
+    corrected_ampacity_total_a=None,
+    voltage_drop_percent=None,
+    max_voltage_drop_percent=5,
+):
+    """
+    Optimiseur générique high-level.
+
+    Objectif :
+    - conformité d'abord ;
+    - constructibilité terrain ;
+    - éviter les très grosses sections seules ;
+    - éviter trop de câbles en parallèle ;
+    - viser une marge thermique raisonnable ;
+    - éviter le surdimensionnement inutile ;
+    - coût cuivre en dernier.
+    """
+
+    pc = max(1, int(parallel_count or 1))
+    sec = float(section_mm2 or 0)
+    copper = float(total_copper_mm2 or sec * pc)
+
+    ib = float(required_current_a or 0)
+    iz = float(corrected_ampacity_total_a or 0)
+    du = float(voltage_drop_percent or 0)
+    du_limit = float(max_voltage_drop_percent or 5)
+
+    score = 0.0
+
+    # 1) Constructibilité : nombre de câbles en parallèle
+    if pc == 1:
+        score += 0
+    elif pc == 2:
+        score += 12
+    elif pc == 3:
+        score += 32
+    else:
+        score += 60 + (pc - 4) * 15
+
+    # 2) Pénalité très grosses sections unitaires
+    if sec <= 240:
+        score += 0
+    elif sec <= 300:
+        score += 8
+    elif sec <= 400:
+        score += 22
+    elif sec <= 500:
+        score += 42
+    elif sec <= 630:
+        score += 65
+    else:
+        score += 95
+
+    # 3) Pénalité petites sections en parallèle
+    if pc > 1 and sec < 70:
+        score += 80
+    elif pc > 1 and sec < 95:
+        score += 35
+
+    # 4) Marge thermique cible : idéal entre 15 % et 35 %
+    if ib > 0 and iz > 0:
+        margin = (iz - ib) / ib
+
+        if margin < 0:
+            score += 10000
+        elif margin < 0.10:
+            score += 45
+        elif margin <= 0.35:
+            score += 0
+        elif margin <= 0.70:
+            score += 15
+        elif margin <= 1.20:
+            score += 35
+        else:
+            score += 70
+    else:
+        margin = None
+
+    # 5) Chute de tension : éviter trop proche limite et éviter surdimensionnement absurde
+    if du_limit > 0:
+        du_ratio = du / du_limit
+
+        if du_ratio > 1:
+            score += 10000
+        elif du_ratio > 0.85:
+            score += 30
+        elif 0.30 <= du_ratio <= 0.75:
+            score += 0
+        elif du_ratio < 0.10:
+            score += 20
+        else:
+            score += 8
+
+    # 6) Cuivre : coût matière en dernier
+    score += copper * 0.10
+
+    return round(score, 3)
+
+
+def determine_dominant_constraint(option):
+    margins = {}
+
+    try:
+        margins["ampacity"] = (
+            option["corrected_ampacity_total_a"]
+            - option["required_current_a"]
+        ) / option["required_current_a"]
+
+        vd_limit = float(option.get("max_voltage_drop_percent", 5.0) or 5.0)
+
+        margins["voltage_drop"] = (
+            vd_limit - option["voltage_drop_percent"]
+        ) / vd_limit
+
+        margins["short_circuit"] = (
+            option["short_circuit_withstand_ka"]
+            - option["fault_current_ka"]
+        ) / option["fault_current_ka"]
+
+        dominant = min(
+            margins,
+            key=margins.get
+        )
+
+        mapping = {
+            "ampacity": "THERMAL_AMPACITY_LIMIT",
+            "voltage_drop": "VOLTAGE_DROP_LIMIT",
+            "short_circuit": "SHORT_CIRCUIT_LIMIT",
+        }
+
+        return {
+            "dominant_constraint": mapping[dominant],
+            "constraint_margins": {
+                k: round(v, 3)
+                for k, v in margins.items()
+            }
+        }
+
+    except Exception:
+        return {
+            "dominant_constraint": "UNDETERMINED",
+            "constraint_margins": {}
+        }
+
+
+
+
+
+def determine_functional_sizing_driver(option):
+    reasons = []
+
+    if option["voltage_drop_percent"] >= 0.80 * 5.0:
+        reasons.append("VOLTAGE_DROP_SIGNIFICANT")
+
+    if option["corrected_ampacity_total_a"] <= 1.25 * option["required_current_a"]:
+        reasons.append("AMPACITY_SIGNIFICANT")
+
+    if option["short_circuit_withstand_ka"] <= 1.25 * option["fault_current_ka"]:
+        reasons.append("SHORT_CIRCUIT_SIGNIFICANT")
+
+    if not reasons:
+        reasons.append("BALANCED_ENGINEERING_MARGIN")
+
+    return reasons
+
+
+
+def build_comparative_analysis(compliant_options):
+    if not compliant_options:
+        return {
+            "status": "NO_COMPLIANT_OPTION",
+            "message": "Aucune option conforme disponible pour comparaison.",
+            "top_options": [],
+        }
+
+    top = compliant_options[:8]
+
+    analysis = []
+    for option in top:
+        iz_margin_percent = (
+            (option["corrected_ampacity_total_a"] - option["required_current_a"])
+            / option["required_current_a"]
+            * 100
+        )
+
+        vd_margin_percent = (
+            option["voltage_drop_percent"]
+        )
+
+        analysis.append({
+            "solution": option["solution_label"],
+            "parallel_count": option["parallel_count"],
+            "section_mm2": option["section_mm2"],
+            "equivalent_section_mm2": option["equivalent_section_mm2"],
+            "iz_total_a": option["corrected_ampacity_total_a"],
+            "required_current_a": option["required_current_a"],
+            "iz_margin_percent": round(iz_margin_percent, 2),
+            "voltage_drop_percent": vd_margin_percent,
+            "short_circuit_withstand_ka": option["short_circuit_withstand_ka"],
+            "engineering_score": option["optimization_score"],
+            "interpretation": (
+                "Option optimisÃ©e recommandÃ©e"
+                if option == top[0]
+                else "Option conforme alternative"
+            ),
+        })
+
+    return {
+        "status": "COMPARISON_AVAILABLE",
+        "recommended_solution": analysis[0],
+        "top_options": analysis,
+        "engineering_note": (
+            "La solution retenue est choisie par compromis entre conformitÃ©, "
+            "nombre de cables parallÃ¨les, section industrielle et rÃ©alisme de pose."
+        ),
+    }
+
+
+def build_recommendations(selected, global_factor):
+    recommendations = []
+
+    if selected:
+        recommendations.append(
+            "Solution cable conforme trouvÃ©e avec validation ampacitÃ©, chute de tension et tenue thermique court-circuit."
+        )
+
+        if selected["parallel_count"] > 1:
+            recommendations.append(
+                "CÃ¢bles en parallÃ¨le : verifier mÃªme section, mÃªme longueur, mÃªme parcours, mÃªme mode de pose et raccordement Ã©quilibrÃ©."
+            )
+    else:
+        recommendations.append(
+            "Aucune solution conforme dans les limites testÃ©es. Ã‰tudier busbar, section superieure constructeur, rÃ©duction groupement, ventilation ou modification du mode de pose."
+        )
+
+    if global_factor < 0.75:
+        recommendations.append(
+            "DÃ©classement global severe : verifier temperature, groupement, ventilation et mÃ©thode de pose rÃ©elle."
+        )
+
+    recommendations.append(
+        "Validation finale Ã  confirmer avec tables IEC/NF applicables, fiches constructeur et contraintes rÃ©elles du chantier."
+    )
+
+    return recommendations
+
+
+def run_premium_cable_sizing(
+    input_mode="kw",
+    power_kw=None,
+    power_kva=None,
+    current_a=None,
+    voltage_v=400,
+    power_factor=None,
+    system_type="three_phase",
+    current_type="AC",
+    conductor_material="copper",
+    insulation_type="xlpe",
+    installation_method="perforated_tray",
+    ambient_temperature_c=30,
+    grouped_circuits=1,
+    buried_spacing="touching",
+    buried_layers=1,
+    soil_nature="normal",
+    soil_temperature_c=20,
+    cable_length_m=10,
+    max_voltage_drop_percent=5,
+    fault_current_ka=10,
+    transformer_kva=None,
+    transformer_uk_percent=None,
+    transformer_voltage_v=None,
+    transformer_copper_losses_w=None,
+    upstream_network_scc_mva=None,
+    upstream_cable_length_m=0,
+    upstream_cable_section_mm2=240,
+    upstream_cable_material="copper",
+    upstream_parallel_count=1,
+    fault_duration_s=1,
+    breaker_curve_profile="iec60898_ac",
+    breaker_curve="C",
+    protection_rated_current_a=None,
+    protection_type_request="auto",
+    earthing_system="TN-S",
+    load_type="standard",
+    environment="industrial",
+    thdi_percent=0,
+    future_margin_percent=20,
+    efficiency=None,
+    parallel_cables=1,
+):
+    ib = calculate_design_current(
+        input_mode=input_mode,
+        power_kw=power_kw,
+        power_kva=power_kva,
+        current_a=current_a,
+        voltage_v=voltage_v,
+        power_factor=power_factor,
+        system_type=system_type,
+        current_type=current_type,
+        efficiency=efficiency,
+    )
+
+    apparent_power_kva = calculate_apparent_power_kva(
+        input_mode=input_mode,
+        power_kw=power_kw,
+        power_kva=power_kva,
+        power_factor=power_factor,
+        current_a=ib,
+        voltage_v=voltage_v,
+        system_type=system_type,
+        current_type=current_type,
+    )
+
+    if normalize(input_mode) == "kva" and power_kva is not None and power_factor:
+        derived_power_kw = round(float(power_kva) * float(power_factor), 2)
+    elif normalize(input_mode) == "kw" and power_kw is not None:
+        derived_power_kw = round(float(power_kw), 2)
+    elif normalize(input_mode) in ["useful_kw", "motor_kw", "puissance_utile"] and power_kw is not None:
+        derived_power_kw = round(float(power_kw) / float(efficiency or 1), 2)
+    else:
+        derived_power_kw = None
+
+    required_current = ib * (1 + future_margin_percent / 100)
+
+    # =========================================================
+    # ICC AMONT EFFECTIF
+    # Mode manuel : fault_current_ka fourni par utilisateur.
+    # Mode automatique A48 : reseau amont + transformateur + liaison amont.
+    # =========================================================
+    effective_icc_amont_ka = fault_current_ka
+    icc_amont_calculation = {
+        "mode": "manual",
+        "icc_amont_ka": fault_current_ka,
+        "source": "User input fault_current_ka",
+    }
+
+    if transformer_kva is not None and transformer_uk_percent is not None and normalize(current_type) != "dc":
+        try:
+            components = []
+
+            if upstream_network_scc_mva is not None:
+                components.append(
+                    upstream_network_impedance(
+                        skq_kva=float(upstream_network_scc_mva) * 1000,
+                        un_v=float(voltage_v),
+                        m_factor=1.05,
+                    )
+                )
+
+            trafo_voltage = transformer_voltage_v or voltage_v
+            trafo_losses = transformer_copper_losses_w if transformer_copper_losses_w is not None else 0.0
+
+            components.append(
+                transformer_impedance(
+                    s_kva=float(transformer_kva),
+                    u_v=float(trafo_voltage),
+                    ucc_percent=float(transformer_uk_percent),
+                    pcu_w=float(trafo_losses),
+                )
+            )
+
+            if float(upstream_cable_length_m or 0) > 0:
+                components.append(
+                    schneider_cable_impedance(
+                        length_m=float(upstream_cable_length_m),
+                        section_mm2=float(upstream_cable_section_mm2),
+                        material=upstream_cable_material,
+                        parallel_per_phase=int(upstream_parallel_count or 1),
+                    )
+                )
+
+            icc_amont_calculation = calculate_icc_from_components(
+                components=components,
+                un_v=float(voltage_v),
+                m_factor=1.05,
+                c_factor=1.05,
+            )
+            icc_amont_calculation["mode"] = "automatic_schneider_a48"
+            effective_icc_amont_ka = icc_amont_calculation["icc_max_ka"]
+
+        except Exception as exc:
+            icc_amont_calculation = {
+                "mode": "automatic_schneider_a48_error_fallback_manual",
+                "error": str(exc),
+                "icc_amont_ka": fault_current_ka,
+                "source": "Fallback to user input fault_current_ka",
+            }
+            effective_icc_amont_ka = fault_current_ka
+
+    buried_methods = {
+        "buried",
+        "underground",
+        "direct_buried",
+        "buried_conduit",
+        "underground_conduit",
+        "in_conduits",
+        "in_conduit",
+        "conduit",
+        "conduits",
+        "duct",
+        "ducts",
+        "fourreau",
+        "fourreaux",
+        "duct_bank",
+        "conduit_buried",
+        "fourreau",
+    }
+
+    installation_method_key = str(installation_method or "").strip().lower()
+    is_buried_installation = installation_method_key in buried_methods
+
+    if is_buried_installation:
+
+        schneider_k = schneider_buried_k_final(
+            installation_method=installation_method,
+            buried_spacing=buried_spacing,
+            buried_circuits=grouped_circuits,
+            buried_layers=buried_layers,
+            soil_nature=soil_nature,
+            soil_temperature_c=soil_temperature_c,
+            insulation_type=insulation_type,
+            third_harmonic_percent=thdi_percent,
+            cables_per_phase=parallel_cables,
+            symmetry_respected=True,
+        )
+
+    else:
+
+        schneider_k = schneider_non_buried_k_final(
+            installation_method=installation_method,
+            grouped_circuits=grouped_circuits,
+            layers=locals().get("layers", 1),
+            ambient_temperature_c=ambient_temperature_c,
+            insulation_type=insulation_type,
+            third_harmonic_percent=thdi_percent,
+            cables_per_phase=parallel_cables,
+            symmetry_respected=True,
+        )
+
+    global_factor = schneider_k["K_final"]
+    loaded_conductors = int(locals().get("loaded_conductors", 3) or 3)
+
+    base_ampacity_table = schneider_ampacity_table(
+        is_buried=is_buried_installation,
+        selection_letter=schneider_k.get("selection_letter"),
+        conductor_material=conductor_material,
+        insulation_type=insulation_type,
+        loaded_conductors=loaded_conductors,
+    )
+
+    factors = {
+        "selection_letter": schneider_k.get("selection_letter"),
+        "K1": schneider_k.get("K1"),
+        "K2": schneider_k.get("K2"),
+        "K3": schneider_k.get("K3"),
+        "K4": schneider_k.get("K4"),
+        "K5": schneider_k.get("K5"),
+        "K6": schneider_k.get("K6"),
+        "K7": schneider_k.get("K7"),
+        "Kn": schneider_k.get("Kn"),
+        "Ks": schneider_k.get("Ks"),
+        "formula": schneider_k.get("formula"),
+        "status": schneider_k.get("status"),
+    }
+
+
+    evaluated_options = []
+    compliant_options = []
+
+    # Le nombre de câbles en parallèle est une contrainte technicien.
+    # Le moteur ne doit pas inventer 3 ou 4 câbles si l'utilisateur a limité à 1 ou 2.
+    max_parallel = max(1, int(parallel_cables or 1))
+
+    for parallel_count in range(1, max_parallel + 1):
+        for section in STANDARD_SECTIONS_mm2:
+            base_ampacity = base_ampacity_table.get(section, 0)
+            corrected_one = base_ampacity * global_factor
+            corrected_total = corrected_one * parallel_count
+
+            vd = calculate_voltage_drop(
+                current=required_current,
+                voltage=voltage_v,
+                length_m=cable_length_m,
+                section_mm2=section,
+                material=conductor_material,
+                power_factor=power_factor or 1,
+                phase="three" if system_type == "three_phase" else "single",
+                cable_type="multicore",
+                insulation=insulation_type,
+                current_type=current_type,
+                parallel_cables=parallel_count,
+            )
+
+            thermal_fault_current_ka = fault_current_ka
+            candidate_schneider_icc = None
+
+            if normalize(current_type) != "dc":
+                try:
+                    candidate_schneider_icc = estimate_icc_aval_a50(
+                        icc_amont_ka=effective_icc_amont_ka,
+                        material=conductor_material,
+                        section=section,
+                        length_m=cable_length_m,
+                        network_type="three_phase_400v",
+                    )
+                    thermal_fault_current_ka = candidate_schneider_icc.get("icc_aval_ka", fault_current_ka)
+                except Exception:
+                    thermal_fault_current_ka = fault_current_ka
+
+            protection = select_protection_device(
+                required_current_a=required_current,
+                corrected_ampacity_total_a=corrected_total,
+                fault_current_ka=effective_icc_amont_ka,
+            )
+
+
+            curve_analysis_current_a = protection_rated_current_a or protection.get("rated_current_a")
+
+            curve_analysis = analyze_tripping_curve(
+
+                breaker_curve_profile=breaker_curve_profile,
+
+                breaker_curve=breaker_curve,
+
+                rated_current_a=curve_analysis_current_a,
+
+                fault_current_ka=thermal_fault_current_ka,
+
+                design_fault_duration_s=fault_duration_s,
+
+                current_type=current_type,
+
+            )
+
+            requested_type = str(protection_type_request or "auto").upper()
+
+            protection["requested_protection_type"] = requested_type
+
+            protection["requested_type_matches_auto"] = (
+
+                True if requested_type in ["", "AUTO"]
+
+                else requested_type == str(protection.get("protection_type") or "").upper()
+
+            )
+
+            protection["curve_analysis"] = curve_analysis
+
+            effective_fault_duration_s = estimate_fault_clearing_time_s(
+                protection_type=protection.get("protection_type"),
+                rated_current_a=protection.get("rated_current_a"),
+                fault_current_ka=thermal_fault_current_ka,
+                default_duration_s=fault_duration_s,
+            )
+
+            sc_ka = short_circuit_withstand_ka(
+                section_mm2=section,
+                parallel_count=parallel_count,
+                material=conductor_material,
+                insulation=insulation_type,
+                fault_duration_s=effective_fault_duration_s,
+            )
+
+            if normalize(current_type) == "dc":
+                protection["protection_type"] = "DC_BREAKER_OR_FUSE"
+                protection["breaking_capacity_ka"] = None
+                protection["required_breaking_capacity_ka"] = fault_current_ka
+                protection["rule"] = "DC protection requires manufacturer DC breaker/fuse data. AC Icu table is not applicable."
+                protection["icu_ge_ik"] = None
+                protection["compliant"] = False
+
+            ampacity_margin_ratio = (
+                corrected_total / required_current if required_current > 0 else 0
+            )
+            voltage_drop_usage_ratio = (
+                vd["voltage_drop_percent"] / max_voltage_drop_percent
+                if max_voltage_drop_percent > 0 else 1
+            )
+
+            checks = {
+                "ampacity_ok": corrected_total >= required_current,
+                "ampacity_comfort_ok": ampacity_margin_ratio >= 1.10,
+                "voltage_drop_ok": vd["voltage_drop_percent"] <= max_voltage_drop_percent,
+                "voltage_drop_comfort_ok": voltage_drop_usage_ratio <= 0.90,
+                "short_circuit_ok": True,
+                "protection_ok": protection["compliant"],
+            }
+
+            rejection_reasons = []
+
+            # Engineering constructability rules:
+            # - Do not use parallel small conductors for ordinary feeders.
+            # - Parallel conductors are reserved for high-current / large-section applications.
+            if parallel_count > 1 and section < 50:
+                rejection_reasons.append(
+                    "Parallel small-section conductors rejected by constructability rule"
+                )
+
+            if required_current <= 125 and parallel_count > 1:
+                rejection_reasons.append(
+                    "Parallel conductors rejected for small feeder <= 125 A"
+                )
+            if not checks["ampacity_ok"]:
+                rejection_reasons.append("Iz corrige total insuffisant")
+            if not checks["voltage_drop_ok"]:
+                rejection_reasons.append("Chute de tension superieure Ã  la limite")
+            # Schneider A51 : validation thermique cable/protection par I²t constructeur.
+            # Sans courbe constructeur, on ne rejette pas la section uniquement par kA instantane.
+            if not checks["protection_ok"]:
+                rejection_reasons.append("Protection non compatible avec IB, Iz ou Ik")
+
+            dominant_constraint_data = determine_dominant_constraint({
+                "corrected_ampacity_total_a": corrected_total,
+                "required_current_a": required_current,
+                "voltage_drop_percent": vd["voltage_drop_percent"],
+                "short_circuit_withstand_ka": sc_ka,
+                "effective_fault_duration_s": effective_fault_duration_s,
+                "fault_current_ka": thermal_fault_current_ka,
+            })
+
+            option = {
+                "parallel_count": parallel_count,
+                "section_mm2": section,
+                "solution_label": f"{parallel_count} x {section} mm2",
+                "equivalent_section_mm2": section * parallel_count,
+                "base_ampacity_a": round(base_ampacity, 2),
+                "corrected_ampacity_one_cable_a": round(corrected_one, 2),
+                "corrected_ampacity_total_a": round(corrected_total, 2),
+                "required_current_a": round(required_current, 2),
+                "current_per_cable_a": round(required_current / parallel_count, 2),
+                "voltage_drop_percent": vd["voltage_drop_percent"],
+                "voltage_drop_usage_percent": round(voltage_drop_usage_ratio * 100, 2),
+                "ampacity_margin_ratio": round(ampacity_margin_ratio, 3),
+                "ampacity_margin_percent": round((ampacity_margin_ratio - 1) * 100, 2),
+                "voltage_drop_details": vd,
+                "short_circuit_withstand_ka": sc_ka,
+                "effective_fault_duration_s": effective_fault_duration_s,
+                "fault_current_ka": fault_current_ka,
+                "protection_fault_current_ka": effective_icc_amont_ka,
+                "thermal_fault_current_ka": thermal_fault_current_ka,
+                "cable_thermal_fault_current_ka": thermal_fault_current_ka,
+                "candidate_schneider_icc": candidate_schneider_icc,
+                "protection": protection,
+                "checks": checks,
+                "rejection_reasons": rejection_reasons,
+                "compliant": all([
+                    checks["ampacity_ok"],
+                    checks["voltage_drop_ok"],
+                    checks["short_circuit_ok"],
+                    checks["protection_ok"],
+                ]) and len(rejection_reasons) == 0,
+                
+"dominant_constraint": dominant_constraint_data["dominant_constraint"],
+                "functional_sizing_drivers": determine_functional_sizing_driver({
+                    "corrected_ampacity_total_a": corrected_total,
+                    "required_current_a": required_current,
+                    "voltage_drop_percent": vd["voltage_drop_percent"],
+                    "short_circuit_withstand_ka": sc_ka,
+                    "fault_current_ka": thermal_fault_current_ka,
+                }),
+                "constraint_margins": dominant_constraint_data["constraint_margins"],
+
+                "optimization_score": engineering_score(
+                    parallel_count=parallel_count,
+                    section_mm2=section,
+                    total_copper_mm2=section * parallel_count,
+                    required_current_a=required_current,
+                    corrected_ampacity_total_a=corrected_total,
+                    voltage_drop_percent=vd["voltage_drop_percent"],
+                    max_voltage_drop_percent=max_voltage_drop_percent,
+                ),
+            }
+
+            evaluated_options.append(option)
+
+            if option["compliant"]:
+                compliant_options.append(option)
+
+    # Sélection normative principale :
+    # retenir la plus petite section conforme aux critères IEC/Schneider.
+    # Les options supérieures restent disponibles en alternatives terrain.
+    compliant_options = sorted(
+        compliant_options,
+        key=lambda item: (
+            item.get("equivalent_section_mm2", 999999),
+            item.get("parallel_count", 99),
+            item.get("section_mm2", 999999),
+            item.get("optimization_score", 999999),
+        )
+    )
+
+    selected = compliant_options[0] if compliant_options else None
+
+    schneider_icc = None
+    schneider_breaking_capacity_check = None
+
+    if selected and normalize(current_type) != "dc":
+        try:
+            schneider_icc = estimate_icc_aval_a50(
+                icc_amont_ka=effective_icc_amont_ka,
+                material=conductor_material,
+                section=selected["section_mm2"],
+                length_m=cable_length_m,
+                network_type="three_phase_400v",
+            )
+
+            selected_breaking_capacity = (
+                selected.get("protection", {}).get("breaking_capacity_ka")
+                or selected.get("breaking_capacity_ka")
+                or selected.get("breaker_breaking_capacity_ka")
+            )
+
+            if selected_breaking_capacity is not None:
+                schneider_breaking_capacity_check = validate_breaking_capacity(
+                    icc_ka=schneider_icc["icc_aval_ka"],
+                    breaking_capacity_ka=selected_breaking_capacity,
+                )
+
+        except Exception as exc:
+            schneider_icc = {
+                "method": "SCHNEIDER_A50_TABLE",
+                "status": "ERROR",
+                "error": str(exc),
+            }
+
+
+    engineering_alerts = []
+
+    if normalize(current_type) == "dc":
+        engineering_alerts.append(
+            "Calcul DC : la table Schneider A50 AC 400 V n'est pas appliquee. Utiliser un module DC dedie pour batteries, UPS ou distribution continue."
+        )
+
+    if normalize(input_mode) == "kva" and power_factor is not None:
+        engineering_alerts.append(
+            "Mode kVA : le facteur de puissance ne modifie pas Ib. Il sert uniquement a estimer la puissance active derivee P = S x cosphi."
+        )
+
+    if normalize(input_mode) == "kva" and power_factor is not None:
+        engineering_alerts.append(
+            "Mode kVA : le facteur de puissance ne modifie pas Ib. Il sert uniquement a estimer la puissance active derivee P = S x cosphi."
+        )
+
+    if normalize(input_mode) == "kva" and power_kw is not None:
+        engineering_alerts.append(
+            "Mode kVA actif : la puissance active saisie est ignoree pour le calcul du courant. Utiliser S(kVA)/(sqrt(3)*U) en triphase."
+        )
+
+    if selected and schneider_icc and schneider_icc.get("icc_aval_ka") is not None:
+        try:
+            if float(schneider_icc["icc_aval_ka"]) < float(effective_icc_amont_ka) * 0.25:
+                engineering_alerts.append(
+                    "Info : Icc aval Schneider inferieur a Icc amont, comportement normal apres impedance du cable. Verifier uniquement si le point de calcul est mal place."
+                )
+        except Exception:
+            pass
+
+    if selected and selected.get("protection"):
+        protection = selected.get("protection", {})
+        if protection.get("breaking_capacity_ka") is not None:
+            if float(protection.get("breaking_capacity_ka")) < float(effective_icc_amont_ka):
+                engineering_alerts.append(
+                    "Pouvoir de coupure protection inferieur a l'Icc amont saisi : verifier le point d'installation de la protection."
+                )
+
+    return {
+        "status": "COMPLIANT" if selected else "NON_COMPLIANT",
+        "current": ib,
+        "design_current_a": ib,
+        "apparent_power_kva": apparent_power_kva,
+        "derived_power_kw": derived_power_kw,
+        "engineering_alerts": list(dict.fromkeys(engineering_alerts)),
+        "required_current_with_margin_a": round(required_current, 2),
+        "global_correction_factor": round(global_factor, 3),
+        "correction_factors": factors,
+        "selected_cable": selected,
+        "short_circuit_schneider_a50": schneider_icc,
+        "icc_amont_input_ka": fault_current_ka,
+        "effective_icc_amont_ka": effective_icc_amont_ka,
+        "icc_amont_calculation": icc_amont_calculation,
+        "breaking_capacity_schneider_check": schneider_breaking_capacity_check,
+
+        "optimized_cable": {
+            "compliant": selected is not None,
+            "selected": selected,
+            "message": (
+                "Compliant optimized cable solution selected."
+                if selected
+                else "No compliant cable solution found."
+            ),
+            "evaluated_options_count": len(evaluated_options),
+            "compliant_options_count": len(compliant_options),
+        },
+        "evaluated_options_count": len(evaluated_options),
+        "evaluated_options": evaluated_options,
+        "compliant_options": compliant_options[:20],
+        "field_ranked_alternatives": compliant_options[:10],
+        "comparative_analysis": build_comparative_analysis(compliant_options),
+        "recommendations": build_recommendations(selected, global_factor),
+        "calculation_method_notes": {
+            "current_calculation": "Ib calcule selon le mode: kW, kVA, courant direct, AC mono, AC tri ou DC.",
+            "ampacity": "Iz corrige selon facteurs Schneider/NF C et table ampacite.",
+            "voltage_drop": "Chute de tension calculee selon longueur, section, materiau, cosphi et type de reseau.",
+            "short_circuit": "Tenue thermique calculee avec S >= Ik*sqrt(t)/k. Le temps t est estime selon protection tant que les courbes constructeur ne sont pas integrees.",
+            "protection": "Protection selectionnee avec Ib <= In <= Iz et Icu >= Ik x marge.",
+        },
+        "references": [
+            "IEC 60364-5-52",
+            "IEC 60364-5-54",
+            "IEC 60949",
+            "IEC 60947-2",
+            "NF C 15-100",
+        ],
+        "input_summary": {
+            "input_mode": input_mode,
+            "power_kw": derived_power_kw if normalize(input_mode) == "kw" else None,
+            "power_kva": power_kva if normalize(input_mode) == "kva" else apparent_power_kva,
+            "current_a": current_a,
+            "voltage_v": voltage_v,
+            "system_type": system_type,
+            "current_type": current_type,
+            "power_factor": power_factor,
+            "efficiency": efficiency,
+            "conductor_material": conductor_material,
+            "insulation_type": insulation_type,
+            "installation_method": installation_method,
+            "ambient_temperature_c": ambient_temperature_c,
+            "grouped_circuits": grouped_circuits,
+            "buried_spacing": buried_spacing,
+            "buried_layers": buried_layers,
+            "soil_nature": soil_nature,
+            "soil_temperature_c": soil_temperature_c,
+            "cable_length_m": cable_length_m,
+            "max_voltage_drop_percent": max_voltage_drop_percent,
+            "fault_current_ka": fault_current_ka,
+            "effective_icc_amont_ka": effective_icc_amont_ka,
+            "icc_amont_mode": icc_amont_calculation.get("mode"),
+            "transformer_kva": transformer_kva,
+            "transformer_uk_percent": transformer_uk_percent,
+            "upstream_network_scc_mva": upstream_network_scc_mva,
+            "fault_duration_s": fault_duration_s,
+            "breaker_curve_profile": breaker_curve_profile,
+            "breaker_curve": breaker_curve,
+            "protection_rated_current_a": protection_rated_current_a,
+            "protection_type_request": protection_type_request,
+            "earthing_system": earthing_system,
+            "load_type": load_type,
+            "environment": environment,
+            "thdi_percent": thdi_percent,
+            "future_margin_percent": future_margin_percent,
+            "max_parallel_tested": max_parallel,
+        },
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+====================================================================================================
+FILE_NAME: SCHEMA
+RELATIVE_PATH: backend\app\schemas\premium_cable_sizing_schema.py
+SHA256: B04C26FECC6F4F7789647027091FBF02C0CAD827CDFC0A001A4D5E2DF4DDA2C6
+SIZE_BYTES: 2049
+LINE_COUNT: 74
+====================================================================================================
+from pydantic import BaseModel, Field
+
+
+class PremiumCableSizingRequest(BaseModel):
+
+    input_mode: str = "kw"
+
+    power_kw: float | None = Field(default=None, ge=0)
+
+    power_kva: float | None = Field(default=None, ge=0)
+
+    current_a: float | None = Field(default=None, ge=0)
+
+    voltage_v: float = Field(gt=0)
+
+    power_factor: float | None = Field(default=None, gt=0, le=1)
+
+    system_type: str = "three_phase"
+
+    current_type: str = "AC"
+
+    conductor_material: str = "copper"
+
+    insulation_type: str = "xlpe"
+
+    installation_method: str = "perforated_tray"
+
+    ambient_temperature_c: float = 30
+
+    grouped_circuits: int = Field(default=1, gt=0)
+
+    buried_spacing: str = Field(default="touching")
+    buried_layers: int = Field(default=1, ge=1)
+    soil_nature: str = Field(default="normal")
+    soil_temperature_c: float = Field(default=20)
+
+    cable_length_m: float = Field(gt=0)
+
+    max_voltage_drop_percent: float = Field(default=5, gt=0)
+
+    # Icc amont :
+    # auto = calculé depuis la source si possible
+    # manual = saisi par l'utilisateur expert
+    icc_source_mode: str = "auto"
+    source_type: str = "transformer"
+    fault_current_ka: float = Field(default=10, ge=0)
+    transformer_kva: float | None = None
+    transformer_uk_percent: float | None = None
+    upstream_network_scc_mva: float | None = None
+
+    fault_duration_s: float = Field(default=1, gt=0)
+
+    protection_type_request: str = Field(default="auto")
+
+    protection_rated_current_a: float | None = Field(default=None, gt=0)
+
+    breaker_curve: str = Field(default="C")
+
+    breaker_curve_profile: str = Field(default="iec60898_ac")
+
+    earthing_system: str = "TN-S"
+
+    load_type: str = "standard"
+
+    environment: str = "industrial"
+
+    thdi_percent: float = Field(default=0, ge=0)
+
+    future_margin_percent: float = Field(default=20, ge=0)
+
+    efficiency: float | None = Field(default=None, gt=0, le=1)
+
+    parallel_cables: int = Field(default=1, gt=0)
+
+
+
+====================================================================================================
+FILE_NAME: FORM
+RELATIVE_PATH: frontend\components\engineering\forms\premium-cable-sizing-form.tsx
+SHA256: 3165D01153D738F6EC12CC790B455C2EC59B3592479C4C8E63A00A94FC69E544
+SIZE_BYTES: 12636
+LINE_COUNT: 342
+====================================================================================================
+"use client"
+
+
+﻿import { useState } from "react"
+
+import { useLanguage } from "@/context/language-context"
+import { Button } from "@/components/ui/button"
+import { runPremiumCableSizing } from "@/services/api/premium-cable-sizing"
+
+import {
+  notifySuccess,
+  notifyError,
+} from "@/services/notification-service"
+
+import { ElectricalInputSection } from "@/components/engineering/cable-sizing/electrical-input-section"
+import { InstallationSection } from "@/components/engineering/cable-sizing/installation-section"
+import { LoadEquipmentSection } from "@/components/engineering/cable-sizing/load-equipment-section"
+import { ProtectionSection } from "@/components/engineering/cable-sizing/protection-section"
+import { HarmonicSection } from "@/components/engineering/cable-sizing/harmonic-section"
+import { ThermalSection } from "@/components/engineering/cable-sizing/thermal-section"
+import { ResultSummary } from "@/components/engineering/cable-sizing/result-summary"
+import { ChartsSection } from "@/components/engineering/cable-sizing/charts-section"
+import { AIInsights } from "@/components/engineering/cable-sizing/ai-insights"
+import { ExportModal } from "@/components/engineering/cable-sizing/export-modal"
+
+export function Assumption({ label, value }: { label: string; value: any }) {
+  return (
+    <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
+      <p className="text-xs font-black uppercase text-slate-500">{label}</p>
+      <p className="mt-2 text-lg font-black text-slate-950">{value ?? "-"}</p>
+    </div>
+  )
+}
+
+
+
+function KFactorPreview({ results }: { results: any }) {
+  const f = results?.correction_factors || {}
+  const kFinal = f.K_final ?? results?.global_correction_factor
+
+  if (!results) {
+    return (
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
+        Les facteurs K seront calculés automatiquement par le backend après lancement du calcul.
+      </div>
+    )
+  }
+
+  return (
+    <div className="rounded-3xl border border-blue-200 bg-blue-50 p-5">
+      <h3 className="text-sm font-black text-blue-950">Facteurs de correction K calculés</h3>
+
+      <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+        <div><b>Lettre :</b> {f.selection_letter ?? "-"}</div>
+        <div><b>K final :</b> {kFinal ?? "-"}</div>
+        <div><b>K1 pose :</b> {f.K1 ?? "-"}</div>
+        <div><b>K2 groupement :</b> {f.K2 ?? "-"}</div>
+        <div><b>K3 température air :</b> {f.K3 ?? "-"}</div>
+        <div><b>K4 enterré :</b> {f.K4 ?? "-"}</div>
+        <div><b>K5 groupement enterré :</b> {f.K5 ?? "-"}</div>
+        <div><b>K6 sol :</b> {f.K6 ?? "-"}</div>
+        <div><b>K7 température sol :</b> {f.K7 ?? "-"}</div>
+        <div><b>Kn harmoniques :</b> {f.Kn ?? "-"}</div>
+        <div><b>Ks parallèles :</b> {f.Ks ?? "-"}</div>
+        <div className="col-span-2"><b>Formule :</b> {f.formula ?? "-"}</div>
+      </div>
+    </div>
+  )
+}
+
+
+export function PremiumCableSizingForm() {
+  const { language } = useLanguage()
+
+  const [loading, setLoading] = useState(false)
+  const [exportOpen, setExportOpen] = useState(false)
+  
+  function syncAcDcSystemType(nextCurrentType: string, currentSystemType: string) {
+    const ct = String(nextCurrentType || "").toUpperCase()
+
+    if (ct === "DC") return "dc"
+    if (currentSystemType === "dc") return "three_phase"
+
+    return currentSystemType || "three_phase"
+  }
+
+  const [results, setResults] = useState<any>(null)
+
+  const [formData, setFormData] = useState({
+    input_mode: "kw",
+    power_kw: 250,
+    power_kva: 300,
+    current_a: 450,
+    voltage_v: 400,
+    frequency_hz: 50,
+    power_factor: 0.9,
+    efficiency: 0.96,
+    current_type: "AC",
+    system_type: "three_phase",
+
+    installation_method: "perforated_tray",
+    ambient_temperature_c: 40,
+    grouped_circuits: 3,
+    cable_length_m: 120,
+    future_margin_percent: 20,
+
+    conductor_material: "Cuivre",
+    insulation_type: "XLPE",
+    earthing_system: "not_specified",
+    environment: "not_specified",
+
+    equipment_type: "motor",
+    load_behavior: "linear",
+    criticality: "standard",
+    duty_mode: "continuous",
+    inrush_current_multiplier: 6,
+    redundancy: "none",
+
+    protection_device: "mccb",
+    breaker_curve: "C",
+    fault_current_ka: 36,
+    fault_duration_s: 0.1,
+    protection_type: "auto",
+    protection_rated_current_a: 0,
+    breaker_curve_profile: "iec60898_ac",
+    selectivity_mode: "none",
+    protection_sensitivity: "standard",
+    arc_flash_risk: "low",
+
+    thdi_percent: 5,
+    thdv_percent: 3,    dominant_harmonic_order: 5,
+    neutral_oversizing_percent: 0,
+    harmonic_filter: "none",
+
+    max_voltage_drop_percent: 3,
+    parallel_cables: 1,
+  })
+
+  async function runCalculation() {
+    try {
+      setLoading(true)
+
+      const payload = {
+        input_mode: formData.input_mode,
+        power_kw: formData.power_kw,
+        power_kva: formData.power_kva,
+        current_a: formData.current_a,
+        voltage_v: formData.voltage_v,
+        power_factor: formData.power_factor,
+        system_type: formData.system_type,
+        current_type: formData.current_type,
+        conductor_material: formData.conductor_material,
+        insulation_type: formData.insulation_type,
+        installation_method: formData.installation_method,
+        ambient_temperature_c: formData.ambient_temperature_c,
+        grouped_circuits: formData.grouped_circuits,
+        cable_length_m: formData.cable_length_m,
+        max_voltage_drop_percent: formData.max_voltage_drop_percent,
+        fault_current_ka: formData.fault_current_ka,
+        fault_duration_s: formData.fault_duration_s,
+      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,
+      protection_type_request: formData.protection_type || "auto",
+      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,
+      breaker_curve: formData.breaker_curve || "C",
+      breaker_curve_profile: formData.breaker_curve_profile || (formData.current_type === "DC" ? "iec60947_dc" : "iec60898_ac"),
+        earthing_system: formData.earthing_system,
+        load_type: formData.load_behavior || "standard",
+        environment: formData.environment,
+        thdi_percent: formData.thdi_percent,
+        future_margin_percent: formData.future_margin_percent,
+        efficiency: formData.efficiency,
+        parallel_cables: formData.parallel_cables,
+      }
+
+      console.log("PAYLOAD_CABLE_SENT", payload)
+      const backendResults = await runPremiumCableSizing(payload)
+      console.log("RESULT_CABLE_RECEIVED", backendResults)
+      setResults(backendResults)
+
+      notifySuccess(
+        language === "fr"
+          ? "Dimensionnement reel execute avec succes"
+          : "Real cable sizing completed successfully"
+      )
+    } catch (error) {
+      console.error(error)
+
+      notifyError(
+        language === "fr"
+          ? "Erreur backend durant le dimensionnement rÃƒÆ’Ã‚Â©el"
+          : "Backend error during real cable sizing"
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="space-y-8">
+<div className="rounded-[32px] border border-slate-200 bg-white p-10 shadow-sm">
+        <div className="max-w-5xl">
+          <p className="text-sm font-bold uppercase tracking-wide text-blue-600">
+            PREMIUM ENGINEERING
+          </p>
+
+          <h1 className="mt-4 text-5xl font-black tracking-tight text-slate-950">
+            {language === "fr"
+              ? "Dimensionnement avance des cables"
+              : "Advanced Cable Sizing"}
+          </h1>
+
+          <p className="mt-6 text-lg leading-8 text-slate-600">
+            {language === "fr"
+              ? "Plateforme premium de dimensionnement electrique integrant calcul reel, protections, thermique, harmoniques et validation technique."
+              : "Premium electrical engineering platform integrating real calculation, protection, thermal, harmonics and technical validation."}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-4">
+        <Button
+          onClick={runCalculation}
+          disabled={loading}
+          className="rounded-2xl px-8 py-6 text-base font-black"
+        >
+          {loading
+            ? language === "fr"
+              ? "Analyse engineering..."
+              : "Engineering analysis..."
+            : language === "fr"
+              ? "Lancer le dimensionnement"
+              : "Run Cable Sizing"}
+        </Button>
+
+        <Button
+          variant="outline"
+          onClick={() => setExportOpen(true)}
+          className="rounded-2xl px-8 py-6 text-base font-black"
+        >
+          {language === "fr" ? "Exporter rapport" : "Export Report"}
+        </Button>
+      </div>
+
+      <ElectricalInputSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      <InstallationSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      <LoadEquipmentSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      <ProtectionSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      <HarmonicSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      <ThermalSection
+        formData={formData}
+        setFormData={setFormData}
+        language={language}
+      />
+
+      {results && (
+        <div className="space-y-8">
+          <KFactorPreview results={results} />
+
+          <ResultSummary results={results} />
+
+          <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-sm">
+            <p className="text-sm font-black uppercase tracking-wide text-blue-600">
+              ENGINEERING ASSUMPTIONS
+            </p>
+
+            <h2 className="mt-3 text-3xl font-black text-slate-950">
+              Hypotheses de calcul
+            </h2>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              <Assumption label="Mode de calcul" value={formData.input_mode} />
+              <Assumption label="Puissance active" value={`${formData.power_kw} kW`} />
+              <Assumption label="Tension" value={`${formData.voltage_v} V`} />
+              <Assumption label="Frequence" value={`${formData.frequency_hz} Hz`} />
+
+              <Assumption label="Systeme" value={formData.system_type} />
+              <Assumption label="Type courant" value={formData.current_type} />
+              <Assumption label="Cos phi" value={formData.power_factor} />
+              <Assumption label="Rendement" value={`${formData.efficiency * 100} %`} />
+
+              <Assumption label="Materiau" value={formData.conductor_material} />
+              <Assumption label="Isolation" value={formData.insulation_type} />
+              <Assumption label="Regime de neutre" value={formData.earthing_system} />
+              <Assumption label="Environnement" value={formData.environment} />
+
+              <Assumption label="Methode de pose" value={formData.installation_method} />
+              <Assumption label="Temperature" value={`${formData.ambient_temperature_c} Ã‚Â°C`} />
+              <Assumption label="Groupement" value={`${formData.grouped_circuits} circuits`} />
+              <Assumption label="Longueur" value={`${formData.cable_length_m} m`} />
+
+              <Assumption label="Ik presume" value={`${formData.fault_current_ka} kA`} />
+              <Assumption label="Temps defaut" value={`${formData.fault_duration_s} s`} />
+              <Assumption label="THDI" value={`${formData.thdi_percent} %`} />
+              <Assumption label="Marge projet" value={`${formData.future_margin_percent} %`} />
+            </div>
+          </div>
+          <ChartsSection results={results} />
+          <AIInsights formData={formData} results={results} />
+        </div>
+      )}
+
+      <ExportModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        results={results}
+        formData={formData}
+      />
+    </div>
+  )
+}
+
+
+
+
+
+
+
+
+
+====================================================================================================
+FILE_NAME: PROTECTION_COMPONENT
+RELATIVE_PATH: frontend\components\engineering\cable-sizing\protection-section.tsx
+SHA256: 55F3034626103BCE9BE5397F7338F19F3B018D158867AF0879C05BBB7D32E552
+SIZE_BYTES: 21034
+LINE_COUNT: 346
+====================================================================================================
+"use client"
+
+import { useMemo, useState } from "react"
+import { ValidatedNumberInput } from "@/components/engineering/cable-sizing/validated-number-input"
+
+type CurveKey = "B" | "C" | "D" | "Z" | "K" | "MA"
+
+type CurveData = {
+  min: number
+  max: number
+  label: string
+  application: string
+}
+
+type ProfileData = {
+  label: string
+  standard: string
+  current: "AC" | "DC"
+  referenceTemperature: string
+  image: string
+  thermalNote: string
+  curves: Partial<Record<CurveKey, CurveData>>
+}
+
+const CURVE_PROFILES: Record<string, ProfileData> = {
+  iec60898_ac: {
+    label: "IEC/EN 60898-1 - AC 50/60 Hz",
+    standard: "IEC/EN 60898-1",
+    current: "AC",
+    referenceTemperature: "30 °C",
+    image: "/engineering/tripping-curves/iec60898-ac-bcd.png",
+    thermalNote: "1,13 In : non-déclenchement 3600 s ; 1,45 In : déclenchement 3600 s ; 2,55 In : zone 1 à 60 s selon calibre.",
+    curves: {
+      B: { min: 3, max: 5, label: "3 à 5 In", application: "Faibles appels de courant, lignes longues, charges résistives." },
+      C: { min: 5, max: 10, label: "5 à 10 In", application: "Distribution générale, éclairage, prises et charges mixtes." },
+      D: { min: 10, max: 14, label: "10 à 14 In", application: "Appels élevés : transformateurs, moteurs et charges fortement inductives." },
+    },
+  },
+  iec60947_ac: {
+    label: "IEC/EN 60947-2 - AC industriel",
+    standard: "IEC/EN 60947-2",
+    current: "AC",
+    referenceTemperature: "50 °C (famille iC60 de référence)",
+    image: "/engineering/tripping-curves/iec60947-ac-bcd.png",
+    thermalNote: "1,05 In : non-déclenchement 3600 s ; 1,30 In : déclenchement 3600 s. Seuils magnétiques avec tolérance ±20 %.",
+    curves: {
+      B: { min: 3.2, max: 4.8, label: "4 In ±20 %", application: "Protection industrielle à faible courant d'appel." },
+      C: { min: 6.4, max: 9.6, label: "8 In ±20 %", application: "Distribution industrielle générale." },
+      D: { min: 9.6, max: 14.4, label: "12 In ±20 %", application: "Transformateurs, moteurs et forts appels." },
+      Z: { min: 2.4, max: 3.6, label: "3 In ±20 %", application: "Électronique et circuits sensibles." },
+      K: { min: 9.6, max: 14.4, label: "12 In ±20 %", application: "Départs moteurs industriels et charges à fort appel." },
+    },
+  },
+  iec60947_ma: {
+    label: "IEC/EN 60947-2 - Courbe moteur MA",
+    standard: "IEC/EN 60947-2",
+    current: "AC",
+    referenceTemperature: "Selon appareil",
+    image: "/engineering/tripping-curves/iec60947-ac-ma.png",
+    thermalNote: "Protection magnétique seule : l'absence de protection thermique impose une coordination avec un relais thermique moteur.",
+    curves: {
+      MA: { min: 9.6, max: 14.4, label: "12 In ±20 %", application: "Départs moteurs avec relais thermique séparé." },
+    },
+  },
+  iec60947_dc: {
+    label: "IEC/EN 60947-2 - Courant continu",
+    standard: "IEC/EN 60947-2",
+    current: "DC",
+    referenceTemperature: "50 °C (famille iC60 de référence)",
+    image: "/engineering/tripping-curves/iec60947-dc-bcd.png",
+    thermalNote: "Seuils DC spécifiques ; ne pas appliquer directement les seuils AC. Vérifier aussi tension DC, nombre de pôles en série et pouvoir de coupure constructeur.",
+    curves: {
+      B: { min: 4.56, max: 6.84, label: "5,7 In ±20 %", application: "Circuits DC à faible appel." },
+      C: { min: 9.04, max: 13.56, label: "11,3 In ±20 %", application: "Distribution DC générale." },
+      D: { min: 13.6, max: 20.4, label: "17 In ±20 %", application: "Charges DC à fort appel." },
+      Z: { min: 3.36, max: 5.04, label: "4,2 In ±20 %", application: "Électronique DC sensible." },
+      K: { min: 13.6, max: 20.4, label: "17 In ±20 %", application: "Charges industrielles DC à fort appel." },
+    },
+  },
+}
+
+export function ProtectionSection({ formData, setFormData, language }: any) {
+  const [openedCurve, setOpenedCurve] = useState<CurveKey | null>(null)
+  const [showInrush, setShowInrush] = useState(false)
+
+  const currentType = String(formData.current_type || "AC").toUpperCase() === "DC" ? "DC" : "AC"
+  const availableProfiles = Object.entries(CURVE_PROFILES).filter(([, item]) => item.current === currentType)
+  const requestedProfile = String(formData.breaker_curve_profile || (currentType === "DC" ? "iec60947_dc" : "iec60898_ac"))
+  const profileKey = CURVE_PROFILES[requestedProfile]?.current === currentType
+    ? requestedProfile
+    : availableProfiles[0][0]
+  const profile = CURVE_PROFILES[profileKey]
+  const curveKeys = Object.keys(profile.curves) as CurveKey[]
+  const selectedCurve = profile.curves[String(formData.breaker_curve || curveKeys[0]).toUpperCase() as CurveKey]
+    ? String(formData.breaker_curve || curveKeys[0]).toUpperCase() as CurveKey
+    : curveKeys[0]
+  const curve = profile.curves[selectedCurve]!
+
+  const updateField = (field: string, value: any) => setFormData({ ...formData, [field]: value })
+
+  const analysis = useMemo(() => {
+    const rated = Number(formData.protection_rated_current_a || 0)
+    const faultA = Number(formData.fault_current_ka || 0) * 1000
+    const duration = Number(formData.fault_duration_s || 0)
+    if (!(rated > 0) || !(faultA >= 0)) return null
+
+    const ratio = faultA / rated
+    const guaranteed = ratio >= curve.max
+    const possible = ratio >= curve.min
+    const overTwenty = ratio > 20
+
+    return {
+      rated,
+      faultA,
+      duration,
+      ratio,
+      imMin: curve.min * rated,
+      imMax: curve.max * rated,
+      guaranteed,
+      possible,
+      overTwenty,
+    }
+  }, [formData.protection_rated_current_a, formData.fault_current_ka, formData.fault_duration_s, curve.min, curve.max])
+
+  const openedData = openedCurve ? profile.curves[openedCurve] : null
+
+  return (
+    <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="mb-8">
+        <div className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-red-600">PROTECTION ENGINEERING</div>
+        <h2 className="text-3xl font-black text-slate-950">
+          {language === "fr" ? "Coordination des protections" : "Protection coordination"}
+        </h2>
+        <p className="mt-4 max-w-5xl text-sm leading-6 text-slate-600">
+          {language === "fr"
+            ? "Sélection de l'appareil, analyse de la courbe temps-courant, vérification du déclenchement magnétique et définition de la durée de défaut utilisée pour la tenue thermique du câble."
+            : "Device selection, time-current curve analysis, magnetic-trip verification and definition of the fault duration used for cable thermal withstand."}
+        </p>
+      </div>
+
+      <div className="space-y-8">
+        <section>
+          <div className="mb-4 flex items-center gap-3">
+            <div className="text-xs font-black uppercase tracking-[0.22em] text-red-600">Appareil et référentiel</div>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">Type de protection demandé</label>
+              <select
+                value={formData.protection_type || "auto"}
+                onChange={(e) => updateField("protection_type", e.target.value)}
+                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-red-500"
+              >
+                <option value="auto">Automatique par le moteur</option>
+                <option value="MCB">MCB - disjoncteur modulaire</option>
+                <option value="MCCB">MCCB - boîtier moulé</option>
+                <option value="ACB">ACB - disjoncteur ouvert</option>
+              </select>
+              <p className="text-xs leading-5 text-slate-500">La sélection automatique Ib ≤ In ≤ Iz et Icu ≥ Icc reste active. Le choix demandé est contrôlé par rapport au type retenu par le moteur.</p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">Norme et famille de courbes</label>
+              <select
+                value={profileKey}
+                onChange={(e) => {
+                  const nextProfile = CURVE_PROFILES[e.target.value]
+                  const firstCurve = Object.keys(nextProfile.curves)[0]
+                  setFormData({ ...formData, breaker_curve_profile: e.target.value, breaker_curve: firstCurve })
+                }}
+                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-red-500"
+              >
+                {availableProfiles.map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}
+              </select>
+              <p className="text-xs leading-5 text-slate-500">Référence thermique : {profile.referenceTemperature}. Le courant {currentType} provient du Bloc 1.</p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">Calibre In d'étude</label>
+              <ValidatedNumberInput
+                label="In"
+                unit="A"
+                value={formData.protection_rated_current_a || 0}
+                min={0}
+                max={10000}
+                step={1}
+                field="protection_rated_current_a"
+                formData={formData}
+                setFormData={setFormData}
+                language={language}
+              />
+              <p className="text-xs leading-5 text-slate-500">0 = calibre automatique du moteur. Une valeur renseignée permet une pré-analyse immédiate de Icc/In.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-4 flex items-center gap-3">
+            <div className="text-xs font-black uppercase tracking-[0.22em] text-red-600">Courbes de déclenchement</div>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            {curveKeys.map((key) => {
+              const item = profile.curves[key]!
+              const active = key === selectedCurve
+              return (
+                <button
+                  type="button"
+                  key={key}
+                  onClick={() => { updateField("breaker_curve", key); setOpenedCurve(key) }}
+                  className={`rounded-2xl border p-4 text-left transition ${active ? "border-red-500 bg-red-50 shadow-sm" : "border-slate-200 hover:border-red-300 hover:bg-slate-50"}`}
+                >
+                  <div className="text-2xl font-black text-slate-950">{key}</div>
+                  <div className="mt-1 text-xs font-bold text-red-600">{item.label}</div>
+                  <div className="mt-2 text-xs leading-5 text-slate-500">Cliquer pour afficher la courbe constructeur.</div>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => setOpenedCurve(selectedCurve)} className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100">
+              Ouvrir la courbe {selectedCurve}
+            </button>
+            {["B", "C", "D"].includes(selectedCurve) && currentType === "AC" && (
+              <button type="button" onClick={() => setShowInrush(true)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
+                Coordination avec courant d'appel
+              </button>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-4 flex items-center gap-3">
+            <div className="text-xs font-black uppercase tracking-[0.22em] text-red-600">Défaut et tenue thermique</div>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">Courant de court-circuit présumé</label>
+              <ValidatedNumberInput label="Icc" unit="kA" value={formData.fault_current_ka} min={0} max={200} step={0.1} field="fault_current_ka" formData={formData} setFormData={setFormData} language={language} />
+              <p className="text-xs leading-5 text-slate-500">Utilisé pour le pouvoir de coupure, la tenue thermique et l'analyse du seuil magnétique.</p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">Durée de défaut de calcul</label>
+              <ValidatedNumberInput label="t" unit="s" value={formData.fault_duration_s} min={0.001} max={10} step={0.001} field="fault_duration_s" formData={formData} setFormData={setFormData} language={language} />
+              <p className="text-xs leading-5 text-slate-500">Cette valeur reste celle utilisée par le moteur pour la contrainte thermique adiabatique du câble. Elle n'est pas remplacée automatiquement par une lecture approximative de courbe.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="mb-4 flex items-center gap-3">
+            <div className="text-xs font-black uppercase tracking-[0.22em] text-red-600">Analyse d'ingénierie</div>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Courbe sélectionnée</div>
+              <div className="mt-2 text-xl font-black text-slate-950">{selectedCurve} - {curve.label}</div>
+              <div className="mt-2 text-xs leading-5 text-slate-600">{curve.application}</div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Seuil magnétique</div>
+              <div className="mt-2 text-xl font-black text-slate-950">{curve.min} à {curve.max} × In</div>
+              <div className="mt-2 text-xs leading-5 text-slate-600">Au-dessus de la borne haute, le déclenchement magnétique est considéré garanti pour cette famille de courbe.</div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Icc / In</div>
+              <div className="mt-2 text-xl font-black text-slate-950">{analysis ? analysis.ratio.toFixed(2) : "En attente de In"}</div>
+              <div className="mt-2 text-xs leading-5 text-slate-600">{analysis ? `Im : ${analysis.imMin.toFixed(0)} à ${analysis.imMax.toFixed(0)} A` : "Le calibre final sera fourni par le moteur de calcul."}</div>
+            </div>
+
+            <div className={`rounded-2xl border p-4 ${analysis?.guaranteed ? "border-emerald-200 bg-emerald-50" : analysis?.possible ? "border-amber-200 bg-amber-50" : "border-slate-200 bg-slate-50"}`}>
+              <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Diagnostic</div>
+              <div className="mt-2 text-lg font-black text-slate-950">
+                {!analysis ? "Analyse après calcul" : analysis.guaranteed ? "Magnétique garanti" : analysis.possible ? "Zone de tolérance" : "Magnétique non garanti"}
+              </div>
+              <div className="mt-2 text-xs leading-5 text-slate-600">
+                {analysis?.overTwenty
+                  ? "Icc > 20 In : utiliser les données constructeur I²t et limitation pour le temps total et la sélectivité."
+                  : analysis?.guaranteed
+                    ? "La zone magnétique constructeur est dépassée. La durée saisie reste la valeur de calcul thermique."
+                    : "Vérifier la courbe temps-courant complète, le défaut minimal et le réglage réel de l'appareil."}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-2xl border border-red-100 bg-red-50/60 p-4 text-xs leading-6 text-slate-700">
+            <strong>Limite d'utilisation :</strong> la courbe temps-courant permet l'analyse surcharge/magnétique. Pour les forts courts-circuits, la sélectivité et la tenue finale, utiliser les tableaux constructeur de discrimination, limitation et I²t. Le module Arc Flash reste traité séparément.
+          </div>
+        </section>
+      </div>
+
+      {openedCurve && openedData && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4" onClick={() => setOpenedCurve(null)}>
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-3xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-black uppercase tracking-[0.2em] text-red-600">{profile.standard}</div>
+                <h3 className="mt-2 text-2xl font-black text-slate-950">Courbe {openedCurve} - {openedData.label}</h3>
+                <p className="mt-2 text-sm text-slate-600">{openedData.application}</p>
+              </div>
+              <button type="button" onClick={() => setOpenedCurve(null)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold">Fermer</button>
+            </div>
+            <img src={profile.image} alt={`Courbes constructeur ${profile.standard} - sélection ${openedCurve}`} className="mt-6 w-full rounded-2xl border border-slate-200 bg-white object-contain" />
+            {["Z", "K"].includes(openedCurve) && profileKey === "iec60947_ac" && (
+              <img src="/engineering/tripping-curves/iec60947-ac-zk.png" alt="Courbes Z et K IEC 60947-2" className="mt-4 w-full rounded-2xl border border-slate-200 bg-white object-contain" />
+            )}
+            {["Z", "K"].includes(openedCurve) && profileKey === "iec60947_dc" && (
+              <img src="/engineering/tripping-curves/iec60947-dc-zk.png" alt="Courbes Z et K DC IEC 60947-2" className="mt-4 w-full rounded-2xl border border-slate-200 bg-white object-contain" />
+            )}
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
+              <div className="rounded-2xl bg-slate-50 p-4"><div className="text-xs font-bold text-slate-500">Seuil</div><div className="mt-1 font-black">{openedData.min} à {openedData.max} × In</div></div>
+              <div className="rounded-2xl bg-slate-50 p-4"><div className="text-xs font-bold text-slate-500">Température de référence</div><div className="mt-1 font-black">{profile.referenceTemperature}</div></div>
+              <div className="rounded-2xl bg-slate-50 p-4"><div className="text-xs font-bold text-slate-500">Source</div><div className="mt-1 font-black">Schneider Electric CA908024E</div></div>
+            </div>
+            <p className="mt-4 rounded-2xl border border-slate-200 p-4 text-sm leading-6 text-slate-700">{profile.thermalNote}</p>
+          </div>
+        </div>
+      )}
+
+      {showInrush && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4" onClick={() => setShowInrush(false)}>
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-3xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4">
+              <div><div className="text-xs font-black uppercase tracking-[0.2em] text-red-600">Coordination avec les charges</div><h3 className="mt-2 text-2xl font-black">Courant d'appel Ipeak / In</h3></div>
+              <button type="button" onClick={() => setShowInrush(false)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold">Fermer</button>
+            </div>
+            <img src="/engineering/tripping-curves/coordination-inrush-bcd.png" alt="Coordination B C D avec courant d'appel" className="mt-6 w-full rounded-2xl border border-slate-200 object-contain" />
+            <p className="mt-4 text-sm leading-6 text-slate-700">Cette courbe complète l'analyse des pointes très brèves. Elle sert à réduire le risque de déclenchement intempestif, mais ne remplace pas le calcul du court-circuit minimal ni les données constructeur du produit retenu.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+

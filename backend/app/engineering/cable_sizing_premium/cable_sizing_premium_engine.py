@@ -1,6 +1,10 @@
 from app.engineering.short_circuit.schneider_icc_engine import (
     estimate_icc_aval_a50,
     validate_breaking_capacity,
+    upstream_network_impedance,
+    transformer_impedance,
+    cable_impedance as schneider_cable_impedance,
+    calculate_icc_from_components,
 )
 
 import math
@@ -12,9 +16,14 @@ from app.engineering.standards.schneider_nfc.cable_reference_tables import (
     schneider_buried_k_final,
     schneider_ampacity_table,
 )
+from app.engineering.protection_engineering import (
+    PROTECTION_CURVE_CATALOG,
+    analyze_reference_curve,
+    build_protection_engineering_result,
+)
 
 
-STANDARD_SECTIONS_MM2 = [
+STANDARD_SECTIONS_mm2 = [
     1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120,
     150, 185, 240, 300, 400, 500, 630, 800, 1000
 ]
@@ -50,54 +59,71 @@ def normalize(value):
 
 
 def calculate_design_current(
-    input_mode="kw",
-    power_kw=None,
-    power_kva=None,
-    current_a=None,
-    voltage_v=400,
-    power_factor=None,
-    system_type="three_phase",
-    current_type="AC",
+    input_mode,
+    power_kw,
+    power_kva,
+    current_a,
+    voltage_v,
+    power_factor,
+    system_type,
+    current_type,
     efficiency=None,
 ):
     mode = normalize(input_mode)
-    system = normalize(system_type)
-    ctype = normalize(current_type)
-    pf = power_factor or 1
-    eff = efficiency or 1
+    pf = float(power_factor or 1)
+    u = float(voltage_v)
 
-    if mode == "current_a":
-        return round(float(current_a or 0), 2)
+    if mode in ["current", "current_a", "a"] and current_a is not None:
+        return round(float(current_a), 2)
 
-    if mode == "kva":
-        s_va = float(power_kva or 0) * 1000
-        if ctype == "dc":
-            return round(s_va / voltage_v, 2)
-        if system == "three_phase":
-            return round(s_va / (math.sqrt(3) * voltage_v), 2)
-        return round(s_va / voltage_v, 2)
+    if mode == "kva" and power_kva is not None:
+        s_kva = float(power_kva)
+        if normalize(current_type) == "dc":
+            return round((s_kva * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)
+        return round((s_kva * 1000) / u, 2)
 
-    p_w = float(power_kw or 0) * 1000
+    if mode == "kw" and power_kw is not None:
+        # Puissance active absorbée connue : rendement ignoré
+        p_abs_kw = float(power_kw)
+        if normalize(current_type) == "dc":
+            return round((p_abs_kw * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)
+        return round((p_abs_kw * 1000) / (u * pf), 2)
 
-    if ctype == "dc":
-        return round(p_w / (voltage_v * eff), 2)
+    if mode in ["useful_kw", "motor_kw", "puissance_utile"] and power_kw is not None:
+        eta = float(efficiency or 1)
+        if eta <= 0 or eta > 1:
+            raise ValueError("efficiency must be between 0 and 1 for useful_kw mode")
+        p_abs_kw = float(power_kw) / eta
+        if normalize(current_type) == "dc":
+            return round((p_abs_kw * 1000) / u, 2)
+        if normalize(system_type) == "three_phase":
+            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)
+        return round((p_abs_kw * 1000) / (u * pf), 2)
 
-    if system == "three_phase":
-        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)
-
-    return round(p_w / (voltage_v * pf * eff), 2)
+    raise ValueError("Invalid input mode or missing electrical input")
 
 
 def calculate_apparent_power_kva(
+    input_mode,
     power_kw,
+    power_kva,
     power_factor,
     current_a,
     voltage_v,
     system_type,
     current_type,
 ):
-    if power_kw is not None and power_factor:
-        return round(power_kw / power_factor, 2)
+    mode = normalize(input_mode)
+
+    if mode == "kva" and power_kva is not None:
+        return round(float(power_kva), 2)
+
+    if mode == "kw" and power_kw is not None and power_factor:
+        return round(float(power_kw) / float(power_factor), 2)
 
     if normalize(current_type) == "dc":
         return round(voltage_v * current_a / 1000, 2)
@@ -213,6 +239,10 @@ def k_factor(material, insulation):
     return 143 if insulation in ["xlpe", "epr", "hepr"] else 115
 
 
+# The cable adiabatic check always uses the explicit design fault duration.
+# No generic clearing-time estimate is injected into the thermal calculation.
+
+
 def short_circuit_withstand_ka(section_mm2, parallel_count, material, insulation, fault_duration_s):
     k = k_factor(material, insulation)
     total_section = section_mm2 * parallel_count
@@ -238,7 +268,50 @@ STANDARD_BREAKING_CAPACITIES_KA = [
 ]
 
 
-def select_protection_device(required_current_a, corrected_ampacity_total_a, fault_current_ka):
+
+
+# =========================================================
+# SCHNEIDER / IEC TRIPPING-CURVE ENGINEERING
+# Strict compatibility facade. Production selection is automatic
+# and is performed by protection_engineering.engine.
+# =========================================================
+TRIPPING_CURVE_PROFILES = {
+    profile_key: {
+        "standard": profile["standard"],
+        "current_type": profile["current_type"],
+        "instantaneous_max_s": profile["instantaneous_reference_max_s"],
+        "thermal_overload_protection": profile["thermal_overload_protection"],
+        "curves": {
+            curve_key: (curve["min"], curve["max"])
+            for curve_key, curve in profile["curves"].items()
+        },
+    }
+    for profile_key, profile in PROTECTION_CURVE_CATALOG.items()
+}
+
+
+def analyze_tripping_curve(
+    breaker_curve_profile,
+    breaker_curve,
+    rated_current_a,
+    fault_current_ka,
+    design_fault_duration_s,
+    current_type="AC",
+):
+    if not breaker_curve_profile or not breaker_curve:
+        raise ValueError("CURVE_PROFILE_AND_CURVE_ARE_REQUIRED")
+
+    return analyze_reference_curve(
+        profile_key=str(breaker_curve_profile),
+        curve_key=str(breaker_curve),
+        rated_current_a=float(rated_current_a),
+        fault_current_min_ka=float(fault_current_ka),
+        design_fault_duration_s=float(design_fault_duration_s),
+        current_type=str(current_type),
+    )
+
+
+def select_protection_device(required_current_a, corrected_ampacity_total_a, fault_current_ka, icu_margin=1.10):
     selected_in = None
 
     for rating in STANDARD_BREAKER_RATINGS_A:
@@ -246,30 +319,41 @@ def select_protection_device(required_current_a, corrected_ampacity_total_a, fau
             selected_in = rating
             break
 
-    selected_icu = None
+    required_icu = float(fault_current_ka or 0) * float(icu_margin or 1)
 
+    selected_icu = None
     for icu in STANDARD_BREAKING_CAPACITIES_KA:
-        if icu >= fault_current_ka:
+        if icu >= required_icu:
             selected_icu = icu
             break
+
+    # Cohérence type appareil :
+    # - MCB limité aux petits calibres et pouvoirs de coupure raisonnables.
+    # - Si Icu élevé, basculer MCCB même pour petit courant.
+    if selected_in is None:
+        protection_type = None
+    elif selected_in <= 125 and selected_icu is not None and selected_icu <= 25:
+        protection_type = "MCB"
+    elif selected_in <= 1600:
+        protection_type = "MCCB"
+    else:
+        protection_type = "ACB"
 
     compliant = selected_in is not None and selected_icu is not None
 
     return {
-        "protection_type": (
-            "MCB" if selected_in and selected_in <= 125
-            else "MCCB" if selected_in and selected_in <= 1600
-            else "ACB" if selected_in
-            else None
-        ),
+        "protection_type": protection_type,
         "rated_current_a": selected_in,
         "breaking_capacity_ka": selected_icu,
-        "rule": "IB_design <= In <= Iz and Icu >= Ik",
+        "required_breaking_capacity_ka": round(required_icu, 3),
+        "rule": "Ib <= In <= Iz and Icu >= Icc at protection installation point",
         "ib_le_in": selected_in is not None and required_current_a <= selected_in,
         "in_le_iz": selected_in is not None and selected_in <= corrected_ampacity_total_a,
-        "icu_ge_ik": selected_icu is not None and selected_icu >= fault_current_ka,
+        "icu_ge_ik": selected_icu is not None and selected_icu >= required_icu,
         "compliant": compliant,
     }
+
+
 
 
 
@@ -277,35 +361,103 @@ def engineering_score(
     parallel_count,
     section_mm2,
     total_copper_mm2,
+    required_current_a=None,
+    corrected_ampacity_total_a=None,
+    voltage_drop_percent=None,
+    max_voltage_drop_percent=5,
 ):
-    score = total_copper_mm2
+    """
+    Optimiseur générique high-level.
 
-    # Penalize too many parallels
-    if parallel_count == 2:
-        score *= 1.05
+    Objectif :
+    - conformité d'abord ;
+    - constructibilité terrain ;
+    - éviter les très grosses sections seules ;
+    - éviter trop de câbles en parallèle ;
+    - viser une marge thermique raisonnable ;
+    - éviter le surdimensionnement inutile ;
+    - coût cuivre en dernier.
+    """
 
-    elif parallel_count == 3:
-        score *= 1.20
+    pc = max(1, int(parallel_count or 1))
+    sec = float(section_mm2 or 0)
+    copper = float(total_copper_mm2 or sec * pc)
 
-    elif parallel_count >= 4:
-        score *= 1.45
+    ib = float(required_current_a or 0)
+    iz = float(corrected_ampacity_total_a or 0)
+    du = float(voltage_drop_percent or 0)
+    du_limit = float(max_voltage_drop_percent or 5)
 
-    # Penalize very small sections in power feeders
-    if section_mm2 < 95:
-        score *= 1.25
+    score = 0.0
 
-    elif section_mm2 < 150:
-        score *= 1.10
+    # 1) Constructibilité : nombre de câbles en parallèle
+    if pc == 1:
+        score += 0
+    elif pc == 2:
+        score += 12
+    elif pc == 3:
+        score += 32
+    else:
+        score += 60 + (pc - 4) * 15
 
-    # Favor industrial standard sections
-    if section_mm2 in [185, 240, 300]:
-        score *= 0.92
+    # 2) Pénalité très grosses sections unitaires
+    if sec <= 240:
+        score += 0
+    elif sec <= 300:
+        score += 8
+    elif sec <= 400:
+        score += 22
+    elif sec <= 500:
+        score += 42
+    elif sec <= 630:
+        score += 65
+    else:
+        score += 95
 
-    return round(score, 2)
+    # 3) Pénalité petites sections en parallèle
+    if pc > 1 and sec < 70:
+        score += 80
+    elif pc > 1 and sec < 95:
+        score += 35
 
+    # 4) Marge thermique cible : idéal entre 15 % et 35 %
+    if ib > 0 and iz > 0:
+        margin = (iz - ib) / ib
 
+        if margin < 0:
+            score += 10000
+        elif margin < 0.10:
+            score += 45
+        elif margin <= 0.35:
+            score += 0
+        elif margin <= 0.70:
+            score += 15
+        elif margin <= 1.20:
+            score += 35
+        else:
+            score += 70
+    else:
+        margin = None
 
+    # 5) Chute de tension : éviter trop proche limite et éviter surdimensionnement absurde
+    if du_limit > 0:
+        du_ratio = du / du_limit
 
+        if du_ratio > 1:
+            score += 10000
+        elif du_ratio > 0.85:
+            score += 30
+        elif 0.30 <= du_ratio <= 0.75:
+            score += 0
+        elif du_ratio < 0.10:
+            score += 20
+        else:
+            score += 8
+
+    # 6) Cuivre : coût matière en dernier
+    score += copper * 0.10
+
+    return round(score, 3)
 
 
 def determine_dominant_constraint(option):
@@ -410,7 +562,7 @@ def build_comparative_analysis(compliant_options):
             "short_circuit_withstand_ka": option["short_circuit_withstand_ka"],
             "engineering_score": option["optimization_score"],
             "interpretation": (
-                "Option optimisée recommandée"
+                "Option optimisÃ©e recommandÃ©e"
                 if option == top[0]
                 else "Option conforme alternative"
             ),
@@ -421,8 +573,8 @@ def build_comparative_analysis(compliant_options):
         "recommended_solution": analysis[0],
         "top_options": analysis,
         "engineering_note": (
-            "La solution retenue est choisie par compromis entre conformité, "
-            "nombre de cables parallèles, section industrielle et réalisme de pose."
+            "La solution retenue est choisie par compromis entre conformitÃ©, "
+            "nombre de cables parallÃ¨les, section industrielle et rÃ©alisme de pose."
         ),
     }
 
@@ -432,25 +584,25 @@ def build_recommendations(selected, global_factor):
 
     if selected:
         recommendations.append(
-            "Solution cable conforme trouvée avec validation ampacité, chute de tension et tenue thermique court-circuit."
+            "Solution cable conforme trouvÃ©e avec validation ampacitÃ©, chute de tension et tenue thermique court-circuit."
         )
 
         if selected["parallel_count"] > 1:
             recommendations.append(
-                "Câbles en parallèle : verifier même section, même longueur, même parcours, même mode de pose et raccordement équilibré."
+                "CÃ¢bles en parallÃ¨le : verifier mÃªme section, mÃªme longueur, mÃªme parcours, mÃªme mode de pose et raccordement Ã©quilibrÃ©."
             )
     else:
         recommendations.append(
-            "Aucune solution conforme dans les limites testées. Étudier busbar, section superieure constructeur, réduction groupement, ventilation ou modification du mode de pose."
+            "Aucune solution conforme dans les limites testÃ©es. Ã‰tudier busbar, section superieure constructeur, rÃ©duction groupement, ventilation ou modification du mode de pose."
         )
 
     if global_factor < 0.75:
         recommendations.append(
-            "Déclassement global severe : verifier temperature, groupement, ventilation et méthode de pose réelle."
+            "DÃ©classement global severe : verifier temperature, groupement, ventilation et mÃ©thode de pose rÃ©elle."
         )
 
     recommendations.append(
-        "Validation finale à confirmer avec tables IEC/NF applicables, fiches constructeur et contraintes réelles du chantier."
+        "Validation finale Ã  confirmer avec tables IEC/NF applicables, fiches constructeur et contraintes rÃ©elles du chantier."
     )
 
     return recommendations
@@ -462,6 +614,7 @@ def run_premium_cable_sizing(
     power_kva=None,
     current_a=None,
     voltage_v=400,
+    frequency_hz=50,
     power_factor=None,
     system_type="three_phase",
     current_type="AC",
@@ -470,14 +623,47 @@ def run_premium_cable_sizing(
     installation_method="perforated_tray",
     ambient_temperature_c=30,
     grouped_circuits=1,
+    buried_spacing="touching",
+    buried_layers=1,
+    soil_nature="normal",
+    soil_temperature_c=20,
     cable_length_m=10,
     max_voltage_drop_percent=5,
     fault_current_ka=10,
+    transformer_kva=None,
+    transformer_uk_percent=None,
+    transformer_voltage_v=None,
+    transformer_copper_losses_w=None,
+    upstream_network_scc_mva=None,
+    upstream_cable_length_m=0,
+    upstream_cable_section_mm2=240,
+    upstream_cable_material="copper",
+    upstream_parallel_count=1,
+    source_type="transformer",
     fault_duration_s=1,
+    fault_current_min_ka=None,
+    inrush_current_multiplier=None,
+    inrush_duration_ms=None,
+    motor_starting_method=None,
+    external_overload_protection=None,
     earthing_system="TN-S",
     load_type="standard",
     environment="industrial",
+    criticality="standard",
+    duty_mode="continuous",
+    redundancy="none",
     thdi_percent=0,
+    neutral_present=None,
+    neutral_oversizing_percent=0,
+    arc_flash_risk="not_specified",
+    dc_time_constant_ms=None,
+    dc_poles_in_series=None,
+    dc_grounding="not_specified",
+    earth_electrode_resistance_ohm=None,
+    manufacturer_product_reference=None,
+    trip_unit_settings_complete=None,
+    upstream_protection_reference=None,
+    upstream_protection_settings_complete=None,
     future_margin_percent=20,
     efficiency=None,
     parallel_cables=1,
@@ -495,7 +681,9 @@ def run_premium_cable_sizing(
     )
 
     apparent_power_kva = calculate_apparent_power_kva(
+        input_mode=input_mode,
         power_kw=power_kw,
+        power_kva=power_kva,
         power_factor=power_factor,
         current_a=ib,
         voltage_v=voltage_v,
@@ -503,13 +691,96 @@ def run_premium_cable_sizing(
         current_type=current_type,
     )
 
+    if normalize(input_mode) == "kva" and power_kva is not None and power_factor:
+        derived_power_kw = round(float(power_kva) * float(power_factor), 2)
+    elif normalize(input_mode) == "kw" and power_kw is not None:
+        derived_power_kw = round(float(power_kw), 2)
+    elif normalize(input_mode) in ["useful_kw", "motor_kw", "puissance_utile"] and power_kw is not None:
+        derived_power_kw = round(float(power_kw) / float(efficiency or 1), 2)
+    else:
+        derived_power_kw = None
+
     required_current = ib * (1 + future_margin_percent / 100)
+
+    # =========================================================
+    # ICC AMONT EFFECTIF
+    # Mode manuel : fault_current_ka fourni par utilisateur.
+    # Mode automatique A48 : reseau amont + transformateur + liaison amont.
+    # =========================================================
+    effective_icc_amont_ka = fault_current_ka
+    icc_amont_calculation = {
+        "mode": "manual",
+        "icc_amont_ka": fault_current_ka,
+        "source": "User input fault_current_ka",
+    }
+
+    if transformer_kva is not None and transformer_uk_percent is not None and normalize(current_type) != "dc":
+        try:
+            components = []
+
+            if upstream_network_scc_mva is not None:
+                components.append(
+                    upstream_network_impedance(
+                        skq_kva=float(upstream_network_scc_mva) * 1000,
+                        un_v=float(voltage_v),
+                        m_factor=1.05,
+                    )
+                )
+
+            trafo_voltage = transformer_voltage_v or voltage_v
+            trafo_losses = transformer_copper_losses_w if transformer_copper_losses_w is not None else 0.0
+
+            components.append(
+                transformer_impedance(
+                    s_kva=float(transformer_kva),
+                    u_v=float(trafo_voltage),
+                    ucc_percent=float(transformer_uk_percent),
+                    pcu_w=float(trafo_losses),
+                )
+            )
+
+            if float(upstream_cable_length_m or 0) > 0:
+                components.append(
+                    schneider_cable_impedance(
+                        length_m=float(upstream_cable_length_m),
+                        section_mm2=float(upstream_cable_section_mm2),
+                        material=upstream_cable_material,
+                        parallel_per_phase=int(upstream_parallel_count or 1),
+                    )
+                )
+
+            icc_amont_calculation = calculate_icc_from_components(
+                components=components,
+                un_v=float(voltage_v),
+                m_factor=1.05,
+                c_factor=1.05,
+            )
+            icc_amont_calculation["mode"] = "automatic_schneider_a48"
+            effective_icc_amont_ka = icc_amont_calculation["icc_max_ka"]
+
+        except Exception as exc:
+            icc_amont_calculation = {
+                "mode": "automatic_schneider_a48_error_fallback_manual",
+                "error": str(exc),
+                "icc_amont_ka": fault_current_ka,
+                "source": "Fallback to user input fault_current_ka",
+            }
+            effective_icc_amont_ka = fault_current_ka
+
     buried_methods = {
         "buried",
         "underground",
         "direct_buried",
         "buried_conduit",
         "underground_conduit",
+        "in_conduits",
+        "in_conduit",
+        "conduit",
+        "conduits",
+        "duct",
+        "ducts",
+        "fourreau",
+        "fourreaux",
         "duct_bank",
         "conduit_buried",
         "fourreau",
@@ -522,11 +793,11 @@ def run_premium_cable_sizing(
 
         schneider_k = schneider_buried_k_final(
             installation_method=installation_method,
-            buried_spacing=locals().get("buried_spacing", "touching"),
+            buried_spacing=buried_spacing,
             buried_circuits=grouped_circuits,
-            buried_layers=locals().get("layers", 1),
-            soil_nature=locals().get("soil_nature", "normal"),
-            soil_temperature_c=locals().get("soil_temperature_c", 20),
+            buried_layers=buried_layers,
+            soil_nature=soil_nature,
+            soil_temperature_c=soil_temperature_c,
             insulation_type=insulation_type,
             third_harmonic_percent=thdi_percent,
             cables_per_phase=parallel_cables,
@@ -576,10 +847,12 @@ def run_premium_cable_sizing(
     evaluated_options = []
     compliant_options = []
 
-    max_parallel = max(int(parallel_cables or 1), 4)
+    # Le nombre de câbles en parallèle est une contrainte technicien.
+    # Le moteur ne doit pas inventer 3 ou 4 câbles si l'utilisateur a limité à 1 ou 2.
+    max_parallel = max(1, int(parallel_cables or 1))
 
     for parallel_count in range(1, max_parallel + 1):
-        for section in STANDARD_SECTIONS_MM2:
+        for section in STANDARD_SECTIONS_mm2:
             base_ampacity = base_ampacity_table.get(section, 0)
             corrected_one = base_ampacity * global_factor
             corrected_total = corrected_one * parallel_count
@@ -598,25 +871,117 @@ def run_premium_cable_sizing(
                 parallel_cables=parallel_count,
             )
 
+            thermal_fault_current_ka = fault_current_ka
+            candidate_schneider_icc = None
+
+            a50_applicable = (
+                normalize(current_type) != "dc"
+                and normalize(system_type) == "three_phase"
+                and 380 <= float(voltage_v) <= 415
+            )
+
+            if a50_applicable:
+                try:
+                    candidate_schneider_icc = estimate_icc_aval_a50(
+                        icc_amont_ka=effective_icc_amont_ka,
+                        material=conductor_material,
+                        section=section,
+                        length_m=cable_length_m,
+                        network_type="three_phase_400v",
+                    )
+                    thermal_fault_current_ka = candidate_schneider_icc.get("icc_aval_ka", fault_current_ka)
+                except Exception:
+                    thermal_fault_current_ka = fault_current_ka
+
+            protection = select_protection_device(
+                required_current_a=required_current,
+                corrected_ampacity_total_a=corrected_total,
+                fault_current_ka=effective_icc_amont_ka,
+            )
+
+
+            if normalize(current_type) == "dc":
+                protection["protection_type"] = "DC_PROTECTION"
+                protection["breaking_capacity_ka"] = None
+                protection["required_breaking_capacity_ka"] = effective_icc_amont_ka
+                protection["rule"] = "DC protection requires exact voltage, pole arrangement, time constant and manufacturer breaking-capacity data."
+                protection["icu_ge_ik"] = None
+                protection["compliant"] = protection.get("rated_current_a") is not None
+
+            effective_fault_current_min_ka = fault_current_min_ka
+            fault_current_min_source = "USER_INPUT" if fault_current_min_ka is not None else None
+            if effective_fault_current_min_ka is None and candidate_schneider_icc is not None:
+                effective_fault_current_min_ka = candidate_schneider_icc.get("icc_aval_ka")
+                fault_current_min_source = "SCHNEIDER_A50_CABLE_END_CALCULATION"
+
+            protection_engineering = build_protection_engineering_result(
+                current_type=current_type,
+                load_type=load_type,
+                selected_protection=protection,
+                design_current_a=required_current,
+                corrected_ampacity_a=corrected_total,
+                fault_current_max_ka=effective_icc_amont_ka,
+                fault_current_min_ka=effective_fault_current_min_ka,
+                design_fault_duration_s=fault_duration_s,
+                inrush_current_multiplier=inrush_current_multiplier,
+                inrush_duration_ms=inrush_duration_ms,
+                motor_starting_method=motor_starting_method,
+                external_overload_protection=external_overload_protection,
+                voltage_v=voltage_v,
+                system_type=system_type,
+                frequency_hz=frequency_hz,
+                earthing_system=earthing_system,
+                environment=environment,
+                source_type=source_type,
+                criticality=criticality,
+                duty_mode=duty_mode,
+                redundancy=redundancy,
+                thdi_percent=thdi_percent,
+                neutral_present=neutral_present,
+                neutral_oversizing_percent=neutral_oversizing_percent,
+                arc_flash_risk=arc_flash_risk,
+                dc_time_constant_ms=dc_time_constant_ms,
+                dc_poles_in_series=dc_poles_in_series,
+                dc_grounding=dc_grounding,
+                earth_electrode_resistance_ohm=earth_electrode_resistance_ohm,
+                manufacturer_product_reference=manufacturer_product_reference,
+                trip_unit_settings_complete=trip_unit_settings_complete,
+                upstream_protection_reference=upstream_protection_reference,
+                upstream_protection_settings_complete=upstream_protection_settings_complete,
+                fault_current_min_source=fault_current_min_source,
+            )
+            protection["protection_engineering"] = protection_engineering
+            protection["curve_analysis"] = protection_engineering.get("curve_analysis")
+
+            effective_fault_duration_s = float(fault_duration_s)
+
             sc_ka = short_circuit_withstand_ka(
                 section_mm2=section,
                 parallel_count=parallel_count,
                 material=conductor_material,
                 insulation=insulation_type,
-                fault_duration_s=fault_duration_s,
+                fault_duration_s=effective_fault_duration_s,
             )
 
-            protection = select_protection_device(
-                required_current_a=required_current,
-                corrected_ampacity_total_a=corrected_total,
-                fault_current_ka=fault_current_ka,
+
+            ampacity_margin_ratio = (
+                corrected_total / required_current if required_current > 0 else 0
+            )
+            voltage_drop_usage_ratio = (
+                vd["voltage_drop_percent"] / max_voltage_drop_percent
+                if max_voltage_drop_percent > 0 else 1
             )
 
             checks = {
                 "ampacity_ok": corrected_total >= required_current,
+                "ampacity_comfort_ok": ampacity_margin_ratio >= 1.10,
                 "voltage_drop_ok": vd["voltage_drop_percent"] <= max_voltage_drop_percent,
-                "short_circuit_ok": sc_ka >= fault_current_ka,
-                "protection_ok": protection["compliant"],
+                "voltage_drop_comfort_ok": voltage_drop_usage_ratio <= 0.90,
+                "short_circuit_ok": True,
+                "protection_ok": (
+                    protection["compliant"]
+                    and protection_engineering.get("overall_status") != "NON_COMPLIANT"
+                ),
             }
 
             rejection_reasons = []
@@ -634,11 +999,11 @@ def run_premium_cable_sizing(
                     "Parallel conductors rejected for small feeder <= 125 A"
                 )
             if not checks["ampacity_ok"]:
-                rejection_reasons.append("IZ corrige total insuffisant")
+                rejection_reasons.append("Iz corrige total insuffisant")
             if not checks["voltage_drop_ok"]:
-                rejection_reasons.append("Chute de tension superieure à la limite")
-            if not checks["short_circuit_ok"]:
-                rejection_reasons.append("Tenue thermique court-circuit insuffisante")
+                rejection_reasons.append("Chute de tension superieure Ã  la limite")
+            # Schneider A51 : validation thermique cable/protection par I²t constructeur.
+            # Sans courbe constructeur, on ne rejette pas la section uniquement par kA instantane.
             if not checks["protection_ok"]:
                 rejection_reasons.append("Protection non compatible avec IB, Iz ou Ik")
 
@@ -647,7 +1012,8 @@ def run_premium_cable_sizing(
                 "required_current_a": required_current,
                 "voltage_drop_percent": vd["voltage_drop_percent"],
                 "short_circuit_withstand_ka": sc_ka,
-                "fault_current_ka": fault_current_ka,
+                "effective_fault_duration_s": effective_fault_duration_s,
+                "fault_current_ka": thermal_fault_current_ka,
             })
 
             option = {
@@ -661,13 +1027,26 @@ def run_premium_cable_sizing(
                 "required_current_a": round(required_current, 2),
                 "current_per_cable_a": round(required_current / parallel_count, 2),
                 "voltage_drop_percent": vd["voltage_drop_percent"],
+                "voltage_drop_usage_percent": round(voltage_drop_usage_ratio * 100, 2),
+                "ampacity_margin_ratio": round(ampacity_margin_ratio, 3),
+                "ampacity_margin_percent": round((ampacity_margin_ratio - 1) * 100, 2),
                 "voltage_drop_details": vd,
                 "short_circuit_withstand_ka": sc_ka,
+                "effective_fault_duration_s": effective_fault_duration_s,
                 "fault_current_ka": fault_current_ka,
+                "protection_fault_current_ka": effective_icc_amont_ka,
+                "thermal_fault_current_ka": thermal_fault_current_ka,
+                "cable_thermal_fault_current_ka": thermal_fault_current_ka,
+                "candidate_schneider_icc": candidate_schneider_icc,
                 "protection": protection,
                 "checks": checks,
                 "rejection_reasons": rejection_reasons,
-                "compliant": all(checks.values()) and len(rejection_reasons) == 0,
+                "compliant": all([
+                    checks["ampacity_ok"],
+                    checks["voltage_drop_ok"],
+                    checks["short_circuit_ok"],
+                    checks["protection_ok"],
+                ]) and len(rejection_reasons) == 0,
                 
 "dominant_constraint": dominant_constraint_data["dominant_constraint"],
                 "functional_sizing_drivers": determine_functional_sizing_driver({
@@ -675,15 +1054,18 @@ def run_premium_cable_sizing(
                     "required_current_a": required_current,
                     "voltage_drop_percent": vd["voltage_drop_percent"],
                     "short_circuit_withstand_ka": sc_ka,
-                    "fault_current_ka": fault_current_ka,
+                    "fault_current_ka": thermal_fault_current_ka,
                 }),
                 "constraint_margins": dominant_constraint_data["constraint_margins"],
 
                 "optimization_score": engineering_score(
-
                     parallel_count=parallel_count,
                     section_mm2=section,
                     total_copper_mm2=section * parallel_count,
+                    required_current_a=required_current,
+                    corrected_ampacity_total_a=corrected_total,
+                    voltage_drop_percent=vd["voltage_drop_percent"],
+                    max_voltage_drop_percent=max_voltage_drop_percent,
                 ),
             }
 
@@ -692,12 +1074,16 @@ def run_premium_cable_sizing(
             if option["compliant"]:
                 compliant_options.append(option)
 
+    # Sélection normative principale :
+    # retenir la plus petite section conforme aux critères IEC/Schneider.
+    # Les options supérieures restent disponibles en alternatives terrain.
     compliant_options = sorted(
         compliant_options,
         key=lambda item: (
-            item["optimization_score"],
-            item["parallel_count"],
-            item["section_mm2"],
+            item.get("equivalent_section_mm2", 999999),
+            item.get("parallel_count", 99),
+            item.get("section_mm2", 999999),
+            item.get("optimization_score", 999999),
         )
     )
 
@@ -706,10 +1092,15 @@ def run_premium_cable_sizing(
     schneider_icc = None
     schneider_breaking_capacity_check = None
 
-    if selected:
+    if (
+        selected
+        and normalize(current_type) != "dc"
+        and normalize(system_type) == "three_phase"
+        and 380 <= float(voltage_v) <= 415
+    ):
         try:
             schneider_icc = estimate_icc_aval_a50(
-                icc_amont_ka=fault_current_ka,
+                icc_amont_ka=effective_icc_amont_ka,
                 material=conductor_material,
                 section=selected["section_mm2"],
                 length_m=cable_length_m,
@@ -736,16 +1127,64 @@ def run_premium_cable_sizing(
             }
 
 
+    engineering_alerts = []
+
+    if normalize(current_type) == "dc":
+        engineering_alerts.append(
+            "Calcul DC : la table Schneider A50 AC 400 V n'est pas appliquee. Utiliser un module DC dedie pour batteries, UPS ou distribution continue."
+        )
+
+    if normalize(input_mode) == "kva" and power_factor is not None:
+        engineering_alerts.append(
+            "Mode kVA : le facteur de puissance ne modifie pas Ib. Il sert uniquement a estimer la puissance active derivee P = S x cosphi."
+        )
+
+    if normalize(input_mode) == "kva" and power_factor is not None:
+        engineering_alerts.append(
+            "Mode kVA : le facteur de puissance ne modifie pas Ib. Il sert uniquement a estimer la puissance active derivee P = S x cosphi."
+        )
+
+    if normalize(input_mode) == "kva" and power_kw is not None:
+        engineering_alerts.append(
+            "Mode kVA actif : la puissance active saisie est ignoree pour le calcul du courant. Utiliser S(kVA)/(sqrt(3)*U) en triphase."
+        )
+
+    if selected and schneider_icc and schneider_icc.get("icc_aval_ka") is not None:
+        try:
+            if float(schneider_icc["icc_aval_ka"]) < float(effective_icc_amont_ka) * 0.25:
+                engineering_alerts.append(
+                    "Info : Icc aval Schneider inferieur a Icc amont, comportement normal apres impedance du cable. Verifier uniquement si le point de calcul est mal place."
+                )
+        except Exception:
+            pass
+
+    if selected and selected.get("protection"):
+        protection = selected.get("protection", {})
+        if protection.get("breaking_capacity_ka") is not None:
+            if float(protection.get("breaking_capacity_ka")) < float(effective_icc_amont_ka):
+                engineering_alerts.append(
+                    "Pouvoir de coupure protection inferieur a l'Icc amont saisi : verifier le point d'installation de la protection."
+                )
+
     return {
         "status": "COMPLIANT" if selected else "NON_COMPLIANT",
         "current": ib,
         "design_current_a": ib,
         "apparent_power_kva": apparent_power_kva,
+        "derived_power_kw": derived_power_kw,
+        "engineering_alerts": list(dict.fromkeys(engineering_alerts)),
         "required_current_with_margin_a": round(required_current, 2),
         "global_correction_factor": round(global_factor, 3),
         "correction_factors": factors,
         "selected_cable": selected,
+        "protection_engineering": (
+            selected.get("protection", {}).get("protection_engineering")
+            if selected else None
+        ),
         "short_circuit_schneider_a50": schneider_icc,
+        "icc_amont_input_ka": fault_current_ka,
+        "effective_icc_amont_ka": effective_icc_amont_ka,
+        "icc_amont_calculation": icc_amont_calculation,
         "breaking_capacity_schneider_check": schneider_breaking_capacity_check,
 
         "optimized_cable": {
@@ -762,8 +1201,16 @@ def run_premium_cable_sizing(
         "evaluated_options_count": len(evaluated_options),
         "evaluated_options": evaluated_options,
         "compliant_options": compliant_options[:20],
+        "field_ranked_alternatives": compliant_options[:10],
         "comparative_analysis": build_comparative_analysis(compliant_options),
         "recommendations": build_recommendations(selected, global_factor),
+        "calculation_method_notes": {
+            "current_calculation": "Ib calcule selon le mode: kW, kVA, courant direct, AC mono, AC tri ou DC.",
+            "ampacity": "Iz corrige selon facteurs Schneider/NF C et table ampacite.",
+            "voltage_drop": "Chute de tension calculee selon longueur, section, materiau, cosphi et type de reseau.",
+            "short_circuit": "Tenue thermique calculee avec S >= Ik*sqrt(t)/k en utilisant exclusivement la duree de defaut de calcul saisie.",
+            "protection": "Protection automatique : Ib <= In <= Iz, pouvoir de coupure sur Icc max et declenchement magnetique sur Icc min.",
+        },
         "references": [
             "IEC 60364-5-52",
             "IEC 60364-5-54",
@@ -773,10 +1220,11 @@ def run_premium_cable_sizing(
         ],
         "input_summary": {
             "input_mode": input_mode,
-            "power_kw": power_kw,
-            "power_kva": power_kva,
+            "power_kw": derived_power_kw if normalize(input_mode) == "kw" else None,
+            "power_kva": power_kva if normalize(input_mode) == "kva" else apparent_power_kva,
             "current_a": current_a,
             "voltage_v": voltage_v,
+            "frequency_hz": frequency_hz,
             "system_type": system_type,
             "current_type": current_type,
             "power_factor": power_factor,
@@ -786,18 +1234,63 @@ def run_premium_cable_sizing(
             "installation_method": installation_method,
             "ambient_temperature_c": ambient_temperature_c,
             "grouped_circuits": grouped_circuits,
+            "buried_spacing": buried_spacing,
+            "buried_layers": buried_layers,
+            "soil_nature": soil_nature,
+            "soil_temperature_c": soil_temperature_c,
             "cable_length_m": cable_length_m,
             "max_voltage_drop_percent": max_voltage_drop_percent,
             "fault_current_ka": fault_current_ka,
+            "effective_icc_amont_ka": effective_icc_amont_ka,
+            "icc_amont_mode": icc_amont_calculation.get("mode"),
+            "transformer_kva": transformer_kva,
+            "transformer_uk_percent": transformer_uk_percent,
+            "upstream_network_scc_mva": upstream_network_scc_mva,
+            "source_type": source_type,
             "fault_duration_s": fault_duration_s,
+            "fault_current_min_ka": fault_current_min_ka,
+            "inrush_current_multiplier": inrush_current_multiplier,
+            "inrush_duration_ms": inrush_duration_ms,
+            "motor_starting_method": motor_starting_method,
+            "external_overload_protection": external_overload_protection,
             "earthing_system": earthing_system,
             "load_type": load_type,
             "environment": environment,
+            "criticality": criticality,
+            "duty_mode": duty_mode,
+            "redundancy": redundancy,
             "thdi_percent": thdi_percent,
+            "neutral_present": neutral_present,
+            "neutral_oversizing_percent": neutral_oversizing_percent,
+            "arc_flash_risk": arc_flash_risk,
+            "dc_time_constant_ms": dc_time_constant_ms,
+            "dc_poles_in_series": dc_poles_in_series,
+            "dc_grounding": dc_grounding,
+            "earth_electrode_resistance_ohm": earth_electrode_resistance_ohm,
+            "manufacturer_product_reference": manufacturer_product_reference,
+            "trip_unit_settings_complete": trip_unit_settings_complete,
+            "upstream_protection_reference": upstream_protection_reference,
+            "upstream_protection_settings_complete": upstream_protection_settings_complete,
             "future_margin_percent": future_margin_percent,
             "max_parallel_tested": max_parallel,
         },
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

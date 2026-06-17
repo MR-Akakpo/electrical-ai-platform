@@ -1,0 +1,2 @@
+pip 26.1.1 from C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\site-packages\pip (python 3.14)
+

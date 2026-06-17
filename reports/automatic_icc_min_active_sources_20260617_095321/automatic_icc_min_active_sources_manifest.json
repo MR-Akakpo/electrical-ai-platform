@@ -1,0 +1,556 @@
+{
+    "project_root":  "C:\\Users\\user\\Documents\\electrical-ai-platform",
+    "generated_at":  "20260617_095321",
+    "powershell_version":  "5.1.26100.8521",
+    "operation":  "READ_ONLY_AUTOMATIC_ICC_MIN_SOURCE_CAPTURE",
+    "source_files_modified":  false,
+    "tests_executed":  false,
+    "frontend_build_executed":  false,
+    "git_operation_performed":  false,
+    "selected_file_count":  43,
+    "search_patterns":  [
+                            "fault_current_min",
+                            "minimum_fault_current",
+                            "minimum_short_circuit",
+                            "icc_min",
+                            "ik_min",
+                            "Icc minimal",
+                            "courant minimal",
+                            "end_of_circuit",
+                            "fault_current_multiple",
+                            "magnetic_threshold",
+                            "magnetic_possible",
+                            "magnetic_guaranteed",
+                            "tripping_curve",
+                            "trip_curve",
+                            "curve_profile",
+                            "breaking_capacity",
+                            "protection_fault_current",
+                            "thermal_fault_current",
+                            "effective_icc_amont",
+                            "icc_aval",
+                            "short_circuit_schneider_a50",
+                            "selected_protection",
+                            "protection_analysis",
+                            "fault_duration",
+                            "manufacturer_data_required",
+                            "USE_I2T",
+                            "FULL_TIME_CURRENT_CURVE",
+                            "MAGNETIC_TRIP",
+                            "MAGNETIC_TOLERANCE_ZONE"
+                        ],
+    "files":  [
+                  {
+                      "relative_path":  "backend\\app\\api\\routes\\cable_thermal_routes.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\api\\routes\\cable_thermal_routes.py",
+                      "size_bytes":  1824,
+                      "line_count":  54,
+                      "sha256":  "402D6F535E0D0DC03BE45FA3F0D5BDC9D70945A5C38B726CBC8B482DE2BE1958",
+                      "last_write_time":  "2026-05-14 19:52:24",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\api\\routes\\engineering_routes.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\api\\routes\\engineering_routes.py",
+                      "size_bytes":  8995,
+                      "line_count":  384,
+                      "sha256":  "7223A4CDA6A2758AF0A6CD7CD776A4FEEFC301609CD3D3713AEA248F50C03F7D",
+                      "last_write_time":  "2026-05-13 22:42:38",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\api\\routes\\protection_coordination_advanced_routes.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\api\\routes\\protection_coordination_advanced_routes.py",
+                      "size_bytes":  1032,
+                      "line_count":  32,
+                      "sha256":  "0A65F7A22DFF2E84CDB466AA949D8A6262C0D2FB8278CE7B860720197E1D523B",
+                      "last_write_time":  "2026-05-14 01:18:42",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\api\\routes\\protection_coordination_routes.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\api\\routes\\protection_coordination_routes.py",
+                      "size_bytes":  1015,
+                      "line_count":  33,
+                      "sha256":  "C5FA344A4DCCF72C2A33E454AC513ABED9570AD1DAF95DF791C65839FAE1D2BB",
+                      "last_write_time":  "2026-05-13 23:21:04",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\api\\routes\\short_circuit_routes.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\api\\routes\\short_circuit_routes.py",
+                      "size_bytes":  738,
+                      "line_count":  31,
+                      "sha256":  "E3106CD7F2DF996B0B5D9FF4F7EB186A9B1281343CB8A0B4CBE8A2D1AD4EC6B0",
+                      "last_write_time":  "2026-05-14 00:36:27",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\database\\engineering\\equipment_database.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\database\\engineering\\equipment_database.py",
+                      "size_bytes":  3554,
+                      "line_count":  163,
+                      "sha256":  "FEAD7B3E30DE3117FE309F7F771A23DF344E37C8E61111446D551D206635864A",
+                      "last_write_time":  "2026-05-14 18:17:23",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+                      "size_bytes":  47207,
+                      "line_count":  1299,
+                      "sha256":  "537F72D8DF8A8ACDB86E9B36F065830DFEE422CA409108918966DCB86F345D84",
+                      "last_write_time":  "2026-06-17 08:52:47",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "curve_profile",
+                                            "effective_icc_amont",
+                                            "fault_current_min",
+                                            "fault_duration",
+                                            "icc_aval",
+                                            "protection_fault_current",
+                                            "selected_protection",
+                                            "short_circuit_schneider_a50",
+                                            "thermal_fault_current",
+                                            "TRIPPING_CURVE"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\cable_thermal\\thermal_short_circuit_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\cable_thermal\\thermal_short_circuit_engine.py",
+                      "size_bytes":  7031,
+                      "line_count":  217,
+                      "sha256":  "03B2F7EB87CC65FCE638A1FD53B04A586D51E0EBFFEDD970B78DA91C8AE7F914",
+                      "last_write_time":  "2026-05-14 19:52:24",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\catalogs\\catalog_recommendation_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\catalogs\\catalog_recommendation_engine.py",
+                      "size_bytes":  1494,
+                      "line_count":  54,
+                      "sha256":  "9994BB0B881B4CDF62B8255868FFCCE594FC12B6AC1C154A2970D3FC1874961E",
+                      "last_write_time":  "2026-05-14 00:33:37",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\fault_analysis\\fault_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\fault_analysis\\fault_engine.py",
+                      "size_bytes":  2512,
+                      "line_count":  101,
+                      "sha256":  "9503A4385F6860B5A30FE44688D77113537B9ED0FFEC1C84F45C921399779864",
+                      "last_write_time":  "2026-05-13 17:24:42",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\fault_analysis\\thermal_withstand.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\fault_analysis\\thermal_withstand.py",
+                      "size_bytes":  295,
+                      "line_count":  18,
+                      "sha256":  "EF4E5EFDB9DFBF94F5FDEEAD6D6C125C39B0FCDB492298C51C26AEB9D36CCF0A",
+                      "last_write_time":  "2026-05-13 17:24:42",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection\\protection_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection\\protection_engine.py",
+                      "size_bytes":  2472,
+                      "line_count":  142,
+                      "sha256":  "9C6A0C03981A0B62F9C1E7A134EAD5841A264BCAC2882A5BFE5316ABAADA8059",
+                      "last_write_time":  "2026-05-13 12:29:18",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection\\protection_types.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection\\protection_types.py",
+                      "size_bytes":  1007,
+                      "line_count":  53,
+                      "sha256":  "24194C29FE455E9DC4B66DF32DC7D63E1610D0EB9C7B00900BFED622380CB0F7",
+                      "last_write_time":  "2026-05-13 12:29:18",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_coordination\\coordination_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_coordination\\coordination_engine.py",
+                      "size_bytes":  1608,
+                      "line_count":  69,
+                      "sha256":  "25CBB3368B99DF9BC1CE50C0ED5CABD3AF46EC781F84DEC37B5CB709A2D6858C",
+                      "last_write_time":  "2026-05-13 17:04:35",
+                      "matched_terms":  [
+                                            "trip_curve"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_coordination\\protection_coordination_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_coordination\\protection_coordination_engine.py",
+                      "size_bytes":  3717,
+                      "line_count":  154,
+                      "sha256":  "6B299938E3F1A7A7C5E24CB1FB77692AA692F4A912EC6D15B6695368E5CFC945",
+                      "last_write_time":  "2026-05-13 23:21:04",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_coordination\\trip_curve_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_coordination\\trip_curve_engine.py",
+                      "size_bytes":  598,
+                      "line_count":  35,
+                      "sha256":  "0C02D2C46F498550D0461C0E3ECAD07AD5C8E953E81B437C21D20445F773F1C2",
+                      "last_write_time":  "2026-05-13 17:04:35",
+                      "matched_terms":  [
+                                            "trip_curve"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_coordination_advanced\\protection_coordination_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_coordination_advanced\\protection_coordination_engine.py",
+                      "size_bytes":  4403,
+                      "line_count":  200,
+                      "sha256":  "C6F2AC62FF824DFEF8D4CF37837A397A951094DF473395E23089E2C6A2F137E3",
+                      "last_write_time":  "2026-05-14 01:18:42",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_engineering\\engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_engineering\\engine.py",
+                      "size_bytes":  45461,
+                      "line_count":  1088,
+                      "sha256":  "F04986ABA351F4C137527D85F26916CD2DAFFB91654A4CAB4D8525AA12D966D6",
+                      "last_write_time":  "2026-06-17 08:52:47",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "CURVE_PROFILE",
+                                            "fault_current_min",
+                                            "fault_current_multiple",
+                                            "fault_duration",
+                                            "FULL_TIME_CURRENT_CURVE",
+                                            "icc_min",
+                                            "magnetic_guaranteed",
+                                            "magnetic_possible",
+                                            "magnetic_threshold",
+                                            "MAGNETIC_TOLERANCE_ZONE",
+                                            "MAGNETIC_TRIP",
+                                            "MANUFACTURER_DATA_REQUIRED",
+                                            "selected_protection",
+                                            "USE_I2T"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\protection_selection\\protection_selection_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\protection_selection\\protection_selection_engine.py",
+                      "size_bytes":  3781,
+                      "line_count":  173,
+                      "sha256":  "3DE8784F24C7D92A2BC9B5128B0D5E801AE93621E6C9F3667A06F4E3208CDD71",
+                      "last_write_time":  "2026-05-14 00:35:23",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\short_circuit\\formulas.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\short_circuit\\formulas.py",
+                      "size_bytes":  1037,
+                      "line_count":  68,
+                      "sha256":  "1D6AE3F7CD3E8616A61C7E481C885955246DFB40463484AE429BF3C2A9683D6C",
+                      "last_write_time":  "2026-05-13 12:38:22",
+                      "matched_terms":  [
+
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\short_circuit\\schneider_icc_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\short_circuit\\schneider_icc_engine.py",
+                      "size_bytes":  9071,
+                      "line_count":  238,
+                      "sha256":  "AEF4AB7A78114E22E001DED4D7BD91FE1A3575F5C4E59B688E1D6136275E7AE4",
+                      "last_write_time":  "2026-06-11 11:06:48",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "icc_aval"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\short_circuit\\schneider_icc_tables.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\short_circuit\\schneider_icc_tables.py",
+                      "size_bytes":  8600,
+                      "line_count":  68,
+                      "sha256":  "B2550CFFF875D84D1FC6B37AE3A56345EB568F295BB67D5270B8233A0CC6E74A",
+                      "last_write_time":  "2026-05-29 09:22:48",
+                      "matched_terms":  [
+                                            "icc_aval"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\engineering\\short_circuit\\short_circuit_engine.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\short_circuit\\short_circuit_engine.py",
+                      "size_bytes":  3071,
+                      "line_count":  158,
+                      "sha256":  "68D531867491F0C5A4C34A537E1613CB0288E7BAB945FEEE54CD93A4F4A4FDDC",
+                      "last_write_time":  "2026-05-14 00:36:27",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\models\\manufacturer_catalog_model.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\models\\manufacturer_catalog_model.py",
+                      "size_bytes":  974,
+                      "line_count":  38,
+                      "sha256":  "96430BCC2302363A84319D6C8372B3A9179BCD61A246F2384F00B0D16BC8B614",
+                      "last_write_time":  "2026-05-14 00:13:08",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\models\\protection_device_model.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\models\\protection_device_model.py",
+                      "size_bytes":  990,
+                      "line_count":  38,
+                      "sha256":  "4E22488586B1536468E79F0AA85AFC5133646C67FF2EF3A89202205CD3C37FB4",
+                      "last_write_time":  "2026-05-12 16:09:15",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\cable_thermal_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\cable_thermal_schema.py",
+                      "size_bytes":  399,
+                      "line_count":  12,
+                      "sha256":  "81C1E38CEFB5C391279BC1C5281DC9923831EAC763686FAFDCC4A75B82A7B106",
+                      "last_write_time":  "2026-05-14 19:52:24",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\fault_analysis_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\fault_analysis_schema.py",
+                      "size_bytes":  527,
+                      "line_count":  25,
+                      "sha256":  "0295C32E909EF0F39CA2E4D400D75C03A058B2F264AA8C52DC13729670C30E6B",
+                      "last_write_time":  "2026-05-13 17:24:42",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\manufacturer_catalog_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\manufacturer_catalog_schema.py",
+                      "size_bytes":  597,
+                      "line_count":  24,
+                      "sha256":  "E9D8B49842C5906652BB62E4BBBFC946F75F5DC12D2E71604F06C2A159D34C9D",
+                      "last_write_time":  "2026-05-14 00:13:08",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\premium_cable_sizing_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\premium_cable_sizing_schema.py",
+                      "size_bytes":  5692,
+                      "line_count":  127,
+                      "sha256":  "CB6A3A9FF6147682C7F93EF38623C0C3E12B9B9392A7CC93EEE295A1F5656663",
+                      "last_write_time":  "2026-06-17 08:52:47",
+                      "matched_terms":  [
+                                            "fault_current_min",
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\protection_coordination_advanced_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\protection_coordination_advanced_schema.py",
+                      "size_bytes":  442,
+                      "line_count":  19,
+                      "sha256":  "2AE688012FF03BBDE14F4DC68FA6E3AC8A97E472B7EECFFE91D3375C6AA27341",
+                      "last_write_time":  "2026-05-14 01:18:42",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\protection_coordination_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\protection_coordination_schema.py",
+                      "size_bytes":  471,
+                      "line_count":  21,
+                      "sha256":  "8AD7E69E7C42474204731722102387AD6C01C05BD4C09766BB4477C9A0124B2A",
+                      "last_write_time":  "2026-05-13 23:21:04",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\protection_device_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\protection_device_schema.py",
+                      "size_bytes":  650,
+                      "line_count":  23,
+                      "sha256":  "5894A281ED91912A9D7A904D59BFAE3664372EC89069B85C0BEAB21477E06757",
+                      "last_write_time":  "2026-05-12 20:23:47",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\schemas\\short_circuit_schema.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\schemas\\short_circuit_schema.py",
+                      "size_bytes":  342,
+                      "line_count":  17,
+                      "sha256":  "B1C96A772CAECE26F98E92A55BED361E7194DB63129F5FF8BDD9C2D977BA12C3",
+                      "last_write_time":  "2026-05-14 00:36:27",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\seed_manufacturer_catalog.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\seed_manufacturer_catalog.py",
+                      "size_bytes":  1854,
+                      "line_count":  70,
+                      "sha256":  "5FFBAE500EE763EDD561DF7A80C157A6697026B23AE2D9688D8B29C368DE7741",
+                      "last_write_time":  "2026-05-14 00:13:08",
+                      "matched_terms":  [
+                                            "breaking_capacity"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "backend\\app\\services\\calculations\\cables\\short_circuit.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\services\\calculations\\cables\\short_circuit.py",
+                      "size_bytes":  724,
+                      "line_count":  29,
+                      "sha256":  "87A38603C22A1C87665DA7A9AF18ABC0E5E2FD98971046C5C0A32A7300AC57F9",
+                      "last_write_time":  "2026-05-14 00:37:38",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\components\\engineering\\cable-sizing\\export-modal.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\cable-sizing\\export-modal.tsx",
+                      "size_bytes":  1410,
+                      "line_count":  44,
+                      "sha256":  "546E2067FA5E9C9EFD3F15E17720D17ACE33C7C07B99FDBE493442483B6266C2",
+                      "last_write_time":  "2026-06-11 16:46:21",
+                      "matched_terms":  [
+                                            "effective_icc_amont",
+                                            "icc_aval",
+                                            "short_circuit_schneider_a50"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\cable-sizing\\protection-section.tsx",
+                      "size_bytes":  38519,
+                      "line_count":  720,
+                      "sha256":  "F8887AAB545789C0299BA38A4DF332BAD6CD5ED66805823F0EBF44DF7FB079F7",
+                      "last_write_time":  "2026-06-17 08:52:47",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "fault_current_min",
+                                            "fault_duration",
+                                            "Icc minimal",
+                                            "magnetic_guaranteed",
+                                            "magnetic_possible",
+                                            "MANUFACTURER_DATA_REQUIRED"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\components\\engineering\\cable-sizing\\result-summary.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\cable-sizing\\result-summary.tsx",
+                      "size_bytes":  12825,
+                      "line_count":  277,
+                      "sha256":  "32D82012F11185EF36738780F0208039D27696D248152E0C85A115B44DC99B54",
+                      "last_write_time":  "2026-06-17 08:52:49",
+                      "matched_terms":  [
+                                            "breaking_capacity",
+                                            "fault_duration",
+                                            "icc_aval",
+                                            "short_circuit_schneider_a50"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\components\\engineering\\cable-sizing\\thermal-section.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\cable-sizing\\thermal-section.tsx",
+                      "size_bytes":  5283,
+                      "line_count":  121,
+                      "sha256":  "58D328C0999027D9E612FE2C4748033C2DC7DDA178EFB1EBDD3BD63EB11CBED6",
+                      "last_write_time":  "2026-05-15 10:06:24",
+                      "matched_terms":  [
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx",
+                      "size_bytes":  14549,
+                      "line_count":  384,
+                      "sha256":  "70134229EBD069B716CC25EFEEB62EDB6F2128B6B2ACB4D618EA78C9FC3699FD",
+                      "last_write_time":  "2026-06-17 08:52:47",
+                      "matched_terms":  [
+                                            "fault_current_min",
+                                            "fault_duration"
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\services\\api\\premium-cable-sizing.ts",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\services\\api\\premium-cable-sizing.ts",
+                      "size_bytes":  1065,
+                      "line_count":  37,
+                      "sha256":  "354C68AAFFA1E83460C7C58DB3B958D360B9A15BC1F2D7925281E06B2EA5230E",
+                      "last_write_time":  "2026-06-12 14:58:03",
+                      "matched_terms":  [
+
+                                        ]
+                  },
+                  {
+                      "relative_path":  "frontend\\services\\cable-export-service.ts",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\frontend\\services\\cable-export-service.ts",
+                      "size_bytes":  2181,
+                      "line_count":  92,
+                      "sha256":  "D5060DD12A56591D2D6FFDBCDB967FCFA22881DE8130692E48774CC994B866BA",
+                      "last_write_time":  "2026-05-14 20:23:06",
+                      "matched_terms":  [
+
+                                        ]
+                  },
+                  {
+                      "relative_path":  "install_automatic_minimum_fault_current.py",
+                      "absolute_path":  "C:\\Users\\user\\Documents\\electrical-ai-platform\\install_automatic_minimum_fault_current.py",
+                      "size_bytes":  42271,
+                      "line_count":  229,
+                      "sha256":  "F6B234689316E1F286AA46789C73BB67DC78E0550737085654AA0A6DC6ECCA0A",
+                      "last_write_time":  "2026-06-17 09:16:04",
+                      "matched_terms":  [
+
+                                        ]
+                  }
+              ]
+}

@@ -10,17 +10,16 @@ app = FastAPI(
     version="0.1.0"
 )
 
+
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:3001"
-    ],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 register_all_routes(app)
 
 
@@ -33,6 +32,8 @@ def root():
         "loaded_routes": app.state.loaded_routes,
         "skipped_routes": app.state.skipped_routes
     }
+
+
 
 
 

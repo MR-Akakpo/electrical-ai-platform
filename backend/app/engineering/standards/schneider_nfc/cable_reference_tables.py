@@ -801,7 +801,10 @@ def kn_from_neutral_harmonics(third_harmonic_percent=0):
         }
 
     return {
-        "factor": 1.45,
+        # Pour ih3 > 33 %, Schneider indique un facteur de dimensionnement
+        # global de 1.45 / 0.84. Dans la méthode Iz' = Iz / K,
+        # le coefficient équivalent à appliquer dans K est donc 0.84 / 1.45.
+        "factor": round(0.84 / 1.45, 3),
         "case": "h3_gt_33_neutral_heavily_loaded",
         "neutral_loaded": True,
         "neutral_section_rule": "neutral oversizing required",
@@ -967,42 +970,56 @@ def k4_from_buried_installation(
     buried_spacing="touching",
     buried_circuits=1,
 ):
-    method = normalize(installation_method)
+    method = str(installation_method or "direct_buried").lower().strip()
+    spacing = str(buried_spacing or "touching").lower().strip()
+    requested = int(buried_circuits or 1)
 
-    installation_case = BURIED_INSTALLATION_METHOD_TO_K4_CASE.get(
-        method,
-        "direct_buried",
-    )
+    conduit_aliases = {
+        "in_conduits", "in_conduit", "conduit", "conduits",
+        "duct", "ducts", "fourreau", "fourreaux",
+        "buried_conduit", "buried_duct", "in_duct"
+    }
 
-    spacing_key = normalize_buried_spacing(
-        buried_spacing,
-        installation_case,
-    )
+    direct_aliases = {
+        "direct_buried", "buried_direct", "direct", "buried",
+        "directly_buried", "plein_sol"
+    }
 
-    circuit_count = nearest_k4_circuit_count(buried_circuits)
+    if method in conduit_aliases:
+        installation_case = "in_conduits"
+    elif method in direct_aliases:
+        installation_case = "direct_buried"
+    else:
+        installation_case = "direct_buried"
 
-    table_factor = K4_BURIED_EXACT[installation_case][spacing_key][circuit_count]
-    general_factor = 0.80 if installation_case == "in_conduits" else 1.00
-    factor = round(general_factor * table_factor, 3)
+    if spacing not in K4_BURIED_EXACT[installation_case]:
+        spacing = "touching"
+
+    available = sorted(K4_BURIED_EXACT[installation_case][spacing].keys())
+    selected = min(available, key=lambda x: abs(x - requested))
 
     return {
-        "factor": factor,
-        "general_factor": general_factor,
-        "table_factor": table_factor,
-        "selection_letter": "D",
+        "factor": round(
+            (0.80 if installation_case == "in_conduits" else 1.00)
+            * K4_BURIED_EXACT[installation_case][spacing][selected],
+            3
+        ),
         "installation_case": installation_case,
-        "spacing": spacing_key,
-        "requested_circuits": int(buried_circuits or 1),
-        "selected_circuits": circuit_count,
+        "spacing": spacing,
+        "requested_circuits": requested,
+        "selected_circuits": selected,
         "formula_status": "PARTIAL_K4_ONLY",
         "final_formula": "K = K4 x K5 x K6 x K7 x Kn x Ks",
         "source": "Schneider / NF C 15-100 - lettre D - facteur K4",
     }
 
 
+
+
 # =========================================================
 # SCHNEIDER / NF C 15-100 - K5
-# Influence mutuelle des circuits dans le meme conduit
+# Influence mutuelle des circuits enterrés
+# Exemple Schneider : 2 circuits -> K5 = 0.71
 # =========================================================
 
 K5_BURIED_GROUPING = {
@@ -1012,11 +1029,6 @@ K5_BURIED_GROUPING = {
     4: 0.50,
     5: 0.45,
     6: 0.41,
-    7: 0.38,
-    8: 0.35,
-    9: 0.33,
-    12: 0.29,
-    16: 0.25,
 }
 
 K5_MULTILAYER_FACTOR = {
@@ -1027,23 +1039,18 @@ K5_MULTILAYER_FACTOR = {
     5: 0.70,
     6: 0.68,
     7: 0.68,
-    8: 0.68,
+    8: 0.66,
 }
 
+def nearest_k5_circuit_count(requested, available=None):
+    requested = int(requested or 1)
 
-def nearest_k5_circuit_count(circuits):
-    n = int(circuits or 1)
+    if available is None:
+        available = sorted(K5_BURIED_GROUPING.keys())
+    else:
+        available = sorted(available)
 
-    if n in K5_BURIED_GROUPING:
-        return n
-
-    available = sorted(K5_BURIED_GROUPING.keys())
-
-    for value in available:
-        if n <= value:
-            return value
-
-    return available[-1]
+    return min(available, key=lambda x: abs(x - requested))
 
 
 def k5_from_buried_grouping(
@@ -1114,46 +1121,55 @@ SOIL_NATURE_MAPPING = {
 }
 
 def k6_from_soil_nature(soil_nature="normal"):
+    soil = str(soil_nature or "normal").lower().strip()
 
-    key = SOIL_NATURE_MAPPING.get(
-        normalize(soil_nature),
-        "normal"
-    )
+    aliases = {
+        "dry": "dry",
+        "sec": "dry",
 
-    return {
-        "factor": K6_SOIL_NATURE[key],
-        "soil_nature": key,
-        "formula_status": "PARTIAL_K6_ONLY",
-        "source": "Schneider / NF C 15-100 - facteur K6",
+        "normal": "normal",
+        "standard": "normal",
+
+        "wet": "wet",
+        "humid": "wet",
+        "moist": "wet",
+        "humide": "wet",
+        "sol_humide": "wet",
     }
 
+    selected = aliases.get(soil, "normal")
+
+    table = {
+        "dry": 1.00,
+        "normal": 1.05,
+        "wet": 1.13,
+    }
+
+    return {
+        "factor": table[selected],
+        "soil_nature": selected,
+        "requested_soil_nature": soil,
+        "source": "Schneider / NF C 15-100 - facteur K6 nature du sol",
+    }
 
 
 
 K7_INSULATION_MAPPING = {
     "pvc": "pvc",
-    "lszh": "pvc",
+    "polyvinyl": "pvc",
     "xlpe": "pr_epr",
+    "pr": "pr_epr",
     "epr": "pr_epr",
     "hepr": "pr_epr",
-    "pr": "pr_epr",
 }
 
 
-def nearest_k7_temperature(temp):
-    available = [10,15,20,25,30,35,40,45,50,55,60]
-    temp = float(temp or 20)
+def nearest_k7_temperature(requested_temperature_c):
+    requested = float(requested_temperature_c or 20)
 
-    if temp <= 10:
-        return 10
-    if temp >= 60:
-        return 60
-
-    for value in available:
-        if temp <= value:
-            return value
-
-    return 60
+    # Tables K7 Schneider : choix de la température disponible la plus proche
+    available = [10, 15, 20, 25, 30, 35, 40, 45, 50]
+    return min(available, key=lambda x: abs(x - requested))
 
 
 def k7_from_soil_temperature(soil_temperature_c=20, insulation_type="xlpe"):

@@ -1,0 +1,402 @@
+{
+  "backend/app/engineering/cable_sizing_premium/cable_sizing_premium_engine.py": [
+    "backend/app/engineering/iec_ampacity/iec_ampacity_tables.py",
+    "backend/app/engineering/protection_engineering/__init__.py",
+    "backend/app/engineering/short_circuit/schneider_icc_engine.py",
+    "backend/app/engineering/standards/schneider_nfc/cable_reference_tables.py",
+    "backend/app/services/calculations/cables/voltage_drop.py"
+  ],
+  "backend/app/engineering/protection_engineering/__init__.py": [
+    "backend/app/engineering/protection_engineering/catalog.py",
+    "backend/app/engineering/protection_engineering/engine.py"
+  ],
+  "backend/app/engineering/protection_engineering/engine.py": [
+    "backend/app/engineering/protection_engineering/catalog.py"
+  ],
+  "backend/app/models/ampacity_table_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/cable_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/calculation_history_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/correction_factor_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/engineering_standard_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/load_profile_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/project.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/models/protection_device_model.py": [
+    "backend/app/database.py"
+  ],
+  "backend/app/repositories/ampacity_repository.py": [
+    "backend/app/models/ampacity_table_model.py"
+  ],
+  "backend/app/repositories/cable_repository.py": [
+    "backend/app/models/cable_model.py"
+  ],
+  "backend/app/repositories/calculation_history_repository.py": [
+    "backend/app/models/calculation_history_model.py"
+  ],
+  "backend/app/repositories/engineering_standard_repository.py": [
+    "backend/app/models/engineering_standard_model.py"
+  ],
+  "backend/app/repositories/load_profile_repository.py": [
+    "backend/app/models/load_profile_model.py"
+  ],
+  "backend/app/repositories/project_repository.py": [
+    "backend/app/models/project.py"
+  ],
+  "backend/app/repositories/protection_device_repository.py": [
+    "backend/app/models/protection_device_model.py"
+  ],
+  "backend/app/seed_ampacity_tables.py": [
+    "backend/app/database.py",
+    "backend/app/models/ampacity_table_model.py"
+  ],
+  "backend/app/seed_cables.py": [
+    "backend/app/database.py",
+    "backend/app/models/cable_model.py"
+  ],
+  "backend/app/seed_correction_factors.py": [
+    "backend/app/database.py",
+    "backend/app/models/correction_factor_model.py"
+  ],
+  "backend/app/services/calculations/cables/ampacity.py": [
+    "backend/app/repositories/ampacity_repository.py"
+  ],
+  "backend/app/services/calculations/cables/cable_selection.py": [
+    "backend/app/services/calculations/cables/ampacity.py",
+    "backend/app/services/calculations/cables/correction_factors.py",
+    "backend/app/services/calculations/cables/short_circuit.py",
+    "backend/app/services/calculations/cables/voltage_drop.py"
+  ],
+  "backend/app/services/calculations/cables/correction_factors.py": [
+    "backend/app/models/correction_factor_model.py"
+  ],
+  "backend/test_cable_section_reference.py": [
+    "backend/app/engineering/cable_sizing_premium/cable_sizing_premium_engine.py"
+  ],
+  "backend/test_protection_engineering_v2.py": [
+    "backend/app/engineering/protection_engineering/__init__.py"
+  ],
+  "backend/test_tripping_curve_engineering.py": [
+    "backend/app/engineering/cable_sizing_premium/cable_sizing_premium_engine.py"
+  ],
+  "frontend/app/dashboard/page.tsx": [
+    "frontend/components/dashboard/engineering-command-center.tsx",
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/ai-copilot/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/arc-flash/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/audit-intelligence/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/audit/page.tsx": [
+    "frontend/components/audit/technical-audit-form.tsx",
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/cables/page.tsx": [
+    "frontend/components/engineering/forms/premium-cable-sizing-form.tsx",
+    "frontend/context/language-context.tsx"
+  ],
+  "frontend/app/engineering/diagram-engine/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/earthing/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/load-flow/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/motors/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/network-workspace/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/page.tsx": [
+    "frontend/components/engineering/engineering-page-header.tsx",
+    "frontend/components/engineering/premium-blocks.tsx",
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/protection/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/reactive-power/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/report-center/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/document-repository-service.ts"
+  ],
+  "frontend/app/engineering/short-circuit/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/solar-pv/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/engineering/workspace/page.tsx": [
+    "frontend/components/layout/dashboard-layout.tsx"
+  ],
+  "frontend/app/layout.tsx": [
+    "frontend/components/system/engineering-toaster.tsx"
+  ],
+  "frontend/components/audit/technical-audit-form.tsx": [
+    "frontend/components/ui/button.tsx",
+    "frontend/components/ui/card.tsx",
+    "frontend/components/ui/input.tsx",
+    "frontend/components/ui/textarea.tsx",
+    "frontend/services/api/technical-audit.ts",
+    "frontend/types/technical-audit.ts"
+  ],
+  "frontend/components/charts/load-chart.tsx": [
+    "frontend/store/cable-store.ts"
+  ],
+  "frontend/components/dashboard/engineering-command-center.tsx": [
+    "frontend/context/language-context.tsx"
+  ],
+  "frontend/components/engineering/ai-recommendations.tsx": [
+    "frontend/store/cable-store.ts"
+  ],
+  "frontend/components/engineering/cable-sizing-form.tsx": [
+    "frontend/services/api/cable.ts",
+    "frontend/store/cable-store.ts",
+    "frontend/types/cable.ts"
+  ],
+  "frontend/components/engineering/cable-sizing/electrical-input-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/harmonic-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/installation-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/load-equipment-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/protection-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/thermal-section.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend/components/engineering/cable-sizing/validated-number-input.tsx": [
+    "frontend/components/ui/input.tsx",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend/components/engineering/forms/cable-sizing-enterprise-form.tsx": [
+    "frontend/components/ui/button.tsx",
+    "frontend/components/ui/card.tsx",
+    "frontend/components/ui/input.tsx",
+    "frontend/services/api/cable-sizing.ts",
+    "frontend/types/cable-sizing.ts"
+  ],
+  "frontend/components/engineering/forms/premium-cable-sizing-form.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend/components/layout/dashboard-layout.tsx": [
+    "frontend/components/layout/page-action-bar.tsx",
+    "frontend/components/navigation/engineering-sidebar.tsx",
+    "frontend/context/language-context.tsx"
+  ],
+  "frontend/components/navigation/engineering-sidebar.tsx": [
+    "frontend/components/navigation/language-selector.tsx",
+    "frontend/context/language-context.tsx"
+  ],
+  "frontend/components/navigation/language-selector.tsx": [
+    "frontend/context/language-context.tsx"
+  ],
+  "frontend/components/ui/button.tsx": [
+    "frontend/lib/utils.ts"
+  ],
+  "frontend/components/ui/card.tsx": [
+    "frontend/lib/utils.ts"
+  ],
+  "frontend/components/ui/dialog.tsx": [
+    "frontend/components/ui/button.tsx",
+    "frontend/lib/utils.ts"
+  ],
+  "frontend/components/ui/input.tsx": [
+    "frontend/lib/utils.ts"
+  ],
+  "frontend/components/ui/textarea.tsx": [
+    "frontend/lib/utils.ts"
+  ],
+  "frontend/context/language-context.tsx": [
+    "frontend/i18n/translations.ts"
+  ],
+  "frontend/services/api/cable-sizing.ts": [
+    "frontend/types/cable-sizing.ts"
+  ],
+  "frontend/services/api/cable.ts": [
+    "frontend/types/cable.ts"
+  ],
+  "frontend/services/api/technical-audit.ts": [
+    "frontend/types/technical-audit.ts"
+  ],
+  "frontend/store/cable-store.ts": [
+    "frontend/types/cable.ts"
+  ],
+  "frontend_backups_outside_build/electrical-input-section.backup_before_bloc1_relayout.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx",
+    "frontend/components/ui/input.tsx"
+  ],
+  "frontend_backups_outside_build/harmonic-section.backup_before_move_thdi_to_power_quality.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/installation-section.backup_before_relayout_like_bloc1.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_engineering_clarity.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_relayout.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_clean_engineering_equipment_list.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_expand_equipment_types.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_broken_bloc3_jsx.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_equipment_select_jsx.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_use_client_order.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_force_remove_old_notes.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_full_bloc3_rebuild.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_move_thdi_to_power_quality.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_remove_duplicate_notes.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_before_thdi_mode.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/load-equipment-section.backup_bloc3_descriptions.tsx": [
+    "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+  ],
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_bloc3_load_type_mapping.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_use_client_order.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_move_thdi_to_power_quality.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_thdi_mode.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_bloc3_mapping_and_notes.tsx": [
+    "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/api/premium-cable-sizing.ts",
+    "frontend/services/notification-service.ts"
+  ],
+  "safe_restore/premium-cable-sizing-form_original_advanced.tsx": [
+    "frontend/components/ui/button.tsx",
+    "frontend/context/language-context.tsx",
+    "frontend/services/notification-service.ts"
+  ]
+}

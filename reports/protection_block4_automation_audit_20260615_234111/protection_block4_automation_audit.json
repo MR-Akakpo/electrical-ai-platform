@@ -1,0 +1,6184 @@
+{
+  "project_root": "C:\\Users\\user\\Documents\\electrical-ai-platform",
+  "generated_at": "20260615_234111",
+  "principle": "Aucune courbe, norme, famille ou protection ne doit Ãªtre choisie arbitrairement dans le Bloc 4. Les rÃ©sultats doivent Ãªtre dÃ©rivÃ©s de paramÃ¨tres techniques et calculÃ©s par le backend.",
+  "files": {
+    "protection_components": [
+      "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx"
+    ],
+    "forms": [
+      "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx"
+    ],
+    "engines": [
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py"
+    ],
+    "schemas": [
+      "backend\\app\\schemas\\cable_thermal_schema.py",
+      "backend\\app\\schemas\\fault_analysis_schema.py",
+      "backend\\app\\schemas\\premium_cable_sizing_schema.backup_before_buried_params.py",
+      "backend\\app\\schemas\\premium_cable_sizing_schema.backup_before_icc_source_mode.py",
+      "backend\\app\\schemas\\premium_cable_sizing_schema.py",
+      "backend\\app\\schemas\\short_circuit_schema.py"
+    ],
+    "routes": [
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py",
+      "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+      "backend\\app\\api\\routes\\cable_routes.py",
+      "backend\\app\\api\\routes\\premium_cable_sizing_routes.py"
+    ],
+    "catalog_candidates": []
+  },
+  "findings": [
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "INCOMPLETE_BACKEND_AUTOMATION_CHAIN",
+      "severity": "BLOCKER",
+      "message": "La chaÃ®ne backend ne contient pas tous les Ã©lÃ©ments attendus : sÃ©lection appareil, sÃ©lection/analyse courbe et profils normatifs.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py",
+        "markers": {
+          "select_protection_device": true,
+          "analyze_tripping_curve": false,
+          "TRIPPING_CURVE_PROFILES": false
+        }
+      }
+    },
+    {
+      "code": "CURVES_EXPOSED_AS_MANUAL_SELECTION",
+      "severity": "CRITICAL",
+      "message": "Le Bloc 4 permet encore Ã  l'utilisateur de choisir directement la courbe ou le profil. Le modÃ¨le final doit seulement afficher la courbe dÃ©terminÃ©e par le moteur.",
+      "evidence": {
+        "file": "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx",
+        "lines": [
+          {
+            "line": 213,
+            "text": "                  onClick={() => { updateField(\"breaker_curve\", key); setOpenedCurve(key) }}"
+          }
+        ]
+      }
+    },
+    {
+      "code": "DERIVED_CURVE_SENT_AS_INPUT",
+      "severity": "CRITICAL",
+      "message": "La courbe et/ou le profil sont envoyÃ©s au backend comme choix du formulaire. Ils doivent Ãªtre calculÃ©s par le backend Ã  partir des paramÃ¨tres techniques.",
+      "evidence": {
+        "file": "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx",
+        "fields": {
+          "breaker_curve": [
+            {
+              "line": 120,
+              "text": "    breaker_curve: \"C\","
+            },
+            {
+              "line": 164,
+              "text": "      breaker_curve: formData.breaker_curve || \"C\","
+            }
+          ],
+          "breaker_curve_profile": [
+            {
+              "line": 125,
+              "text": "    breaker_curve_profile: \"iec60898_ac\","
+            },
+            {
+              "line": 165,
+              "text": "      breaker_curve_profile: formData.breaker_curve_profile || (formData.current_type === \"DC\" ? \"iec60947_dc\" : \"iec60898_ac\"),"
+            }
+          ],
+          "protection_type": [
+            {
+              "line": 123,
+              "text": "    protection_type: \"auto\","
+            }
+          ],
+          "protection_type_request": [
+            {
+              "line": 162,
+              "text": "      protection_type_request: formData.protection_type || \"auto\","
+            }
+          ],
+          "protection_rated_current_a": [
+            {
+              "line": 124,
+              "text": "    protection_rated_current_a: 0,"
+            },
+            {
+              "line": 161,
+              "text": "      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,"
+            },
+            {
+              "line": 163,
+              "text": "      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py",
+        "lines": [
+          {
+            "line": 724,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 727,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py",
+        "lines": [
+          {
+            "line": 604,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 607,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py",
+        "lines": [
+          {
+            "line": 720,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 723,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py",
+        "lines": [
+          {
+            "line": 724,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 727,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py",
+        "lines": [
+          {
+            "line": 708,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 711,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py"
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py",
+        "lines": [
+          {
+            "line": 724,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 727,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py",
+        "lines": [
+          {
+            "line": 724,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 727,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py",
+        "lines": [
+          {
+            "line": 724,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 727,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py",
+        "lines": [
+          {
+            "line": 647,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 650,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py",
+        "lines": [
+          {
+            "line": 618,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 621,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py"
+    },
+    {
+      "code": "SILENT_DEFAULT_OR_FALLBACK",
+      "severity": "CRITICAL",
+      "message": "Le moteur contient des valeurs par dÃ©faut ou replis silencieux. En ingÃ©nierie, une donnÃ©e insuffisante doit produire INSUFFICIENT_DATA, pas une courbe C ou un profil par dÃ©faut.",
+      "evidence": {
+        "file": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py",
+        "lines": [
+          {
+            "line": 354,
+            "text": "    if profile is None or profile[\"current_type\"] != expected_current:"
+          },
+          {
+            "line": 355,
+            "text": "        requested_profile = \"iec60947_dc\" if expected_current == \"DC\" else \"iec60898_ac\""
+          },
+          {
+            "line": 358,
+            "text": "    curve_key = str(breaker_curve or \"C\").strip().upper()"
+          },
+          {
+            "line": 360,
+            "text": "        curve_key = next(iter(profile[\"curves\"]))"
+          },
+          {
+            "line": 856,
+            "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+          },
+          {
+            "line": 859,
+            "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+          }
+        ]
+      }
+    },
+    {
+      "code": "NO_MINIMUM_FAULT_CURRENT_FOR_TRIP",
+      "severity": "CRITICAL",
+      "message": "Aucun Icc minimal distinct n'est dÃ©tectÃ©. Le dÃ©clenchement garanti doit Ãªtre contrÃ´lÃ© avec Icc min en bout de circuit.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py"
+    },
+    {
+      "code": "GENERIC_PROFILE_NOT_PRODUCT_SPECIFIC",
+      "severity": "CRITICAL",
+      "message": "Les seuils et tempÃ©ratures sont traitÃ©s comme profils gÃ©nÃ©riques. Le document constructeur montre des diffÃ©rences selon la famille produit; la courbe affichÃ©e doit correspondre au produit rÃ©ellement sÃ©lectionnÃ©.",
+      "evidence": "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py"
+    },
+    {
+      "code": "SCHEMA_DEFAULT_CURVE_C",
+      "severity": "CRITICAL",
+      "message": "Le schÃ©ma impose C par dÃ©faut. Le moteur doit sÃ©lectionner la courbe ou refuser le calcul faute de donnÃ©es.",
+      "evidence": "backend\\app\\schemas\\premium_cable_sizing_schema.py"
+    },
+    {
+      "code": "NO_STRUCTURED_MANUFACTURER_CATALOG",
+      "severity": "CRITICAL",
+      "message": "Aucune base structurÃ©e produit/courbe/tempÃ©rature/pouvoir de coupure n'a Ã©tÃ© dÃ©tectÃ©e. Les images seules ne suffisent pas pour une sÃ©lection automatique fiable.",
+      "evidence": null
+    },
+    {
+      "code": "FRONTEND_DUPLICATES_ENGINEERING_DECISION",
+      "severity": "HIGH",
+      "message": "Le frontend recalcule localement une dÃ©cision technique. Le backend doit Ãªtre la seule source de vÃ©ritÃ©.",
+      "evidence": "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx"
+    },
+    {
+      "code": "RATED_CURRENT_EXPOSED_AS_PRIMARY_INPUT",
+      "severity": "HIGH",
+      "message": "Le calibre In est envoyÃ© comme entrÃ©e de premier niveau. Dans le mode automatique, il doit Ãªtre issu de Ib, Iz et des calibres normalisÃ©s.",
+      "evidence": "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\cable_thermal_schema.py"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\fault_analysis_schema.py"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\premium_cable_sizing_schema.backup_before_buried_params.py"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\premium_cable_sizing_schema.backup_before_icc_source_mode.py"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\premium_cable_sizing_schema.py"
+    },
+    {
+      "code": "NO_STRICT_SCHEMA_VALIDATION",
+      "severity": "HIGH",
+      "message": "Le schÃ©ma ne semble pas valider les dÃ©pendances AC/DC, produit, courbe MA et protection thermique externe.",
+      "evidence": "backend\\app\\schemas\\short_circuit_schema.py"
+    }
+  ],
+  "checks": {
+    "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx::manual_curve_selection": [
+      {
+        "line": 213,
+        "text": "                  onClick={() => { updateField(\"breaker_curve\", key); setOpenedCurve(key) }}"
+      }
+    ],
+    "frontend\\components\\engineering\\cable-sizing\\protection-section.tsx::curve_modal": true,
+    "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx::manual_payload_fields": {
+      "breaker_curve": [
+        {
+          "line": 120,
+          "text": "    breaker_curve: \"C\","
+        },
+        {
+          "line": 164,
+          "text": "      breaker_curve: formData.breaker_curve || \"C\","
+        }
+      ],
+      "breaker_curve_profile": [
+        {
+          "line": 125,
+          "text": "    breaker_curve_profile: \"iec60898_ac\","
+        },
+        {
+          "line": 165,
+          "text": "      breaker_curve_profile: formData.breaker_curve_profile || (formData.current_type === \"DC\" ? \"iec60947_dc\" : \"iec60898_ac\"),"
+        }
+      ],
+      "protection_type": [
+        {
+          "line": 123,
+          "text": "    protection_type: \"auto\","
+        }
+      ],
+      "protection_type_request": [
+        {
+          "line": 162,
+          "text": "      protection_type_request: formData.protection_type || \"auto\","
+        }
+      ],
+      "protection_rated_current_a": [
+        {
+          "line": 124,
+          "text": "    protection_rated_current_a: 0,"
+        },
+        {
+          "line": 161,
+          "text": "      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,"
+        },
+        {
+          "line": 163,
+          "text": "      protection_rated_current_a: Number(formData.protection_rated_current_a || 0) > 0 ? Number(formData.protection_rated_current_a) : null,"
+        }
+      ]
+    },
+    "frontend\\components\\engineering\\forms\\premium-cable-sizing-form.tsx::derivation_input_presence": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": true,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": false,
+      "corrected_ampacity_total_a": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::silent_fallbacks": [
+      {
+        "line": 724,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 727,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::silent_fallbacks": [
+      {
+        "line": 604,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 607,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::silent_fallbacks": [
+      {
+        "line": 720,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 723,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::silent_fallbacks": [
+      {
+        "line": 724,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 727,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::silent_fallbacks": [
+      {
+        "line": 708,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 711,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::silent_fallbacks": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::silent_fallbacks": [
+      {
+        "line": 724,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 727,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::silent_fallbacks": [
+      {
+        "line": 724,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 727,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::silent_fallbacks": [
+      {
+        "line": 724,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 727,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::silent_fallbacks": [
+      {
+        "line": 647,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 650,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": false,
+      "TRIPPING_CURVE_PROFILES": false
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::silent_fallbacks": [
+      {
+        "line": 618,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 621,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::functions": [],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::deterministic_markers": {
+      "select_protection_device": true,
+      "analyze_tripping_curve": true,
+      "TRIPPING_CURVE_PROFILES": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::silent_fallbacks": [
+      {
+        "line": 354,
+        "text": "    if profile is None or profile[\"current_type\"] != expected_current:"
+      },
+      {
+        "line": 355,
+        "text": "        requested_profile = \"iec60947_dc\" if expected_current == \"DC\" else \"iec60898_ac\""
+      },
+      {
+        "line": 358,
+        "text": "    curve_key = str(breaker_curve or \"C\").strip().upper()"
+      },
+      {
+        "line": 360,
+        "text": "        curve_key = next(iter(profile[\"curves\"]))"
+      },
+      {
+        "line": 856,
+        "text": "                \"mode\": \"automatic_schneider_a48_error_fallback_manual\","
+      },
+      {
+        "line": 859,
+        "text": "                \"source\": \"Fallback to user input fault_current_ka\","
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::engine_dependencies": {
+      "current_type": true,
+      "system_type": true,
+      "load_type": true,
+      "load_behavior": false,
+      "inrush_current_multiple": false,
+      "inrush_duration_ms": false,
+      "motor_starting_method": false,
+      "external_overload_protection": false,
+      "fault_current_ka": true,
+      "fault_current_min_ka": false,
+      "fault_current_max_ka": false,
+      "design_current_a": true,
+      "corrected_ampacity_total_a": true
+    },
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::product_specific_profiles": false,
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_buried_aliases.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1058,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_coherence_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 362,
+        "text": "        return {"
+      },
+      {
+        "line": 371,
+        "text": "        return {"
+      },
+      {
+        "line": 395,
+        "text": "    return reasons"
+      },
+      {
+        "line": 401,
+        "text": "        return {"
+      },
+      {
+        "line": 439,
+        "text": "    return {"
+      },
+      {
+        "line": 476,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 479,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 919,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_expose_buried_params.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1054,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_field_priority_selection.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 949,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_final_compliance_logic_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1066,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_fix_useful_kw_logic.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 432,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 466,
+        "text": "        return {"
+      },
+      {
+        "line": 475,
+        "text": "        return {"
+      },
+      {
+        "line": 499,
+        "text": "    return reasons"
+      },
+      {
+        "line": 505,
+        "text": "        return {"
+      },
+      {
+        "line": 543,
+        "text": "    return {"
+      },
+      {
+        "line": 580,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 583,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1042,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_high_level_section_optimizer.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 949,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_icc_amont_a48.py::route_lines": [
+      {
+        "line": 49,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 70,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 75,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 78,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 83,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 86,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 88,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 104,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 107,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 110,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 113,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 115,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 125,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 127,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 128,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 136,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 138,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 140,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 145,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 148,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 150,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 152,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 159,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 165,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 167,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 169,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 178,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 184,
+        "text": "    return {"
+      },
+      {
+        "line": 205,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 207,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 210,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 218,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 220,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 229,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 235,
+        "text": "            return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 236,
+        "text": "        return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 240,
+        "text": "            return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 241,
+        "text": "        return min(default_duration_s, 0.30)"
+      },
+      {
+        "line": 244,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 246,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 255,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 266,
+        "text": "            return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 267,
+        "text": "        return min(default_duration_s, 0.30)"
+      },
+      {
+        "line": 270,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 272,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 279,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 317,
+        "text": "    return {"
+      },
+      {
+        "line": 363,
+        "text": "    return round(score, 2)"
+      },
+      {
+        "line": 401,
+        "text": "        return {"
+      },
+      {
+        "line": 410,
+        "text": "        return {"
+      },
+      {
+        "line": 434,
+        "text": "    return reasons"
+      },
+      {
+        "line": 440,
+        "text": "        return {"
+      },
+      {
+        "line": 478,
+        "text": "    return {"
+      },
+      {
+        "line": 515,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 518,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 877,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_margin_policy_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1066,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_minimum_normative_selection.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1071,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_normative_selection_policy.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 326,
+        "text": "    return {"
+      },
+      {
+        "line": 442,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 476,
+        "text": "        return {"
+      },
+      {
+        "line": 485,
+        "text": "        return {"
+      },
+      {
+        "line": 509,
+        "text": "    return reasons"
+      },
+      {
+        "line": 515,
+        "text": "        return {"
+      },
+      {
+        "line": 553,
+        "text": "    return {"
+      },
+      {
+        "line": 590,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 593,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 1071,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_policy_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 947,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_parallel_score_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 949,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_protection_icu_fix.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 233,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 239,
+        "text": "            return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 240,
+        "text": "        return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.30)"
+      },
+      {
+        "line": 248,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 250,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 259,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "            return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 266,
+        "text": "        return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 270,
+        "text": "            return min(default_duration_s, 0.20)"
+      },
+      {
+        "line": 271,
+        "text": "        return min(default_duration_s, 0.30)"
+      },
+      {
+        "line": 274,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 276,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 283,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 321,
+        "text": "    return {"
+      },
+      {
+        "line": 367,
+        "text": "    return round(score, 2)"
+      },
+      {
+        "line": 405,
+        "text": "        return {"
+      },
+      {
+        "line": 414,
+        "text": "        return {"
+      },
+      {
+        "line": 438,
+        "text": "    return reasons"
+      },
+      {
+        "line": 444,
+        "text": "        return {"
+      },
+      {
+        "line": 482,
+        "text": "    return {"
+      },
+      {
+        "line": 519,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 522,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 956,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_optimizer.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 933,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.backup_before_smart_section_policy.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 74,
+        "text": "        return round(float(current_a or 0), 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 81,
+        "text": "            return round(s_va / (math.sqrt(3) * voltage_v), 2)"
+      },
+      {
+        "line": 82,
+        "text": "        return round(s_va / voltage_v, 2)"
+      },
+      {
+        "line": 87,
+        "text": "        return round(p_w / (voltage_v * eff), 2)"
+      },
+      {
+        "line": 90,
+        "text": "        return round(p_w / (math.sqrt(3) * voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 92,
+        "text": "    return round(p_w / (voltage_v * pf * eff), 2)"
+      },
+      {
+        "line": 108,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 111,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 114,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 117,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 119,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 123,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 129,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 131,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 132,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 140,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 142,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 144,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 146,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 148,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 149,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 152,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 154,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 156,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 158,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 160,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 162,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 163,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 169,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 171,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 173,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 175,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 177,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 179,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 182,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 188,
+        "text": "    return {"
+      },
+      {
+        "line": 209,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 211,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 213,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 214,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 222,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 224,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 234,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 242,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 244,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 245,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 249,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 251,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 252,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 257,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 265,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 316,
+        "text": "    return {"
+      },
+      {
+        "line": 337,
+        "text": "    return round("
+      },
+      {
+        "line": 376,
+        "text": "        return {"
+      },
+      {
+        "line": 385,
+        "text": "        return {"
+      },
+      {
+        "line": 409,
+        "text": "    return reasons"
+      },
+      {
+        "line": 415,
+        "text": "        return {"
+      },
+      {
+        "line": 453,
+        "text": "    return {"
+      },
+      {
+        "line": 490,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 493,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 949,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\engineering\\cable_sizing_premium\\cable_sizing_premium_engine.py::route_lines": [
+      {
+        "line": 53,
+        "text": "    return str(value or \"\").strip().lower()"
+      },
+      {
+        "line": 72,
+        "text": "        return round(float(current_a), 2)"
+      },
+      {
+        "line": 77,
+        "text": "            return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 79,
+        "text": "            return round((s_kva * 1000) / (math.sqrt(3) * u), 2)"
+      },
+      {
+        "line": 80,
+        "text": "        return round((s_kva * 1000) / u, 2)"
+      },
+      {
+        "line": 86,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 88,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 89,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 97,
+        "text": "            return round((p_abs_kw * 1000) / u, 2)"
+      },
+      {
+        "line": 99,
+        "text": "            return round((p_abs_kw * 1000) / (math.sqrt(3) * u * pf), 2)"
+      },
+      {
+        "line": 100,
+        "text": "        return round((p_abs_kw * 1000) / (u * pf), 2)"
+      },
+      {
+        "line": 118,
+        "text": "        return round(float(power_kva), 2)"
+      },
+      {
+        "line": 121,
+        "text": "        return round(float(power_kw) / float(power_factor), 2)"
+      },
+      {
+        "line": 124,
+        "text": "        return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 127,
+        "text": "        return round(math.sqrt(3) * voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 129,
+        "text": "    return round(voltage_v * current_a / 1000, 2)"
+      },
+      {
+        "line": 133,
+        "text": "    return 1.0 if normalize(material) in [\"copper\", \"cuivre\", \"cu\"] else 0.78"
+      },
+      {
+        "line": 139,
+        "text": "        return 1.0"
+      },
+      {
+        "line": 141,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 142,
+        "text": "    return 0.9"
+      },
+      {
+        "line": 150,
+        "text": "            return 1.00"
+      },
+      {
+        "line": 152,
+        "text": "            return 0.94"
+      },
+      {
+        "line": 154,
+        "text": "            return 0.87"
+      },
+      {
+        "line": 156,
+        "text": "            return 0.79"
+      },
+      {
+        "line": 158,
+        "text": "            return 0.71"
+      },
+      {
+        "line": 159,
+        "text": "        return 0.58"
+      },
+      {
+        "line": 162,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 164,
+        "text": "        return 0.96"
+      },
+      {
+        "line": 166,
+        "text": "        return 0.91"
+      },
+      {
+        "line": 168,
+        "text": "        return 0.87"
+      },
+      {
+        "line": 170,
+        "text": "        return 0.82"
+      },
+      {
+        "line": 172,
+        "text": "        return 0.76"
+      },
+      {
+        "line": 173,
+        "text": "    return 0.71"
+      },
+      {
+        "line": 179,
+        "text": "        return 1.00"
+      },
+      {
+        "line": 181,
+        "text": "        return 0.80"
+      },
+      {
+        "line": 183,
+        "text": "        return 0.70"
+      },
+      {
+        "line": 185,
+        "text": "        return 0.65"
+      },
+      {
+        "line": 187,
+        "text": "        return 0.60"
+      },
+      {
+        "line": 189,
+        "text": "        return 0.57"
+      },
+      {
+        "line": 191,
+        "text": "        return 0.52"
+      },
+      {
+        "line": 192,
+        "text": "    return 0.50"
+      },
+      {
+        "line": 198,
+        "text": "    return {"
+      },
+      {
+        "line": 219,
+        "text": "        return 0.75"
+      },
+      {
+        "line": 221,
+        "text": "        return 0.85"
+      },
+      {
+        "line": 223,
+        "text": "        return 0.92"
+      },
+      {
+        "line": 224,
+        "text": "    return 1.00"
+      },
+      {
+        "line": 232,
+        "text": "        return 94 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 76"
+      },
+      {
+        "line": 234,
+        "text": "    return 143 if insulation in [\"xlpe\", \"epr\", \"hepr\"] else 115"
+      },
+      {
+        "line": 244,
+        "text": "        return default_duration_s"
+      },
+      {
+        "line": 252,
+        "text": "            return min(default_duration_s, 0.01)"
+      },
+      {
+        "line": 254,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 255,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 259,
+        "text": "            return min(default_duration_s, 0.02)"
+      },
+      {
+        "line": 261,
+        "text": "            return min(default_duration_s, 0.05)"
+      },
+      {
+        "line": 262,
+        "text": "        return min(default_duration_s, 0.10)"
+      },
+      {
+        "line": 265,
+        "text": "        return min(default_duration_s, 0.50)"
+      },
+      {
+        "line": 267,
+        "text": "    return default_duration_s"
+      },
+      {
+        "line": 275,
+        "text": "    return round(current_a / 1000, 3)"
+      },
+      {
+        "line": 386,
+        "text": "        return result"
+      },
+      {
+        "line": 421,
+        "text": "    return result"
+      },
+      {
+        "line": 454,
+        "text": "    return {"
+      },
+      {
+        "line": 570,
+        "text": "    return round(score, 3)"
+      },
+      {
+        "line": 604,
+        "text": "        return {"
+      },
+      {
+        "line": 613,
+        "text": "        return {"
+      },
+      {
+        "line": 637,
+        "text": "    return reasons"
+      },
+      {
+        "line": 643,
+        "text": "        return {"
+      },
+      {
+        "line": 681,
+        "text": "    return {"
+      },
+      {
+        "line": 718,
+        "text": "    return recommendations"
+      },
+      {
+        "line": 721,
+        "text": "def run_premium_cable_sizing("
+      },
+      {
+        "line": 990,
+        "text": "            curve_analysis_current_a = protection_rated_current_a or protection.get(\"rated_current_a\")"
+      },
+      {
+        "line": 992,
+        "text": "            curve_analysis = analyze_tripping_curve("
+      },
+      {
+        "line": 998,
+        "text": "                rated_current_a=curve_analysis_current_a,"
+      },
+      {
+        "line": 1020,
+        "text": "            protection[\"curve_analysis\"] = curve_analysis"
+      },
+      {
+        "line": 1239,
+        "text": "    return {"
+      }
+    ],
+    "backend\\app\\api\\routes\\cable_routes.py::route_lines": [
+      {
+        "line": 63,
+        "text": "    return {"
+      },
+      {
+        "line": 75,
+        "text": "from app.engineering.cable_sizing_premium.cable_sizing_premium_engine import run_premium_cable_sizing as run_premium_cable_sizing_analysis_engine"
+      },
+      {
+        "line": 80,
+        "text": "    data = request.model_dump() if hasattr(request, \"model_dump\") else request.dict()"
+      },
+      {
+        "line": 81,
+        "text": "    return run_premium_cable_sizing_analysis_engine(**data)"
+      }
+    ],
+    "backend\\app\\api\\routes\\premium_cable_sizing_routes.py::route_lines": [
+      {
+        "line": 6,
+        "text": "    run_premium_cable_sizing"
+      },
+      {
+        "line": 19,
+        "text": "    return run_premium_cable_sizing(**data.model_dump())"
+      }
+    ]
+  },
+  "required_final_contract": {
+    "source_inputs": [
+      "type de courant AC/DC",
+      "type de charge",
+      "courant d'appel et durÃ©e",
+      "mode de dÃ©marrage moteur",
+      "prÃ©sence d'une protection thermique externe",
+      "Ib et Iz issus des blocs prÃ©cÃ©dents",
+      "Icc max et Icc min calculÃ©s",
+      "contraintes normatives et catalogue produit"
+    ],
+    "derived_outputs": [
+      "type de protection",
+      "famille produit",
+      "norme applicable",
+      "courbe sÃ©lectionnÃ©e",
+      "calibre In",
+      "pouvoir de coupure",
+      "seuils magnÃ©tiques",
+      "temps et diagnostic",
+      "statut de conformitÃ©",
+      "justification de sÃ©lection"
+    ]
+  },
+  "verdict": "BLOCKED_BEFORE_AUTOMATIC_ENGINE_PATCH"
+}

@@ -1,0 +1,6851 @@
+{
+  "_local_backups/stabilization_20260522_131735/result-summary.tsx": {
+    "relative_path": "_local_backups/stabilization_20260522_131735/result-summary.tsx",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "ResultSummary"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        33,
+        52,
+        93,
+        97,
+        98,
+        99,
+        100,
+        102,
+        138,
+        149
+      ],
+      "short_circuit": [
+        92,
+        123,
+        148
+      ],
+      "icc": [
+        137
+      ],
+      "ik": [
+        102
+      ],
+      "breaking_capacity": [
+        100
+      ],
+      "icu": [
+        102
+      ],
+      "it": [
+        41,
+        42,
+        51,
+        69,
+        86,
+        90,
+        92,
+        97,
+        100,
+        106,
+        111,
+        113,
+        120,
+        121,
+        123,
+        128,
+        143,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        164,
+        224,
+        226,
+        227
+      ],
+      "breaking_capacity_ka": [
+        100
+      ],
+      "protection_type": [
+        93,
+        98,
+        149
+      ],
+      "rated_current": [
+        99
+      ],
+      "section_mm2": [
+        74,
+        78
+      ]
+    }
+  },
+  "frontend/app/dashboard/page.tsx": {
+    "relative_path": "frontend/app/dashboard/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout",
+      "@/components/dashboard/engineering-command-center"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/dashboard/engineering-command-center.tsx",
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "DashboardPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "dc": [
+        2,
+        7
+      ]
+    }
+  },
+  "frontend/app/engineering/ai-copilot/page.tsx": {
+    "relative_path": "frontend/app/engineering/ai-copilot/page.tsx",
+    "imports": [
+      "react",
+      "lucide-react",
+      "framer-motion",
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "AICopilotPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        22,
+        25,
+        45,
+        47,
+        57,
+        151
+      ],
+      "thermal": [
+        32
+      ],
+      "coordination": [
+        22,
+        47
+      ],
+      "tt": [
+        123,
+        306,
+        319,
+        462,
+        472
+      ],
+      "it": [
+        6,
+        12,
+        21,
+        37,
+        57,
+        67,
+        69,
+        70,
+        74,
+        114,
+        130,
+        131,
+        132,
+        136,
+        152,
+        153,
+        165,
+        169,
+        171,
+        173,
+        194,
+        198,
+        200,
+        223,
+        227,
+        229,
+        231,
+        252,
+        256,
+        258,
+        285,
+        304,
+        307,
+        308,
+        314,
+        318,
+        330,
+        334,
+        336,
+        348,
+        364,
+        368,
+        410,
+        411,
+        415,
+        424,
+        425,
+        438,
+        442,
+        456,
+        458,
+        465,
+        467,
+        468
+      ],
+      "harmonic": [
+        23,
+        40,
+        42
+      ],
+      "ups": [
+        47
+      ],
+      "dc": [
+        8,
+        202
+      ]
+    }
+  },
+  "frontend/app/engineering/arc-flash/page.tsx": {
+    "relative_path": "frontend/app/engineering/arc-flash/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/audit-intelligence/page.tsx": {
+    "relative_path": "frontend/app/engineering/audit-intelligence/page.tsx",
+    "imports": [
+      "react",
+      "lucide-react",
+      "framer-motion",
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "AuditIntelligencePage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        25,
+        26,
+        36,
+        466
+      ],
+      "thermal": [
+        514
+      ],
+      "overload": [
+        515
+      ],
+      "coordination": [
+        26
+      ],
+      "tt": [
+        7,
+        382,
+        404,
+        488
+      ],
+      "it": [
+        9,
+        11,
+        18,
+        21,
+        22,
+        26,
+        27,
+        31,
+        32,
+        36,
+        37,
+        41,
+        42,
+        45,
+        46,
+        47,
+        51,
+        66,
+        75,
+        91,
+        102,
+        103,
+        104,
+        109,
+        115,
+        122,
+        125,
+        135,
+        136,
+        140,
+        145,
+        147,
+        168,
+        169,
+        170,
+        174,
+        179,
+        181,
+        190,
+        202,
+        203,
+        204,
+        208,
+        213,
+        215,
+        217,
+        224,
+        236,
+        237,
+        238,
+        242,
+        247,
+        249,
+        251,
+        258,
+        276,
+        280,
+        296,
+        306,
+        314,
+        317,
+        321,
+        322,
+        323,
+        327,
+        332,
+        336,
+        342,
+        348,
+        355,
+        359,
+        366,
+        377,
+        386,
+        391,
+        394,
+        429,
+        431,
+        433,
+        447,
+        461,
+        466,
+        467,
+        484,
+        486,
+        495,
+        505,
+        510
+      ],
+      "harmonic": [
+        46,
+        461
+      ],
+      "ups": [
+        462
+      ],
+      "dc": [
+        6,
+        10,
+        108,
+        149
+      ]
+    }
+  },
+  "frontend/app/engineering/audit/page.tsx": {
+    "relative_path": "frontend/app/engineering/audit/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout",
+      "@/components/audit/technical-audit-form"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/audit/technical-audit-form.tsx",
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "TechnicalAuditPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        2,
+        4,
+        7
+      ]
+    }
+  },
+  "frontend/app/engineering/cables/page.tsx": {
+    "relative_path": "frontend/app/engineering/cables/page.tsx",
+    "imports": [
+      "@/components/engineering/forms/premium-cable-sizing-form",
+      "@/context/language-context"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/forms/premium-cable-sizing-form.tsx",
+      "frontend/context/language-context.tsx"
+    ],
+    "exported_functions": [
+      "CableSizingPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {}
+  },
+  "frontend/app/engineering/diagram-engine/page.tsx": {
+    "relative_path": "frontend/app/engineering/diagram-engine/page.tsx",
+    "imports": [
+      "lucide-react",
+      "framer-motion",
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "DiagramEnginePage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        121,
+        314
+      ],
+      "selectivity": [
+        314
+      ],
+      "tt": [
+        92,
+        359,
+        368
+      ],
+      "it": [
+        25,
+        43,
+        44,
+        48,
+        49,
+        53,
+        54,
+        58,
+        59,
+        63,
+        64,
+        83,
+        99,
+        100,
+        101,
+        120,
+        132,
+        134,
+        138,
+        139,
+        140,
+        144,
+        147,
+        153,
+        158,
+        160,
+        175,
+        192,
+        196,
+        200,
+        232,
+        234,
+        238,
+        243,
+        248,
+        250,
+        259,
+        289,
+        291,
+        309,
+        310,
+        314,
+        319,
+        332,
+        336,
+        354,
+        360,
+        363,
+        403,
+        404,
+        405,
+        409,
+        412,
+        416,
+        419,
+        424,
+        437
+      ],
+      "ups": [
+        63
+      ],
+      "dc": [
+        5,
+        26
+      ]
+    }
+  },
+  "frontend/app/engineering/earthing/page.tsx": {
+    "relative_path": "frontend/app/engineering/earthing/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/load-flow/page.tsx": {
+    "relative_path": "frontend/app/engineering/load-flow/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/motors/page.tsx": {
+    "relative_path": "frontend/app/engineering/motors/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/network-workspace/page.tsx": {
+    "relative_path": "frontend/app/engineering/network-workspace/page.tsx",
+    "imports": [
+      "lucide-react",
+      "framer-motion",
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "NetworkWorkspacePage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        49,
+        59,
+        116,
+        202,
+        510
+      ],
+      "thermal": [
+        506
+      ],
+      "coordination": [
+        116,
+        510
+      ],
+      "tt": [
+        10,
+        87,
+        490
+      ],
+      "it": [
+        4,
+        78,
+        94,
+        95,
+        96,
+        117,
+        129,
+        133,
+        135,
+        158,
+        162,
+        164,
+        187,
+        191,
+        193,
+        216,
+        220,
+        222,
+        249,
+        253,
+        290,
+        291,
+        295,
+        298,
+        309,
+        344,
+        390,
+        394,
+        398,
+        439,
+        486,
+        488,
+        506,
+        514,
+        531,
+        533,
+        551,
+        555
+      ],
+      "harmonic": [
+        514
+      ],
+      "ups": [
+        59,
+        510
+      ],
+      "dc": [
+        5,
+        195
+      ]
+    }
+  },
+  "frontend/app/engineering/page.tsx": {
+    "relative_path": "frontend/app/engineering/page.tsx",
+    "imports": [
+      "next/link",
+      "lucide-react",
+      "@/components/layout/dashboard-layout",
+      "@/components/engineering/engineering-page-header",
+      "@/components/engineering/premium-blocks"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/engineering-page-header.tsx",
+      "frontend/components/engineering/premium-blocks.tsx",
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "EngineeringPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        38,
+        39,
+        41,
+        81,
+        136
+      ],
+      "icc": [
+        25,
+        143,
+        149,
+        155,
+        161
+      ],
+      "selectivity": [
+        41
+      ],
+      "coordination": [
+        38
+      ],
+      "tn-s": [
+        73
+      ],
+      "tn-c": [
+        73
+      ],
+      "tt": [
+        15,
+        73,
+        90
+      ],
+      "it": [
+        7,
+        30,
+        33,
+        38,
+        41,
+        46,
+        47,
+        49,
+        54,
+        57,
+        58,
+        62,
+        70,
+        73,
+        78,
+        86,
+        89,
+        94,
+        102,
+        103,
+        105,
+        110,
+        118,
+        133,
+        136,
+        152,
+        181,
+        185,
+        192,
+        194,
+        195,
+        198,
+        206,
+        207,
+        210
+      ],
+      "battery": [
+        15,
+        90
+      ],
+      "dc": [
+        5,
+        42
+      ],
+      "iec 60909": [
+        49
+      ]
+    }
+  },
+  "frontend/app/engineering/protection/page.tsx": {
+    "relative_path": "frontend/app/engineering/protection/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        12
+      ],
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/reactive-power/page.tsx": {
+    "relative_path": "frontend/app/engineering/reactive-power/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/report-center/page.tsx": {
+    "relative_path": "frontend/app/engineering/report-center/page.tsx",
+    "imports": [
+      "@/context/language-context",
+      "react",
+      "@/components/layout/dashboard-layout",
+      "@/context/language-context",
+      "@/services/document-repository-service",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/document-repository-service.ts"
+    ],
+    "exported_functions": [
+      "ReportCenterPage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        18,
+        100,
+        168,
+        174
+      ],
+      "it": [
+        8,
+        14,
+        32,
+        51,
+        76,
+        82,
+        88,
+        92,
+        100,
+        102,
+        108,
+        111,
+        119,
+        120,
+        124,
+        139,
+        142,
+        143,
+        152,
+        154,
+        159,
+        170,
+        200,
+        212,
+        236,
+        248
+      ],
+      "dc": [
+        12,
+        24
+      ]
+    }
+  },
+  "frontend/app/engineering/short-circuit/page.tsx": {
+    "relative_path": "frontend/app/engineering/short-circuit/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6,
+        12
+      ]
+    }
+  },
+  "frontend/app/engineering/solar-pv/page.tsx": {
+    "relative_path": "frontend/app/engineering/solar-pv/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/engineering/workspace/page.tsx": {
+    "relative_path": "frontend/app/engineering/workspace/page.tsx",
+    "imports": [
+      "@/components/layout/dashboard-layout"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/dashboard-layout.tsx"
+    ],
+    "exported_functions": [
+      "Page"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "avancée"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        6
+      ]
+    }
+  },
+  "frontend/app/layout.tsx": {
+    "relative_path": "frontend/app/layout.tsx",
+    "imports": [
+      "next",
+      "next/font/google",
+      "./globals.css",
+      "@/components/system/engineering-toaster"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/system/engineering-toaster.tsx"
+    ],
+    "exported_functions": [
+      "RootLayout"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        18
+      ]
+    }
+  },
+  "frontend/app/page.tsx": {
+    "relative_path": "frontend/app/page.tsx",
+    "imports": [
+      "next/link",
+      "framer-motion",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "HomePage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        30,
+        33
+      ],
+      "ics": [
+        39,
+        169
+      ],
+      "coordination": [
+        33
+      ],
+      "tt": [
+        206,
+        221
+      ],
+      "it": [
+        10,
+        13,
+        21,
+        30,
+        39,
+        42,
+        44,
+        56,
+        87,
+        88,
+        93,
+        104,
+        115,
+        186,
+        195,
+        212,
+        213,
+        214,
+        215,
+        242,
+        244,
+        245,
+        250,
+        262,
+        274,
+        290
+      ],
+      "dc": [
+        12,
+        35
+      ]
+    }
+  },
+  "frontend/components/audit/technical-audit-form.tsx": {
+    "relative_path": "frontend/components/audit/technical-audit-form.tsx",
+    "imports": [
+      "react",
+      "@/services/api/technical-audit",
+      "@/types/technical-audit",
+      "@/components/ui/button",
+      "@/components/ui/input",
+      "@/components/ui/textarea",
+      "@/components/ui/card"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/ui/button.tsx",
+      "frontend/components/ui/card.tsx",
+      "frontend/components/ui/input.tsx",
+      "frontend/components/ui/textarea.tsx",
+      "frontend/services/api/technical-audit.ts",
+      "frontend/types/technical-audit.ts"
+    ],
+    "exported_functions": [
+      "TechnicalAuditForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        7,
+        12,
+        99,
+        164,
+        166,
+        218,
+        224,
+        283,
+        288,
+        290,
+        296
+      ],
+      "it": [
+        6,
+        7,
+        8,
+        10,
+        17,
+        22,
+        23,
+        24,
+        26,
+        28,
+        29,
+        31,
+        36,
+        38,
+        43,
+        45,
+        48,
+        54,
+        57,
+        58,
+        59,
+        64,
+        74,
+        76,
+        77,
+        78,
+        84,
+        90,
+        92,
+        99,
+        100,
+        102,
+        110,
+        122,
+        126,
+        131,
+        143,
+        144,
+        145,
+        149,
+        150,
+        151,
+        159,
+        161,
+        164,
+        165,
+        170,
+        176,
+        178,
+        184,
+        186,
+        192,
+        194,
+        200,
+        202,
+        204,
+        208,
+        210,
+        223,
+        232,
+        258,
+        260,
+        271,
+        273,
+        276,
+        284,
+        291
+      ],
+      "dc": [
+        15,
+        119,
+        154,
+        158,
+        225,
+        230,
+        298
+      ],
+      "manufacturer": [
+        32
+      ]
+    }
+  },
+  "frontend/components/charts/load-chart.tsx": {
+    "relative_path": "frontend/components/charts/load-chart.tsx",
+    "imports": [
+      "recharts",
+      "framer-motion",
+      "@/store/cable-store"
+    ],
+    "resolved_local_imports": [
+      "frontend/store/cable-store.ts"
+    ],
+    "exported_functions": [
+      "LoadChart"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "ics": [
+        100
+      ],
+      "it": [
+        51,
+        54,
+        73,
+        74,
+        79,
+        87
+      ],
+      "dc": [
+        26
+      ]
+    }
+  },
+  "frontend/components/dashboard/engineering-command-center.tsx": {
+    "relative_path": "frontend/components/dashboard/engineering-command-center.tsx",
+    "imports": [
+      "@/context/language-context",
+      "framer-motion",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [
+      "frontend/context/language-context.tsx"
+    ],
+    "exported_functions": [
+      "EngineeringCommandCenter"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        82,
+        83
+      ],
+      "coordination": [
+        82,
+        83
+      ],
+      "tt": [
+        11,
+        87,
+        128,
+        296
+      ],
+      "it": [
+        6,
+        10,
+        21,
+        30,
+        35,
+        36,
+        39,
+        41,
+        48,
+        58,
+        60,
+        62,
+        63,
+        66,
+        70,
+        76,
+        80,
+        90,
+        103,
+        108,
+        113,
+        114,
+        118,
+        126,
+        131,
+        137,
+        141,
+        145,
+        154,
+        163,
+        176,
+        177,
+        181,
+        182,
+        183,
+        184,
+        185,
+        187,
+        192,
+        196,
+        200,
+        208,
+        209,
+        210,
+        211,
+        216,
+        226,
+        227,
+        228,
+        231,
+        234,
+        247,
+        248,
+        249,
+        265,
+        266,
+        270,
+        271,
+        273,
+        278,
+        281,
+        294,
+        295,
+        301,
+        305,
+        317,
+        318
+      ],
+      "harmonic": [
+        312
+      ],
+      "ups": [
+        311,
+        312
+      ],
+      "dc": [
+        7,
+        16,
+        32,
+        104
+      ]
+    }
+  },
+  "frontend/components/engineering/ai-recommendations.tsx": {
+    "relative_path": "frontend/components/engineering/ai-recommendations.tsx",
+    "imports": [
+      "framer-motion",
+      "lucide-react",
+      "@/store/cable-store"
+    ],
+    "resolved_local_imports": [
+      "frontend/store/cable-store.ts"
+    ],
+    "exported_functions": [
+      "AiRecommendations"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        9,
+        131
+      ],
+      "it": [
+        38,
+        39,
+        44,
+        52,
+        60,
+        109,
+        114,
+        157,
+        172,
+        204
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing-charts.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing-charts.tsx",
+    "imports": [
+      "recharts"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "CableSizingCharts"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "CableSizingChartsProps"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "fault_current": [
+        66
+      ],
+      "short_circuit": [
+        62,
+        264
+      ],
+      "thermal": [
+        74
+      ],
+      "it": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        41,
+        44,
+        46,
+        59,
+        62,
+        90,
+        99,
+        123,
+        142,
+        174,
+        189,
+        220,
+        228,
+        243,
+        246,
+        251,
+        255,
+        259,
+        264,
+        274,
+        280
+      ],
+      "fault_current_ka": [
+        66
+      ],
+      "section_mm2": [
+        29,
+        246,
+        251
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing-form.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing-form.tsx",
+    "imports": [
+      "react",
+      "framer-motion",
+      "@/types/cable",
+      "@/services/api/cable",
+      "lucide-react",
+      "@/store/cable-store"
+    ],
+    "resolved_local_imports": [
+      "frontend/services/api/cable.ts",
+      "frontend/store/cable-store.ts",
+      "frontend/types/cable.ts"
+    ],
+    "exported_functions": [
+      "CableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "length_m",
+      "power_factor",
+      "power_kw",
+      "voltage"
+    ],
+    "keyword_matches": {
+      "short_circuit": [
+        362
+      ],
+      "tt": [
+        257,
+        280
+      ],
+      "it": [
+        71,
+        82,
+        117,
+        128,
+        129,
+        134,
+        139,
+        150,
+        172,
+        190,
+        210,
+        231,
+        251,
+        258,
+        267,
+        289,
+        290,
+        295,
+        300,
+        311,
+        341,
+        346,
+        351,
+        356,
+        361,
+        362,
+        383,
+        438,
+        444,
+        456,
+        464
+      ],
+      "dc": [
+        23,
+        387
+      ],
+      "section_mm2": [
+        347
+      ],
+      "length_m": [
+        59,
+        240,
+        243
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/ai-insights.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "AIInsights"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "EngineeringReference",
+      "Props",
+      "RefStatus"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        26,
+        47,
+        49,
+        53,
+        91
+      ],
+      "fault_current": [
+        37
+      ],
+      "ik": [
+        43
+      ],
+      "icu": [
+        53
+      ],
+      "ics": [
+        53
+      ],
+      "tt": [
+        120
+      ],
+      "it": [
+        13,
+        24,
+        26,
+        32,
+        34,
+        39,
+        41,
+        43,
+        51,
+        53,
+        61,
+        71,
+        73,
+        81,
+        83,
+        91,
+        93,
+        110,
+        141
+      ],
+      "dc": [
+        87,
+        90,
+        93
+      ],
+      "iec 60364": [
+        23,
+        31,
+        80,
+        90
+      ],
+      "iec 60947": [
+        50,
+        90
+      ],
+      "iec 60909": [
+        40
+      ],
+      "fault_current_ka": [
+        37
+      ],
+      "current_type": [
+        87
+      ],
+      "insulation": [
+        57
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/charts-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/charts-section.tsx",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "ChartsSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "short_circuit": [
+        71
+      ],
+      "icc": [
+        71
+      ],
+      "ics": [
+        20
+      ],
+      "it": [
+        18,
+        32,
+        36,
+        37,
+        44,
+        46,
+        51,
+        53,
+        57,
+        61,
+        64,
+        71
+      ],
+      "section_mm2": [
+        44,
+        53,
+        81
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/electrical-input-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "ElectricalInputSection"
+    ],
+    "local_functions": [
+      "updateField"
+    ],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "current_a",
+      "current_type",
+      "efficiency",
+      "input_mode",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "trip": [
+        73
+      ],
+      "it": [
+        14,
+        26,
+        27,
+        34,
+        56,
+        71,
+        85,
+        101,
+        103,
+        116,
+        134,
+        154,
+        174,
+        192,
+        206,
+        225
+      ],
+      "dc": [
+        11,
+        52,
+        53,
+        59
+      ],
+      "current_type": [
+        10,
+        11,
+        47,
+        51
+      ],
+      "system_type": [
+        52,
+        69,
+        70
+      ],
+      "voltage_v": [
+        53,
+        86,
+        90
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/export-modal.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/export-modal.tsx",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "ExportModal"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "ExportModalProps"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "short_circuit": [
+        30
+      ],
+      "icc": [
+        29,
+        30,
+        31
+      ],
+      "tt": [
+        34,
+        39
+      ],
+      "it": [
+        19,
+        20,
+        30,
+        36
+      ],
+      "effective_icc_amont_ka": [
+        29
+      ],
+      "icc_amont": [
+        29,
+        31
+      ],
+      "icc_aval": [
+        30
+      ],
+      "section_mm2": [
+        28
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/harmonic-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "HarmonicSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "dominant_harmonic_order",
+      "harmonic_filter",
+      "load_behavior",
+      "neutral_oversizing_percent",
+      "thdi_percent",
+      "thdv_percent"
+    ],
+    "keyword_matches": {
+      "ics": [
+        11
+      ],
+      "thermal": [
+        35,
+        124
+      ],
+      "overload": [
+        35
+      ],
+      "tt": [
+        111
+      ],
+      "it": [
+        22,
+        25,
+        42,
+        52,
+        80,
+        123,
+        124
+      ],
+      "neutral": [
+        35,
+        46,
+        78,
+        80,
+        124
+      ],
+      "harmonic": [
+        11,
+        18,
+        29,
+        35,
+        46,
+        56,
+        59,
+        63,
+        85,
+        88,
+        90,
+        112,
+        115,
+        127
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/installation-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/installation-section.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "InstallationSection"
+    ],
+    "local_functions": [
+      "updateField"
+    ],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "earthing_system",
+      "environment",
+      "future_margin_percent",
+      "grouped_circuits",
+      "installation_method",
+      "insulation_type"
+    ],
+    "keyword_matches": {
+      "thermal": [
+        24
+      ],
+      "earthing_system": [
+        122
+      ],
+      "tn-s": [
+        124
+      ],
+      "tn-c": [
+        125,
+        126
+      ],
+      "tn-c-s": [
+        126
+      ],
+      "tt": [
+        127
+      ],
+      "it": [
+        11,
+        18,
+        23,
+        24,
+        30,
+        32,
+        42,
+        46,
+        57,
+        67,
+        80,
+        86,
+        95,
+        96,
+        101,
+        106,
+        112,
+        114,
+        122,
+        128,
+        136,
+        141
+      ],
+      "dc": [
+        129
+      ],
+      "length_m": [
+        101
+      ],
+      "conductor_material": [
+        57
+      ],
+      "insulation": [
+        65,
+        67
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/load-equipment-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [
+      "updateField"
+    ],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy"
+    ],
+    "keyword_matches": {
+      "protection": [
+        26,
+        27,
+        120,
+        121
+      ],
+      "ics": [
+        131
+      ],
+      "tt": [
+        63,
+        64,
+        81,
+        170
+      ],
+      "it": [
+        14,
+        26,
+        34,
+        50,
+        59,
+        65,
+        71,
+        72,
+        73,
+        76,
+        81,
+        86,
+        107,
+        129,
+        145,
+        154,
+        155,
+        167,
+        170,
+        177,
+        184,
+        186,
+        188,
+        196,
+        200,
+        201,
+        202,
+        206,
+        207,
+        213,
+        225,
+        235,
+        236
+      ],
+      "harmonic": [
+        149,
+        155
+      ],
+      "generator": [
+        68,
+        69
+      ],
+      "ups": [
+        62
+      ],
+      "inverter": [
+        82
+      ],
+      "battery": [
+        64
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/protection-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/protection-section.tsx",
+    "imports": [
+      "react",
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "ProtectionSection"
+    ],
+    "local_functions": [
+      "AssessmentCard",
+      "boolLabel",
+      "humanStatus",
+      "missingLabel",
+      "updateField"
+    ],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "current_type",
+      "dc_grounding",
+      "dc_poles_in_series",
+      "dc_time_constant_ms",
+      "duty_mode",
+      "earth_electrode_resistance_ohm",
+      "earthing_system",
+      "equipment_type",
+      "external_overload_protection",
+      "fault_current_ka",
+      "fault_current_min_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "inrush_current_multiplier",
+      "inrush_duration_ms",
+      "load_behavior",
+      "load_type",
+      "manufacturer_product_reference",
+      "motor_starting_method",
+      "source_type",
+      "system_type",
+      "thdi_percent",
+      "trip_unit_settings_complete",
+      "upstream_protection_reference",
+      "upstream_protection_settings_complete",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        6,
+        11,
+        12,
+        17,
+        71,
+        75,
+        120,
+        123,
+        134,
+        307,
+        310,
+        312,
+        318,
+        397,
+        447,
+        450,
+        451,
+        458,
+        459,
+        473,
+        522,
+        600,
+        620,
+        636
+      ],
+      "protection_engineering": [
+        12
+      ],
+      "fault_current": [
+        145,
+        149,
+        164,
+        168,
+        565,
+        579
+      ],
+      "icc": [
+        141,
+        143,
+        160,
+        162,
+        552,
+        565,
+        579
+      ],
+      "breaking_capacity": [
+        16,
+        525
+      ],
+      "icu": [
+        578
+      ],
+      "ics": [
+        621
+      ],
+      "icn": [
+        578
+      ],
+      "trip": [
+        22,
+        77,
+        439,
+        440,
+        710
+      ],
+      "tripping": [
+        710
+      ],
+      "curve": [
+        7,
+        14,
+        539,
+        540,
+        543,
+        554,
+        558,
+        560,
+        652,
+        666,
+        667,
+        672,
+        673,
+        675,
+        679,
+        683,
+        710
+      ],
+      "magnetic": [
+        558,
+        560
+      ],
+      "overload": [
+        15,
+        310,
+        312,
+        318,
+        573,
+        574
+      ],
+      "selectivity": [
+        629,
+        633,
+        636
+      ],
+      "coordination": [
+        85,
+        123,
+        285,
+        329,
+        422,
+        466,
+        626,
+        703,
+        710
+      ],
+      "cascading": [
+        636
+      ],
+      "residual": [
+        620
+      ],
+      "rcd": [
+        71
+      ],
+      "earthing_system": [
+        28,
+        268
+      ],
+      "tt": [
+        22,
+        24,
+        27,
+        29,
+        30,
+        31,
+        256,
+        260,
+        383,
+        393,
+        397,
+        439,
+        440,
+        458,
+        459,
+        490,
+        539,
+        541,
+        542,
+        547,
+        555,
+        590,
+        594,
+        595,
+        596,
+        597,
+        652,
+        653,
+        654,
+        659,
+        675,
+        677,
+        706,
+        708,
+        712
+      ],
+      "it": [
+        16,
+        31,
+        38,
+        46,
+        72,
+        91,
+        92,
+        93,
+        96,
+        97,
+        98,
+        117,
+        126,
+        132,
+        144,
+        160,
+        163,
+        182,
+        201,
+        217,
+        234,
+        246,
+        275,
+        276,
+        283,
+        295,
+        322,
+        329,
+        338,
+        349,
+        364,
+        380,
+        384,
+        395,
+        405,
+        420,
+        434,
+        436,
+        439,
+        440,
+        452,
+        453,
+        455,
+        466,
+        471,
+        499,
+        506,
+        512,
+        525,
+        531,
+        586,
+        600,
+        605,
+        607,
+        609,
+        610,
+        611,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        629,
+        631,
+        633,
+        636,
+        639,
+        667,
+        668,
+        669,
+        679,
+        683,
+        699,
+        700,
+        701
+      ],
+      "neutral": [
+        78,
+        79,
+        80,
+        621
+      ],
+      "harmonic": [
+        77,
+        78,
+        621
+      ],
+      "generator": [
+        237
+      ],
+      "ups": [
+        238,
+        450,
+        451,
+        458,
+        459
+      ],
+      "dc": [
+        10,
+        11,
+        30,
+        74,
+        75,
+        84,
+        336,
+        350,
+        354,
+        365,
+        369,
+        376,
+        378,
+        379,
+        625
+      ],
+      "fault_duration": [
+        183,
+        187,
+        584
+      ],
+      "i2t": [
+        586
+      ],
+      "manufacturer": [
+        38,
+        39,
+        46,
+        47,
+        68,
+        69,
+        70,
+        85,
+        431,
+        432,
+        586
+      ],
+      "fault_current_ka": [
+        145,
+        149
+      ],
+      "fault_current_min_ka": [
+        164,
+        168,
+        565
+      ],
+      "breaking_capacity_ka": [
+        525
+      ],
+      "protection_type": [
+        522
+      ],
+      "rated_current": [
+        522
+      ],
+      "magnetic_possible": [
+        560
+      ],
+      "magnetic_guaranteed": [
+        558
+      ],
+      "fault_duration_s": [
+        183,
+        187,
+        584
+      ],
+      "manufacturer_data_required": [
+        39,
+        47,
+        68
+      ],
+      "source_type": [
+        232,
+        233
+      ],
+      "current_type": [
+        27
+      ],
+      "system_type": [
+        260
+      ],
+      "insulation": [
+        72
+      ],
+      "voltage_v": [
+        264
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/result-summary.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/result-summary.tsx",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "ResultSummary"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Dict"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        76,
+        90,
+        103,
+        120,
+        173
+      ],
+      "fault_current": [
+        88
+      ],
+      "short_circuit": [
+        77,
+        239
+      ],
+      "icc": [
+        77,
+        85,
+        88,
+        89,
+        164,
+        165,
+        166,
+        171,
+        172,
+        176,
+        178,
+        180,
+        181,
+        183,
+        184,
+        185,
+        186,
+        193,
+        196,
+        207,
+        211
+      ],
+      "breaking_capacity": [
+        78,
+        90,
+        197
+      ],
+      "icu": [
+        90,
+        164,
+        173,
+        193,
+        197
+      ],
+      "trip": [
+        22
+      ],
+      "coordination": [
+        103
+      ],
+      "tt": [
+        156
+      ],
+      "it": [
+        35,
+        51,
+        53,
+        54,
+        77,
+        78,
+        90,
+        94,
+        103,
+        110,
+        111,
+        112,
+        113,
+        117,
+        118,
+        119,
+        120,
+        125,
+        154,
+        159,
+        161,
+        164,
+        171,
+        172,
+        173,
+        179,
+        192,
+        197,
+        230,
+        233,
+        234,
+        239,
+        264
+      ],
+      "dc": [
+        24
+      ],
+      "fault_duration": [
+        199
+      ],
+      "fault_current_ka": [
+        88
+      ],
+      "icc_amont": [
+        183
+      ],
+      "icc_aval": [
+        89,
+        165,
+        181
+      ],
+      "breaking_capacity_ka": [
+        90,
+        197
+      ],
+      "protection_type": [
+        120
+      ],
+      "fault_duration_s": [
+        199
+      ],
+      "current_type": [
+        137
+      ],
+      "system_type": [
+        134
+      ],
+      "section_mm2": [
+        110,
+        117,
+        155,
+        237
+      ],
+      "length_m": [
+        142
+      ],
+      "conductor_material": [
+        138
+      ],
+      "insulation": [
+        139
+      ],
+      "voltage_v": [
+        132
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/thermal-section.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "ThermalSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "fault_current_ka",
+      "fault_duration_s",
+      "grouped_circuits"
+    ],
+    "keyword_matches": {
+      "fault_current": [
+        59
+      ],
+      "thermal": [
+        11,
+        26,
+        30,
+        36,
+        57,
+        59,
+        82,
+        83
+      ],
+      "it": [
+        17,
+        23,
+        35,
+        36,
+        45,
+        50,
+        52,
+        59,
+        66,
+        83,
+        112,
+        113
+      ],
+      "fault_duration": [
+        66
+      ],
+      "fault_current_ka": [
+        59
+      ],
+      "fault_duration_s": [
+        66
+      ]
+    }
+  },
+  "frontend/components/engineering/cable-sizing/validated-number-input.tsx": {
+    "relative_path": "frontend/components/engineering/cable-sizing/validated-number-input.tsx",
+    "imports": [
+      "@/components/ui/input",
+      "@/services/notification-service"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/ui/input.tsx",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "ValidatedNumberInput"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        8,
+        22,
+        61,
+        62,
+        76,
+        77,
+        105,
+        112,
+        113
+      ]
+    }
+  },
+  "frontend/components/engineering/engineering-ai-insights.tsx": {
+    "relative_path": "frontend/components/engineering/engineering-ai-insights.tsx",
+    "imports": [
+      "lucide-react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "EngineeringAIInsights"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "EngineeringAIInsightsProps"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        69
+      ],
+      "ics": [
+        68
+      ],
+      "thermal": [
+        68
+      ],
+      "it": [
+        4,
+        30,
+        40,
+        43,
+        46,
+        69,
+        80,
+        83,
+        139,
+        142,
+        191,
+        194,
+        197,
+        239,
+        242,
+        266,
+        268,
+        275
+      ],
+      "harmonic": [
+        68
+      ],
+      "dc": [
+        6,
+        245
+      ]
+    }
+  },
+  "frontend/components/engineering/engineering-page-header.tsx": {
+    "relative_path": "frontend/components/engineering/engineering-page-header.tsx",
+    "imports": [
+      "react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "EngineeringPageHeader"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "EngineeringPageHeaderProps"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        19
+      ],
+      "it": [
+        5,
+        12,
+        17,
+        21,
+        28
+      ]
+    }
+  },
+  "frontend/components/engineering/forms/cable-sizing-enterprise-form.tsx": {
+    "relative_path": "frontend/components/engineering/forms/cable-sizing-enterprise-form.tsx",
+    "imports": [
+      "react",
+      "@/services/api/cable-sizing",
+      "@/types/cable-sizing",
+      "@/components/ui/button",
+      "@/components/ui/input",
+      "@/components/ui/card"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/ui/button.tsx",
+      "frontend/components/ui/card.tsx",
+      "frontend/components/ui/input.tsx",
+      "frontend/services/api/cable-sizing.ts",
+      "frontend/types/cable-sizing.ts"
+    ],
+    "exported_functions": [
+      "CableSizingEnterpriseForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "cable_length_m",
+      "power_factor",
+      "power_kw",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "tt": [
+        12,
+        131,
+        141
+      ],
+      "it": [
+        34,
+        38,
+        45,
+        132,
+        195,
+        197,
+        200
+      ],
+      "dc": [
+        14,
+        67,
+        143,
+        149,
+        206
+      ],
+      "system_type": [
+        35
+      ],
+      "section_mm2": [
+        163
+      ],
+      "length_m": [
+        33,
+        120,
+        124
+      ],
+      "conductor_material": [
+        30
+      ],
+      "insulation": [
+        31
+      ],
+      "voltage_v": [
+        27,
+        96,
+        100
+      ]
+    }
+  },
+  "frontend/components/engineering/forms/premium-cable-sizing-form.tsx": {
+    "relative_path": "frontend/components/engineering/forms/premium-cable-sizing-form.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "arc_flash_risk",
+      "cable_length_m",
+      "conductor_material",
+      "criticality",
+      "current_a",
+      "current_type",
+      "dc_grounding",
+      "dc_poles_in_series",
+      "dc_time_constant_ms",
+      "duty_mode",
+      "earth_electrode_resistance_ohm",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "equipment_type",
+      "external_overload_protection",
+      "fault_current_ka",
+      "fault_current_min_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "inrush_current_multiplier",
+      "inrush_duration_ms",
+      "installation_method",
+      "insulation_type",
+      "load_behavior",
+      "manufacturer_product_reference",
+      "max_voltage_drop_percent",
+      "motor_starting_method",
+      "neutral_oversizing_percent",
+      "neutral_present",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "redundancy",
+      "source_type",
+      "system_type",
+      "thdi_percent",
+      "trip_unit_settings_complete",
+      "upstream_protection_reference",
+      "upstream_protection_settings_complete",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        18,
+        119,
+        135,
+        136,
+        186,
+        208,
+        209,
+        254,
+        255,
+        302
+      ],
+      "fault_current": [
+        123,
+        124,
+        171,
+        172,
+        173,
+        175,
+        357,
+        358
+      ],
+      "icc": [
+        357,
+        358
+      ],
+      "ics": [
+        19,
+        255,
+        309
+      ],
+      "trip": [
+        134,
+        207
+      ],
+      "thermal": [
+        20,
+        255,
+        315
+      ],
+      "overload": [
+        119,
+        186
+      ],
+      "earthing_system": [
+        109,
+        187,
+        349
+      ],
+      "tt": [
+        7,
+        54,
+        78,
+        79,
+        134,
+        136,
+        207,
+        209,
+        261,
+        273,
+        275,
+        281
+      ],
+      "it": [
+        103,
+        114,
+        134,
+        167,
+        190,
+        207,
+        216,
+        240,
+        327,
+        354,
+        358
+      ],
+      "neutral": [
+        141,
+        142,
+        195,
+        196
+      ],
+      "harmonic": [
+        19,
+        140,
+        143,
+        255,
+        309
+      ],
+      "ups": [
+        135,
+        136,
+        208,
+        209
+      ],
+      "dc": [
+        78,
+        81,
+        82,
+        128,
+        129,
+        130,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "fault_duration": [
+        125,
+        176,
+        359
+      ],
+      "manufacturer": [
+        133,
+        206
+      ],
+      "fault_current_ka": [
+        123,
+        171,
+        357
+      ],
+      "fault_current_min_ka": [
+        124,
+        172,
+        173,
+        175,
+        358
+      ],
+      "fault_duration_s": [
+        125,
+        176,
+        359
+      ],
+      "source_type": [
+        122,
+        170
+      ],
+      "current_type": [
+        98,
+        162,
+        343
+      ],
+      "system_type": [
+        99,
+        161,
+        342
+      ],
+      "length_m": [
+        104,
+        168,
+        355
+      ],
+      "conductor_material": [
+        107,
+        163,
+        347
+      ],
+      "insulation": [
+        108,
+        164,
+        348
+      ],
+      "voltage_v": [
+        94,
+        158,
+        339
+      ]
+    }
+  },
+  "frontend/components/engineering/kpi-cards.tsx": {
+    "relative_path": "frontend/components/engineering/kpi-cards.tsx",
+    "imports": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "KpiCards"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        7,
+        18,
+        25,
+        32,
+        39,
+        41,
+        66,
+        68,
+        69,
+        74,
+        78,
+        91,
+        92,
+        103,
+        113,
+        124,
+        141
+      ],
+      "dc": [
+        9,
+        34
+      ]
+    }
+  },
+  "frontend/components/engineering/premium-blocks.tsx": {
+    "relative_path": "frontend/components/engineering/premium-blocks.tsx",
+    "imports": [
+      "react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "PremiumMetricCard",
+      "PremiumSection"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "PremiumMetricCardProps",
+      "PremiumSectionProps"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "icc": [
+        3,
+        10,
+        15
+      ],
+      "it": [
+        6,
+        13,
+        17,
+        22,
+        27,
+        29,
+        44,
+        50,
+        55,
+        58
+      ]
+    }
+  },
+  "frontend/components/engineering/system-status.tsx": {
+    "relative_path": "frontend/components/engineering/system-status.tsx",
+    "imports": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "SystemStatus"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        7,
+        8,
+        18,
+        20,
+        25,
+        32,
+        34,
+        39,
+        53,
+        54,
+        59,
+        67,
+        89,
+        106,
+        110,
+        116,
+        122,
+        130,
+        132,
+        147,
+        167
+      ],
+      "dc": [
+        9,
+        27
+      ]
+    }
+  },
+  "frontend/components/layout/dashboard-layout.tsx": {
+    "relative_path": "frontend/components/layout/dashboard-layout.tsx",
+    "imports": [
+      "react",
+      "@/components/navigation/engineering-sidebar",
+      "@/context/language-context",
+      "@/components/layout/page-action-bar"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/layout/page-action-bar.tsx",
+      "frontend/components/navigation/engineering-sidebar.tsx",
+      "frontend/context/language-context.tsx"
+    ],
+    "exported_functions": [
+      "DashboardLayout"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "DashboardLayoutProps"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        17
+      ]
+    }
+  },
+  "frontend/components/layout/page-action-bar.tsx": {
+    "relative_path": "frontend/components/layout/page-action-bar.tsx",
+    "imports": [
+      "next/link",
+      "next/navigation",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "PageActionBar"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        24,
+        30
+      ],
+      "it": [
+        5,
+        11,
+        12,
+        13,
+        18,
+        26,
+        34,
+        35,
+        40,
+        41
+      ]
+    }
+  },
+  "frontend/components/layout/top-navbar.tsx": {
+    "relative_path": "frontend/components/layout/top-navbar.tsx",
+    "imports": [
+      "lucide-react",
+      "framer-motion"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "TopNavbar"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        20,
+        21,
+        26,
+        33,
+        62,
+        68,
+        70,
+        96,
+        100,
+        112
+      ]
+    }
+  },
+  "frontend/components/navigation/engineering-sidebar.tsx": {
+    "relative_path": "frontend/components/navigation/engineering-sidebar.tsx",
+    "imports": [
+      "next/link",
+      "next/navigation",
+      "@/components/navigation/language-selector",
+      "@/context/language-context",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/navigation/language-selector.tsx",
+      "frontend/context/language-context.tsx"
+    ],
+    "exported_functions": [
+      "EngineeringSidebar"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        34
+      ],
+      "tt": [
+        18,
+        40
+      ],
+      "it": [
+        13,
+        23,
+        27,
+        30,
+        35,
+        36,
+        42,
+        43,
+        52,
+        68,
+        69,
+        72,
+        73,
+        77,
+        78,
+        80,
+        83,
+        89
+      ],
+      "battery": [
+        18,
+        40
+      ],
+      "dc": [
+        11,
+        34
+      ]
+    }
+  },
+  "frontend/components/navigation/language-selector.tsx": {
+    "relative_path": "frontend/components/navigation/language-selector.tsx",
+    "imports": [
+      "@/context/language-context"
+    ],
+    "resolved_local_imports": [
+      "frontend/context/language-context.tsx"
+    ],
+    "exported_functions": [
+      "LanguageSelector"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        24,
+        35
+      ],
+      "it": [
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        32,
+        34
+      ]
+    }
+  },
+  "frontend/components/system/engineering-toaster.tsx": {
+    "relative_path": "frontend/components/system/engineering-toaster.tsx",
+    "imports": [
+      "sonner"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "EngineeringToaster"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        10
+      ],
+      "it": [
+        8
+      ]
+    }
+  },
+  "frontend/components/ui/button.tsx": {
+    "relative_path": "frontend/components/ui/button.tsx",
+    "imports": [
+      "react",
+      "class-variance-authority",
+      "radix-ui",
+      "@/lib/utils"
+    ],
+    "resolved_local_imports": [
+      "frontend/lib/utils.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        7,
+        8,
+        26,
+        27,
+        31,
+        33,
+        44,
+        50,
+        51,
+        54,
+        58,
+        61,
+        67
+      ],
+      "it": [
+        2,
+        8
+      ]
+    }
+  },
+  "frontend/components/ui/card.tsx": {
+    "relative_path": "frontend/components/ui/card.tsx",
+    "imports": [
+      "react",
+      "@/lib/utils"
+    ],
+    "resolved_local_imports": [
+      "frontend/lib/utils.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        28,
+        36,
+        39,
+        87,
+        99
+      ],
+      "dc": [
+        72,
+        102
+      ]
+    }
+  },
+  "frontend/components/ui/dialog.tsx": {
+    "relative_path": "frontend/components/ui/dialog.tsx",
+    "imports": [
+      "react",
+      "radix-ui",
+      "@/lib/utils",
+      "@/components/ui/button",
+      "lucide-react"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/ui/button.tsx",
+      "frontend/lib/utils.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        7,
+        53,
+        56,
+        70,
+        72,
+        80,
+        100,
+        104,
+        116,
+        118
+      ],
+      "it": [
+        4,
+        12,
+        13,
+        18,
+        19,
+        24,
+        25,
+        30,
+        31,
+        37,
+        39,
+        55,
+        61,
+        71,
+        81,
+        83,
+        117,
+        119,
+        125,
+        128,
+        130,
+        131,
+        144,
+        146,
+        166
+      ]
+    }
+  },
+  "frontend/components/ui/input.tsx": {
+    "relative_path": "frontend/components/ui/input.tsx",
+    "imports": [
+      "react",
+      "@/lib/utils"
+    ],
+    "resolved_local_imports": [
+      "frontend/lib/utils.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        11
+      ]
+    }
+  },
+  "frontend/components/ui/textarea.tsx": {
+    "relative_path": "frontend/components/ui/textarea.tsx",
+    "imports": [
+      "react",
+      "@/lib/utils"
+    ],
+    "resolved_local_imports": [
+      "frontend/lib/utils.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        10
+      ]
+    }
+  },
+  "frontend/context/language-context.tsx": {
+    "relative_path": "frontend/context/language-context.tsx",
+    "imports": [
+      "react",
+      "@/i18n/translations"
+    ],
+    "resolved_local_imports": [
+      "frontend/i18n/translations.ts"
+    ],
+    "exported_functions": [
+      "LanguageProvider",
+      "useLanguage"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Language",
+      "LanguageContextType",
+      "TranslationKey"
+    ],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        16,
+        23
+      ],
+      "it": [
+        29
+      ]
+    }
+  },
+  "frontend/i18n/translations.ts": {
+    "relative_path": "frontend/i18n/translations.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        27,
+        93
+      ],
+      "ics": [
+        104
+      ],
+      "tt": [
+        46,
+        112
+      ],
+      "it": [
+        25,
+        26,
+        27,
+        32,
+        36,
+        38,
+        58,
+        59,
+        60,
+        63,
+        91,
+        92,
+        93,
+        102,
+        104,
+        124,
+        125,
+        126,
+        129
+      ],
+      "harmonic": [
+        104
+      ],
+      "insulation": [
+        49,
+        115
+      ]
+    }
+  },
+  "frontend/lib/utils.ts": {
+    "relative_path": "frontend/lib/utils.ts",
+    "imports": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "cn"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {}
+  },
+  "frontend/next-env.d.ts": {
+    "relative_path": "frontend/next-env.d.ts",
+    "imports": [
+      "./.next/types/routes.d.ts"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        6
+      ],
+      "it": [
+        5
+      ]
+    }
+  },
+  "frontend/next.config.ts": {
+    "relative_path": "frontend/next.config.ts",
+    "imports": [
+      "next"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {}
+  },
+  "frontend/services/api.ts": {
+    "relative_path": "frontend/services/api.ts",
+    "imports": [
+      "axios"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        4
+      ]
+    }
+  },
+  "frontend/services/api/cable-sizing.ts": {
+    "relative_path": "frontend/services/api/cable-sizing.ts",
+    "imports": [
+      "axios",
+      "@/types/cable-sizing"
+    ],
+    "resolved_local_imports": [
+      "frontend/types/cable-sizing.ts"
+    ],
+    "exported_functions": [
+      "runCableSizing"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/cables/size`",
+        "line": 15
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        9
+      ],
+      "it": [
+        15
+      ]
+    }
+  },
+  "frontend/services/api/cable.ts": {
+    "relative_path": "frontend/services/api/cable.ts",
+    "imports": [
+      "axios",
+      "@/types/cable"
+    ],
+    "resolved_local_imports": [
+      "frontend/types/cable.ts"
+    ],
+    "exported_functions": [
+      "calculateCableSizing"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/cable-sizing`",
+        "line": 22
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        13
+      ],
+      "it": [
+        22
+      ]
+    }
+  },
+  "frontend/services/api/engineering-ai.ts": {
+    "relative_path": "frontend/services/api/engineering-ai.ts",
+    "imports": [
+      "axios"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "getEngineeringAIRecommendations"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/engineering-ai/recommendations`",
+        "line": 10
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        3
+      ],
+      "it": [
+        10
+      ]
+    }
+  },
+  "frontend/services/api/premium-cable-sizing.backup_before_selected_fix.ts": {
+    "relative_path": "frontend/services/api/premium-cable-sizing.backup_before_selected_fix.ts",
+    "imports": [
+      "axios"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "runPremiumCableSizing"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/engineering/cable-sizing/analysis`",
+        "line": 8
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        4
+      ],
+      "it": [
+        8
+      ]
+    }
+  },
+  "frontend/services/api/premium-cable-sizing.ts": {
+    "relative_path": "frontend/services/api/premium-cable-sizing.ts",
+    "imports": [
+      "axios"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "runPremiumCableSizing"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/engineering/cable-sizing/analysis`",
+        "line": 7
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        3
+      ],
+      "it": [
+        7,
+        24
+      ],
+      "section_mm2": [
+        21
+      ]
+    }
+  },
+  "frontend/services/api/technical-audit.ts": {
+    "relative_path": "frontend/services/api/technical-audit.ts",
+    "imports": [
+      "axios",
+      "@/types/technical-audit"
+    ],
+    "resolved_local_imports": [
+      "frontend/types/technical-audit.ts"
+    ],
+    "exported_functions": [
+      "evaluateTechnicalAudit",
+      "exportTechnicalAudit",
+      "getTechnicalAuditChecklist"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_URL}/technical-audit/checklist`",
+        "line": 11
+      },
+      {
+        "expression": "`${API_URL}/technical-audit/evaluate`",
+        "line": 21
+      },
+      {
+        "expression": "`${API_URL}/technical-audit/export`",
+        "line": 32
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        8,
+        10,
+        29
+      ],
+      "it": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        18,
+        19,
+        21,
+        22,
+        29,
+        30,
+        32,
+        33
+      ]
+    }
+  },
+  "frontend/services/cable-export-service.ts": {
+    "relative_path": "frontend/services/cable-export-service.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "exportCableSizingReport"
+    ],
+    "local_functions": [],
+    "interfaces": [
+      "CableSizingExportPayload"
+    ],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_BASE_URL}/unified-exports/pdf`",
+        "line": 73
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        8,
+        45
+      ],
+      "thermal": [
+        53
+      ],
+      "tt": [
+        15
+      ],
+      "it": [
+        22,
+        28,
+        34,
+        51,
+        53,
+        57,
+        58,
+        59,
+        61,
+        65,
+        73
+      ]
+    }
+  },
+  "frontend/services/document-repository-service.ts": {
+    "relative_path": "frontend/services/document-repository-service.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "fetchEngineeringDocuments"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_BASE_URL}/engineering-documents/`",
+        "line": 7
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        3
+      ],
+      "it": [
+        7
+      ]
+    }
+  },
+  "frontend/services/export-service.ts": {
+    "relative_path": "frontend/services/export-service.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "generateEngineeringPdfReport"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [
+      {
+        "expression": "`${API_BASE_URL}/unified-exports/pdf`",
+        "line": 35
+      }
+    ],
+    "form_fields": [],
+    "keyword_matches": {
+      "protection": [
+        30
+      ],
+      "coordination": [
+        30
+      ],
+      "tt": [
+        3
+      ],
+      "it": [
+        8,
+        12,
+        17,
+        28,
+        35
+      ]
+    }
+  },
+  "frontend/services/notification-service.ts": {
+    "relative_path": "frontend/services/notification-service.ts",
+    "imports": [
+      "sonner"
+    ],
+    "resolved_local_imports": [],
+    "exported_functions": [
+      "notifyError",
+      "notifyInfo",
+      "notifySuccess",
+      "notifyWarning"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {}
+  },
+  "frontend/store/cable-store.ts": {
+    "relative_path": "frontend/store/cable-store.ts",
+    "imports": [
+      "zustand",
+      "@/types/cable"
+    ],
+    "resolved_local_imports": [
+      "frontend/types/cable.ts"
+    ],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [
+      "CableStore"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {}
+  },
+  "frontend/types/cable-sizing.ts": {
+    "relative_path": "frontend/types/cable-sizing.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [
+      "CableSizingRequest",
+      "CableSizingResponse"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        10
+      ],
+      "system_type": [
+        11
+      ],
+      "section_mm2": [
+        15
+      ],
+      "length_m": [
+        9
+      ],
+      "conductor_material": [
+        6
+      ],
+      "insulation": [
+        7
+      ],
+      "voltage_v": [
+        3
+      ]
+    }
+  },
+  "frontend/types/cable.ts": {
+    "relative_path": "frontend/types/cable.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [
+      "CableSizingRequest",
+      "CableSizingResponse",
+      "OptimizedCable",
+      "ValidationResult",
+      "VoltageDrop"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "short_circuit": [
+        53
+      ],
+      "it": [
+        33,
+        47,
+        49,
+        53
+      ],
+      "dc": [
+        43,
+        73
+      ],
+      "section_mm2": [
+        45
+      ],
+      "length_m": [
+        11
+      ]
+    }
+  },
+  "frontend/types/premium-cable-sizing.ts": {
+    "relative_path": "frontend/types/premium-cable-sizing.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [
+      "PremiumCableSizingRequest"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "fault_current": [
+        17
+      ],
+      "earthing_system": [
+        19
+      ],
+      "it": [
+        14
+      ],
+      "fault_duration": [
+        18
+      ],
+      "fault_current_ka": [
+        17
+      ],
+      "fault_duration_s": [
+        18
+      ],
+      "current_type": [
+        9
+      ],
+      "system_type": [
+        8
+      ],
+      "length_m": [
+        15
+      ],
+      "conductor_material": [
+        10
+      ],
+      "insulation": [
+        11
+      ],
+      "voltage_v": [
+        6
+      ]
+    }
+  },
+  "frontend/types/technical-audit.ts": {
+    "relative_path": "frontend/types/technical-audit.ts",
+    "imports": [],
+    "resolved_local_imports": [],
+    "exported_functions": [],
+    "local_functions": [],
+    "interfaces": [
+      "AuditItem",
+      "TechnicalAuditEvaluationRequest",
+      "TechnicalAuditExportRequest"
+    ],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "it": [
+        1,
+        5,
+        9,
+        11,
+        12,
+        13,
+        16,
+        19
+      ]
+    }
+  },
+  "frontend_backups_outside_build/electrical-input-section.backup_before_bloc1_relayout.tsx": {
+    "relative_path": "frontend_backups_outside_build/electrical-input-section.backup_before_bloc1_relayout.tsx",
+    "imports": [
+      "@/components/ui/input",
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx",
+      "frontend/components/ui/input.tsx"
+    ],
+    "exported_functions": [
+      "ElectricalInputSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "current_a",
+      "current_type",
+      "efficiency",
+      "input_mode",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "trip": [
+        279,
+        297
+      ],
+      "tt": [
+        216,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        296
+      ],
+      "it": [
+        35,
+        54,
+        55,
+        132,
+        180,
+        197,
+        297
+      ],
+      "dc": [
+        30,
+        31,
+        87,
+        88,
+        92,
+        98,
+        127,
+        128,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        234,
+        253,
+        255,
+        256,
+        284,
+        285,
+        286,
+        304
+      ],
+      "current_type": [
+        26,
+        31,
+        214,
+        219
+      ],
+      "system_type": [
+        27,
+        220,
+        257,
+        262
+      ],
+      "voltage_v": [
+        197,
+        222
+      ]
+    }
+  },
+  "frontend_backups_outside_build/harmonic-section.backup_before_move_thdi_to_power_quality.tsx": {
+    "relative_path": "frontend_backups_outside_build/harmonic-section.backup_before_move_thdi_to_power_quality.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "HarmonicSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "dominant_harmonic_order",
+      "harmonic_filter",
+      "load_behavior",
+      "neutral_oversizing_percent",
+      "thdi_percent",
+      "thdv_percent"
+    ],
+    "keyword_matches": {
+      "ics": [
+        11
+      ],
+      "thermal": [
+        35,
+        119
+      ],
+      "overload": [
+        35
+      ],
+      "tt": [
+        106
+      ],
+      "it": [
+        22,
+        25,
+        42,
+        47,
+        75,
+        118,
+        119
+      ],
+      "neutral": [
+        35,
+        73,
+        75,
+        119
+      ],
+      "harmonic": [
+        11,
+        18,
+        29,
+        35,
+        51,
+        54,
+        58,
+        80,
+        83,
+        85,
+        107,
+        110,
+        122
+      ]
+    }
+  },
+  "frontend_backups_outside_build/installation-section.backup_before_relayout_like_bloc1.tsx": {
+    "relative_path": "frontend_backups_outside_build/installation-section.backup_before_relayout_like_bloc1.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "InstallationSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_type",
+      "earthing_system",
+      "environment",
+      "future_margin_percent",
+      "grouped_circuits",
+      "installation_method",
+      "insulation_type"
+    ],
+    "keyword_matches": {
+      "thermal": [
+        42
+      ],
+      "earthing_system": [
+        288,
+        293
+      ],
+      "tn-s": [
+        303,
+        304
+      ],
+      "tn-c": [
+        307,
+        308,
+        311,
+        312
+      ],
+      "tn-c-s": [
+        311,
+        312
+      ],
+      "tt": [
+        315,
+        316
+      ],
+      "it": [
+        22,
+        33,
+        34,
+        91,
+        93,
+        94,
+        222,
+        226,
+        233,
+        234,
+        238,
+        254,
+        319,
+        320,
+        376,
+        378,
+        379,
+        400,
+        417
+      ],
+      "dc": [
+        17,
+        18,
+        284,
+        286,
+        287,
+        323,
+        324
+      ],
+      "current_type": [
+        18
+      ],
+      "length_m": [
+        254
+      ],
+      "conductor_material": [
+        135,
+        139
+      ],
+      "insulation": [
+        161,
+        169,
+        174,
+        178
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_engineering_clarity.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_engineering_clarity.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        98,
+        100,
+        101,
+        255,
+        257,
+        258
+      ],
+      "it": [
+        19,
+        175,
+        182,
+        183,
+        188,
+        192,
+        210,
+        212,
+        213,
+        218,
+        255,
+        257,
+        258,
+        283,
+        297
+      ],
+      "harmonic": [
+        165,
+        168
+      ],
+      "ups": [
+        78,
+        79,
+        82,
+        83
+      ],
+      "battery": [
+        98,
+        101
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_relayout.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_bloc3_relayout.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy"
+    ],
+    "keyword_matches": {
+      "protection": [
+        44,
+        45,
+        295,
+        296
+      ],
+      "ics": [
+        32,
+        40
+      ],
+      "tt": [
+        87,
+        88,
+        105,
+        259,
+        261,
+        262
+      ],
+      "it": [
+        20,
+        44,
+        74,
+        83,
+        89,
+        95,
+        96,
+        97,
+        100,
+        105,
+        110,
+        174,
+        181,
+        182,
+        187,
+        191,
+        209,
+        211,
+        212,
+        217,
+        224,
+        225,
+        259,
+        261,
+        262,
+        274,
+        292,
+        368,
+        369
+      ],
+      "harmonic": [
+        45,
+        159,
+        162,
+        169
+      ],
+      "generator": [
+        92,
+        93
+      ],
+      "ups": [
+        86
+      ],
+      "inverter": [
+        106
+      ],
+      "battery": [
+        88
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_clean_engineering_equipment_list.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_clean_engineering_equipment_list.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        299,
+        300,
+        303
+      ],
+      "icu": [
+        114
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        91,
+        92,
+        113,
+        263,
+        265,
+        266
+      ],
+      "it": [
+        19,
+        43,
+        73,
+        84,
+        94,
+        95,
+        103,
+        108,
+        113,
+        178,
+        185,
+        186,
+        191,
+        195,
+        213,
+        215,
+        216,
+        221,
+        228,
+        229,
+        263,
+        265,
+        266,
+        278,
+        296,
+        318,
+        383,
+        384
+      ],
+      "neutral": [
+        322
+      ],
+      "harmonic": [
+        44,
+        163,
+        166,
+        173,
+        322
+      ],
+      "generator": [
+        106
+      ],
+      "ups": [
+        87,
+        88
+      ],
+      "inverter": [
+        90,
+        115
+      ],
+      "battery": [
+        91,
+        92
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_expand_equipment_types.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_expand_equipment_types.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        312,
+        313,
+        316
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        104,
+        106,
+        107,
+        276,
+        278,
+        279
+      ],
+      "it": [
+        19,
+        43,
+        191,
+        198,
+        199,
+        204,
+        208,
+        226,
+        228,
+        229,
+        234,
+        241,
+        242,
+        276,
+        278,
+        279,
+        291,
+        309,
+        331,
+        396,
+        397
+      ],
+      "neutral": [
+        335
+      ],
+      "harmonic": [
+        44,
+        176,
+        179,
+        186,
+        335
+      ],
+      "ups": [
+        84,
+        85,
+        88,
+        89
+      ],
+      "battery": [
+        104,
+        107
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_broken_bloc3_jsx.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_fix_broken_bloc3_jsx.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        42,
+        290
+      ],
+      "ics": [
+        31,
+        44
+      ],
+      "tt": [
+        103,
+        105,
+        106,
+        260,
+        262,
+        263
+      ],
+      "it": [
+        19,
+        41,
+        180,
+        187,
+        188,
+        193,
+        197,
+        215,
+        217,
+        218,
+        223,
+        260,
+        262,
+        263,
+        288,
+        305
+      ],
+      "harmonic": [
+        170,
+        173
+      ],
+      "ups": [
+        83,
+        84,
+        87,
+        88
+      ],
+      "battery": [
+        103,
+        106
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_equipment_select_jsx.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_fix_equipment_select_jsx.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        295,
+        296,
+        299
+      ],
+      "icu": [
+        110
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        83,
+        84,
+        109,
+        259,
+        261,
+        262
+      ],
+      "it": [
+        19,
+        43,
+        76,
+        86,
+        87,
+        95,
+        102,
+        109,
+        174,
+        181,
+        182,
+        187,
+        191,
+        209,
+        211,
+        212,
+        217,
+        224,
+        225,
+        259,
+        261,
+        262,
+        274,
+        292,
+        314,
+        379,
+        380
+      ],
+      "neutral": [
+        318
+      ],
+      "harmonic": [
+        44,
+        159,
+        162,
+        169,
+        318
+      ],
+      "generator": [
+        98
+      ],
+      "ups": [
+        79,
+        80
+      ],
+      "inverter": [
+        82,
+        111
+      ],
+      "battery": [
+        83,
+        84
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_fix_use_client_order.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_fix_use_client_order.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_mode",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        63,
+        64,
+        316,
+        317
+      ],
+      "ics": [
+        51,
+        59
+      ],
+      "tt": [
+        2,
+        3,
+        107,
+        108,
+        125,
+        280,
+        282,
+        283
+      ],
+      "it": [
+        12,
+        39,
+        63,
+        94,
+        103,
+        109,
+        115,
+        116,
+        117,
+        120,
+        125,
+        130,
+        195,
+        202,
+        203,
+        208,
+        212,
+        230,
+        232,
+        233,
+        238,
+        245,
+        246,
+        280,
+        282,
+        283,
+        295,
+        313,
+        346,
+        349,
+        353,
+        416,
+        417
+      ],
+      "neutral": [
+        357
+      ],
+      "harmonic": [
+        7,
+        64,
+        180,
+        183,
+        190,
+        357
+      ],
+      "generator": [
+        112,
+        113
+      ],
+      "ups": [
+        11,
+        106
+      ],
+      "inverter": [
+        126
+      ],
+      "battery": [
+        108
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_force_remove_old_notes.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_force_remove_old_notes.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        294,
+        295,
+        298
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        86,
+        87,
+        104,
+        258,
+        260,
+        261
+      ],
+      "it": [
+        19,
+        43,
+        73,
+        82,
+        88,
+        94,
+        95,
+        96,
+        99,
+        104,
+        109,
+        173,
+        180,
+        181,
+        186,
+        190,
+        208,
+        210,
+        211,
+        216,
+        223,
+        224,
+        258,
+        260,
+        261,
+        273,
+        291,
+        313,
+        378,
+        379
+      ],
+      "neutral": [
+        317
+      ],
+      "harmonic": [
+        44,
+        158,
+        161,
+        168,
+        317
+      ],
+      "generator": [
+        91,
+        92
+      ],
+      "ups": [
+        85
+      ],
+      "inverter": [
+        105
+      ],
+      "battery": [
+        87
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_full_bloc3_rebuild.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_full_bloc3_rebuild.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [
+      "updateField"
+    ],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy"
+    ],
+    "keyword_matches": {
+      "protection": [
+        26,
+        27,
+        120,
+        121
+      ],
+      "ics": [
+        131
+      ],
+      "tt": [
+        63,
+        64,
+        81,
+        170
+      ],
+      "it": [
+        14,
+        26,
+        34,
+        50,
+        59,
+        65,
+        71,
+        72,
+        73,
+        76,
+        81,
+        86,
+        107,
+        129,
+        145,
+        154,
+        155,
+        167,
+        170,
+        177,
+        184,
+        186,
+        188,
+        196,
+        200,
+        201,
+        202,
+        206,
+        207,
+        213,
+        225,
+        235,
+        236
+      ],
+      "harmonic": [
+        149,
+        155
+      ],
+      "generator": [
+        68,
+        69
+      ],
+      "ups": [
+        62
+      ],
+      "inverter": [
+        82
+      ],
+      "battery": [
+        64
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_move_thdi_to_power_quality.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_move_thdi_to_power_quality.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_mode",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        62,
+        63,
+        315,
+        316
+      ],
+      "ics": [
+        50,
+        58
+      ],
+      "tt": [
+        3,
+        4,
+        106,
+        107,
+        124,
+        279,
+        281,
+        282
+      ],
+      "it": [
+        13,
+        38,
+        62,
+        93,
+        102,
+        108,
+        114,
+        115,
+        116,
+        119,
+        124,
+        129,
+        194,
+        201,
+        202,
+        207,
+        211,
+        229,
+        231,
+        232,
+        237,
+        244,
+        245,
+        279,
+        281,
+        282,
+        294,
+        312,
+        345,
+        348,
+        352,
+        415,
+        416
+      ],
+      "neutral": [
+        356
+      ],
+      "harmonic": [
+        8,
+        63,
+        179,
+        182,
+        189,
+        356
+      ],
+      "generator": [
+        111,
+        112
+      ],
+      "ups": [
+        12,
+        105
+      ],
+      "inverter": [
+        125
+      ],
+      "battery": [
+        107
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_remove_duplicate_notes.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_remove_duplicate_notes.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        294,
+        295,
+        298
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        86,
+        87,
+        104,
+        258,
+        260,
+        261
+      ],
+      "it": [
+        19,
+        43,
+        73,
+        82,
+        88,
+        94,
+        95,
+        96,
+        99,
+        104,
+        109,
+        173,
+        180,
+        181,
+        186,
+        190,
+        208,
+        210,
+        211,
+        216,
+        223,
+        224,
+        258,
+        260,
+        261,
+        273,
+        291,
+        313,
+        378,
+        379
+      ],
+      "neutral": [
+        317
+      ],
+      "harmonic": [
+        44,
+        158,
+        161,
+        168,
+        317
+      ],
+      "generator": [
+        91,
+        92
+      ],
+      "ups": [
+        85
+      ],
+      "inverter": [
+        105
+      ],
+      "battery": [
+        87
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_before_thdi_mode.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_before_thdi_mode.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        294,
+        295
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        86,
+        87,
+        104,
+        258,
+        260,
+        261
+      ],
+      "it": [
+        19,
+        43,
+        73,
+        82,
+        88,
+        94,
+        95,
+        96,
+        99,
+        104,
+        109,
+        173,
+        180,
+        181,
+        186,
+        190,
+        208,
+        210,
+        211,
+        216,
+        223,
+        224,
+        258,
+        260,
+        261,
+        273,
+        291,
+        311,
+        374,
+        375
+      ],
+      "neutral": [
+        315
+      ],
+      "harmonic": [
+        44,
+        158,
+        161,
+        168,
+        315
+      ],
+      "generator": [
+        91,
+        92
+      ],
+      "ups": [
+        85
+      ],
+      "inverter": [
+        105
+      ],
+      "battery": [
+        87
+      ]
+    }
+  },
+  "frontend_backups_outside_build/load-equipment-section.backup_bloc3_descriptions.tsx": {
+    "relative_path": "frontend_backups_outside_build/load-equipment-section.backup_bloc3_descriptions.tsx",
+    "imports": [
+      "@/components/engineering/cable-sizing/validated-number-input"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/validated-number-input.tsx"
+    ],
+    "exported_functions": [
+      "LoadEquipmentSection"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [
+      "Props"
+    ],
+    "api_calls": [],
+    "form_fields": [
+      "criticality",
+      "duty_mode",
+      "equipment_type",
+      "inrush_current_multiplier",
+      "load_behavior",
+      "redundancy",
+      "thdi_percent"
+    ],
+    "keyword_matches": {
+      "protection": [
+        43,
+        44,
+        291
+      ],
+      "ics": [
+        31,
+        39
+      ],
+      "tt": [
+        104,
+        106,
+        107,
+        261,
+        263,
+        264
+      ],
+      "it": [
+        19,
+        43,
+        181,
+        188,
+        189,
+        194,
+        198,
+        216,
+        218,
+        219,
+        224,
+        261,
+        263,
+        264,
+        289,
+        306
+      ],
+      "harmonic": [
+        44,
+        171,
+        174
+      ],
+      "ups": [
+        84,
+        85,
+        88,
+        89
+      ],
+      "battery": [
+        104,
+        107
+      ]
+    }
+  },
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_bloc3_load_type_mapping.tsx": {
+    "relative_path": "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_bloc3_load_type_mapping.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_a",
+      "current_type",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "equipment_type",
+      "fault_current_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "installation_method",
+      "insulation_type",
+      "max_voltage_drop_percent",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "thdi_percent",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        17,
+        118,
+        123,
+        205,
+        206,
+        253
+      ],
+      "fault_current": [
+        120,
+        155,
+        307
+      ],
+      "ik": [
+        307
+      ],
+      "ics": [
+        18,
+        206,
+        259
+      ],
+      "curve": [
+        119
+      ],
+      "thermal": [
+        19,
+        206,
+        265
+      ],
+      "selectivity": [
+        122
+      ],
+      "earthing_system": [
+        108,
+        157,
+        299
+      ],
+      "tt": [
+        6,
+        53,
+        77,
+        78,
+        212,
+        224,
+        226,
+        232
+      ],
+      "it": [
+        102,
+        113,
+        122,
+        123,
+        152,
+        167,
+        191,
+        277,
+        304
+      ],
+      "neutral": [
+        128
+      ],
+      "harmonic": [
+        18,
+        127,
+        129,
+        206,
+        259
+      ],
+      "dc": [
+        77,
+        80,
+        81
+      ],
+      "fault_duration": [
+        121,
+        156,
+        308
+      ],
+      "fault_current_ka": [
+        120,
+        155,
+        307
+      ],
+      "fault_duration_s": [
+        121,
+        156,
+        308
+      ],
+      "current_type": [
+        97,
+        147,
+        293
+      ],
+      "system_type": [
+        98,
+        146,
+        292
+      ],
+      "length_m": [
+        103,
+        153,
+        305
+      ],
+      "conductor_material": [
+        106,
+        148,
+        297
+      ],
+      "insulation": [
+        107,
+        149,
+        298
+      ],
+      "voltage_v": [
+        93,
+        144,
+        289
+      ]
+    }
+  },
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_use_client_order.tsx": {
+    "relative_path": "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_fix_use_client_order.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_a",
+      "current_type",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "equipment_type",
+      "fault_current_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "installation_method",
+      "insulation_type",
+      "load_behavior",
+      "max_voltage_drop_percent",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "thdi_mode",
+      "thdi_percent",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        35,
+        136,
+        141,
+        224,
+        225,
+        272
+      ],
+      "fault_current": [
+        138,
+        174,
+        326
+      ],
+      "ik": [
+        326
+      ],
+      "ics": [
+        36,
+        225,
+        278
+      ],
+      "curve": [
+        137
+      ],
+      "thermal": [
+        37,
+        225,
+        284
+      ],
+      "selectivity": [
+        140
+      ],
+      "earthing_system": [
+        126,
+        176,
+        318
+      ],
+      "tt": [
+        2,
+        3,
+        24,
+        71,
+        95,
+        96,
+        231,
+        243,
+        245,
+        251
+      ],
+      "it": [
+        12,
+        120,
+        131,
+        140,
+        141,
+        171,
+        186,
+        210,
+        296,
+        323
+      ],
+      "neutral": [
+        147
+      ],
+      "harmonic": [
+        7,
+        36,
+        146,
+        148,
+        225,
+        278
+      ],
+      "ups": [
+        11
+      ],
+      "dc": [
+        95,
+        98,
+        99
+      ],
+      "fault_duration": [
+        139,
+        175,
+        327
+      ],
+      "fault_current_ka": [
+        138,
+        174,
+        326
+      ],
+      "fault_duration_s": [
+        139,
+        175,
+        327
+      ],
+      "current_type": [
+        115,
+        166,
+        312
+      ],
+      "system_type": [
+        116,
+        165,
+        311
+      ],
+      "length_m": [
+        121,
+        172,
+        324
+      ],
+      "conductor_material": [
+        124,
+        167,
+        316
+      ],
+      "insulation": [
+        125,
+        168,
+        317
+      ],
+      "voltage_v": [
+        111,
+        163,
+        308
+      ]
+    }
+  },
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_move_thdi_to_power_quality.tsx": {
+    "relative_path": "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_move_thdi_to_power_quality.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_a",
+      "current_type",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "equipment_type",
+      "fault_current_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "installation_method",
+      "insulation_type",
+      "load_behavior",
+      "max_voltage_drop_percent",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "thdi_mode",
+      "thdi_percent",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        34,
+        135,
+        140,
+        223,
+        224,
+        271
+      ],
+      "fault_current": [
+        137,
+        173,
+        325
+      ],
+      "ik": [
+        325
+      ],
+      "ics": [
+        35,
+        224,
+        277
+      ],
+      "curve": [
+        136
+      ],
+      "thermal": [
+        36,
+        224,
+        283
+      ],
+      "selectivity": [
+        139
+      ],
+      "earthing_system": [
+        125,
+        175,
+        317
+      ],
+      "tt": [
+        3,
+        4,
+        23,
+        70,
+        94,
+        95,
+        230,
+        242,
+        244,
+        250
+      ],
+      "it": [
+        13,
+        119,
+        130,
+        139,
+        140,
+        170,
+        185,
+        209,
+        295,
+        322
+      ],
+      "neutral": [
+        146
+      ],
+      "harmonic": [
+        8,
+        35,
+        145,
+        147,
+        224,
+        277
+      ],
+      "ups": [
+        12
+      ],
+      "dc": [
+        94,
+        97,
+        98
+      ],
+      "fault_duration": [
+        138,
+        174,
+        326
+      ],
+      "fault_current_ka": [
+        137,
+        173,
+        325
+      ],
+      "fault_duration_s": [
+        138,
+        174,
+        326
+      ],
+      "current_type": [
+        114,
+        165,
+        311
+      ],
+      "system_type": [
+        115,
+        164,
+        310
+      ],
+      "length_m": [
+        120,
+        171,
+        323
+      ],
+      "conductor_material": [
+        123,
+        166,
+        315
+      ],
+      "insulation": [
+        124,
+        167,
+        316
+      ],
+      "voltage_v": [
+        110,
+        162,
+        307
+      ]
+    }
+  },
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_thdi_mode.tsx": {
+    "relative_path": "frontend_backups_outside_build/premium-cable-sizing-form.backup_before_thdi_mode.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_a",
+      "current_type",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "fault_current_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "installation_method",
+      "insulation_type",
+      "load_behavior",
+      "max_voltage_drop_percent",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "thdi_percent",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        17,
+        118,
+        123,
+        205,
+        206,
+        253
+      ],
+      "fault_current": [
+        120,
+        155,
+        307
+      ],
+      "ik": [
+        307
+      ],
+      "ics": [
+        18,
+        206,
+        259
+      ],
+      "curve": [
+        119
+      ],
+      "thermal": [
+        19,
+        206,
+        265
+      ],
+      "selectivity": [
+        122
+      ],
+      "earthing_system": [
+        108,
+        157,
+        299
+      ],
+      "tt": [
+        6,
+        53,
+        77,
+        78,
+        212,
+        224,
+        226,
+        232
+      ],
+      "it": [
+        102,
+        113,
+        122,
+        123,
+        152,
+        167,
+        191,
+        277,
+        304
+      ],
+      "neutral": [
+        128
+      ],
+      "harmonic": [
+        18,
+        127,
+        129,
+        206,
+        259
+      ],
+      "dc": [
+        77,
+        80,
+        81
+      ],
+      "fault_duration": [
+        121,
+        156,
+        308
+      ],
+      "fault_current_ka": [
+        120,
+        155,
+        307
+      ],
+      "fault_duration_s": [
+        121,
+        156,
+        308
+      ],
+      "current_type": [
+        97,
+        147,
+        293
+      ],
+      "system_type": [
+        98,
+        146,
+        292
+      ],
+      "length_m": [
+        103,
+        153,
+        305
+      ],
+      "conductor_material": [
+        106,
+        148,
+        297
+      ],
+      "insulation": [
+        107,
+        149,
+        298
+      ],
+      "voltage_v": [
+        93,
+        144,
+        289
+      ]
+    }
+  },
+  "frontend_backups_outside_build/premium-cable-sizing-form.backup_bloc3_mapping_and_notes.tsx": {
+    "relative_path": "frontend_backups_outside_build/premium-cable-sizing-form.backup_bloc3_mapping_and_notes.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/components/ui/button",
+      "@/services/api/premium-cable-sizing",
+      "@/services/notification-service",
+      "@/components/engineering/cable-sizing/electrical-input-section",
+      "@/components/engineering/cable-sizing/installation-section",
+      "@/components/engineering/cable-sizing/load-equipment-section",
+      "@/components/engineering/cable-sizing/protection-section",
+      "@/components/engineering/cable-sizing/harmonic-section",
+      "@/components/engineering/cable-sizing/thermal-section",
+      "@/components/engineering/cable-sizing/result-summary",
+      "@/components/engineering/cable-sizing/charts-section",
+      "@/components/engineering/cable-sizing/ai-insights",
+      "@/components/engineering/cable-sizing/export-modal"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/engineering/cable-sizing/ai-insights.tsx",
+      "frontend/components/engineering/cable-sizing/charts-section.tsx",
+      "frontend/components/engineering/cable-sizing/electrical-input-section.tsx",
+      "frontend/components/engineering/cable-sizing/export-modal.tsx",
+      "frontend/components/engineering/cable-sizing/harmonic-section.tsx",
+      "frontend/components/engineering/cable-sizing/installation-section.tsx",
+      "frontend/components/engineering/cable-sizing/load-equipment-section.tsx",
+      "frontend/components/engineering/cable-sizing/protection-section.tsx",
+      "frontend/components/engineering/cable-sizing/result-summary.tsx",
+      "frontend/components/engineering/cable-sizing/thermal-section.tsx",
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/api/premium-cable-sizing.ts",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "Assumption",
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [
+      "ambient_temperature_c",
+      "cable_length_m",
+      "conductor_material",
+      "current_a",
+      "current_type",
+      "earthing_system",
+      "efficiency",
+      "environment",
+      "fault_current_ka",
+      "fault_duration_s",
+      "frequency_hz",
+      "future_margin_percent",
+      "grouped_circuits",
+      "input_mode",
+      "installation_method",
+      "insulation_type",
+      "load_behavior",
+      "max_voltage_drop_percent",
+      "parallel_cables",
+      "power_factor",
+      "power_kva",
+      "power_kw",
+      "system_type",
+      "thdi_percent",
+      "voltage_v"
+    ],
+    "keyword_matches": {
+      "protection": [
+        17,
+        118,
+        123,
+        205,
+        206,
+        253
+      ],
+      "fault_current": [
+        120,
+        155,
+        307
+      ],
+      "ik": [
+        307
+      ],
+      "ics": [
+        18,
+        206,
+        259
+      ],
+      "curve": [
+        119
+      ],
+      "thermal": [
+        19,
+        206,
+        265
+      ],
+      "selectivity": [
+        122
+      ],
+      "earthing_system": [
+        108,
+        157,
+        299
+      ],
+      "tt": [
+        6,
+        53,
+        77,
+        78,
+        212,
+        224,
+        226,
+        232
+      ],
+      "it": [
+        102,
+        113,
+        122,
+        123,
+        152,
+        167,
+        191,
+        277,
+        304
+      ],
+      "neutral": [
+        128
+      ],
+      "harmonic": [
+        18,
+        127,
+        129,
+        206,
+        259
+      ],
+      "dc": [
+        77,
+        80,
+        81
+      ],
+      "fault_duration": [
+        121,
+        156,
+        308
+      ],
+      "fault_current_ka": [
+        120,
+        155,
+        307
+      ],
+      "fault_duration_s": [
+        121,
+        156,
+        308
+      ],
+      "current_type": [
+        97,
+        147,
+        293
+      ],
+      "system_type": [
+        98,
+        146,
+        292
+      ],
+      "length_m": [
+        103,
+        153,
+        305
+      ],
+      "conductor_material": [
+        106,
+        148,
+        297
+      ],
+      "insulation": [
+        107,
+        149,
+        298
+      ],
+      "voltage_v": [
+        93,
+        144,
+        289
+      ]
+    }
+  },
+  "safe_restore/premium-cable-sizing-form_original_advanced.tsx": {
+    "relative_path": "safe_restore/premium-cable-sizing-form_original_advanced.tsx",
+    "imports": [
+      "react",
+      "@/context/language-context",
+      "@/services/notification-service",
+      "@/components/ui/button"
+    ],
+    "resolved_local_imports": [
+      "frontend/components/ui/button.tsx",
+      "frontend/context/language-context.tsx",
+      "frontend/services/notification-service.ts"
+    ],
+    "exported_functions": [
+      "PremiumCableSizingForm"
+    ],
+    "local_functions": [],
+    "interfaces": [],
+    "types": [],
+    "api_calls": [],
+    "form_fields": [],
+    "keyword_matches": {
+      "tt": [
+        12,
+        26,
+        130,
+        146
+      ],
+      "it": [
+        26,
+        54,
+        73,
+        74,
+        84,
+        94,
+        104,
+        114,
+        126
+      ]
+    }
+  }
+}
