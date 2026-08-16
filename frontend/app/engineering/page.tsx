@@ -161,7 +161,7 @@ export default function EngineeringPage() {
         <PremiumMetricCard
           label="Platform Status"
           value="ONLINE"
-          description="Moteur de calcul engineering services operational."
+          description="Services d’ingénierie opérationnels."
         />
 
       </div>

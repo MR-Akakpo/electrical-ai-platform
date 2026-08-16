@@ -1,0 +1,34 @@
+{
+  "canonical_sha256": "75d3e761bdf74640ae78cadeabe81daa372b8e00d0a87e6ee2e52ad1a2fc79e1",
+  "created_at_utc": "2026-06-18T18:21:45.711000+00:00",
+  "dataset_id": "nf2024_schneider_guide_method_e_pr3_sample_v1",
+  "dataset_path": "C:\\Users\\user\\Documents\\electrical-ai-platform\\backend\\app\\engineering\\standards\\nf_c15_100_2024\\datasets\\candidates\\nf2024_schneider_guide_method_e_pr3_sample_v1.json",
+  "dataset_status": "STAGING",
+  "promotion_policy": {
+    "allowed_target_status": "VERIFIED_PARTIAL",
+    "engine_binding_performed": false,
+    "engine_binding_prohibited": true
+  },
+  "required_checks": {
+    "column_dimensions_checked": false,
+    "coverage_limit_acknowledged": false,
+    "evidence_locators_checked": false,
+    "source_access_confirmed": false,
+    "values_checked_against_source": false
+  },
+  "review_contract_version": "NF2024_AMPACITY_DATASET_REVIEW_V1",
+  "review_status": "PENDING_REVIEW",
+  "reviewer": {
+    "review_notes": "",
+    "reviewed_at_utc": "",
+    "reviewed_by": ""
+  },
+  "source_snapshot": {
+    "document_reference": "Figure Gf9 and Example 2; NF C 15-100-1 method E / PR3 sample",
+    "document_title": "Guide de l'Installation Electrique - Détermination de la section des canalisations (enterrées et non enterrées)",
+    "publisher": "Schneider Electric",
+    "revision_or_date": "2025-08-27",
+    "source_kind": "MANUFACTURER_GUIDE",
+    "source_url": "https://fr.electrical-installation.org/frwiki/D%C3%A9termination_de_la_section_des_canalisations_%28enterr%C3%A9es_et_non_enterr%C3%A9es%29"
+  }
+}

@@ -1,9 +1,19 @@
 "use client"
 
 import { ValidatedNumberInput } from "@/components/engineering/cable-sizing/validated-number-input"
+import type { CableSizingFormData, Language, SetCableSizingFormData } from "@/types/cable-sizing-ui"
 
-export function LoadEquipmentSection({ formData, setFormData, language }: any) {
-  const updateField = (field: string, value: any) => {
+type Props = {
+  formData: CableSizingFormData
+  setFormData: SetCableSizingFormData
+  language: Language
+}
+
+export function LoadEquipmentSection({ formData, setFormData, language }: Props) {
+  const updateField = <K extends keyof CableSizingFormData>(
+    field: K,
+    value: CableSizingFormData[K],
+  ) => {
     setFormData({
       ...formData,
       [field]: value,
@@ -11,24 +21,24 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
   }
 
   return (
-    <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-sm">
-      <div className="mb-8">
-        <div className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-violet-600">
+    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-5">
+        <div className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-violet-600">
           LOAD ENGINEERING
         </div>
 
-        <h2 className="text-3xl font-black text-slate-950">
+        <h2 className="text-2xl font-black tracking-tight text-slate-950">
           {language === "fr" ? "Charges et équipements" : "Loads and equipment"}
         </h2>
 
-        <p className="mt-4 max-w-4xl text-sm leading-6 text-slate-600">
+        <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
           {language === "fr"
             ? "Données métier de l’équipement alimenté. Ces informations servent aux recommandations, au choix des protections, à l’exploitation et à la documentation du projet."
             : "Engineering data of the supplied equipment. These inputs are used for recommendations, protection selection, operation and project documentation."}
         </p>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-5">
         {/* ÉQUIPEMENT */}
         <div>
           <div className="mb-4 flex items-center gap-3">
@@ -38,7 +48,7 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">
                 {language === "fr" ? "Type d’équipement" : "Equipment type"}
@@ -47,8 +57,9 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
               <select
                 value={formData.equipment_type}
                 onChange={(e) => updateField("equipment_type", e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
               >
+                <option value="">{language === "fr" ? "Sélectionner" : "Select"}</option>
                 <option value="electric_motor">Moteur électrique</option>
                 <option value="pump">Pompe</option>
                 <option value="fire_pump">Pompe incendie</option>
@@ -133,7 +144,7 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">
                 {language === "fr" ? "Nature de charge" : "Load nature"}
@@ -142,8 +153,9 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
               <select
                 value={formData.load_behavior}
                 onChange={(e) => updateField("load_behavior", e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
               >
+                <option value="">{language === "fr" ? "Sélectionner" : "Select"}</option>
                 <option value="linear">Linéaire</option>
                 <option value="non_linear">Non linéaire</option>
                 <option value="harmonic_rich">Fortement harmonique</option>
@@ -151,8 +163,8 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
 
               <p className="text-xs text-slate-500">
                 {language === "fr"
-                  ? "Transmis au moteur de calcul comme type de charge. L’analyse harmonique détaillée est traitée dans le bloc Power Quality."
-                  : "Sent to moteur de calcul as load type. Detailed harmonic analysis is handled in the Power Quality block."}
+                  ? "Utilisé comme type de charge pour le dimensionnement. L’analyse harmonique détaillée est traitée dans le bloc Qualité d’énergie."
+                  : "Used as load type for sizing. Detailed harmonic analysis is handled in the Power Quality block."}
               </p>
             </div>
 
@@ -164,8 +176,9 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
               <select
                 value={formData.duty_mode}
                 onChange={(e) => updateField("duty_mode", e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
               >
+                <option value="">{language === "fr" ? "Sélectionner" : "Select"}</option>
                 <option value="continuous">Continu</option>
                 <option value="intermittent">Intermittent</option>
                 <option value="cyclic">Cyclique</option>
@@ -190,7 +203,7 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">
                 {language === "fr" ? "Criticité" : "Criticality"}
@@ -199,8 +212,9 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
               <select
                 value={formData.criticality}
                 onChange={(e) => updateField("criticality", e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
               >
+                <option value="">{language === "fr" ? "Sélectionner" : "Select"}</option>
                 <option value="standard">Standard</option>
                 <option value="important">Important</option>
                 <option value="critical">Critique</option>
@@ -222,8 +236,9 @@ export function LoadEquipmentSection({ formData, setFormData, language }: any) {
               <select
                 value={formData.redundancy}
                 onChange={(e) => updateField("redundancy", e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500"
               >
+                <option value="">{language === "fr" ? "Sélectionner" : "Select"}</option>
                 <option value="none">Aucune</option>
                 <option value="n_plus_1">N+1</option>
                 <option value="2n">2N</option>

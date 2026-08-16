@@ -1,20 +1,28 @@
-﻿"use client"
+"use client"
+
+import type { ChangeEvent } from "react"
 
 import { Input } from "@/components/ui/input"
 import { notifyError } from "@/services/notification-service"
+import type {
+  CableSizingFormData,
+  Language,
+  NumericInputValue,
+  SetCableSizingFormData,
+} from "@/types/cable-sizing-ui"
 
 type Props = {
   label: string
   unit: string
-  value: number
+  value: NumericInputValue
   min: number
   max: number
   step?: number
   placeholder?: string
-  field: string
-  formData: any
-  setFormData: (data: any) => void
-  language: string
+  field: keyof CableSizingFormData
+  formData: CableSizingFormData
+  setFormData: SetCableSizingFormData
+  language: Language
 }
 
 export function ValidatedNumberInput({
@@ -96,18 +104,18 @@ export function ValidatedNumberInput({
           max={max}
           step={step}
           placeholder={placeholder}
-          onChange={(e) => updateValue(e.target.value)}
+          onChange={(event: ChangeEvent<HTMLInputElement>) => updateValue(event.target.value)}
           onBlur={validateValue}
-          className="h-12 rounded-2xl pr-16 font-semibold"
+          className="h-11 rounded-xl border-slate-200 bg-white pr-14 text-sm font-semibold shadow-none"
         />
 
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-black text-slate-600">
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-black text-slate-600">
           {unit}
         </span>
 
       </div>
 
-      <p className="text-xs font-medium text-slate-400">
+      <p className="text-[11px] font-medium leading-4 text-slate-400">
         {language === "fr"
           ? `Plage : ${min} à ${max} ${unit}`
           : `Range: ${min} to ${max} ${unit}`}

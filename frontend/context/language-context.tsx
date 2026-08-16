@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import {
   createContext,
@@ -28,17 +28,21 @@ function resolveTranslation(
 ): string {
   const parts = key.split(".")
 
-  let current: any = translations[language]
+  let current: unknown = translations[language]
 
   for (const part of parts) {
-    current = current?.[part]
+    if (
+      current === null ||
+      typeof current !== "object" ||
+      !(part in current)
+    ) {
+      return key
+    }
+
+    current = (current as Record<string, unknown>)[part]
   }
 
-  if (typeof current === "string") {
-    return current
-  }
-
-  return key
+  return typeof current === "string" ? current : key
 }
 
 export function LanguageProvider({

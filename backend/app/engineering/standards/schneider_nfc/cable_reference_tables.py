@@ -96,7 +96,7 @@ K2_GROUPING = {
         6: 0.67, 7: 0.66, 8: 0.65, 9: 0.64,
     },
     "perforated_tray_E_F": {
-        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.75,
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.76,
         6: 0.73, 7: 0.73, 8: 0.72, 9: 0.72,
     },
     "ladder_brackets_E_F": {
@@ -249,72 +249,148 @@ def nearest_factor(table, value):
     return table[selected]
 
 
-def get_insulation_key(insulation, loaded_conductors=3):
-    ins = str(insulation or "").lower()
-    n = int(loaded_conductors or 3)
+def get_insulation_key(
+    insulation,
+    loaded_conductors=3,
+):
+    insulation_value = _strict_insulation(
+        insulation
+    )
 
-    base = "PR" if ins in ["xlpe", "pr", "epr", "hepr"] else "PVC"
-    return f"{base}{2 if n == 2 else 3}"
+    loaded = _strict_loaded_conductors(
+        loaded_conductors
+    )
+
+    base = (
+        "PR"
+        if insulation_value == "xlpe"
+        else "PVC"
+    )
+
+    return f"{base}{loaded}"
 
 
-def ampacity_non_buried(letter, material, insulation, loaded_conductors=3):
+
+def ampacity_non_buried(
+    letter,
+    material,
+    insulation,
+    loaded_conductors=3,
+):
     """
-    Schneider non-buried ampacity wrapper.
+    Return an exact Schneider A39 non-buried table.
 
-    Priority:
-    1) Official A39 integrated table when the exact column exists.
-    2) Legacy Schneider table already present in this file for older B/C combinations.
+    Fail-closed rules:
+    - unsupported inputs raise ValueError;
+    - aluminium never falls back to copper;
+    - E/F never fall back to C;
+    - only exact verified columns are returned.
     """
-    letter_key = normalize(letter).upper()
-    material_key = "aluminum" if normalize(material) in ["aluminum", "aluminium", "al"] else "copper"
-    insulation_key = "PR" if normalize(insulation) in ["xlpe", "epr", "hepr", "pr"] else "PVC"
-    loaded = int(loaded_conductors or 3)
-    key = f"{insulation_key}{loaded}"
+    letter_key = _strict_selection_letter(
+        letter
+    )
+
+    material_key = _strict_material(
+        material
+    )
+
+    insulation_key = _strict_insulation(
+        insulation
+    )
+
+    loaded = _strict_loaded_conductors(
+        loaded_conductors
+    )
+
+    column_error = None
 
     try:
         column = _a39_column(
             letter=letter_key,
-            insulation_type=insulation,
+            insulation_type=insulation_key,
             loaded_conductors=loaded,
         )
 
+    except ValueError as exc:
+        column_error = exc
+
+    else:
         rows = (
             SCHNEIDER_A39_AL_ROWS
             if material_key == "aluminum"
             else SCHNEIDER_A39_CU_ROWS
         )
 
-        idx = SCHNEIDER_A39_COLUMNS.index(column)
+        index = SCHNEIDER_A39_COLUMNS.index(
+            column
+        )
 
-        return {
-            section: values[idx]
+        table = {
+            float(section): float(values[index])
             for section, values in rows.items()
-            if values[idx] is not None
+            if values[index] is not None
         }
 
-    except Exception:
-        legacy_letter = AMPACITY_NON_BURIED.get(letter_key)
+        if table:
+            return dict(sorted(table.items()))
 
-        if legacy_letter == "same_as_C":
-            legacy_letter = AMPACITY_NON_BURIED.get("C")
+        column_error = ValueError(
+            "EMPTY_SCHNEIDER_A39_TABLE: "
+            f"{letter_key}_{material_key}_"
+            f"{insulation_key}_{loaded}"
+        )
 
-        if not legacy_letter:
-            raise
+    # Legacy values are accepted only for exact
+    # B/C copper combinations. No cross-material
+    # or cross-installation fallback is permitted.
+    if (
+        letter_key in {"B", "C"}
+        and material_key == "copper"
+    ):
+        legacy_letter = AMPACITY_NON_BURIED.get(
+            letter_key
+        )
 
-        legacy_material = legacy_letter.get(material_key)
-
-        if not legacy_material:
-            legacy_material = legacy_letter.get("copper")
-
-        table = legacy_material.get(key)
-
-        if not table:
-            raise ValueError(
-                f"Unsupported Schneider non-buried ampacity combination: "
-                f"{letter_key}_{key}_{material_key}"
+        if isinstance(legacy_letter, dict):
+            legacy_material = legacy_letter.get(
+                "copper"
             )
 
-        return table
+            insulation_code = (
+                "PR"
+                if insulation_key == "xlpe"
+                else "PVC"
+            )
+
+            key = (
+                f"{insulation_code}{loaded}"
+            )
+
+            if isinstance(
+                legacy_material,
+                dict,
+            ):
+                table = legacy_material.get(
+                    key
+                )
+
+                if table:
+                    return {
+                        float(section): float(ampacity)
+                        for section, ampacity
+                        in sorted(table.items())
+                    }
+
+    raise ValueError(
+        "UNSUPPORTED_SCHNEIDER_NON_BURIED_"
+        "AMPACITY_COMBINATION: "
+        f"letter={letter_key}, "
+        f"material={material_key}, "
+        f"insulation={insulation_key}, "
+        f"loaded_conductors={loaded}. "
+        "No exact verified table exists."
+    ) from column_error
+
 
 
 def ampacity_buried(material, insulation, loaded_conductors=3):
@@ -335,12 +411,12 @@ def validate_non_buried_example():
     Document example:
     PR cable, 58 A, perforated tray, 5 grouped circuits,
     air 40°C, neutral loaded.
-    K = 1 x 0.75 x 0.91 x 0.84 = 0.57
-    Iz equivalent = 63 / 0.57 = 110.5 A
+    K = 1 x 0.76 x 0.91 x 0.84 = 0.58
+    Iz equivalent = 63 / 0.580944 = 108.445 A
     Expected copper section = 25 mm2 for E/PR3 table.
     """
     iz = 63
-    k = 1.00 * 0.75 * 0.91 * 0.84
+    k = 1.00 * 0.76 * 0.91 * 0.84
     iz_equiv = iz / k
     table = ampacity_non_buried("E", "copper", "xlpe", 3)
     section, ampacity = select_section_from_table(table, iz_equiv)
@@ -532,7 +608,7 @@ K2_GROUPING_EXACT = {
         6: 0.67, 7: 0.66, 8: 0.65, 9: 0.64,
     },
     "perforated_horizontal_or_vertical_tray": {
-        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.75,
+        1: 1.00, 2: 0.88, 3: 0.82, 4: 0.77, 5: 0.76,
         6: 0.73, 7: 0.73, 8: 0.72, 9: 0.72, 12: 0.72,
     },
     "ladder_supports_cleats": {
@@ -1331,25 +1407,166 @@ SCHNEIDER_A39_AL_ROWS = {
 }
 
 
-def _a39_column(letter, insulation_type, loaded_conductors):
-    letter = normalize(letter).upper()
-    insulation = normalize(insulation_type)
-    loaded = int(loaded_conductors or 3)
+def _strict_material(material):
+    value = normalize(material)
 
-    if insulation in ["xlpe", "epr", "hepr", "pr"]:
-        ins = "PR"
-    else:
-        ins = "PVC"
+    if value in {"cu", "cuivre", "copper"}:
+        return "copper"
 
-    column = f"{letter}_{ins}{loaded}"
+    if value in {
+        "al",
+        "alu",
+        "aluminum",
+        "aluminium",
+    }:
+        return "aluminum"
+
+    raise ValueError(
+        "UNSUPPORTED_CONDUCTOR_MATERIAL: "
+        f"{material!r}. "
+        "Supported values: copper, cuivre, cu, "
+        "aluminium, aluminum, al, alu."
+    )
+
+
+def _strict_insulation(insulation):
+    value = normalize(insulation)
+
+    if value in {
+        "xlpe",
+        "pr",
+        "epr",
+        "hepr",
+    }:
+        return "xlpe"
+
+    if value in {
+        "pvc",
+        "lszh",
+    }:
+        return "pvc"
+
+    raise ValueError(
+        "UNSUPPORTED_INSULATION_TYPE: "
+        f"{insulation!r}. "
+        "Supported values: xlpe, pr, epr, hepr, "
+        "pvc, lszh."
+    )
+
+
+def _strict_loaded_conductors(
+    loaded_conductors,
+):
+    try:
+        value = int(loaded_conductors)
+    except (
+        TypeError,
+        ValueError,
+    ) as exc:
+        raise ValueError(
+            "INVALID_LOADED_CONDUCTORS: "
+            f"{loaded_conductors!r}"
+        ) from exc
+
+    if value not in {2, 3}:
+        raise ValueError(
+            "UNSUPPORTED_LOADED_CONDUCTORS: "
+            f"{value}. Schneider tables support "
+            "only 2 or 3 loaded conductors."
+        )
+
+    return value
+
+
+def _strict_selection_letter(letter):
+    value = normalize(letter).upper()
+
+    if value not in {
+        "B",
+        "C",
+        "E",
+        "F",
+    }:
+        raise ValueError(
+            "UNSUPPORTED_SELECTION_LETTER: "
+            f"{letter!r}. "
+            "Supported non-buried letters: B, C, E, F."
+        )
+
+    return value
+
+
+def _strict_is_buried(value):
+    if isinstance(value, bool):
+        return value
+
+    if isinstance(value, int) and value in {0, 1}:
+        return bool(value)
+
+    normalized = normalize(value)
+
+    if normalized in {
+        "true",
+        "yes",
+        "1",
+        "buried",
+        "underground",
+    }:
+        return True
+
+    if normalized in {
+        "false",
+        "no",
+        "0",
+        "non_buried",
+        "non-buried",
+        "air",
+    }:
+        return False
+
+    raise ValueError(
+        "INVALID_IS_BURIED_VALUE: "
+        f"{value!r}"
+    )
+
+def _a39_column(
+    letter,
+    insulation_type,
+    loaded_conductors,
+):
+    letter_value = _strict_selection_letter(
+        letter
+    )
+
+    insulation_value = _strict_insulation(
+        insulation_type
+    )
+
+    loaded = _strict_loaded_conductors(
+        loaded_conductors
+    )
+
+    insulation_code = (
+        "PR"
+        if insulation_value == "xlpe"
+        else "PVC"
+    )
+
+    column = (
+        f"{letter_value}_"
+        f"{insulation_code}{loaded}"
+    )
 
     if column not in SCHNEIDER_A39_COLUMNS:
         raise ValueError(
-            f"Unsupported Schneider A39 column: {column}. "
-            "Check letter, insulation type and loaded conductors."
+            "UNSUPPORTED_SCHNEIDER_A39_COLUMN: "
+            f"{column}. "
+            "No verified Schneider A39 column is "
+            "available for this exact combination."
         )
 
     return column
+
 
 
 def select_schneider_a39_section(
@@ -1359,11 +1576,13 @@ def select_schneider_a39_section(
     loaded_conductors,
     iz_equivalent_a,
 ):
-    material = normalize(conductor_material)
+    material = _strict_material(
+        conductor_material
+    )
 
     table_rows = (
         SCHNEIDER_A39_AL_ROWS
-        if material in ["aluminum", "aluminium", "al"]
+        if material == "aluminum"
         else SCHNEIDER_A39_CU_ROWS
     )
 
@@ -1449,19 +1668,36 @@ SCHNEIDER_A41_AL_ROWS = {
 }
 
 
-def _a41_column(insulation_type, loaded_conductors):
-    insulation = normalize(insulation_type)
-    loaded = int(loaded_conductors or 3)
+def _a41_column(
+    insulation_type,
+    loaded_conductors,
+):
+    insulation_value = _strict_insulation(
+        insulation_type
+    )
 
-    if loaded not in [2, 3]:
-        raise ValueError("Schneider A41 only supports 2 or 3 loaded conductors.")
+    loaded = _strict_loaded_conductors(
+        loaded_conductors
+    )
 
-    if insulation in ["xlpe", "epr", "hepr", "pr"]:
-        ins = "PR"
-    else:
-        ins = "PVC"
+    insulation_code = (
+        "PR"
+        if insulation_value == "xlpe"
+        else "PVC"
+    )
 
-    return f"{ins}{loaded}"
+    column = (
+        f"{insulation_code}{loaded}"
+    )
+
+    if column not in SCHNEIDER_A41_COLUMNS:
+        raise ValueError(
+            "UNSUPPORTED_SCHNEIDER_A41_COLUMN: "
+            f"{column}."
+        )
+
+    return column
+
 
 
 def select_schneider_a41_section(
@@ -1470,11 +1706,13 @@ def select_schneider_a41_section(
     loaded_conductors,
     iz_equivalent_a,
 ):
-    material = normalize(conductor_material)
+    material = _strict_material(
+        conductor_material
+    )
 
     table_rows = (
         SCHNEIDER_A41_AL_ROWS
-        if material in ["aluminum", "aluminium", "al"]
+        if material == "aluminum"
         else SCHNEIDER_A41_CU_ROWS
     )
 
@@ -1519,28 +1757,60 @@ def select_schneider_a41_section(
 # A41: buried D
 # =========================================================
 
-def ampacity_buried(material, insulation, loaded_conductors=3):
+def ampacity_buried(
+    material,
+    insulation,
+    loaded_conductors=3,
+):
     """
-    Schneider A41 buried ampacity table wrapper.
-    Returns {section_mm2: ampacity_a}.
+    Return an exact Schneider A41 buried table.
+
+    Unsupported materials, insulation families or
+    conductor counts are rejected explicitly.
     """
+    material_key = _strict_material(
+        material
+    )
+
+    insulation_key = _strict_insulation(
+        insulation
+    )
+
+    loaded = _strict_loaded_conductors(
+        loaded_conductors
+    )
+
     rows = (
         SCHNEIDER_A41_AL_ROWS
-        if normalize(material) in ["aluminum", "aluminium", "al"]
+        if material_key == "aluminum"
         else SCHNEIDER_A41_CU_ROWS
     )
 
     column = _a41_column(
-        insulation_type=insulation,
-        loaded_conductors=loaded_conductors,
+        insulation_type=insulation_key,
+        loaded_conductors=loaded,
     )
 
-    idx = SCHNEIDER_A41_COLUMNS.index(column)
+    index = SCHNEIDER_A41_COLUMNS.index(
+        column
+    )
 
-    return {
-        section: values[idx]
+    table = {
+        float(section): float(values[index])
         for section, values in rows.items()
+        if values[index] is not None
     }
+
+    if not table:
+        raise ValueError(
+            "EMPTY_SCHNEIDER_A41_TABLE: "
+            f"material={material_key}, "
+            f"insulation={insulation_key}, "
+            f"loaded_conductors={loaded}"
+        )
+
+    return dict(sorted(table.items()))
+
 
 
 def schneider_ampacity_table(
@@ -1551,11 +1821,31 @@ def schneider_ampacity_table(
     loaded_conductors=3,
 ):
     """
-    Returns the official Schneider ampacity table used for section selection.
-    Non-buried -> A39
-    Buried     -> A41
+    Return the exact Schneider ampacity table.
+
+    This function is fail-closed. It never changes
+    material, insulation, installation letter or
+    conductor count silently.
     """
-    if bool(is_buried):
+    buried = _strict_is_buried(
+        is_buried
+    )
+
+    if buried:
+        provided_letter = normalize(
+            selection_letter
+        ).upper()
+
+        if provided_letter not in {
+            "",
+            "D",
+        }:
+            raise ValueError(
+                "BURIED_INSTALLATION_REQUIRES_"
+                "SELECTION_LETTER_D: "
+                f"{selection_letter!r}"
+            )
+
         return ampacity_buried(
             material=conductor_material,
             insulation=insulation_type,
@@ -1568,6 +1858,7 @@ def schneider_ampacity_table(
         insulation=insulation_type,
         loaded_conductors=loaded_conductors,
     )
+
 
 
 def select_schneider_section(
@@ -1597,5 +1888,3 @@ def select_schneider_section(
         loaded_conductors=loaded_conductors,
         iz_equivalent_a=iz_equivalent_a,
     )
-
-

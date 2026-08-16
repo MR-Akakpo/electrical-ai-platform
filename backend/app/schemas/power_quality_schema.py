@@ -4,6 +4,7 @@
 class PowerQualityRequest(BaseModel):
 
     thdi_percent: float = Field(ge=0)
+    harmonic_data_mode: str = "unavailable"
 
     thdv_percent: float = Field(ge=0)
 

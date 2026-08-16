@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import {
   ResponsiveContainer,
@@ -15,8 +15,26 @@ import {
   Radar,
 } from "recharts"
 
+interface CableSizingChartOption {
+  section_mm2: number
+  corrected_ampacity_a?: number
+  voltage_drop_percent?: number
+  compliant?: boolean
+  short_circuit_withstand_a?: number
+  short_circuit_ok?: boolean
+}
+
+interface CableSizingChartResult {
+  evaluated_options?: CableSizingChartOption[]
+  selected_cable?: CableSizingChartOption | null
+  required_current_with_margin_a?: number
+  input_summary?: {
+    fault_current_ka?: number | null
+  }
+}
+
 interface CableSizingChartsProps {
-  result: any
+  result: CableSizingChartResult | null
 }
 
 export function CableSizingCharts({
@@ -25,7 +43,7 @@ export function CableSizingCharts({
 
   const chartData =
     result?.evaluated_options?.map(
-      (item: any) => ({
+      (item) => ({
         section: item.section_mm2,
         ampacity: item.corrected_ampacity_a,
         voltageDrop: item.voltage_drop_percent,
@@ -240,7 +258,7 @@ export function CableSizingCharts({
 
               {
                 result?.evaluated_options?.map(
-                  (item: any) => (
+                  (item) => (
 
                     <tr
                       key={item.section_mm2}

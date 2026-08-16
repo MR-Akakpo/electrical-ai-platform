@@ -1,7 +1,10 @@
+from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 
 class PremiumCableSizingRequest(BaseModel):
+    study_scope: Literal["cable_only", "cable_with_protection"] = "cable_only"
+    protection_required: bool = False
     input_mode: str = "kw"
     power_kw: float | None = Field(default=None, ge=0)
     power_kva: float | None = Field(default=None, ge=0)
@@ -24,18 +27,27 @@ class PremiumCableSizingRequest(BaseModel):
     max_voltage_drop_percent: float = Field(default=5, gt=0)
 
     # Icc max au point d'installation de la protection.
-    icc_source_mode: str = "auto"
+    # Le formulaire actif fournit actuellement une valeur manuelle.
+    # Le mode automatique reste disponible uniquement lorsque ses données
+    # techniques complètes sont explicitement transmises.
+    icc_source_mode: str = "manual"
     source_type: str = "transformer"
     fault_current_ka: float = Field(default=10, gt=0)
     transformer_kva: float | None = Field(default=None, gt=0)
     transformer_uk_percent: float | None = Field(default=None, gt=0)
+    transformer_voltage_v: float | None = Field(default=None, gt=0)
+    transformer_copper_losses_w: float | None = Field(default=None, ge=0)
     upstream_network_scc_mva: float | None = Field(default=None, gt=0)
+    upstream_cable_length_m: float = Field(default=0, ge=0)
+    upstream_cable_section_mm2: float = Field(default=240, gt=0)
+    upstream_cable_material: str = "copper"
+    upstream_parallel_count: int = Field(default=1, ge=1, le=20)
 
     # Icc min en bout de circuit pour la preuve de coupure automatique.
     fault_current_min_ka: float | None = Field(default=None, gt=0)
 
     # Durée explicite de calcul adiabatique du câble.
-    fault_duration_s: float = Field(default=1, gt=0, le=10)
+    fault_duration_s: float | None = Field(default=None, gt=0, le=10)
 
     # Données physiques de la charge.
     inrush_current_multiplier: float | None = Field(default=None, ge=1, le=200)
@@ -44,9 +56,9 @@ class PremiumCableSizingRequest(BaseModel):
     external_overload_protection: bool | None = Field(default=None)
 
     # Contexte réseau et exploitation.
-    earthing_system: str = "TN-S"
+    earthing_system: str = "not_specified"
     load_type: str = "standard"
-    environment: str = "industrial"
+    environment: str = "not_specified"
     criticality: str = "standard"
     duty_mode: str = "continuous"
     redundancy: str = "none"
@@ -54,6 +66,7 @@ class PremiumCableSizingRequest(BaseModel):
 
     # Harmoniques et neutre.
     thdi_percent: float = Field(default=0, ge=0, le=500)
+    harmonic_data_mode: str = "unavailable"
     neutral_present: bool | None = Field(default=None)
     neutral_oversizing_percent: float = Field(default=0, ge=0, le=300)
 
@@ -66,6 +79,18 @@ class PremiumCableSizingRequest(BaseModel):
     earth_electrode_resistance_ohm: float | None = Field(default=None, gt=0)
     manufacturer_product_reference: str | None = Field(default=None, max_length=200)
     trip_unit_settings_complete: bool | None = Field(default=None)
+    # Données protection optionnelles pour détermination fiable du temps de coupure.
+    trip_curve_evidence_reference: str | None = Field(default=None, max_length=200)
+    trip_unit_model_reference: str | None = Field(default=None, max_length=200)
+    trip_function_profile: str | None = Field(default=None, max_length=50)
+    long_time_pickup_a: float | None = Field(default=None, gt=0)
+    long_time_delay_s: float | None = Field(default=None, gt=0, le=10000)
+    short_time_pickup_a: float | None = Field(default=None, gt=0)
+    short_time_delay_s: float | None = Field(default=None, gt=0, le=10)
+    instantaneous_pickup_a: float | None = Field(default=None, gt=0)
+    ground_fault_pickup_a: float | None = Field(default=None, gt=0)
+    ground_fault_delay_s: float | None = Field(default=None, gt=0, le=10)
+    declared_max_clearing_time_s: float | None = Field(default=None, gt=0, le=10)
     upstream_protection_reference: str | None = Field(default=None, max_length=200)
     upstream_protection_settings_complete: bool | None = Field(default=None)
 
@@ -79,6 +104,41 @@ class PremiumCableSizingRequest(BaseModel):
         if current_type not in {"AC", "DC"}:
             raise ValueError("current_type must be AC or DC")
 
+        icc_source_mode = str(self.icc_source_mode or "").strip().lower()
+        if icc_source_mode not in {"manual", "auto"}:
+            raise ValueError("icc_source_mode must be manual or auto")
+
+        if icc_source_mode == "auto":
+            if current_type == "DC":
+                raise ValueError(
+                    "Automatic Icc calculation is not available for DC. "
+                    "Use an explicit justified manual value."
+                )
+
+            missing_auto_data = [
+                name
+                for name, value in {
+                    "transformer_kva": self.transformer_kva,
+                    "transformer_uk_percent": self.transformer_uk_percent,
+                }.items()
+                if value is None
+            ]
+
+            if missing_auto_data:
+                raise ValueError(
+                    "Automatic Icc calculation requires: "
+                    + ", ".join(missing_auto_data)
+                    + ". Manual fallback is forbidden."
+                )
+
+        if str(self.upstream_cable_material or "").strip().lower() not in {
+            "copper",
+            "cuivre",
+            "aluminum",
+            "aluminium",
+        }:
+            raise ValueError("Unsupported upstream_cable_material")
+
         if current_type == "DC" and str(self.system_type or "").lower() != "dc":
             raise ValueError("system_type must be dc when current_type is DC")
 
@@ -86,10 +146,14 @@ class PremiumCableSizingRequest(BaseModel):
             raise ValueError("system_type dc is incompatible with current_type AC")
 
         if (
-            self.fault_current_min_ka is not None
+            icc_source_mode == "manual"
+            and self.fault_current_min_ka is not None
             and self.fault_current_min_ka > self.fault_current_ka
         ):
-            raise ValueError("fault_current_min_ka must be <= fault_current_ka")
+            raise ValueError(
+                "fault_current_min_ka must be <= fault_current_ka "
+                "in manual Icc mode"
+            )
 
         if (self.inrush_current_multiplier is None) != (self.inrush_duration_ms is None):
             raise ValueError(

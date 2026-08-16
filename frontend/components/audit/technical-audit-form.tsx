@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 
@@ -7,7 +7,10 @@ import {
   exportTechnicalAudit,
 } from "@/services/api/technical-audit"
 
-import { AuditItem } from "@/types/technical-audit"
+import type {
+  AuditItem,
+  TechnicalAuditEvaluationResult,
+} from "@/types/technical-audit"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,7 +20,7 @@ import { Card, CardContent } from "@/components/ui/card"
 export function TechnicalAuditForm() {
   const [loading, setLoading] = useState(false)
   const [exporting, setExporting] = useState(false)
-  const [result, setResult] = useState<any>(null)
+  const [result, setResult] = useState<TechnicalAuditEvaluationResult | null>(null)
 
   const [projectName, setProjectName] = useState("Audit Datacenter Dakar")
   const [auditorName, setAuditorName] = useState("Ingénieur Auditeur")

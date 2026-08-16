@@ -1,59 +1,50 @@
-﻿def build_cable_engineering_justification(
+def build_cable_engineering_justification(
     calculation_result: dict
 ):
 
     explanations = []
 
-    design_current =
-        calculation_result.get(
+    design_current = calculation_result.get(
             "design_current",
             0
         )
 
-    safety_factor =
-        calculation_result.get(
+    safety_factor = calculation_result.get(
             "safety_factor",
             1
         )
 
-    installation_factor =
-        calculation_result.get(
+    installation_factor = calculation_result.get(
             "installation_factor",
             1
         )
 
-    temperature_factor =
-        calculation_result.get(
+    temperature_factor = calculation_result.get(
             "temperature_factor",
             1
         )
 
-    grouping_factor =
-        calculation_result.get(
+    grouping_factor = calculation_result.get(
             "grouping_factor",
             1
         )
 
-    harmonic_factor =
-        calculation_result.get(
+    harmonic_factor = calculation_result.get(
             "harmonic_factor",
             1
         )
 
-    global_derating_factor =
-        calculation_result.get(
+    global_derating_factor = calculation_result.get(
             "global_derating_factor",
             1
         )
 
-    selected_cable =
-        calculation_result.get(
+    selected_cable = calculation_result.get(
             "selected_cable",
             {}
         )
 
-    thermal =
-        calculation_result.get(
+    thermal = calculation_result.get(
             "thermal_short_circuit_validation",
             {}
         )

@@ -1,8 +1,10 @@
-﻿import axios from "axios"
+import axios from "axios"
 
 import {
   TechnicalAuditEvaluationRequest,
+  TechnicalAuditEvaluationResult,
   TechnicalAuditExportRequest,
+  TechnicalAuditExportResponse,
 } from "@/types/technical-audit"
 
 const API_URL = "http://127.0.0.1:8000"
@@ -17,8 +19,8 @@ export async function getTechnicalAuditChecklist() {
 
 export async function evaluateTechnicalAudit(
   payload: TechnicalAuditEvaluationRequest
-) {
-  const response = await axios.post(
+): Promise<TechnicalAuditEvaluationResult> {
+  const response = await axios.post<TechnicalAuditEvaluationResult>(
     `${API_URL}/technical-audit/evaluate`,
     payload
   )
@@ -28,8 +30,8 @@ export async function evaluateTechnicalAudit(
 
 export async function exportTechnicalAudit(
   payload: TechnicalAuditExportRequest
-) {
-  const response = await axios.post(
+): Promise<TechnicalAuditExportResponse> {
+  const response = await axios.post<TechnicalAuditExportResponse>(
     `${API_URL}/technical-audit/export`,
     payload
   )

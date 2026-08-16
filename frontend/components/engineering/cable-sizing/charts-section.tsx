@@ -1,7 +1,9 @@
-﻿"use client"
+"use client"
+
+import type { CableOption, CableSizingResult } from "@/types/cable-sizing-ui"
 
 type Props = {
-  results: any
+  results: CableSizingResult
 }
 
 export function ChartsSection({ results }: Props) {
@@ -25,11 +27,11 @@ export function ChartsSection({ results }: Props) {
       </h2>
 
       <p className="mt-3 text-slate-600">
-        Visualisation simplifiée des options évaluées par le moteur de calcul.
+        Visualisation simplifiée des options évaluées pour le dimensionnement.
       </p>
 
       <div className="mt-8 grid gap-4">
-        {evaluated.slice(0, 12).map((item: any) => {
+        {evaluated.slice(0, 12).map((item: CableOption) => {
           const percent = Math.min(
             100,
             Math.round(

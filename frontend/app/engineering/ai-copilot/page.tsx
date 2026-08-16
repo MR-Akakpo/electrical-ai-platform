@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 
@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Zap,
   Cable,
-  FileText,
   Activity,
 } from "lucide-react"
 

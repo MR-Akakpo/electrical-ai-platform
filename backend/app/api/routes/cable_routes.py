@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
@@ -70,13 +70,3 @@ def cable_sizing(
 # PREMIUM CABLE SIZING ANALYSIS ROUTE
 # Added for high-level engineering cable sizing workflow
 # =========================================================
-
-from app.schemas.premium_cable_sizing_schema import PremiumCableSizingRequest as PremiumCableSizingAnalysisRequest
-from app.engineering.cable_sizing_premium.cable_sizing_premium_engine import run_premium_cable_sizing as run_premium_cable_sizing_analysis_engine
-
-
-@router.post("/engineering/cable-sizing/analysis")
-def premium_cable_sizing_analysis_route(request: PremiumCableSizingAnalysisRequest):
-    data = request.model_dump() if hasattr(request, "model_dump") else request.dict()
-    return run_premium_cable_sizing_analysis_engine(**data)
-

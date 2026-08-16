@@ -1,8 +1,10 @@
-﻿"use client"
+"use client"
+
+import type { CableSizingFormData, CableSizingResult } from "@/types/cable-sizing-ui"
 
 type Props = {
-  formData: any
-  results: any
+  formData: CableSizingFormData
+  results: CableSizingResult
 }
 
 type RefStatus = "Applicable" | "A confirmer selon projet" | "Non utilise dans ce calcul"
@@ -15,7 +17,10 @@ type EngineeringReference = {
   reason: string
 }
 
-function buildReferences(formData: any, results: any): EngineeringReference[] {
+function buildReferences(
+  formData: CableSizingFormData,
+  results: CableSizingResult,
+): EngineeringReference[] {
   const refs: EngineeringReference[] = []
 
   refs.push({

@@ -1,7 +1,6 @@
-﻿"use client"
+"use client"
 
 import {
-  Activity,
   ShieldCheck,
   Zap,
   Cable,
@@ -43,21 +42,6 @@ const transformers = [
     name: "TR-02",
     rating: "2500 kVA",
     status: "ONLINE",
-  },
-]
-
-const protections = [
-  {
-    device: "Main ACB",
-    status: "COORDINATED",
-  },
-  {
-    device: "MV Relay",
-    status: "VALIDATED",
-  },
-  {
-    device: "UPS Protection",
-    status: "REVIEW",
   },
 ]
 

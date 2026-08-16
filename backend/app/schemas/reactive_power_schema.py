@@ -29,3 +29,4 @@ class ReactivePowerRequest(BaseModel):
     generator_kva: float = Field(default=0, ge=0)
 
     thdi_percent: float = Field(default=0, ge=0)
+    harmonic_data_mode: str = "unavailable"

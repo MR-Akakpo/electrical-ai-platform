@@ -1,11 +1,14 @@
 "use client"
 
 import { LanguageProvider } from "@/context/language-context"
-﻿import { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { DashboardLayout } from "@/components/layout/dashboard-layout"
 import { useLanguage } from "@/context/language-context"
-import { fetchEngineeringDocuments } from "@/services/document-repository-service"
+import {
+  fetchEngineeringDocuments,
+  type EngineeringDocument,
+} from "@/services/document-repository-service"
 
 import {
   FileText,
@@ -38,7 +41,7 @@ function ReportCenterContent() {
   const { language, t } = useLanguage()
 
   const [documents, setDocuments] =
-    useState<any[]>([])
+    useState<EngineeringDocument[]>([])
 
   const [loadingDocuments, setLoadingDocuments] =
     useState(true)
@@ -65,7 +68,28 @@ function ReportCenterContent() {
   }
 
   useEffect(() => {
-    loadDocuments()
+    let cancelled = false
+
+    void fetchEngineeringDocuments()
+      .then((response) => {
+        if (!cancelled) {
+          setDocuments(response.documents || [])
+        }
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          console.error(error)
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingDocuments(false)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   return (

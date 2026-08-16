@@ -1,4 +1,4 @@
-﻿# =========================================================
+# =========================================================
 # IEC AMPACITY ADAPTER V2
 # Source: Schneider / NF C 15-100 reference layer
 # Purpose:
@@ -62,46 +62,128 @@ def normalize(value):
 
 
 def normalize_material(material):
-    m = normalize(material)
-    if m in ["cu", "cuivre", "copper"]:
+    value = normalize(material)
+
+    if value in {
+        "cu",
+        "cuivre",
+        "copper",
+    }:
         return "copper"
-    if m in ["al", "alu", "aluminum", "aluminium"]:
+
+    if value in {
+        "al",
+        "alu",
+        "aluminum",
+        "aluminium",
+    }:
         return "aluminium"
-    return "copper"
+
+    raise ValueError(
+        "UNSUPPORTED_CONDUCTOR_MATERIAL: "
+        f"{material!r}"
+    )
+
 
 
 def normalize_insulation(insulation):
-    i = normalize(insulation)
-    if i in ["xlpe", "pr", "epr", "hepr"]:
+    value = normalize(insulation)
+
+    if value in {
+        "xlpe",
+        "pr",
+        "epr",
+        "hepr",
+    }:
         return "xlpe"
-    if i in ["pvc", "lszh"]:
+
+    if value in {
+        "pvc",
+        "lszh",
+    }:
         return "pvc"
-    return "xlpe"
+
+    raise ValueError(
+        "UNSUPPORTED_INSULATION_TYPE: "
+        f"{insulation!r}"
+    )
 
 
-def infer_loaded_conductors(cable_family="multicore"):
+
+def infer_loaded_conductors(
+    cable_family="multicore",
+):
     family = normalize(cable_family)
-    if "single" in family or "1c" in family:
+
+    if family in {
+        "multicore",
+        "multi_core",
+        "multi-core",
+        "three_loaded",
+        "3_loaded",
+        "3_conductors",
+    }:
         return 3
-    if "2" in family:
+
+    if (
+        "single" in family
+        or "1c" in family
+    ):
+        return 3
+
+    if family in {
+        "two_loaded",
+        "2_loaded",
+        "2_conductors",
+        "two_conductors",
+        "2c",
+    }:
         return 2
-    return 3
+
+    raise ValueError(
+        "UNSUPPORTED_CABLE_FAMILY: "
+        f"{cable_family!r}"
+    )
 
 
-def resolve_selection_letter(installation_method, cable_family="multicore"):
-    method = normalize(installation_method)
-    family = normalize(cable_family)
 
-    if "single" in family and method in [
-        "free_air",
-        "perforated_tray",
-        "ladder",
-        "brackets",
-        "suspended",
-    ]:
+def resolve_selection_letter(
+    installation_method,
+    cable_family="multicore",
+):
+    method = normalize(
+        installation_method
+    )
+
+    family = normalize(
+        cable_family
+    )
+
+    if (
+        (
+            "single" in family
+            or "1c" in family
+        )
+        and method in {
+            "free_air",
+            "perforated_tray",
+            "ladder",
+            "brackets",
+            "suspended",
+        }
+    ):
         return "F"
 
-    return INSTALLATION_METHOD_MAPPING.get(method, "C")
+    if method not in INSTALLATION_METHOD_MAPPING:
+        raise ValueError(
+            "UNSUPPORTED_INSTALLATION_METHOD: "
+            f"{installation_method!r}"
+        )
+
+    return INSTALLATION_METHOD_MAPPING[
+        method
+    ]
+
 
 
 def get_ampacity_table(
@@ -111,45 +193,38 @@ def get_ampacity_table(
     installation_method="method_c",
 ):
     """
-    Legacy-compatible ampacity provider.
+    Strict legacy-compatible ampacity provider.
 
-    Existing premium engine still calls:
-        get_ampacity_table(material, insulation, cable_family, installation_method)
-
-    This adapter redirects the request to Schneider/NF tables:
-        B/C/E/F for non-buried
-        D for buried
-
-    Returned format remains:
-        {section_mm2: ampacity_a}
+    No fallback is permitted. Invalid or unsupported
+    combinations raise ValueError.
     """
+    material = normalize_material(
+        conductor_material
+    )
 
-    material = normalize_material(conductor_material)
-    insulation = normalize_insulation(insulation_type)
-    loaded_conductors = infer_loaded_conductors(cable_family)
-    letter = resolve_selection_letter(installation_method, cable_family)
+    insulation = normalize_insulation(
+        insulation_type
+    )
 
-    try:
-        if letter == "D":
-            return ampacity_buried(
-                material=material,
-                insulation=insulation,
-                loaded_conductors=loaded_conductors,
-            )
+    loaded_conductors = infer_loaded_conductors(
+        cable_family
+    )
 
-        return ampacity_non_buried(
-            letter=letter,
+    letter = resolve_selection_letter(
+        installation_method,
+        cable_family,
+    )
+
+    if letter == "D":
+        return ampacity_buried(
             material=material,
             insulation=insulation,
             loaded_conductors=loaded_conductors,
         )
 
-    except Exception:
-        # Safe engineering fallback:
-        # copper XLPE multicore, non-buried method C
-        return ampacity_non_buried(
-            letter="C",
-            material="copper",
-            insulation="xlpe",
-            loaded_conductors=3,
-        )
+    return ampacity_non_buried(
+        letter=letter,
+        material=material,
+        insulation=insulation,
+        loaded_conductors=loaded_conductors,
+    )

@@ -1,18 +1,15 @@
-﻿import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import type { CSSProperties, ReactNode } from "react"
 import "./globals.css"
 
 import { EngineeringToaster } from "@/components/system/engineering-toaster"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
+const platformFontVariables = {
+  "--font-geist-sans":
+    '"Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif',
+  "--font-geist-mono":
+    '"Cascadia Code", "SFMono-Regular", Consolas, monospace',
+} as CSSProperties
 
 export const metadata: Metadata = {
   title: "Electrical AI Platform",
@@ -22,20 +19,18 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: ReactNode
 }>) {
   return (
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      style={platformFontVariables}
     >
       <body suppressHydrationWarning>
         {children}
         <EngineeringToaster />
-</body>
+      </body>
     </html>
   )
 }
-
-

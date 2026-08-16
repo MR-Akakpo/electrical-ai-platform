@@ -13,7 +13,7 @@ export default function Page() {
         </h1>
 
         <p className="mt-4 max-w-3xl text-slate-600">
-          Module en cours d’industrialisation frontend premium. Le backend est déjà prêt,
+          Module en cours de finalisation interface. Les calculs avancés sont prêts,
           l’interface avancée sera connectée progressivement.
         </p>
       </div>

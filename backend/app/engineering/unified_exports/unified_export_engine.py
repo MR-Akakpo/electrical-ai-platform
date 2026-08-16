@@ -79,8 +79,7 @@ def build_engineering_pdf_report(
         Spacer(1, 20)
     )
 
-    standards =
-        get_standards_for_study(
+    standards = get_standards_for_study(
             study_type
         )
 
@@ -171,8 +170,7 @@ def build_engineering_pdf_report(
 
     document.build(elements)
 
-    repository_entry =
-        register_engineering_document(
+    repository_entry = register_engineering_document(
             study_type=study_type,
             title=title,
             project_name=project_name,

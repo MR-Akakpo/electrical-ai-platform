@@ -1,0 +1,31 @@
+{
+  "binding_prohibition": "Ingestion never binds a dataset to the engine.",
+  "canonical_sha256": "75d3e761bdf74640ae78cadeabe81daa372b8e00d0a87e6ee2e52ad1a2fc79e1",
+  "dataset_id": "nf2024_schneider_guide_method_e_pr3_sample_v1",
+  "engine_binding_performed": false,
+  "ingested_at_utc": "2026-06-18T18:18:19.638134+00:00",
+  "ingestion_contract_version": "NF2024_AMPACITY_DATASET_INGESTION_V1",
+  "quarantine_status": "VALID_NON_BINDABLE",
+  "source_filename": "nf2024_schneider_guide_method_e_pr3_sample_v1.json",
+  "validation_report": {
+    "bindable": false,
+    "canonical_sha256": "75d3e761bdf74640ae78cadeabe81daa372b8e00d0a87e6ee2e52ad1a2fc79e1",
+    "errors": [],
+    "summary": {
+      "active_engine_binding": false,
+      "ampacity_table_status": "NOT_VERIFIED_AND_NOT_BOUND",
+      "column_count": 2,
+      "dataset_id": "nf2024_schneider_guide_method_e_pr3_sample_v1",
+      "dataset_status": "STAGING",
+      "declared_methods": [
+        "E"
+      ],
+      "expected_method_count": 10,
+      "row_count": 2,
+      "schema_version": "NF2024_AMPACITY_DATASET_CONTRACT_V1",
+      "source_kind": "MANUFACTURER_GUIDE"
+    },
+    "valid": true,
+    "warnings": []
+  }
+}

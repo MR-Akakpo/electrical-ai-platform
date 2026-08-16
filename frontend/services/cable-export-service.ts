@@ -1,4 +1,10 @@
-﻿export interface CableSizingExportPayload {
+export interface EngineeringJustification {
+  title: string
+  description: string
+  details?: unknown
+}
+
+export interface CableSizingExportPayload {
   project_name: string
   voltage: number
   current: number
@@ -7,7 +13,7 @@
   voltage_drop: string
   protection_device: string
   compliance: string
-  engineering_justification?: any[]
+  engineering_justification?: EngineeringJustification[]
 }
 
 const API_BASE_URL =
@@ -87,5 +93,3 @@ ${JSON.stringify(item.details, null, 2)}`
 
   return response.json()
 }
-
-

@@ -2,8 +2,6 @@
 
 import {
 
-  Area,
-  AreaChart,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
