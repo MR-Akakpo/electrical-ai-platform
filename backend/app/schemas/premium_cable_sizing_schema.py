@@ -24,9 +24,7 @@ class PremiumCableSizingRequest(BaseModel):
     soil_nature: str = Field(default="normal")
     soil_temperature_c: float = Field(default=20)
     cable_length_m: float = Field(gt=0)
-    max_voltage_drop_percent: float = Field(default=5, gt=0)
-
-    # Icc max au point d'installation de la protection.
+    max_voltage_drop_percent: float = Field(default=5.0, ge=0.5, le=8.0, description="Limite admissible de chute de tension en pourcentage (0.5 à 8.0 %, défaut 5.0 %).")  # H1.10ZZP_V2P_CONTROLLED_DU_LIMIT
     # Le formulaire actif fournit actuellement une valeur manuelle.
     # Le mode automatique reste disponible uniquement lorsque ses données
     # techniques complètes sont explicitement transmises.

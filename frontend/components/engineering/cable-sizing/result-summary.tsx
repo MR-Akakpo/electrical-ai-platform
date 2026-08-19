@@ -416,13 +416,43 @@ export function ResultSummary({ results, result, data }: ResultSummaryProps) {
   const selectedComposition =
     summary.composition ?? `${formatNumber(summary.parallel ?? 1, 0)} circuit : section ${formatNumber(summary.section)} mm² par câble`;
 
+  /* H1.10ZZP_V1_PLATFORM_DU_LIMIT_NEUTRAL_POLICY START */
+  const h110zzpPolicySources = [
+    source,
+    asRecord(source.h110zt_section_contract),
+    asRecord(source.section_contract),
+    asRecord(source.canonical_section_contract),
+    asRecord(source.selected_cable),
+    asRecord(source.optimized_cable),
+    asRecord(asRecord(source.optimized_cable).selected),
+    asRecord(source.neutral_composition_policy),
+  ];
+  const h110zzpVoltageDropLimit = firstNumber(h110zzpPolicySources, [
+    "voltage_drop_limit_percent",
+    "max_voltage_drop_percent",
+    "allowed_voltage_drop_percent",
+    "du_limit_percent",
+    "max_du_percent",
+  ]);
+  const h110zzpVoltageDropLabel = h110zzpVoltageDropLimit !== null
+    ? `${formatNumber(summary.voltageDrop)} % / limite ${formatNumber(h110zzpVoltageDropLimit)} %`
+    : `${formatNumber(summary.voltageDrop)} %`;
+  const h110zzpNeutralPolicyLabel = firstText(h110zzpPolicySources, [
+    "neutral_policy_label",
+    "display_label",
+    "label_fr",
+    "neutral_composition_label",
+  ]);
+  /* H1.10ZZP_V1_PLATFORM_DU_LIMIT_NEUTRAL_POLICY END */
+
+
   return (
     <section className="space-y-5 rounded-3xl border border-slate-200 bg-slate-50 p-5">
       <div>
         <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Résultats du dimensionnement câble</div>
-        <h2 className="mt-1 text-xl font-bold text-slate-950">Synthèse technique canonique</h2>
+        <h2 className="mt-1 text-xl font-bold text-slate-950">Synthèse technique</h2>
         <p className="mt-1 max-w-3xl text-sm text-slate-600">
-          Synthèse issue du contrat canonique unique : courant retenu, section par câble, capacité corrigée,
+          Synthèse des résultats principaux : courant retenu, section par câble, capacité corrigée,
           chute de tension et statut de conformité.
         </p>
       </div>
@@ -433,9 +463,10 @@ export function ResultSummary({ results, result, data }: ResultSummaryProps) {
         <SummaryCard label="Iz corrigé total" value={`${formatNumber(summary.iz)} A`} />
         <SummaryCard label="Section par câble" value={`${formatNumber(summary.section)} mm²`} />
         <SummaryCard label="Nombre de parallèles" value={formatNumber(summary.parallel ?? 1, 0)} />
-        <SummaryCard label="Chute de tension" value={`${formatNumber(summary.voltageDrop)} %`} />
+        <SummaryCard label="Chute de tension" value={h110zzpVoltageDropLabel} />
         <SummaryCard label="Marge thermique" value={`${formatNumber(summary.margin)} %`} />
         <SummaryCard label="Statut" value={summary.status ?? "À vérifier"} />
+        {h110zzpNeutralPolicyLabel ? <SummaryCard label="Traitement neutre" value={h110zzpNeutralPolicyLabel} /> : null}
         <SummaryCard label="Contrainte dimensionnante" value={summary.limiting ?? "Non précisée"} />
       </div>
 

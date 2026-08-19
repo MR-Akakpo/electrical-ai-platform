@@ -34,6 +34,21 @@ import { ReferenceStandardSection } from "@/components/engineering/cable-sizing/
 import { NormativeRecommendationsSection } from "@/components/engineering/cable-sizing/normative-recommendations-section"
 import { StudyScopeSection } from "@/components/engineering/cable-sizing/study-scope-section"
 
+// H1.10ZZP_V2D_CONTROLLED_DU_LIMIT_INPUT_COMPONENT_SCOPE_FIX START - controlled voltage-drop limit bounds
+const H110ZZP_V2D_MIN_VOLTAGE_DROP_LIMIT_PERCENT = 0.5
+const H110ZZP_V2D_MAX_VOLTAGE_DROP_LIMIT_PERCENT = 8.0
+const H110ZZP_V2D_DEFAULT_VOLTAGE_DROP_LIMIT_PERCENT = 5.0
+function h110zzpV2dControlledVoltageDropLimit(value: unknown): number {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return H110ZZP_V2D_DEFAULT_VOLTAGE_DROP_LIMIT_PERCENT
+  const clamped = Math.min(
+    H110ZZP_V2D_MAX_VOLTAGE_DROP_LIMIT_PERCENT,
+    Math.max(H110ZZP_V2D_MIN_VOLTAGE_DROP_LIMIT_PERCENT, parsed),
+  )
+  return Math.round(clamped * 10) / 10
+}
+// H1.10ZZP_V2D_CONTROLLED_DU_LIMIT_INPUT_COMPONENT_SCOPE_FIX END - controlled voltage-drop limit bounds
+
 
 // H1.10ZJ V2F SCREEN RESULT SANITIZER
 // Visible result screen policy:
@@ -50,8 +65,8 @@ const h110zjV2fForbiddenScreenValuePatterns = [
   /\bA" + "39\b/i,
   /\bBloc\s*4\b/i,
   /\bBlock\s*4\b/i,
-  /source\s+moteur/i,
-  /moteur\s+Schneider/i,
+  /source\s+charge tournante/i,
+  /charge tournante\s+Schneider/i,
   /table\s+Schneider/i,
   /courant\s+continu\s*:\s*revue/i,
   /Icc\s+prospective/i,
@@ -295,7 +310,7 @@ export function PremiumCableSizingForm() {
     neutral_oversizing_percent: "" as unknown as number,
     harmonic_filter: "" as CableSizingFormData["harmonic_filter"],
 
-    max_voltage_drop_percent: "" as unknown as number,
+    max_voltage_drop_percent: H110ZZP_V2D_DEFAULT_VOLTAGE_DROP_LIMIT_PERCENT as unknown as number,
     parallel_cables: "" as unknown as number,
   })
 
@@ -436,7 +451,7 @@ export function PremiumCableSizingForm() {
         }
       }
       assignIfDefined(payload, "frequency_hz", toOptionalNumber(formData.frequency_hz))
-      assignIfDefined(payload, "max_voltage_drop_percent", toOptionalNumber(formData.max_voltage_drop_percent))
+      assignIfDefined(payload, "max_voltage_drop_percent", h110zzpV2dControlledVoltageDropLimit(formData.max_voltage_drop_percent))
       assignIfDefined(payload, "future_margin_percent", toOptionalNumber(formData.future_margin_percent))
       assignIfDefined(payload, "parallel_cables", toOptionalNumber(formData.parallel_cables))
       assignIfDefined(payload, "source_type", formData.source_type)
@@ -567,7 +582,7 @@ const calculationResults = await runPremiumCableSizing(
 
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+<div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="max-w-4xl">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-600">
             DIMENSIONNEMENT CÂBLE BT

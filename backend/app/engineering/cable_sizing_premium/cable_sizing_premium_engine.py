@@ -6962,3 +6962,240 @@ def run_premium_cable_sizing(*args, **kwargs):
     return _h110zzg_v1_attach_options_analytics_contract(result)
 # --- H1.10ZZG V1 END ---
 
+# H1.10ZZP_V1_PLATFORM_DU_LIMIT_NEUTRAL_POLICY START
+# Platform enrichment for cable-sizing results only: voltage-drop limit traceability and neutral composition policy.
+# This block intentionally does not generate PDF content and does not merge protection/short-circuit/selectivity modules.
+
+import re as _h110zzp_re
+
+
+def _h110zzp_v1_to_dict(value):
+    if value is None:
+        return {}
+    if isinstance(value, dict):
+        return value
+    if hasattr(value, "model_dump"):
+        try:
+            return value.model_dump()
+        except Exception:
+            pass
+    if hasattr(value, "dict"):
+        try:
+            return value.dict()
+        except Exception:
+            pass
+    if hasattr(value, "__dict__"):
+        try:
+            return {k: v for k, v in vars(value).items() if not k.startswith("_")}
+        except Exception:
+            pass
+    return {}
+
+
+def _h110zzp_v1_num(value):
+    try:
+        if value is None or value == "":
+            return None
+        return float(value)
+    except Exception:
+        return None
+
+
+def _h110zzp_v1_bool(value):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "1", "yes", "oui", "y", "o", "present", "présent"}
+    return None
+
+
+def _h110zzp_v1_first(data, aliases):
+    if not isinstance(data, dict):
+        return None
+    for key in aliases:
+        if key in data and data.get(key) not in (None, ""):
+            return data.get(key)
+    return None
+
+
+def _h110zzp_v1_first_nested(records, aliases):
+    for rec in records:
+        rec = _h110zzp_v1_to_dict(rec)
+        value = _h110zzp_v1_first(rec, aliases)
+        if value not in (None, ""):
+            return value
+    return None
+
+
+def _h110zzp_v1_voltage_drop_limit(request_data, result_data):
+    aliases = [
+        "voltage_drop_limit_percent", "max_voltage_drop_percent", "allowed_voltage_drop_percent",
+        "voltage_drop_limit", "max_voltage_drop", "du_limit_percent", "max_du_percent",
+        "permissible_voltage_drop_percent", "voltageDropLimitPercent", "maxVoltageDropPercent",
+    ]
+    candidates = [request_data, result_data]
+    for key in ("input_payload", "request", "payload", "formData", "form_data"):
+        candidates.append(_h110zzp_v1_to_dict(result_data.get(key)) if isinstance(result_data, dict) else {})
+    value = _h110zzp_v1_first_nested(candidates, aliases)
+    number = _h110zzp_v1_num(value)
+    if number is None or number <= 0:
+        return None
+    return round(number, 6)
+
+
+def _h110zzp_v1_composition_text(result_data):
+    records = []
+    if isinstance(result_data, dict):
+        records.extend([
+            result_data,
+            _h110zzp_v1_to_dict(result_data.get("h110zt_section_contract")),
+            _h110zzp_v1_to_dict(result_data.get("section_contract")),
+            _h110zzp_v1_to_dict(result_data.get("canonical_section_contract")),
+            _h110zzp_v1_to_dict(result_data.get("selected_cable")),
+            _h110zzp_v1_to_dict(result_data.get("optimized_cable")),
+            _h110zzp_v1_to_dict(_h110zzp_v1_to_dict(result_data.get("optimized_cable")).get("selected")),
+        ])
+    aliases = ["composition_display", "cable_composition_display", "composition", "solution_display", "selected_composition"]
+    value = _h110zzp_v1_first_nested(records, aliases)
+    return str(value or "").strip()
+
+
+def _h110zzp_v1_neutral_present(request_data, result_data):
+    aliases = ["neutral_present", "has_neutral", "neutral", "with_neutral", "neutre_present", "neutralPresent"]
+    records = [request_data]
+    if isinstance(result_data, dict):
+        records.extend([result_data, _h110zzp_v1_to_dict(result_data.get("input_payload")), _h110zzp_v1_to_dict(result_data.get("request")), _h110zzp_v1_to_dict(result_data.get("payload"))])
+    raw = _h110zzp_v1_first_nested(records, aliases)
+    return _h110zzp_v1_bool(raw)
+
+
+def _h110zzp_v1_neutral_policy(request_data, result_data):
+    neutral_present = _h110zzp_v1_neutral_present(request_data, result_data)
+    composition = _h110zzp_v1_composition_text(result_data)
+    composition_lower = composition.lower()
+    neutral_visible = bool(_h110zzp_re.search(r"(\bN\b|3\s*P\s*\+\s*N|3P\+N|4\s*P|4P|neutral|neutre)", composition, _h110zzp_re.I))
+    if neutral_present is True and neutral_visible:
+        status = "NEUTRAL_INCLUDED_IN_COMPOSITION"
+        severity = "INFO"
+        label_fr = "Neutre présent — conducteur N visible dans la composition."
+        label_en = "Neutral present — N conductor visible in the composition."
+    elif neutral_present is True:
+        status = "NEUTRAL_DECLARED_COMPOSITION_TO_CONFIRM"
+        severity = "REVIEW_REQUIRED"
+        label_fr = "Neutre présent — composition câble à confirmer pour le conducteur N."
+        label_en = "Neutral present — cable composition to confirm for the N conductor."
+    elif neutral_present is False:
+        status = "NEUTRAL_NOT_REQUIRED_BY_INPUT"
+        severity = "INFO"
+        label_fr = "Neutre non requis selon les données d'entrée."
+        label_en = "Neutral not required according to input data."
+    else:
+        status = "NEUTRAL_POLICY_NOT_SPECIFIED"
+        severity = "REVIEW_REQUIRED"
+        label_fr = "Traitement du neutre non spécifié — à confirmer si nécessaire."
+        label_en = "Neutral treatment not specified — confirm if required."
+    return {
+        "status": status,
+        "severity": severity,
+        "neutral_present": neutral_present,
+        "composition_contains_neutral": neutral_visible,
+        "composition_checked": composition,
+        "label_fr": label_fr,
+        "label_en": label_en,
+        "display_label": label_fr,
+    }
+
+
+def _h110zzp_v1_update_dict(target, request_data):
+    if not isinstance(target, dict):
+        return target
+    limit = _h110zzp_v1_voltage_drop_limit(request_data, target)
+    if limit is not None:
+        target.setdefault("voltage_drop_limit_percent", limit)
+        target.setdefault("max_voltage_drop_percent", limit)
+        target.setdefault("voltage_drop_limit_status", "PRESENT")
+    else:
+        target.setdefault("voltage_drop_limit_status", "MISSING_TO_CONFIRM")
+    neutral_policy = _h110zzp_v1_neutral_policy(request_data, target)
+    target["neutral_composition_policy"] = neutral_policy
+    target["neutral_policy_status"] = neutral_policy.get("status")
+    target["neutral_policy_label"] = neutral_policy.get("label_fr")
+    target["neutral_policy_label_en"] = neutral_policy.get("label_en")
+    for key in ("h110zt_section_contract", "section_contract", "canonical_section_contract", "selected_cable"):
+        child = target.get(key)
+        if isinstance(child, dict):
+            if limit is not None:
+                child.setdefault("voltage_drop_limit_percent", limit)
+                child.setdefault("max_voltage_drop_percent", limit)
+            child.setdefault("neutral_composition_policy", neutral_policy)
+            child.setdefault("neutral_policy_status", neutral_policy.get("status"))
+            child.setdefault("neutral_policy_label", neutral_policy.get("label_fr"))
+    opt = target.get("optimized_cable")
+    if isinstance(opt, dict):
+        if limit is not None:
+            opt.setdefault("voltage_drop_limit_percent", limit)
+        opt.setdefault("neutral_composition_policy", neutral_policy)
+        selected = opt.get("selected")
+        if isinstance(selected, dict):
+            if limit is not None:
+                selected.setdefault("voltage_drop_limit_percent", limit)
+            selected.setdefault("neutral_composition_policy", neutral_policy)
+    target.setdefault("h110zzp_platform_policy", "DU_LIMIT_TRACEABLE_AND_NEUTRAL_COMPOSITION_POLICY")
+    return target
+
+
+def _h110zzp_v1_enrich_result(result, request_candidate=None, kwargs_candidate=None):
+    request_data = _h110zzp_v1_to_dict(request_candidate)
+    if not request_data and isinstance(kwargs_candidate, dict):
+        request_data = _h110zzp_v1_to_dict(kwargs_candidate.get("request") or kwargs_candidate.get("payload") or kwargs_candidate)
+    if isinstance(result, dict):
+        return _h110zzp_v1_update_dict(result, request_data)
+    try:
+        data = _h110zzp_v1_to_dict(result)
+        if data:
+            enriched = _h110zzp_v1_update_dict(data, request_data)
+            if hasattr(result, "model_copy"):
+                try:
+                    return result.model_copy(update=enriched)
+                except Exception:
+                    pass
+            for key, value in enriched.items():
+                try:
+                    setattr(result, key, value)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return result
+
+
+def _h110zzp_v1_wrap_function(function_name):
+    original = globals().get(function_name)
+    if original is None or not callable(original):
+        return False
+    if getattr(original, "_h110zzp_v1_wrapped", False):
+        return True
+    def wrapper(*args, **kwargs):
+        result = original(*args, **kwargs)
+        request_candidate = args[0] if args else None
+        return _h110zzp_v1_enrich_result(result, request_candidate, kwargs)
+    wrapper.__name__ = getattr(original, "__name__", function_name)
+    wrapper.__doc__ = getattr(original, "__doc__", None)
+    wrapper._h110zzp_v1_wrapped = True
+    globals()[f"_h110zzp_v1_original_{function_name}"] = original
+    globals()[function_name] = wrapper
+    return True
+
+
+_h110zzp_v1_wrapped_any = False
+for _h110zzp_v1_name in (
+    "run_premium_cable_sizing",
+    "run_premium_cable_sizing_analysis",
+    "premium_cable_sizing_analysis",
+    "calculate_premium_cable_sizing",
+    "calculate_cable_sizing_premium",
+):
+    _h110zzp_v1_wrapped_any = _h110zzp_v1_wrap_function(_h110zzp_v1_name) or _h110zzp_v1_wrapped_any
+# H1.10ZZP_V1_PLATFORM_DU_LIMIT_NEUTRAL_POLICY END

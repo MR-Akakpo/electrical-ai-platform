@@ -2,6 +2,20 @@
 
 import { ValidatedNumberInput } from "@/components/engineering/cable-sizing/validated-number-input"
 import type { CableSizingFormData, Language, SetCableSizingFormData } from "@/types/cable-sizing-ui"
+// H1.10ZZP_V2P_DU_LIMIT_ELECTRICAL_HELPERS START
+const H110ZZP_V2P_DU_LIMIT_MIN = 0.5
+const H110ZZP_V2P_DU_LIMIT_MAX = 8.0
+const H110ZZP_V2P_DU_LIMIT_DEFAULT = 5.0
+const H110ZZP_V2P_DU_LIMIT_STEP = 0.1
+
+function h110zzpV2pNormalizeDuLimit(value: unknown): number {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return H110ZZP_V2P_DU_LIMIT_DEFAULT
+  const clamped = Math.min(H110ZZP_V2P_DU_LIMIT_MAX, Math.max(H110ZZP_V2P_DU_LIMIT_MIN, parsed))
+  return Math.round(clamped * 10) / 10
+}
+// H1.10ZZP_V2P_DU_LIMIT_ELECTRICAL_HELPERS END
+
 
 type Props = {
   formData: CableSizingFormData
@@ -88,6 +102,41 @@ export function ElectricalInputSection({ formData, setFormData, language }: Prop
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {/* H1.10ZZP_V2P_DU_LIMIT_ELECTRICAL_FIELD START */}
+      <div className="space-y-2">
+        <label htmlFor="max_voltage_drop_percent" className="text-sm font-semibold text-slate-800">
+          {language === "fr" ? "Limite admissible de chute de tension (%)" : "Allowed voltage drop limit (%)"}
+        </label>
+        <input
+          id="max_voltage_drop_percent"
+          name="max_voltage_drop_percent"
+          type="number"
+          min={H110ZZP_V2P_DU_LIMIT_MIN}
+          max={H110ZZP_V2P_DU_LIMIT_MAX}
+          step={H110ZZP_V2P_DU_LIMIT_STEP}
+          value={String(formData.max_voltage_drop_percent ?? H110ZZP_V2P_DU_LIMIT_DEFAULT)}
+          onChange={(event) => {
+            const nextValue = event.target.value
+            setFormData((previous: CableSizingFormData) => ({
+              ...previous,
+              max_voltage_drop_percent: nextValue === "" ? ("" as unknown as number) : Number(nextValue),
+            }))
+          }}
+          onBlur={() => {
+            setFormData((previous: CableSizingFormData) => ({
+              ...previous,
+              max_voltage_drop_percent: h110zzpV2pNormalizeDuLimit(previous.max_voltage_drop_percent),
+            }))
+          }}
+          className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+        />
+        <p className="text-xs text-slate-500">
+          {language === "fr"
+            ? "Valeur usuelle : 5,0 %. Plage autorisée : 0,5 % à 8,0 %."
+            : "Typical value: 5.0%. Allowed range: 0.5% to 8.0%."}
+        </p>
+      </div>
+      {/* H1.10ZZP_V2P_DU_LIMIT_ELECTRICAL_FIELD END */}
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">
                 {language === "fr" ? "Type de courant" : "Current type"}
@@ -113,23 +162,46 @@ export function ElectricalInputSection({ formData, setFormData, language }: Prop
                 </select>
             </div>
 
-            {isAC && (
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-slate-700">
-                  {language === "fr" ? "Système" : "System"}
-                </label>
+            {/* BLOCK4_SYSTEM_AC_DC_DISTINCT_RENDER_V2 */}
+            <div className="space-y-2">
+              <label className="text-sm font-bold text-slate-700">
+                {language === "fr" ? "Système" : "System"}
+              </label>
+
+              {isDC ? (
                 <select
+                  key="system-dc"
+                  value="dc"
+                  disabled
+                  aria-disabled="true"
+                  className="h-12 w-full cursor-not-allowed rounded-2xl border border-slate-200 bg-slate-100 px-4 text-sm font-semibold text-slate-500 outline-none"
+                >
+                  <option value="dc">
+                    {language === "fr" ? "Courant continu (DC)" : "Direct current (DC)"}
+                  </option>
+                </select>
+              ) : (
+                <select
+                  key="system-ac"
                   value={h110wCircuitSystemValue}
                   onChange={(event) => h110wApplyCircuitSystem(event.target.value)}
                   className="h-12 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-950 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                 >
-                  <option value="">Sélectionner</option>
-                  <option value="single_phase_neutral">Monophasé + N</option>
-                  <option value="three_phase_neutral">Triphasé + N</option>
-                  <option value="three_phase_no_neutral">Triphasé sans neutre</option>
+                  <option value="">
+                    {language === "fr" ? "Sélectionner" : "Select"}
+                  </option>
+                  <option value="single_phase_neutral">
+                    {language === "fr" ? "Monophasé + N" : "Single-phase + N"}
+                  </option>
+                  <option value="three_phase_neutral">
+                    {language === "fr" ? "Triphasé + N" : "Three-phase + N"}
+                  </option>
+                  <option value="three_phase_no_neutral">
+                    {language === "fr" ? "Triphasé sans neutre" : "Three-phase without neutral"}
+                  </option>
                 </select>
-              </div>
-            )}
+              )}
+            </div>
 
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700">
@@ -180,7 +252,7 @@ export function ElectricalInputSection({ formData, setFormData, language }: Prop
                 ) : (
                   <>
                     <option value="kw">{language === "fr" ? "Puissance active absorbée (kW)" : "Absorbed active power (kW)"}</option>
-                    <option value="useful_kw">{language === "fr" ? "Puissance utile moteur (kW)" : "Useful motor power (kW)"}</option>
+                    <option value="useful_kw">{language === "fr" ? "Puissance utile charge tournante (kW)" : "Useful motor power (kW)"}</option>
                     <option value="kva">{language === "fr" ? "Puissance apparente (kVA)" : "Apparent power (kVA)"}</option>
                     <option value="current_a">{language === "fr" ? "Courant connu (A)" : "Known current (A)"}</option>
                   </>
