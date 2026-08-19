@@ -5198,19 +5198,101 @@ def _h110zt_format_section(sec):
 def _h110zt_make_composition(data, section, parallel):
     current_type = _h110zt_current_type(data)
     system_type = _h110zt_system_type(data)
-    material = _h110zt_str(data.get("conductor_material") or data.get("material") or "Cuivre")
-    insulation = _h110zt_str(data.get("insulation_type") or data.get("insulation") or "XLPE").upper()
+
+    material = _h110zt_str(
+        data.get("conductor_material")
+        or data.get("material")
+        or "Cuivre"
+    )
+
+    insulation = _h110zt_str(
+        data.get("insulation_type")
+        or data.get("insulation")
+        or "XLPE"
+    ).upper()
+
     mat = "Al" if re.search(r"al", material, re.I) else "Cu"
     sec = _h110zt_format_section(section)
+
+    # BLOCK4_CANONICAL_TOPOLOGY_NEUTRAL_V3
+    neutral_raw = data.get("neutral_present")
+
+    neutral_present = (
+        neutral_raw is True
+        or str(neutral_raw).strip().lower()
+        in {"true", "1", "yes", "oui"}
+    )
+
+    st = str(system_type or "").strip().lower()
+
+    is_single_phase = (
+        "single" in st
+        or st in {
+            "1p",
+            "1p+n",
+            "1p_n",
+            "single_phase",
+            "single_phase_neutral",
+        }
+    )
+
+    is_three_phase = (
+        "three" in st
+        or st in {
+            "3p",
+            "3pn",
+            "3p+n",
+            "three_phase",
+            "three_phase_neutral",
+        }
+    )
+
+    explicit_three_phase_neutral = (
+        st in {
+            "three_phase_neutral",
+            "3pn",
+            "3p+n",
+        }
+        or (
+            is_three_phase
+            and (
+                "neutral" in st
+                or "+n" in st
+            )
+        )
+    )
+
     if current_type == "DC":
-        base = f"{parallel} circuit DC : conducteur + / conducteur - = 2 × 1C × {sec} mm² {mat} {insulation}"
-    elif "neutral" in system_type or "+n" in system_type or system_type in {"three_phase_neutral", "3pn"}:
-        base = f"{parallel} circuit : 4 × 1C × {sec} mm² {mat} {insulation} (3P+N)"
-    elif "single" in system_type or system_type in {"single_phase", "1p"}:
-        base = f"{parallel} circuit : 2 × 1C × {sec} mm² {mat} {insulation} (1P+N)"
-    else:
-        base = f"{parallel} circuit : 3 × 1C × {sec} mm² {mat} {insulation} (3P)"
-    return base
+        return (
+            f"{parallel} circuit DC : conducteur + / conducteur - = "
+            f"2 \u00d7 1C \u00d7 {sec} mm\u00b2 {mat} {insulation}"
+        )
+
+    # Important : le monophas? est ?valu? AVANT
+    # le test g?n?rique de pr?sence du neutre.
+    if is_single_phase:
+        return (
+            f"{parallel} circuit : "
+            f"2 \u00d7 1C \u00d7 {sec} mm\u00b2 "
+            f"{mat} {insulation} (1P+N)"
+        )
+
+    if (
+        (is_three_phase and neutral_present)
+        or explicit_three_phase_neutral
+    ):
+        return (
+            f"{parallel} circuit : "
+            f"4 \u00d7 1C \u00d7 {sec} mm\u00b2 "
+            f"{mat} {insulation} (3P+N)"
+        )
+
+    return (
+        f"{parallel} circuit : "
+        f"3 \u00d7 1C \u00d7 {sec} mm\u00b2 "
+        f"{mat} {insulation} (3P)"
+    )
+
 
 def _h110zt_append_warning(result, message):
     if not isinstance(result, dict):
@@ -5300,14 +5382,149 @@ def _h110zt_sync_contract(result, data, selected, replacement=None):
     iz = source.get("iz_a") or _h110zt_extract_iz(_h110zt_get(result, "selected_cable") or {})
     drop = source.get("voltage_drop_percent") or _h110zt_extract_drop(_h110zt_get(result, "selected_cable") or {})
     max_drop = _h110zt_max_drop(data, result)
+    # BLOCK4_CANONICAL_TOPOLOGY_NEUTRAL_V3
     composition = None
+
     obj = source.get("object") if isinstance(source, dict) else None
+
     if isinstance(obj, dict):
-        composition = obj.get("composition") or obj.get("cable_composition") or obj.get("label")
-    if not composition or not re.search(r"mm\s*[²2]", str(composition), re.I):
-        composition = _h110zt_make_composition(data, section, parallel)
+        composition = (
+            obj.get("composition")
+            or obj.get("cable_composition")
+            or obj.get("label")
+        )
+
+    composition_text = str(composition or "")
+
+    current_type = _h110zt_current_type(data)
+    system_type = _h110zt_system_type(data)
+
+    st = str(system_type or "").strip().lower()
+
+    neutral_raw = data.get("neutral_present")
+
+    neutral_present = (
+        neutral_raw is True
+        or str(neutral_raw).strip().lower()
+        in {"true", "1", "yes", "oui"}
+    )
+
+    neutral_explicit_false = (
+        neutral_raw is False
+        or str(neutral_raw).strip().lower()
+        in {"false", "0", "no", "non"}
+    )
+
+    is_single_phase = (
+        "single" in st
+        or st in {
+            "1p",
+            "1p+n",
+            "1p_n",
+            "single_phase",
+            "single_phase_neutral",
+        }
+    )
+
+    is_three_phase = (
+        "three" in st
+        or st in {
+            "3p",
+            "3pn",
+            "3p+n",
+            "three_phase",
+            "three_phase_neutral",
+        }
+    )
+
+    explicit_three_phase_neutral = (
+        st in {
+            "three_phase_neutral",
+            "3pn",
+            "3p+n",
+        }
+        or (
+            is_three_phase
+            and (
+                "neutral" in st
+                or "+n" in st
+            )
+        )
+    )
+
+    requested_three_phase_neutral = (
+        is_three_phase
+        and (
+            neutral_present
+            or explicit_three_phase_neutral
+        )
+    )
+
+    has_section_text = bool(
+        re.search(
+            r"(\d+(?:[.,]\d+)?)\s*mm\s*(?:\u00b2|\u00c2\u00b2|2)",
+            composition_text,
+            re.I,
+        )
+    )
+
+    composition_has_3pn = bool(
+        re.search(
+            r"3\s*P\s*\+\s*N|3P\+N|neutral|neutre",
+            composition_text,
+            re.I,
+        )
+    )
+
+    composition_has_1pn = bool(
+        re.search(
+            r"1\s*P\s*\+\s*N|1P\+N",
+            composition_text,
+            re.I,
+        )
+    )
+
+    composition_has_dc = (
+        "conducteur +" in composition_text.lower()
+        and "conducteur -" in composition_text.lower()
+    )
+
+    topology_mismatch = False
+
+    if composition_text:
+
+        if current_type == "DC":
+            topology_mismatch = not composition_has_dc
+
+        elif is_single_phase:
+            topology_mismatch = not composition_has_1pn
+
+        elif requested_three_phase_neutral:
+            topology_mismatch = not composition_has_3pn
+
+        elif is_three_phase and neutral_explicit_false:
+            topology_mismatch = composition_has_3pn
+
+    if (
+        not composition
+        or not has_section_text
+        or topology_mismatch
+    ):
+        composition = _h110zt_make_composition(
+            data,
+            section,
+            parallel,
+        )
+
     else:
-        composition = re.sub(r"(\d+(?:[.,]\d+)?)\s*mm\s*[²2]", f"{_h110zt_format_section(section)} mm²", str(composition), count=1, flags=re.I)
+        composition = re.sub(
+            r"(\d+(?:[.,]\d+)?)\s*mm\s*(?:\u00b2|\u00c2\u00b2|2)",
+            f"{_h110zt_format_section(section)} mm\u00b2",
+            str(composition),
+            count=1,
+            flags=re.I,
+        )
+
     contract = {
         "section_per_cable_mm2": section,
         "section_mm2": section,
@@ -5573,13 +5790,68 @@ def _h110zt_v1d_composition(result, args, kwargs, section, parallel):
     mat = _h110zt_v1d_material(result, args, kwargs)
     ins = _h110zt_v1d_insulation(result, args, kwargs)
     s = _h110zt_v1d_section_label(section)
+
+    # BLOCK4_3PN_NEUTRAL_COMPOSITION_FIX_V2B
+    neutral_raw = None
+
+    if args and isinstance(args[0], dict):
+        neutral_raw = args[0].get("neutral_present")
+
+    if neutral_raw is None and isinstance(kwargs, dict):
+        neutral_raw = kwargs.get("neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zt_v1d_get(result, "neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zt_v1d_get(result, "input_summary.neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zt_v1d_get(result, "input_payload.neutral_present")
+
+    neutral_present = (
+        neutral_raw is True
+        or str(neutral_raw).strip().lower() in {"true", "1", "yes", "oui"}
+    )
+
+    st = str(sys_type or "").strip().lower()
+
+    is_single_phase = (
+        "single" in st
+        or st in {
+            "1p",
+            "1p+n",
+            "1p_n",
+            "single_phase",
+            "single_phase_neutral",
+        }
+    )
+
+    is_three_phase = (
+        "three" in st
+        or st in {
+            "3p",
+            "3pn",
+            "3p+n",
+            "three_phase",
+            "three_phase_neutral",
+        }
+    )
+
     if ct == "DC":
-        return f"{parallel} circuit DC : conducteur + / conducteur - = 2 × 1C × {s} mm² {mat} {ins}"
-    if "neutral" in sys_type or "+n" in sys_type or sys_type in {"three_phase_neutral", "3pn"}:
-        return f"{parallel} circuit : 4 × 1C × {s} mm² {mat} {ins} (3P+N)"
-    if "single" in sys_type or sys_type in {"single_phase", "1p"}:
-        return f"{parallel} circuit : 2 × 1C × {s} mm² {mat} {ins} (1P+N)"
-    return f"{parallel} circuit : 3 × 1C × {s} mm² {mat} {ins} (3P)"
+        return f"{parallel} circuit DC : conducteur + / conducteur - = 2 \u00d7 1C \u00d7 {s} mm\u00b2 {mat} {ins}"
+
+    if is_single_phase:
+        return f"{parallel} circuit : 2 \u00d7 1C \u00d7 {s} mm\u00b2 {mat} {ins} (1P+N)"
+
+    if (
+        (is_three_phase and neutral_present)
+        or st in {"three_phase_neutral", "3pn", "3p+n"}
+        or (is_three_phase and ("+n" in st or "neutral" in st))
+    ):
+        return f"{parallel} circuit : 4 \u00d7 1C \u00d7 {s} mm\u00b2 {mat} {ins} (3P+N)"
+
+    return f"{parallel} circuit : 3 \u00d7 1C \u00d7 {s} mm\u00b2 {mat} {ins} (3P)"
 
 
 def _h110zt_v1d_append_warning(result, message):
@@ -5954,17 +6226,81 @@ def _h110zv_good_alts(result):
 def _h110zv_composition(data, result, section, par):
     ct = _h110zv_current_type(data)
     sys_type = str(data.get("system_type") or "").lower()
-    mat_raw = str(data.get("conductor_material") or _h110zv_get(result, "input_summary.conductor_material") or "copper")
+
+    mat_raw = str(
+        data.get("conductor_material")
+        or _h110zv_get(result, "input_summary.conductor_material")
+        or "copper"
+    )
     mat = "Al" if re.search(r"al", mat_raw, re.I) else "Cu"
-    ins = str(data.get("insulation_type") or _h110zv_get(result, "input_summary.insulation_type") or "XLPE").upper()
-    sec = str(int(section)) if abs(section - round(section)) < 1e-9 else ("%.2f" % section).rstrip("0").rstrip(".")
+
+    ins = str(
+        data.get("insulation_type")
+        or _h110zv_get(result, "input_summary.insulation_type")
+        or "XLPE"
+    ).upper()
+
+    sec = (
+        str(int(section))
+        if abs(section - round(section)) < 1e-9
+        else ("%.2f" % section).rstrip("0").rstrip(".")
+    )
+
+    # BLOCK4_3PN_NEUTRAL_COMPOSITION_FIX_V2B
+    neutral_raw = data.get("neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zv_get(result, "neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zv_get(result, "input_summary.neutral_present")
+
+    if neutral_raw is None:
+        neutral_raw = _h110zv_get(result, "input_payload.neutral_present")
+
+    neutral_present = (
+        neutral_raw is True
+        or str(neutral_raw).strip().lower() in {"true", "1", "yes", "oui"}
+    )
+
+    st = str(sys_type or "").strip().lower()
+
+    is_single_phase = (
+        "single" in st
+        or st in {
+            "1p",
+            "1p+n",
+            "1p_n",
+            "single_phase",
+            "single_phase_neutral",
+        }
+    )
+
+    is_three_phase = (
+        "three" in st
+        or st in {
+            "3p",
+            "3pn",
+            "3p+n",
+            "three_phase",
+            "three_phase_neutral",
+        }
+    )
+
     if ct == "DC":
-        return f"{par} circuit DC : conducteur + / conducteur - = 2 × 1C × {sec} mm² {mat} {ins}"
-    if "neutral" in sys_type or "+n" in sys_type or sys_type in {"three_phase_neutral", "3pn"}:
-        return f"{par} circuit : 4 × 1C × {sec} mm² {mat} {ins} (3P+N)"
-    if "single" in sys_type or sys_type in {"1p", "1p+n"}:
-        return f"{par} circuit : 2 × 1C × {sec} mm² {mat} {ins} (1P+N)"
-    return f"{par} circuit : 3 × 1C × {sec} mm² {mat} {ins} (3P)"
+        return f"{par} circuit DC : conducteur + / conducteur - = 2 \u00d7 1C \u00d7 {sec} mm\u00b2 {mat} {ins}"
+
+    if is_single_phase:
+        return f"{par} circuit : 2 \u00d7 1C \u00d7 {sec} mm\u00b2 {mat} {ins} (1P+N)"
+
+    if (
+        (is_three_phase and neutral_present)
+        or st in {"three_phase_neutral", "3pn", "3p+n"}
+        or (is_three_phase and ("+n" in st or "neutral" in st))
+    ):
+        return f"{par} circuit : 4 \u00d7 1C \u00d7 {sec} mm\u00b2 {mat} {ins} (3P+N)"
+
+    return f"{par} circuit : 3 \u00d7 1C \u00d7 {sec} mm\u00b2 {mat} {ins} (3P)"
 
 
 def _h110zv_add_warning(result, msg):
