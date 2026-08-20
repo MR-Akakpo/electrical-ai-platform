@@ -65,6 +65,15 @@ export interface PremiumCableSizingRequest {
   future_margin_percent: number
   efficiency?: number | null
   parallel_cables: number
+
+  study_scope?: "cable_only" | "cable_with_protection"
+  protection_required?: boolean
+  thdv_percent?: number | null
+  dominant_harmonic_order?: number | null
+  harmonic_spectrum_percent?: Array<{
+    order: number
+    amplitude_percent: number
+  }>
 }
 
 // NF2024_REFERENCE_METHOD_TYPES_M2

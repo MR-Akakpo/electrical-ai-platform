@@ -32,7 +32,11 @@ def premium_cable_sizing_analysis(data: PremiumCableSizingRequest):
             study_scope == "cable_with_protection" or protection_required
         )
 
-        result = run_premium_cable_sizing(**payload)
+        result = run_premium_cable_sizing(
+            **payload,
+            study_scope=study_scope,
+            protection_required=include_protection_validation,
+        )
         if hasattr(result, "model_dump"):
             response = result.model_dump()
         elif isinstance(result, dict):

@@ -77,7 +77,7 @@ export function ElectricalInputSection({ formData, setFormData, language }: Prop
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="mb-5">
         <div className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-blue-600">
-          ELECTRICAL ENGINEERING
+          {language === "fr" ? "PARAM?TRES ?LECTRIQUES" : "ELECTRICAL ENGINEERING"}
         </div>
 
         <h2 className="text-2xl font-black tracking-tight text-slate-950">

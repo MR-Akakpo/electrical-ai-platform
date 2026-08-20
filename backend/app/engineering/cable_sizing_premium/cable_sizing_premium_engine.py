@@ -7535,3 +7535,545 @@ for _h110zzp_v1_name in (
 ):
     _h110zzp_v1_wrapped_any = _h110zzp_v1_wrap_function(_h110zzp_v1_name) or _h110zzp_v1_wrapped_any
 # H1.10ZZP_V1_PLATFORM_DU_LIMIT_NEUTRAL_POLICY END
+
+# BEGIN CABLE_ONLY_HARDENING_CORE_V1
+_CABLE_ONLY_CORE_PREVIOUS_RUN_PREMIUM_CABLE_SIZING = run_premium_cable_sizing
+
+
+def _cable_only_core_float(value, default=None):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return default
+
+    if number != number or number in (
+        float("inf"),
+        float("-inf"),
+    ):
+        return default
+
+    return number
+
+
+def _cable_only_core_normalize_spectrum(value):
+    if not isinstance(
+        value,
+        (list, tuple),
+    ):
+        return []
+
+    points = {}
+
+    for raw in value:
+
+        if hasattr(
+            raw,
+            "model_dump",
+        ):
+            raw = raw.model_dump()
+
+        if not isinstance(
+            raw,
+            dict,
+        ):
+            continue
+
+        order_raw = _cable_only_core_float(
+            raw.get("order")
+        )
+
+        amplitude = _cable_only_core_float(
+            raw.get("amplitude_percent")
+        )
+
+        if (
+            order_raw is None
+            or amplitude is None
+        ):
+            continue
+
+        order = int(
+            order_raw
+        )
+
+        if (
+            order_raw != order
+            or not 2 <= order <= 50
+        ):
+            continue
+
+        if amplitude < 0:
+            continue
+
+        previous = points.get(
+            order
+        )
+
+        if (
+            previous is None
+            or amplitude > previous
+        ):
+            points[order] = amplitude
+
+    return [
+        {
+            "order": order,
+            "amplitude_percent": points[order],
+        }
+        for order in sorted(points)
+    ]
+
+
+def _cable_only_core_find_dominant(
+    spectrum,
+):
+    candidates = [
+        point
+        for point in spectrum
+        if _cable_only_core_float(
+            point.get(
+                "amplitude_percent"
+            ),
+            0.0,
+        ) > 0
+    ]
+
+    if not candidates:
+        return None
+
+    return sorted(
+        candidates,
+        key=lambda point: (
+            -float(
+                point[
+                    "amplitude_percent"
+                ]
+            ),
+            int(
+                point["order"]
+            ),
+        ),
+    )[0]
+
+
+_CABLE_ONLY_CORE_FORBIDDEN_FRAGMENTS = (
+    "selected_protection",
+    "breaking_capacity",
+    "selectivity",
+    "trip_unit",
+    "circuit_breaker",
+    "breaker",
+    "fuse",
+    "arc_flash",
+    "residual_current",
+    "upstream_protection",
+    "protection_engineering",
+    "protection_handoff",
+    "protection_selection",
+    "protection_candidates",
+    "protection_alternatives",
+)
+
+
+def _cable_only_core_forbidden_key(
+    key,
+):
+    lowered = str(
+        key
+    ).strip().lower()
+
+    if lowered in {
+        "protection_required",
+        "include_protection_validation",
+    }:
+        return False
+
+    if any(
+        fragment in lowered
+        for fragment
+        in _CABLE_ONLY_CORE_FORBIDDEN_FRAGMENTS
+    ):
+        return True
+
+    if lowered.startswith(
+        "protection_"
+    ):
+        return True
+
+    if lowered.endswith(
+        "_protection"
+    ):
+        return True
+
+    return False
+
+
+def _cable_only_core_scrub(
+    value,
+):
+    if isinstance(
+        value,
+        dict,
+    ):
+        return {
+            key: _cable_only_core_scrub(
+                child
+            )
+            for key, child in value.items()
+            if not _cable_only_core_forbidden_key(
+                key
+            )
+        }
+
+    if isinstance(
+        value,
+        list,
+    ):
+        return [
+            _cable_only_core_scrub(
+                child
+            )
+            for child in value
+        ]
+
+    if isinstance(
+        value,
+        tuple,
+    ):
+        return tuple(
+            _cable_only_core_scrub(
+                child
+            )
+            for child in value
+        )
+
+    return value
+
+
+def _cable_only_core_existing_order(
+    result,
+):
+    if not isinstance(
+        result,
+        dict,
+    ):
+        return None
+
+    containers = [
+        result,
+        result.get("selected_cable"),
+        result.get("input_parameters"),
+        result.get("input_summary"),
+    ]
+
+    for container in containers:
+
+        if not isinstance(
+            container,
+            dict,
+        ):
+            continue
+
+        value = _cable_only_core_float(
+            container.get(
+                "dominant_harmonic_order"
+            )
+        )
+
+        if value is None:
+            continue
+
+        order = int(value)
+
+        if (
+            value == order
+            and 2 <= order <= 50
+        ):
+            return order
+
+    return None
+
+
+def run_premium_cable_sizing(
+    *args,
+    study_scope="cable_only",
+    protection_required=False,
+    harmonic_spectrum_percent=None,
+    thdv_percent=None,
+    dominant_harmonic_order=None,
+    **kwargs,
+):
+    scope = str(
+        study_scope
+        or "cable_only"
+    ).strip().lower()
+
+    if scope not in {
+        "cable_only",
+        "cable_with_protection",
+    }:
+        scope = "cable_only"
+
+    include_protection = bool(
+        protection_required
+        or scope == "cable_with_protection"
+    )
+
+    mode = str(
+        kwargs.get(
+            "harmonic_data_mode"
+        )
+        or ""
+    ).strip().lower()
+
+    if mode == "estimated":
+        mode = "engine_estimate"
+        kwargs[
+            "harmonic_data_mode"
+        ] = mode
+
+    spectrum = []
+
+    if mode == "measured":
+
+        spectrum = (
+            _cable_only_core_normalize_spectrum(
+                harmonic_spectrum_percent
+            )
+        )
+
+        dominant = (
+            _cable_only_core_find_dominant(
+                spectrum
+            )
+        )
+
+        if thdv_percent is not None:
+            kwargs[
+                "thdv_percent"
+            ] = thdv_percent
+
+        if dominant is not None:
+            kwargs[
+                "dominant_harmonic_order"
+            ] = int(
+                dominant["order"]
+            )
+
+        elif dominant_harmonic_order is not None:
+            kwargs[
+                "dominant_harmonic_order"
+            ] = dominant_harmonic_order
+
+    else:
+        kwargs.pop(
+            "thdv_percent",
+            None,
+        )
+
+        kwargs.pop(
+            "dominant_harmonic_order",
+            None,
+        )
+
+    result = (
+        _CABLE_ONLY_CORE_PREVIOUS_RUN_PREMIUM_CABLE_SIZING(
+            *args,
+            study_scope=scope,
+            protection_required=include_protection,
+            **kwargs,
+        )
+    )
+
+    if not isinstance(
+        result,
+        dict,
+    ):
+        return result
+
+    dominant = (
+        _cable_only_core_find_dominant(
+            spectrum
+        )
+        if mode == "measured"
+        else None
+    )
+
+    fundamental_frequency = (
+        _cable_only_core_float(
+            kwargs.get(
+                "frequency_hz"
+            )
+            or kwargs.get(
+                "frequency"
+            )
+        )
+    )
+
+    if dominant is not None:
+
+        dominant_order = int(
+            dominant["order"]
+        )
+
+        dominant_percent = float(
+            dominant[
+                "amplitude_percent"
+            ]
+        )
+
+        dominant_frequency = (
+            dominant_order
+            * fundamental_frequency
+            if (
+                fundamental_frequency is not None
+                and fundamental_frequency > 0
+            )
+            else None
+        )
+
+        source = (
+            "measured_spectrum"
+        )
+
+    elif mode == "engine_estimate":
+
+        dominant_order = (
+            _cable_only_core_existing_order(
+                result
+            )
+        )
+
+        dominant_percent = None
+
+        dominant_frequency = (
+            dominant_order
+            * fundamental_frequency
+            if (
+                dominant_order is not None
+                and fundamental_frequency is not None
+                and fundamental_frequency > 0
+            )
+            else None
+        )
+
+        source = (
+            "engineering_estimate"
+        )
+
+    else:
+
+        dominant_order = None
+        dominant_percent = None
+        dominant_frequency = None
+        source = "not_available"
+
+    harmonic_analysis = {
+        "mode":
+            mode or "unavailable",
+
+        "source":
+            source,
+
+        "spectrum":
+            spectrum,
+
+        "dominant_harmonic_order":
+            dominant_order,
+
+        "dominant_harmonic_percent":
+            dominant_percent,
+
+        "dominant_harmonic_frequency_hz":
+            dominant_frequency,
+    }
+
+    result[
+        "harmonic_analysis"
+    ] = harmonic_analysis
+
+    if mode == "measured":
+
+        result[
+            "harmonic_spectrum_percent"
+        ] = spectrum
+
+        result[
+            "dominant_harmonic_order"
+        ] = dominant_order
+
+        result[
+            "dominant_harmonic_percent"
+        ] = dominant_percent
+
+        result[
+            "dominant_harmonic_frequency_hz"
+        ] = dominant_frequency
+
+        if thdv_percent is not None:
+            result[
+                "thdv_percent"
+            ] = _cable_only_core_float(
+                thdv_percent
+            )
+
+    for container_key in (
+        "input_parameters",
+        "input_summary",
+    ):
+
+        container = result.get(
+            container_key
+        )
+
+        if not isinstance(
+            container,
+            dict,
+        ):
+            continue
+
+        container[
+            "harmonic_data_mode"
+        ] = (
+            mode
+            or "unavailable"
+        )
+
+        if mode == "measured":
+
+            container[
+                "harmonic_spectrum_percent"
+            ] = spectrum
+
+            container[
+                "dominant_harmonic_order"
+            ] = dominant_order
+
+            if thdv_percent is not None:
+                container[
+                    "thdv_percent"
+                ] = _cable_only_core_float(
+                    thdv_percent
+                )
+
+    if scope == "cable_only":
+        result = (
+            _cable_only_core_scrub(
+                result
+            )
+        )
+
+    result[
+        "study_scope"
+    ] = scope
+
+    result[
+        "protection_required"
+    ] = include_protection
+
+    result[
+        "include_protection_validation"
+    ] = include_protection
+
+    return result
+# END CABLE_ONLY_HARDENING_CORE_V1

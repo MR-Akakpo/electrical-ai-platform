@@ -88,6 +88,11 @@ export interface CableSizingFormData {
 
   max_voltage_drop_percent: number
   parallel_cables: number
+
+  harmonic_spectrum_percent?: Array<{
+    order: number
+    amplitude_percent: number | string
+  }>
 }
 
 export type SetCableSizingFormData = Dispatch<SetStateAction<CableSizingFormData>>
@@ -372,4 +377,16 @@ export interface CableSizingResult {
   references?: unknown[]
   calculation_method_notes?: Record<string, unknown>
   [key: string]: unknown
+
+  study_scope?: "cable_only" | "cable_with_protection"
+  protection_required?: boolean
+  include_protection_validation?: boolean
+  report_profile?: "CABLE_SIZING_ONLY" | "CABLE_AND_PROTECTION"
+  harmonic_analysis?: {
+    mode?: string
+    spectrum?: Array<{ order: number; amplitude_percent: number }>
+    dominant_harmonic_order?: number | null
+    dominant_harmonic_percent?: number | null
+    dominant_harmonic_frequency_hz?: number | null
+  }
 }

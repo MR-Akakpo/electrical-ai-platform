@@ -1,89 +1,268 @@
 "use client"
 
-import type { CableOption, CableSizingResult } from "@/types/cable-sizing-ui"
+import type {
+  CableOption,
+  CableSizingResult,
+} from "@/types/cable-sizing-ui"
 
 type Props = {
   results: CableSizingResult
 }
 
-export function ChartsSection({ results }: Props) {
+function finiteNumber(
+  value: unknown
+): number | null {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+    return null
+  }
+
+  const parsed = Number(value)
+
+  return Number.isFinite(parsed)
+    ? parsed
+    : null
+}
+
+function formatValue(
+  value: number | null,
+  decimals = 1,
+): string {
+  if (value === null) {
+    return "\u2014"
+  }
+
+  if (Number.isInteger(value)) {
+    return String(value)
+  }
+
+  return value
+    .toFixed(decimals)
+    .replace(/\.?0+$/, "")
+}
+
+export function ChartsSection({
+  results,
+}: Props) {
   const selected =
     results?.selected_cable ||
     results?.optimized_cable?.selected ||
     null
 
-  const evaluated = Array.isArray(results?.evaluated_options)
-    ? results.evaluated_options
-    : []
+  const evaluated =
+    Array.isArray(
+      results?.evaluated_options
+    )
+      ? results.evaluated_options
+      : []
+
+  const designCurrent =
+    finiteNumber(
+      results?.required_current_with_margin_a
+    ) || 0
+
+
+  const selectedSection =
+    finiteNumber(
+      selected?.section_mm2
+    )
 
   return (
-    <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-sm">
-      <p className="text-sm font-black uppercase tracking-wide text-violet-600">
-        ENGINEERING ANALYTICS
+    <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+      <p className="text-xs font-black uppercase tracking-[0.16em] text-violet-600">
+        Analyse comparative
       </p>
 
-      <h2 className="mt-3 text-3xl font-black text-slate-950">
-        Analyse des options de câbles
+      <h2 className="mt-2 text-2xl font-black text-slate-950">
+        Analyse des options de c&acirc;bles
       </h2>
 
-      <p className="mt-3 text-slate-600">
-        Visualisation simplifiée des options évaluées pour le dimensionnement.
+      <p className="mt-3 text-sm leading-6 text-slate-600">
+        Comparaison des sections &eacute;valu&eacute;es selon
+        l&apos;intensit&eacute; admissible corrig&eacute;e, la marge thermique
+        et la chute de tension.
       </p>
 
-      <div className="mt-8 grid gap-4">
-        {evaluated.slice(0, 12).map((item: CableOption) => {
-          const percent = Math.min(
-            100,
-            Math.round(
-              ((item.corrected_ampacity_a || 0) /
-                Math.max(results?.required_current_with_margin_a || 1, 1)) *
-                100
-            )
-          )
+      <div className="mt-6 grid gap-4 xl:grid-cols-2">
+        {evaluated
+          .slice(0, 12)
+          .map(
+            (
+              item: CableOption,
+              index: number
+            ) => {
+              const iz =
+                finiteNumber(
+                  item.corrected_ampacity_a
+                ) || 0
 
-          return (
-            <div
-              key={item.section_mm2}
-              className={`rounded-2xl border p-4 ${
-                item.compliant
-                  ? "border-emerald-200 bg-emerald-50"
-                  : "border-slate-200 bg-slate-50"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-4">
-                <div className="font-black text-slate-950">
-                  {item.section_mm2} mm²
-                </div>
+              const utilization =
+                designCurrent > 0 &&
+                iz > 0
+                  ? (
+                      designCurrent /
+                      iz
+                    ) * 100
+                  : null
 
-                <div className="text-sm font-bold text-slate-600">
-                  Iz corrigé : {item.corrected_ampacity_a} A
-                </div>
-              </div>
+              const thermalMargin =
+                designCurrent > 0 &&
+                iz > 0
+                  ? (
+                      (
+                        iz -
+                        designCurrent
+                      ) /
+                      designCurrent
+                    ) * 100
+                  : null
 
-              <div className="mt-3 h-3 overflow-hidden rounded-full bg-white">
+              const voltageDrop =
+                finiteNumber(
+                  item.voltage_drop_percent
+                )
+
+              const width =
+                utilization === null
+                  ? 0
+                  : Math.min(
+                      100,
+                      Math.max(
+                        0,
+                        utilization
+                      )
+                    )
+
+              const compliant =
+                item.compliant === true
+
+
+              const itemSection =
+                finiteNumber(
+                  item.section_mm2
+                )
+
+              const isSelected =
+                selectedSection !== null &&
+                itemSection !== null &&
+                Math.abs(
+                  selectedSection -
+                  itemSection
+                ) < 1e-9
+
+              return (
                 <div
-                  className={`h-full rounded-full ${
-                    item.compliant ? "bg-emerald-500" : "bg-blue-500"
+                  key={`${item.section_mm2}-${index}`}
+                  className={`rounded-2xl border p-4 ${
+                    isSelected
+                      ? "border-blue-300 bg-blue-50/80 ring-1 ring-blue-200"
+                      : compliant
+                        ? "border-emerald-200 bg-emerald-50/70"
+                        : "border-rose-200 bg-rose-50/70"
                   }`}
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <div className="font-black text-slate-950">
+                        {item.section_mm2} mm&sup2;
+                      </div>
 
-              <div className="mt-2 text-xs font-medium text-slate-500">
-                ΔU {item.voltage_drop_percent}% · Icc admissible {item.short_circuit_withstand_ka} kA
-              </div>
-            </div>
-          )
-        })}
+                      {isSelected && (
+                        <span className="rounded-full border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-blue-700">
+                          Retenue
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="text-sm font-bold text-slate-700">
+                      Iz corrig&eacute; :{" "}
+                      {formatValue(
+                        finiteNumber(
+                          item.corrected_ampacity_a
+                        ),
+                        1
+                      )}{" "}
+                      A
+                    </div>
+                  </div>
+
+                  <div className="mt-3 h-3 overflow-hidden rounded-full bg-white">
+                    <div
+                      className={`h-full rounded-full ${
+                        isSelected
+                          ? "bg-blue-600"
+                          : compliant
+                            ? "bg-emerald-500"
+                            : "bg-rose-500"
+                      }`}
+                      style={{
+                        width:
+                          `${width}%`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold text-slate-600">
+                    <span>
+                      Utilisation thermique :{" "}
+                      {formatValue(
+                        utilization,
+                        1
+                      )} %
+                    </span>
+
+                    <span>
+                      Marge thermique :{" "}
+                      {formatValue(
+                        thermalMargin,
+                        1
+                      )} %
+                    </span>
+
+                    <span>
+                      {"\u0394U"} :{" "}
+                      {formatValue(
+                        voltageDrop,
+                        2
+                      )} %
+                    </span>
+                  </div>
+                </div>
+              )
+            }
+          )}
       </div>
 
-      {selected && (
-        <div className="mt-8 rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
-          <h3 className="text-xl font-black text-emerald-950">
-            Section sélectionnée : {selected.section_mm2} mm²
+      {evaluated.length === 0 && (
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+          Aucune matrice comparative n&apos;est disponible pour ce calcul.
+        </div>
+      )}
+
+      {selected &&
+        !evaluated.some(
+          (item: CableOption) =>
+            selectedSection !== null &&
+            finiteNumber(item.section_mm2) !== null &&
+            Math.abs(
+              selectedSection -
+              Number(item.section_mm2)
+            ) < 1e-9
+        ) && (
+        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+          <div className="text-xs font-black uppercase tracking-wide text-emerald-700">
+            Solution retenue
+          </div>
+
+          <h3 className="mt-1 text-xl font-black text-emerald-950">
+            Section s&eacute;lectionn&eacute;e :{" "}
+            {selected.section_mm2} mm&sup2;
           </h3>
         </div>
       )}
-    </div>
+    </section>
   )
 }

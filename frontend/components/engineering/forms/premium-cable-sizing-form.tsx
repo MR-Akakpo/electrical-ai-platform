@@ -1,5 +1,7 @@
 "use client"
 
+// CABLE_ONLY_VISUAL_FINAL_V4B
+
 
 import { useState, type ReactNode } from "react"
 
@@ -306,6 +308,7 @@ export function PremiumCableSizingForm() {
     harmonic_data_mode: "" as CableSizingFormData["harmonic_data_mode"],
     thdv_percent: "" as unknown as number,
     dominant_harmonic_order: "" as unknown as number,
+    harmonic_spectrum_percent: [],
     neutral_present: true as boolean | null,
     neutral_oversizing_percent: "" as unknown as number,
     harmonic_filter: "" as CableSizingFormData["harmonic_filter"],
@@ -490,6 +493,106 @@ export function PremiumCableSizingForm() {
       assignIfDefined(payload, "trip_unit_settings_complete", formData.trip_unit_settings_complete)
       assignIfDefined(payload, "upstream_protection_reference", formData.upstream_protection_reference || null)
       assignIfDefined(payload, "upstream_protection_settings_complete", formData.upstream_protection_settings_complete)
+
+
+      // CABLE_ONLY_HARDENING_CORE_V1
+      // Normalisation harmonique + isolation stricte du perimetre cable_only.
+      const harmonicModeRaw = String(formData.harmonic_data_mode || "")
+        .trim()
+        .toLowerCase()
+
+      const harmonicModeForCalculation =
+        harmonicModeRaw === "estimated"
+          ? "engine_estimate"
+          : harmonicModeRaw
+
+      if (formData.current_type !== "DC") {
+        if (harmonicModeForCalculation) {
+          assignIfDefined(
+            payload,
+            "harmonic_data_mode",
+            harmonicModeForCalculation,
+          )
+        }
+
+        if (harmonicModeForCalculation === "measured") {
+          const harmonicSpectrum: Array<{
+            order: number
+            amplitude_percent: number
+          }> = []
+
+          const rawSpectrum = Array.isArray(formData.harmonic_spectrum_percent)
+            ? formData.harmonic_spectrum_percent
+            : []
+
+          for (const point of rawSpectrum) {
+            const order = Number(point.order)
+            const amplitude = Number(point.amplitude_percent)
+
+            if (
+              Number.isInteger(order) &&
+              order >= 2 &&
+              order <= 50 &&
+              Number.isFinite(amplitude) &&
+              amplitude >= 0 &&
+              String(point.amplitude_percent).trim() !== ""
+            ) {
+              harmonicSpectrum.push({
+                order,
+                amplitude_percent: amplitude,
+              })
+            }
+          }
+
+          if (harmonicSpectrum.length > 0) {
+            payload["harmonic_spectrum_percent"] = harmonicSpectrum
+          } else {
+            delete payload["harmonic_spectrum_percent"]
+          }
+
+          // Autorite moteur pour la determination de l'harmonique dominante.
+          delete payload["dominant_harmonic_order"]
+        } else {
+          delete payload["thdi_percent"]
+          delete payload["thdv_percent"]
+          delete payload["dominant_harmonic_order"]
+          delete payload["harmonic_spectrum_percent"]
+        }
+      }
+
+      delete payload["harmonic_filter"]
+      delete payload["neutral_oversizing_percent"]
+
+      if (studyScope === "cable_only") {
+        const excludedFromCableOnly = [
+          "source_type",
+          "icc_source_mode",
+          "fault_current_ka",
+          "fault_current_min_ka",
+          "transformer_kva",
+          "transformer_uk_percent",
+          "transformer_voltage_v",
+          "transformer_copper_losses_w",
+          "upstream_network_scc_mva",
+          "upstream_cable_length_m",
+          "upstream_cable_section_mm2",
+          "upstream_cable_material",
+          "upstream_parallel_count",
+          "fault_duration_s",
+          "external_overload_protection",
+          "arc_flash_risk",
+          "dc_time_constant_ms",
+          "dc_poles_in_series",
+          "manufacturer_product_reference",
+          "trip_unit_settings_complete",
+          "upstream_protection_reference",
+          "upstream_protection_settings_complete",
+        ]
+
+        for (const field of excludedFromCableOnly) {
+          delete payload[field]
+        }
+      }
 
       type PremiumCableSizingPayload = Parameters<typeof runPremiumCableSizing>[0]
             // H1.10X DC normalization: neutralize AC-only parameters before API call.
@@ -697,16 +800,16 @@ const calculationResults = await runPremiumCableSizing(
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
-              {language === "fr" ? "ACTIONS" : "ACTIONS"}
+              {language === "fr" ? "CALCUL" : "CALCULATION"}
             </p>
             <h2 className="mt-2 text-xl font-black tracking-tight text-slate-950">
               {language === "fr" ? "Calcul de dimensionnement câble" : "Cable sizing calculation"}
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              {language === "fr"
-                ? "Lance les contrôles câble disponibles. Les vérifications Icc, déclenchement et coordination sont traitées dans l’onglet Protection."
-                : "Runs the available cable checks. Fault-current, tripping and coordination checks are handled in the Protection tab."}
-            </p>
+            {language === "fr"
+              ? "Lance le dimensionnement ? partir des donn?es ?lectriques, des conditions de pose, de la charge et de la qualit? de l??nergie."
+              : "Runs cable sizing from the electrical data, installation conditions, load characteristics and power-quality information."}
+          </p>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
@@ -722,8 +825,8 @@ const calculationResults = await runPremiumCableSizing(
             >
               {loading
                 ? language === "fr"
-                  ? "Analyse engineering..."
-                  : "Engineering analysis..."
+                  ? "Calcul en cours..."
+                  : "Calculation in progress..."
                 : language === "fr"
                   ? "Lancer le dimensionnement"
                   : "Run Cable Sizing"}
@@ -768,29 +871,36 @@ const calculationResults = await runPremiumCableSizing(
       />
 
 
-      <div className="grid gap-5 2xl:grid-cols-2">
-        {formData.current_type === "AC" && (
-<HarmonicSection
-          formData={formData}
-          setFormData={setFormData}
-          language={language}
-        />
+      <div className="grid gap-5">
+        {/* BLOCK4_INPUT_GRID_THERMAL_LEFT_HARMONIC_RIGHT_V2 */}
+
+        {formData.current_type !== "DC" && (
+          <HarmonicSection
+            formData={formData}
+            setFormData={setFormData}
+            language={language}
+            className="2xl:col-span-2"
+          />
         )}
 
-        <ThermalSection
-          formData={formData}
-          setFormData={setFormData}
-          language={language}
-        result={results}
-        />
-
-        <NormativeRecommendationsSection result={results} language={language} />
       </div>
 
       {results && (
         <div className="space-y-5">
           {/* H1.10ZZE_V1D_HIDE_DUPLICATE_K_FACTOR_PREVIEW_CALL_UI_ONLY: legacy KFactorPreview hidden; canonical K factors live in ResultSummary. */}
           <ResultSummary results={results}  studyScope={studyScope} />
+          {/* BLOCK4_THERMAL_RESULTS_ONLY_V1
+              Thermal result is displayed only after a successful calculation.
+              No cable-sizing input or backend calculation is changed. */}
+          <ThermalSection
+            formData={formData}
+            setFormData={setFormData}
+            language={language}
+            result={results}
+          />
+
+          <NormativeRecommendationsSection result={results} language={language} />
+
 <ChartsSection results={results} />
           <AIInsights formData={formData} results={results} />
         </div>

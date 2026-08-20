@@ -819,8 +819,8 @@ def _h110zzi_v1n_translate(lang: str) -> dict[str, str]:
             "alt_title": "Usable multi-cable alternatives",
             "config": "Configuration",
             "total_phase": "Total section/phase",
-            "refs_title": "4. Technical references considered by the engine and scope",
-            "refs_note": "This section identifies the references and engineering assumptions used or represented by the calculation chain. It is not a declaration of full regulatory compliance without manufacturer files and project validation.",
+            "refs_title": "4. Technical references and calculation scope",
+            "refs_note": "This section identifies the technical references and engineering assumptions used for cable sizing. It is not a declaration of full regulatory compliance without manufacturer files and project validation.",
             "ref_family": "Reference / family",
             "taken_into_account": "Taken into account in the report",
             "limit_scope": "Scope / limit to validate",
@@ -841,7 +841,7 @@ def _h110zzi_v1n_translate(lang: str) -> dict[str, str]:
             "candidate_ok": "Compliant candidate",
             "alt_validation": "Engineering validation required",
             "alt_strong": "Reinforced validation",
-            "be_note": "Engineering note: this report is a cable-sizing justification document. It must be reviewed against execution drawings, manufacturer data sheets, actual installation conditions, installed protections and site constraints before final approval.",
+            "be_note": "Engineering note: this report supports conductor sizing. It must be reviewed together with execution drawings, manufacturer data, actual installation conditions and site constraints before final approval.",
         }
     return {
         "title": "Rapport détaillé de dimensionnement câble",
@@ -887,8 +887,8 @@ def _h110zzi_v1n_translate(lang: str) -> dict[str, str]:
         "alt_title": "Alternatives multi-câbles réellement exploitables",
         "config": "Configuration",
         "total_phase": "Section totale/phase",
-        "refs_title": "4. Références techniques prises en compte par le moteur et périmètre",
-        "refs_note": "Cette section identifie les références et hypothèses d'ingénierie utilisées ou représentées par la chaîne de calcul. Elle ne constitue pas une déclaration de conformité réglementaire complète sans fiches fabricant et validation projet.",
+        "refs_title": "4. R\u00e9f\u00e9rences techniques et p\u00e9rim\u00e8tre du calcul",
+        "refs_note": "Cette section pr\u00e9sente les r\u00e9f\u00e9rences techniques et les hypoth\u00e8ses d\u2019ing\u00e9nierie utilis\u00e9es pour le dimensionnement du c\u00e2ble. Elle ne constitue pas une d\u00e9claration de conformit\u00e9 r\u00e9glementaire compl\u00e8te sans fiches fabricant et validation du projet.",
         "ref_family": "Référence / famille",
         "taken_into_account": "Pris en compte dans le rapport",
         "limit_scope": "Périmètre / limite à valider",
@@ -909,7 +909,7 @@ def _h110zzi_v1n_translate(lang: str) -> dict[str, str]:
         "candidate_ok": "Candidat conforme",
         "alt_validation": "Validation BE requise",
         "alt_strong": "Validation renforcée",
-        "be_note": "Note BE : ce rapport constitue une pièce de justification de dimensionnement. Il doit être rapproché des plans d'exécution, fiches fabricant, conditions réelles de pose, protections installées et contraintes chantier avant validation finale.",
+        "be_note": "Note BE : ce rapport constitue une pi\u00e8ce de justification du dimensionnement des conducteurs. Il doit \u00eatre rapproch\u00e9 des plans d\u2019ex\u00e9cution, fiches fabricant, conditions r\u00e9elles de pose et contraintes chantier avant validation finale.",
     }
 
 
@@ -979,11 +979,65 @@ def _h110zzi_v1n_build_pdf(payload: dict) -> bytes:
     selected, optimized, selected_nested, contract = _h110zzi_v1n_result_sources(result)
     pack = {"root": result, "form": form_data, "selected": selected, "optimized": optimized, "nested": selected_nested, "contract": contract}
 
+    # CABLE_ONLY_FINAL_SURFACE_V3C
+    study_scope = str(
+        _h110zzi_v1n_get(
+            pack,
+            "root.study_scope",
+            "form.study_scope",
+        )
+        or "cable_only"
+    ).strip().lower()
+
+    if study_scope not in {
+        "cable_only",
+        "cable_with_protection",
+    }:
+        study_scope = "cable_only"
+
+    report_profile = (
+        "CABLE_SIZING_ONLY"
+        if study_scope == "cable_only"
+        else "CABLE_AND_PROTECTION"
+    )
+
+    is_cable_only = (
+        report_profile ==
+        "CABLE_SIZING_ONLY"
+    )
+
+
     language_value = str(metadata.get("language") or metadata.get("report_language") or payload.get("language") or "fr").lower()
     lang = "en" if language_value.startswith("en") or "english" in language_value or "anglais" in language_value else "fr"
     t = _h110zzi_v1n_translate(lang)
 
     report_title = _h110zzi_v1n_clean(metadata.get("report_title"), t["title"])
+
+    scope_label = (
+        "Dimensionnement c\u00e2ble uniquement"
+        if (
+            is_cable_only
+            and lang == "fr"
+        )
+        else (
+            "Cable sizing only"
+            if is_cable_only
+            else (
+                "C\u00e2ble + protections"
+                if lang == "fr"
+                else "Cable + protection"
+            )
+        )
+    )
+
+    if (
+        scope_label.lower()
+        not in report_title.lower()
+    ):
+        report_title = (
+            f"{report_title} \u2014 {scope_label}"
+        )
+
     project_name = _h110zzi_v1n_clean(metadata.get("project_name"), "Projet non renseigné" if lang == "fr" else "Unspecified project")
     site_name = _h110zzi_v1n_clean(metadata.get("site_name"), "-")
     reference = _h110zzi_v1n_clean(metadata.get("reference"), "-")
@@ -1220,22 +1274,238 @@ def _h110zzi_v1n_build_pdf(payload: dict) -> bytes:
     selection_letter = _h110zzi_v1n_get(pack, "root.ampacity_table_selection_letter", "root.selection_letter", "selected.selection_letter", "contract.selection_letter")
     table_source = _h110zzi_v1n_get(pack, "root.ampacity_table_source", "root.source_table", "root.table_source", "selected.source_table", "contract.source_table")
     k_summary = "; ".join(k_parts)
+
+    harmonic_mode = str(
+        _h110zzi_v1n_get(
+            pack,
+            "root.harmonic_analysis.mode",
+            "form.harmonic_data_mode",
+        )
+        or ""
+    ).strip().lower()
+
+    harmonic_thdi = _h110zzi_v1n_get(
+        pack,
+        "root.thdi_percent",
+        "form.thdi_percent",
+    )
+
+    harmonic_thdv = _h110zzi_v1n_get(
+        pack,
+        "root.thdv_percent",
+        "form.thdv_percent",
+    )
+
+    harmonic_order = _h110zzi_v1n_get(
+        pack,
+        "root.harmonic_analysis.dominant_harmonic_order",
+        "root.dominant_harmonic_order",
+    )
+
+    harmonic_amplitude = _h110zzi_v1n_get(
+        pack,
+        "root.harmonic_analysis.dominant_harmonic_percent",
+        "root.dominant_harmonic_percent",
+    )
+
+    harmonic_frequency = _h110zzi_v1n_get(
+        pack,
+        "root.harmonic_analysis.dominant_harmonic_frequency_hz",
+        "root.dominant_harmonic_frequency_hz",
+    )
+
+    harmonic_spectrum_raw = _h110zzi_v1n_get(
+        pack,
+        "root.harmonic_analysis.spectrum",
+        "root.harmonic_spectrum_percent",
+        "form.harmonic_spectrum_percent",
+    )
+
+    harmonic_spectrum = (
+        harmonic_spectrum_raw
+        if isinstance(
+            harmonic_spectrum_raw,
+            list,
+        )
+        else []
+    )
+
+    harmonic_parts = []
+
+    if (
+        _h110zzi_v1n_num(
+            harmonic_thdi
+        )
+        is not None
+    ):
+        harmonic_parts.append(
+            f"THDi = {_h110zzi_v1n_fmt(harmonic_thdi, '%')}"
+        )
+
+    if (
+        _h110zzi_v1n_num(
+            harmonic_thdv
+        )
+        is not None
+    ):
+        harmonic_parts.append(
+            f"THDv = {_h110zzi_v1n_fmt(harmonic_thdv, '%')}"
+        )
+
+    if (
+        _h110zzi_v1n_num(
+            harmonic_order
+        )
+        is not None
+    ):
+
+        dominant_text = (
+            f"H{int(_h110zzi_v1n_num(harmonic_order))}"
+        )
+
+        if (
+            _h110zzi_v1n_num(
+                harmonic_amplitude
+            )
+            is not None
+        ):
+            dominant_text += (
+                f" = {_h110zzi_v1n_fmt(harmonic_amplitude, '%')}"
+            )
+
+        if (
+            _h110zzi_v1n_num(
+                harmonic_frequency
+            )
+            is not None
+        ):
+            dominant_text += (
+                f" ({_h110zzi_v1n_fmt(harmonic_frequency, 'Hz')})"
+            )
+
+        harmonic_parts.append(
+            (
+                "Harmonique dominante : "
+                if lang == "fr"
+                else "Dominant harmonic: "
+            )
+            + dominant_text
+        )
+
+    spectrum_parts = []
+
+    for point in harmonic_spectrum:
+
+        if not isinstance(
+            point,
+            dict,
+        ):
+            continue
+
+        order = _h110zzi_v1n_num(
+            point.get("order")
+        )
+
+        amplitude = _h110zzi_v1n_num(
+            point.get(
+                "amplitude_percent"
+            )
+        )
+
+        if (
+            order is None
+            or amplitude is None
+        ):
+            continue
+
+        spectrum_parts.append(
+            f"H{int(order)}={_h110zzi_v1n_fmt(amplitude, '%')}"
+        )
+
+    if spectrum_parts:
+        harmonic_parts.append(
+            (
+                "Spectre : "
+                if lang == "fr"
+                else "Spectrum: "
+            )
+            + ", ".join(
+                spectrum_parts[:12]
+            )
+        )
+
+    harmonic_summary = " | ".join(
+        harmonic_parts
+    )
+
     if lang == "en":
         refs_rows = [[t["ref_family"], t["taken_into_account"], t["limit_scope"]],
             ["IEC 60364-5-52 / NF C 15-100 principles", "Low-voltage cable-sizing logic: load current, installation method, admissible current, correction factors and voltage-drop check.", "The applicable national edition, project specification and client requirements must be confirmed before execution."],
-            ["Admissible-current table represented in the engine", f"Installation method, conductor material, insulation and correction factors are used by the calculation chain. Selection letter: {_h110zzi_v1n_clean(selection_letter, 'to be confirmed')}. Table/source: {_h110zzi_v1n_clean(table_source, 'engine dataset')}. K summary: {k_summary}.", "The report remains a calculation aid; manufacturer data sheets and actual installation conditions prevail for final validation."],
+            ["Admissible-current reference used for sizing", f"Installation method, conductor material, insulation and correction factors are used in the sizing calculation. Selection letter: {_h110zzi_v1n_clean(selection_letter, 'to be confirmed')}. Table/source: {_h110zzi_v1n_clean(table_source, 'calculation source')}. K summary: {k_summary}.", "The report remains a calculation aid; manufacturer data sheets and actual installation conditions prevail for final validation."],
             ["Voltage-drop engineering check", f"The report checks ΔU = {_h110zzi_v1n_fmt(vdrop, '%')} against a limit shown as {du_limit_text}.", "If the project limit is not explicitly entered, the reviewer must record the adopted limit according to circuit use and client standard."],
-            ["Protection, short-circuit and selectivity", "The recommendations identify the need to verify overload, minimum/maximum short-circuit, breaking capacity, selectivity and thermal withstand.", "These verifications must be completed through the protection modules, manufacturer curves and project coordination study."],
             ["Manufacturer documentation", "Cable/accessory manufacturer data are required for ampacity confirmation, terminals, lugs, glands, bending radius and installation constraints.", "The PDF must not be used alone as a final execution approval."],
         ]
     else:
         refs_rows = [[t["ref_family"], t["taken_into_account"], t["limit_scope"]],
             ["Principes IEC 60364-5-52 / NF C 15-100", "Logique de dimensionnement BT : courant d'emploi, mode de pose, intensité admissible, facteurs de correction et contrôle de chute de tension.", "L'édition nationale applicable, le CCTP/projet et les exigences client doivent être confirmés avant exécution."],
-            ["Table d'intensité admissible représentée dans le moteur", f"Le mode de pose, le matériau conducteur, l'isolation et les facteurs de correction sont utilisés par la chaîne de calcul. Lettre de sélection : {_h110zzi_v1n_clean(selection_letter, 'à confirmer')}. Table/source : {_h110zzi_v1n_clean(table_source, 'dataset moteur')}. Synthèse K : {k_summary}.", "Le rapport reste une aide au calcul ; les fiches fabricant et les conditions réelles de pose priment pour la validation finale."],
+            ["Table d'intensité admissible représentée dans le moteur", f"Le mode de pose, le matériau conducteur, l'isolation et les facteurs de correction sont utilisés par la chaîne de calcul. Lettre de sélection : {_h110zzi_v1n_clean(selection_letter, 'à confirmer')}. Table/source : {_h110zzi_v1n_clean(table_source, 'source de calcul')}. Synthèse K : {k_summary}.", "Le rapport reste une aide au calcul ; les fiches fabricant et les conditions réelles de pose priment pour la validation finale."],
             ["Contrôle d'ingénierie de la chute de tension", f"Le rapport contrôle ∆U = {_h110zzi_v1n_fmt(vdrop, '%')} par rapport à une limite indiquée comme {du_limit_text}.", "Si la limite projet n'est pas explicitement saisie, le reviewer doit consigner la limite retenue selon l'usage du circuit et le standard client."],
-            ["Protection, court-circuit et sélectivité", "Les recommandations identifient la nécessité de vérifier surcharge, court-circuit minimal/maximal, pouvoir de coupure, sélectivité et tenue thermique.", "Ces vérifications doivent être complétées via les modules protection, courbes fabricant et étude de coordination du projet."],
             ["Documentation fabricant", "Les fiches fabricant câble/accessoires sont requises pour confirmer ampacité, terminaux, cosses, presse-étoupes, rayon de courbure et contraintes de pose.", "Le PDF ne doit pas être utilisé seul comme validation finale d'exécution."],
         ]
+
+    if is_cable_only:
+        refs_rows.append([
+            (
+                "P\u00e9rim\u00e8tre de l'\u00e9tude"
+                if lang == "fr"
+                else "Study scope"
+            ),
+            (
+                "Dimensionnement c\u00e2ble uniquement : courant, ampacit\u00e9, facteurs de correction, chute de tension, marge thermique, neutre/harmoniques et alternatives."
+                if lang == "fr"
+                else "Cable sizing only: current, ampacity, correction factors, voltage drop, thermal margin, neutral/harmonics and alternatives."
+            ),
+            (
+                "Les \u00e9tudes d'appareillage et de coordination ne sont pas couvertes par cette \u00e9dition."
+                if lang == "fr"
+                else "Equipment selection and coordination studies are outside this report edition."
+            ),
+        ])
+
+    else:
+        refs_rows.append([
+            (
+                "Protection, court-circuit et s\u00e9lectivit\u00e9"
+                if lang == "fr"
+                else "Protection, short-circuit and selectivity"
+            ),
+            (
+                "V\u00e9rifier surcharge, court-circuit minimal/maximal, pouvoir de coupure, s\u00e9lectivit\u00e9 et tenue thermique."
+                if lang == "fr"
+                else "Verify overload, minimum/maximum short-circuit, breaking capacity, selectivity and thermal withstand."
+            ),
+            (
+                "Compl\u00e9ter avec les courbes fabricant et l'\u00e9tude de coordination du projet."
+                if lang == "fr"
+                else "Complete with manufacturer curves and the project coordination study."
+            ),
+        ])
+
+    if harmonic_summary:
+        refs_rows.append([
+            (
+                "Analyse harmonique"
+                if lang == "fr"
+                else "Harmonic analysis"
+            ),
+            harmonic_summary,
+            (
+                "Interpr\u00e9tation fond\u00e9e sur les donn\u00e9es harmoniques disponibles ; confirmer les conditions r\u00e9elles de charge et de mesure."
+                if lang == "fr"
+                else "Interpretation based on available harmonic data; confirm actual loading and measurement conditions."
+            ),
+        ])
+
     story.append(_h110zzi_v1n_table(refs_rows, [42*mm, 75*mm, 58*mm], font_size=6.65))
 
     story.append(Paragraph(t["reco_title"], styles["V1NH1"]))
@@ -1249,11 +1519,41 @@ def _h110zzi_v1n_build_pdf(payload: dict) -> bytes:
     reco.extend([
         [t["high"], "Valider les conditions réelles de pose avant exécution." if lang == "fr" else "Validate actual installation conditions before execution.", f"Contrôler cheminement, ventilation, proximité d'autres circuits, température, groupement et méthode de pose déclarée ({_h110zzi_v1n_map(install, install_map)})." if lang == "fr" else f"Check routing, ventilation, proximity to other circuits, temperature, grouping and declared installation method ({_h110zzi_v1n_map(install, install_map)})."],
         [t["high"], "Joindre les fiches fabricant du câble retenu et des accessoires." if lang == "fr" else "Attach manufacturer data sheets for selected cable and accessories.", "Confirmer intensité admissible, rayon de courbure, cosses, borniers, presse-étoupes, serrage et compatibilité matériau/isolation." if lang == "fr" else "Confirm ampacity, bending radius, lugs, terminals, glands, tightening and material/insulation compatibility."],
-        [t["high"], "Compléter la coordination de protection." if lang == "fr" else "Complete protection coordination.", "Vérifier surcharge, court-circuit minimal/maximal, pouvoir de coupure, sélectivité, protection des personnes et tenue thermique du câble." if lang == "fr" else "Check overload, minimum/maximum short-circuit, breaking capacity, selectivity, protection of persons and cable thermal withstand."],
         [t["medium"], "Conserver les hypothèses de calcul dans le dossier d'étude." if lang == "fr" else "Keep calculation assumptions in the engineering file.", f"Ib = {_h110zzi_v1n_fmt(ib, 'A')}, Iz = {_h110zzi_v1n_fmt(iz, 'A')}, marge = {_h110zzi_v1n_fmt(margin, '%')}, ∆U = {_h110zzi_v1n_fmt(vdrop, '%')}"],
         [t["normal"], "Contrôler le respect chantier après pose." if lang == "fr" else "Check site compliance after installation.", "Une dégradation de pose, ventilation ou groupement peut réduire l'Iz réel et annuler la marge thermique." if lang == "fr" else "Degraded installation, ventilation or grouping can reduce actual Iz and cancel the thermal margin."],
         [t["medium"], "Si une alternative multi-câbles est retenue, faire une note spécifique." if lang == "fr" else "If a multi-cable alternative is selected, issue a specific note.", "Imposer longueurs identiques, même cheminement, équilibrage des courants, repérage, terminaux adaptés et contrôle thermographique après mise en service." if lang == "fr" else "Require identical lengths, same route, current balancing, identification, suitable terminals and thermographic inspection after commissioning."],
     ])
+
+    if is_cable_only:
+        reco.append([
+            t["medium"],
+            (
+                "Consigner le p\u00e9rim\u00e8tre de cette note de calcul."
+                if lang == "fr"
+                else "Record the scope of this calculation note."
+            ),
+            (
+                "Cette \u00e9dition couvre le dimensionnement des conducteurs : courant, ampacit\u00e9, facteurs de correction, chute de tension, marge thermique, neutre/harmoniques et alternatives. Les \u00e9tudes d'appareillage et de coordination font l'objet d'un calcul s\u00e9par\u00e9."
+                if lang == "fr"
+                else "This edition covers conductor sizing: current, ampacity, correction factors, voltage drop, thermal margin, neutral/harmonics and alternatives. Equipment selection and coordination are addressed separately."
+            ),
+        ])
+
+    else:
+        reco.append([
+            t["high"],
+            (
+                "Compl\u00e9ter la coordination de protection."
+                if lang == "fr"
+                else "Complete protection coordination."
+            ),
+            (
+                "V\u00e9rifier surcharge, court-circuit minimal/maximal, pouvoir de coupure, s\u00e9lectivit\u00e9, protection des personnes et tenue thermique du c\u00e2ble."
+                if lang == "fr"
+                else "Check overload, minimum/maximum short-circuit, breaking capacity, selectivity, protection of persons and cable thermal withstand."
+            ),
+        ])
+
     story.append(_h110zzi_v1n_table(reco, [19*mm, 58*mm, 98*mm], font_size=6.85))
     story.append(Spacer(1, 5))
     story.append(Paragraph(t["be_note"], styles["V1NSmall"]))

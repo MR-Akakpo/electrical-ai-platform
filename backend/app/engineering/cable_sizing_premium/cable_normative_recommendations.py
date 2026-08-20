@@ -203,7 +203,7 @@ def build_cable_normative_recommendations(
             )
         )
 
-    if harmonic_mode in {"measured", "engine_estimate"} or (thdi is not None and thdi > 0) or (neutral_oversizing is not None and neutral_oversizing > 0):
+    if harmonic_mode in {"measured", "engine_estimate", "estimated"} or (thdi is not None and thdi > 0) or (neutral_oversizing is not None and neutral_oversizing > 0):
         recommendations.append(
             _recommendation(
                 reference="IEC 60364-5-52 / NF C 15-100",

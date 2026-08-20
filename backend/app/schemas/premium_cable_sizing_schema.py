@@ -2,7 +2,15 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 
+class HarmonicSpectrumPoint(BaseModel):
+    order: int = Field(ge=2, le=50)
+    amplitude_percent: float = Field(ge=0)
+
+
 class PremiumCableSizingRequest(BaseModel):
+    thdv_percent: float | None = Field(default=None, ge=0)
+    dominant_harmonic_order: int | None = Field(default=None, ge=2, le=50)
+    harmonic_spectrum_percent: list[HarmonicSpectrumPoint] = Field(default_factory=list)
     study_scope: Literal["cable_only", "cable_with_protection"] = "cable_only"
     protection_required: bool = False
     input_mode: str = "kw"

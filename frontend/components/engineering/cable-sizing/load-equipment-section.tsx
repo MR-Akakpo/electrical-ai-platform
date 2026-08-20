@@ -24,7 +24,7 @@ export function LoadEquipmentSection({ formData, setFormData, language }: Props)
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="mb-5">
         <div className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-violet-600">
-          LOAD ENGINEERING
+          {language === "fr" ? "CHARGE ET EXPLOITATION" : "LOAD ENGINEERING"}
         </div>
 
         <h2 className="text-2xl font-black tracking-tight text-slate-950">
@@ -33,8 +33,8 @@ export function LoadEquipmentSection({ formData, setFormData, language }: Props)
 
         <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600">
           {language === "fr"
-            ? "Données métier de l’équipement alimenté. Ces informations servent aux recommandations, au choix des protections, à l’exploitation et à la documentation du projet."
-            : "Engineering data of the supplied equipment. These inputs are used for recommendations, protection selection, operation and project documentation."}
+            ? "Donn?es techniques d?crivant l??quipement aliment? et ses conditions d?exploitation pour le dimensionnement du c?ble."
+            : "Engineering data describing the supplied equipment and its operating conditions for cable sizing."}
         </p>
       </div>
 
@@ -128,8 +128,8 @@ export function LoadEquipmentSection({ formData, setFormData, language }: Props)
 
               <p className="text-xs text-slate-500">
                 {language === "fr"
-                  ? "Facultatif : utile pour le démarrage et le choix des protections. Ne dimensionne pas directement Iz."
-                  : "Optional: useful for starting analysis and protection selection. Does not directly size Iz."}
+                  ? "Donn?es techniques d?crivant l??quipement aliment? et ses conditions d?exploitation pour le dimensionnement du c?ble."
+                  : "Optional: useful for characterizing transient starting demand when this information is available."}
               </p>
             </div>
           </div>
