@@ -235,6 +235,8 @@ DEFINITIONS: tuple[Definition, ...] = (
         ),
         compute=None,
     ),
+    _ampacity_definition("iec_60364_5_52.ampacity_pvc_2_loaded", "PVC, conductor 70 °C"),
+    _ampacity_definition("iec_60364_5_52.ampacity_xlpe_2_loaded", "XLPE/EPR, conductor 90 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_pvc_3_loaded", "PVC, conductor 70 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_3_loaded", "XLPE/EPR, conductor 90 °C"),
 )

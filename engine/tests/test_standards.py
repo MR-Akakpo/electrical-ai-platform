@@ -23,7 +23,7 @@ def test_status_is_computed_from_available_tables() -> None:
     iec = coverage(get_standard("iec"))
     assert iec.status is DataStatus.PARTIAL
     assert iec.verified == ()
-    assert len(iec.provisional) == 6
+    assert len(iec.provisional) == 8
     others = [m for m in available_standards() if m.id != "iec"]
     assert all(coverage(m).status is DataStatus.NOT_LOADED for m in others)
 
