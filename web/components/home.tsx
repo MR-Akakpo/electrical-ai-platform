@@ -1,0 +1,121 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
+
+type Standard = {
+  id: string;
+  name: string;
+  documents: string[];
+  regions: string[];
+  extends: string | null;
+  default_frequency_hz: number;
+  default_unit_system: string;
+  data_status: string;
+};
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const LOCALE_KEY = "locale";
+const LOCALE_EVENT = "locale-change";
+
+function subscribeLocale(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LOCALE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LOCALE_EVENT, onChange);
+  };
+}
+
+function readLocale(): Locale {
+  const saved = window.localStorage.getItem(LOCALE_KEY);
+  return isLocale(saved) ? saved : defaultLocale;
+}
+
+function saveLocale(locale: Locale) {
+  window.localStorage.setItem(LOCALE_KEY, locale);
+  window.dispatchEvent(new Event(LOCALE_EVENT));
+}
+
+export function Home() {
+  const locale = useSyncExternalStore(subscribeLocale, readLocale, () => defaultLocale);
+  const [standards, setStandards] = useState<Standard[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const t = messages[locale];
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
+    fetch(`${API_URL}/standards`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json() as Promise<Standard[]>;
+      })
+      .then(setStandards)
+      .catch(() => setFailed(true));
+  }, []);
+
+  return (
+    <main className="page">
+      <header className="header">
+        <div>
+          <h1>{t.title}</h1>
+          <p className="tagline">{t.tagline}</p>
+        </div>
+        <label className="language">
+          {t.language}
+          <select value={locale} onChange={(event) => saveLocale(event.target.value as Locale)}>
+            {locales.map((code) => (
+              <option key={code} value={code}>
+                {messages[code].languageName}
+              </option>
+            ))}
+          </select>
+        </label>
+      </header>
+
+      <section>
+        <h2>{t.standardsTitle}</h2>
+        <p>{t.standardsIntro}</p>
+        {failed && <p className="error">{t.apiUnavailable}</p>}
+        {!failed && standards === null && <p>{t.loading}</p>}
+        <div className="grid">
+          {standards?.map((standard) => (
+            <article key={standard.id} className="card">
+              <h3>{standard.name}</h3>
+              <p className="regions">{standard.regions.join(" · ")}</p>
+              <ul>
+                {standard.documents.map((document) => (
+                  <li key={document}>{document}</li>
+                ))}
+              </ul>
+              <dl>
+                {standard.extends && (
+                  <>
+                    <dt>{t.extends}</dt>
+                    <dd>{standard.extends.toUpperCase()}</dd>
+                  </>
+                )}
+                <dt>{t.frequency}</dt>
+                <dd>{standard.default_frequency_hz} Hz</dd>
+                <dt>{t.units}</dt>
+                <dd>{t.unitSystem[standard.default_unit_system] ?? standard.default_unit_system}</dd>
+              </dl>
+              <p className={`status status-${standard.data_status}`}>
+                {t.dataStatus[standard.data_status] ?? standard.data_status}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="principle">
+        <h2>{t.principleTitle}</h2>
+        <p>{t.principle}</p>
+      </section>
+    </main>
+  );
+}

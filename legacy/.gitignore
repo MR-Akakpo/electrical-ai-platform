@@ -1,0 +1,55 @@
+﻿# Environment
+.env
+*.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Next.js
+node_modules/
+.next/
+out/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Build
+dist/
+build/
+
+# Local vector databases / generated knowledge stores
+**/vector_db/
+**/chroma.sqlite3
+**/*.sqlite3
+
+# Local environment files
+backend/.env
+.env
+
+# Local audit/backups
+audit_snapshot/
+audit_snapshot.zip
+*_audit.txt
+backend_calculation_review.txt
+*.backup_*
+__pycache__/
+*.pyc
+_local_backups/
+
+# Engineering temp reports
+_engineering_temp/
+__pycache__/
+*.pyc
+*.backup_*
