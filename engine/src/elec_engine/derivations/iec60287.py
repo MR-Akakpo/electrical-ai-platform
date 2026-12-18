@@ -22,7 +22,8 @@ from dataclasses import dataclass
 from elec_engine.core.errors import InvalidInputError
 
 # Copper temperature coefficient of resistance at 20 °C (1/K): IACS value,
-# consistent with β = 234.5 °C used for k (1/0.00393 − 20 ≈ 234.5).
+# consistent with β = 234.5 °C used for k (1/0.00393 − 20 ≈ 234.5). Eupen
+# (Technical Data LV 0.6/1 kV, § 1.4) gives the same 0.00393 and 0.00403.
 ALPHA20_COPPER = 0.00393
 # Aluminium: 0.00403, i.e. 1/(β + 20) with β = 228 °C, the same β as used for
 # the adiabatic k values (see physics.py and the k cross-checks).
