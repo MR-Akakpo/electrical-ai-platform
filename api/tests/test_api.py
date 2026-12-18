@@ -110,3 +110,26 @@ def test_iec_voltage_drop_check() -> None:
     out = client.post("/calculations/iec/voltage-drop", json=body).json()
     assert out["limit"]["value"] == 3
     assert out["compliant"] is False
+
+
+def test_iec_short_circuit() -> None:
+    body = {
+        "feeder_voltage_v": 20000,
+        "feeder_sc_current_a": 10000,
+        "transformer_power_va": 630000,
+        "transformer_lv_voltage_v": 410,
+        "transformer_ukr_percent": 4,
+        "transformer_losses_w": 6500,
+        "nominal_voltage_v": 400,
+        "lv_tolerance_percent": 6,
+        "cables": [
+            {
+                "resistance_ohm_per_km": 0.077,
+                "reactance_ohm_per_km": 0.079,
+                "length_m": 10,
+                "parallel": 2,
+            }
+        ],
+    }
+    out = client.post("/calculations/iec/short-circuit", json=body).json()
+    assert round(out["ik3"]["value"] / 1000, 2) == 21.24

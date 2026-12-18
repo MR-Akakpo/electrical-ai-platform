@@ -1,6 +1,7 @@
 from elec_engine.calculations import SystemType, design_current, voltage_drop
 from elec_engine.core import Traced
 from elec_engine.standards.iec.cable_sizing import Installation, select_section
+from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -138,4 +139,47 @@ def post_iec_voltage_drop(body: IecVoltageDropIn) -> IecVoltageDropOut:
         percent=TracedOut.of(check.drop.percent),
         limit=TracedOut.of(check.limit),
         compliant=check.compliant,
+    )
+
+
+class CableIn(BaseModel):
+    resistance_ohm_per_km: float = Field(gt=0)
+    reactance_ohm_per_km: float = Field(ge=0)
+    length_m: float = Field(ge=0)
+    parallel: int = Field(default=1, ge=1)
+
+
+class IecShortCircuitIn(BaseModel):
+    feeder_voltage_v: float = Field(gt=0)
+    feeder_sc_current_a: float = Field(gt=0)
+    transformer_power_va: float = Field(gt=0)
+    transformer_lv_voltage_v: float = Field(gt=0)
+    transformer_ukr_percent: float = Field(gt=0)
+    transformer_losses_w: float = Field(ge=0)
+    nominal_voltage_v: float = Field(gt=0)
+    cables: list[CableIn] = []
+    lv_tolerance_percent: int = 10
+    feeder_r_over_x: float = Field(default=0.1, ge=0)
+
+
+class IecShortCircuitOut(BaseModel):
+    ik3: TracedOut
+    ip: TracedOut
+    kappa: float
+    impedance_mohm: tuple[float, float]
+    voltage_factors: list[TracedOut]
+
+
+@router.post("/iec/short-circuit")
+def post_iec_short_circuit(body: IecShortCircuitIn) -> IecShortCircuitOut:
+    data = body.model_dump(exclude={"cables"})
+    result, used = lv_three_phase_max(
+        **data, cables=tuple(Cable(**c.model_dump()) for c in body.cables)
+    )
+    return IecShortCircuitOut(
+        ik3=TracedOut.of(result.ik3),
+        ip=TracedOut.of(result.ip),
+        kappa=result.kappa,
+        impedance_mohm=(result.impedance_ohm.real * 1000, result.impedance_ohm.imag * 1000),
+        voltage_factors=[TracedOut.of(c) for c in used],
     )

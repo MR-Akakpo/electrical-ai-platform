@@ -102,3 +102,14 @@ La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simpl
 - **ρ1** : 0,0225 Ω·mm²/m (cuivre) et 0,036 Ω·mm²/m (aluminium), donnés par Prysmian et cabledatasheet.com. Le guide Schneider utilise une autre convention (23,7 Ω·mm²/km, issue de l'IEC 60909-0) ; il n'est donc pas comparé sur ce point.
 - **Limites** : 3 % (éclairage) et 5 % (autres usages) sur réseau public, 6 % et 8 % sur poste privé. Deux sources concordent (Schneider, figure G27, et cabledatasheet.com).
 - **Non appliqué** : la tolérance de +0,005 % par mètre au-delà de 100 m (au plus +0,5 %). Une seule source gratuite la donne.
+
+## Courts-circuits (IEC 60909-0) : courant triphasé maximal
+
+- **Calcul** (`elec_engine.calculations.short_circuit`) : réseau amont, transformateur avec facteur KT, câbles ; I"k3, κ et ip.
+- **Exemple officiel retrouvé :** l'exemple basse tension de l'IEC TR 60909-4 (clause 3), tel que reproduit par [ieccalc.com](https://ieccalc.com/content/articles/guide-short-circuit-iec-60909).
+  - Impédances intermédiaires et KT = 0,975 retrouvés au millième.
+  - Au jeu de barres A : 22,18 kA, κ = 1,471, ip = 46,15 kA.
+  - Au point F1 : 21,24 kA, κ = 1,438, ip = 43,19 kA.
+- **Second exemple indépendant :** [ECalPro](https://ecalpro.com/blog/short-circuit-calculation-iec-60909-walkthrough), transformateur de 1000 kVA. Le calcul retrouve 18,21 kA, κ = 1,325 et ip = 34,1 kA.
+- **Version IEC** (`elec_engine.standards.iec.short_circuit`) : les facteurs c viennent du tableau recoupé.
+- **Pas encore couvert :** les courants minimaux, les défauts monophasés et biphasés, l'apport des moteurs et les réseaux maillés.
