@@ -1,0 +1,1701 @@
+{
+ "table_id": "iec_60364_5_52.grouping_buried_ducts",
+ "observations": [
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.57
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.53
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.54
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.52
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.49
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.59
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "number_of_circuits": 10,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.43
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.57
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 11,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.69
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.56
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.69
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.44
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.39
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.54
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 13,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.42
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.37
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.53
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 14,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.67
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.35
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.52
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.67
+    },
+    {
+     "at": {
+      "number_of_circuits": 15,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.39
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.34
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.51
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.38
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.33
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 17,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.37
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.31
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.49
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 18,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.35
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.64
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.69
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.3
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.48
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.64
+    },
+    {
+     "at": {
+      "number_of_circuits": 19,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.34
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.29
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.81
+    }
+   ],
+   "note": "Sections 4.4.6 (multi-core) and 4.4.7 (single-core), pp. 25-26 (method D1)."
+  },
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.57
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.54
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.52
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.39
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: ducts touching"
+     },
+     "value": 0.34
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.69
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 0.25 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 0.5 m"
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "multi-core cables, one per duct: 1.0 m"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.53
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.34
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+     },
+     "value": 0.29
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.56
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.51
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.74
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.69
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "number_of_circuits": 2,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "number_of_circuits": 3,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 4,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 5,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 6,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "number_of_circuits": 7,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 8,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "number_of_circuits": 9,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "number_of_circuits": 12,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "number_of_circuits": 16,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.83
+    },
+    {
+     "at": {
+      "number_of_circuits": 20,
+      "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+     },
+     "value": 0.81
+    }
+   ],
+   "note": "Section 2.7, p. 17 (method D1; rows 2 to 9, 12, 16, 20 compared)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

@@ -112,3 +112,16 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
     )
     with pytest.raises(DisputedNormativeDataError, match="disputed"):
         pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16)
+
+
+def test_grouping_and_soil_factors() -> None:
+    direct = load_table("iec_60364_5_52.grouping_buried_direct")
+    assert direct.lookup(number_of_circuits=3, spacing="0.25 m") == 0.80
+    soil = load_table("iec_60364_5_52.soil_resistivity_correction")
+    assert soil.lookup(laying="Cables direct in the ground", soil_thermal_resistivity=1.0) == 1.50
+    air = load_table("iec_60364_5_52.grouping_in_air")
+    with pytest.raises(DisputedNormativeDataError, match="unconfirmed"):
+        air.lookup(
+            arrangement="5. single layer on ladder support or cleats (methods E, F)",
+            number_of_circuits=4,
+        )

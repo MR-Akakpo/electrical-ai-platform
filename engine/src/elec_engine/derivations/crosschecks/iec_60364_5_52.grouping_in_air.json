@@ -1,0 +1,614 @@
+{
+ "table_id": "iec_60364_5_52.grouping_in_air",
+ "observations": [
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 2
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 3
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 4
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 5
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 6
+     },
+     "value": 0.57
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 7
+     },
+     "value": 0.54
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 8
+     },
+     "value": 0.52
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 9
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 12
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 16
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 20
+     },
+     "value": 0.38
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 2
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 3
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 4
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 5
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 6
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 7
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 8
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 9
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 12
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 16
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 20
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 1
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 2
+     },
+     "value": 0.81
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 3
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 4
+     },
+     "value": 0.68
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 5
+     },
+     "value": 0.66
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 6
+     },
+     "value": 0.64
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 7
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 8
+     },
+     "value": 0.62
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 9
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 12
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 16
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+      "number_of_circuits": 20
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 2
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 3
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 4
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 5
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 6
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 7
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 8
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 9
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 12
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 16
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+      "number_of_circuits": 20
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 2
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 3
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 4
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 5
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 6
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 7
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 8
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 9
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 12
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 16
+     },
+     "value": 0.78
+    },
+    {
+     "at": {
+      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+      "number_of_circuits": 20
+     },
+     "value": 0.78
+    }
+   ],
+   "note": "Section 2.5, p. 15. Rows 2 to 5 repeat the 9-circuit factor up to 20 circuits."
+  },
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 2
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 3
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 4
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 5
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 6
+     },
+     "value": 0.57
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 7
+     },
+     "value": 0.54
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 8
+     },
+     "value": 0.52
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 9
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 12
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 16
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "arrangement": "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+      "number_of_circuits": 20
+     },
+     "value": 0.38
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 1
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 2
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 3
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 4
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 5
+     },
+     "value": 0.73
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 6
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 7
+     },
+     "value": 0.72
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 8
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 9
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 12
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+      "number_of_circuits": 20
+     },
+     "value": null
+    }
+   ],
+   "note": "Sections 4.4.1 (item 2, method C, p. 21) and 4.4.5 (item 1, method B1, p. 24)."
+  }
+ ],
+ "excluded": [
+  {
+   "source": "schneider_eig_cable_sizing",
+   "reason": "Figure G22 of the simplified approach reproduces table C.52.3 (simplified method), not B.52.17; its values differ by design (e.g. 0.80 instead of 0.79), so it is not compared."
+  }
+ ],
+ "rulings": []
+}

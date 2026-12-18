@@ -83,3 +83,14 @@ Les tableaux `ampacity_pvc_3_loaded` et `ampacity_xlpe_3_loaded` sont remplis pa
 Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diffère. Les cases signalées sont refusées par le moteur (erreur 409) tant qu'elles ne sont pas confirmées ou arbitrées. La figure G23 de Schneider (méthode D unique, ancienne édition) n'est pas utilisée. Les copies de la norme qui circulent sans autorisation ne sont pas utilisées non plus.
 
 **Contrôle physique de la colonne D2 :** le modèle IEC 60287 (trois unipolaires en trèfle, géométrie Universal Cable, sol à 20 °C, 2,5 K·m/W, 0,7 m) retombe sur la colonne D2 XLPE à moins de 1,3 % de 16 à 300 mm² en cuivre, et à +2,5 % au plus en aluminium. Les petites sections en cuivre s'écartent jusqu'à +4,8 % à 1,5 mm². C'est attendu : la colonne D2 de la norme vise aussi les câbles multipolaires.
+
+## Facteurs de résistivité du sol et de groupement
+
+| Tableau | Sources | Cases gardées | Signalées |
+| --- | --- | --- | --- |
+| Résistivité thermique du sol (B.52.16) | Eupen, Prysmian ASEAN | 14 | aucune |
+| Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN | 55 | aucune |
+| Groupement sous conduits enterrés (B.52.19) | Eupen, Prysmian ASEAN | 88 | 64 non confirmées (10, 11, 13 à 15 et 17 à 19 circuits : Prysmian ne les donne pas) |
+| Groupement à l'air (B.52.17) | Prysmian ASEAN, Eupen (lignes 1 et 2 seulement) | 21 | 36 non confirmées (lignes 3 à 5), 3 contestées (ligne 2 au-delà de 9 circuits : Eupen laisse vide, Prysmian répète 0,70) |
+
+La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.

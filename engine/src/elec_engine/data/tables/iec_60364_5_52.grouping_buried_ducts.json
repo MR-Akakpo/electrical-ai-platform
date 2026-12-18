@@ -1,0 +1,807 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.grouping_buried_ducts",
+ "standard": "iec",
+ "title": "Reduction factors for cables in buried ducts",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex B, Table B.52.19 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "number_of_circuits",
+   "unit": "",
+   "keys": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "name": "spacing",
+   "unit": "",
+   "keys": [
+    "multi-core cables, one per duct: ducts touching",
+    "multi-core cables, one per duct: 0.25 m",
+    "multi-core cables, one per duct: 0.5 m",
+    "multi-core cables, one per duct: 1.0 m",
+    "single-core cables, non-magnetic ducts: ducts touching",
+    "single-core cables, non-magnetic ducts: 0.25 m",
+    "single-core cables, non-magnetic ducts: 0.5 m",
+    "single-core cables, non-magnetic ducts: 1.0 m"
+   ]
+  }
+ ],
+ "values": [
+  [
+   0.85,
+   0.9,
+   0.95,
+   0.95,
+   0.8,
+   0.9,
+   0.9,
+   0.95
+  ],
+  [
+   0.75,
+   0.85,
+   0.9,
+   0.95,
+   0.7,
+   0.8,
+   0.85,
+   0.9
+  ],
+  [
+   0.7,
+   0.8,
+   0.85,
+   0.9,
+   0.65,
+   0.75,
+   0.8,
+   0.9
+  ],
+  [
+   0.65,
+   0.8,
+   0.85,
+   0.9,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  [
+   0.6,
+   0.8,
+   0.8,
+   0.9,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  [
+   0.57,
+   0.76,
+   0.8,
+   0.88,
+   0.53,
+   0.66,
+   0.76,
+   0.87
+  ],
+  [
+   0.54,
+   0.74,
+   0.78,
+   0.88,
+   0.5,
+   0.63,
+   0.74,
+   0.87
+  ],
+  [
+   0.52,
+   0.73,
+   0.77,
+   0.87,
+   0.47,
+   0.61,
+   0.73,
+   0.86
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   0.45,
+   0.69,
+   0.74,
+   0.85,
+   0.41,
+   0.56,
+   0.69,
+   0.84
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   0.39,
+   0.66,
+   0.71,
+   0.83,
+   0.34,
+   0.51,
+   0.66,
+   0.83
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   0.34,
+   0.63,
+   0.68,
+   0.82,
+   0.29,
+   0.47,
+   0.63,
+   0.81
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+  "formula": "none: empirical factors of the standard, from test and calculation reports",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "IEC 60364-5-52:2009 as reproduced by the sources; not compared with the official text",
+    "sources": [
+     "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "eupen_lv_2022",
+     "publisher": "Eupen Cable",
+     "title": "Technical Data for Low Voltage Power and Control cable 0,6/1 kV",
+     "edition": "Ed. 05/2022",
+     "locator": "Correction factors and short-circuit data (cites IEC 60502-1, IEC 60364-5-52)",
+     "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 152,
+    "note": "Sections 4.4.6 (multi-core) and 4.4.7 (single-core), pp. 25-26 (method D1)."
+   },
+   {
+    "source": {
+     "id": "prysmian_asean_lv_electrical",
+     "publisher": "Prysmian Group (ASEAN)",
+     "title": "Electrical Information for Low Voltage Cables",
+     "edition": "file dated 2024-12-18",
+     "locator": "Tables 3.1 to 3.7, pp. 20-26 (methods A1 to D2, non-armoured cables)",
+     "url": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 88,
+    "note": "Section 2.7, p. 17 (method D1; rows 2 to 9, 12, 16, 20 compared)."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.76)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.45)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.59)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 10,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.47)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.75)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.43)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.57)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 11,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.44)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.73)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.39)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.54)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 13,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.42)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.53)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 14,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.41)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.52)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 15,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.38)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.33)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.5)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 17,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.31)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 18,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "multi-core cables, one per duct: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "multi-core cables, one per duct: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "multi-core cables, one per duct: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.69)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "multi-core cables, one per duct: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "single-core cables, non-magnetic ducts: ducts touching"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.3)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "single-core cables, non-magnetic ducts: 0.25 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.48)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "single-core cables, non-magnetic ducts: 0.5 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)"
+   },
+   {
+    "at": {
+     "number_of_circuits": 19,
+     "spacing": "single-core cables, non-magnetic ducts: 1.0 m"
+    },
+    "reason": "unconfirmed",
+    "detail": "consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)"
+   }
+  ],
+  "rulings": []
+ }
+}

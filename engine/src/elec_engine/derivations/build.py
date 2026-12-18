@@ -172,6 +172,26 @@ def _ampacity_definition(table_id: str, insulation: str) -> Definition:
     )
 
 
+def _factor_definition(table_id: str, axes: tuple[tuple[str, tuple[Key, ...]], ...]) -> Definition:
+    return Definition(
+        table_id=table_id,
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+        formula="none: empirical factors of the standard, from test and calculation reports",
+        decimals=2,
+        axes=axes,
+        inputs=(
+            Input(
+                "edition",
+                "IEC 60364-5-52:2009 as reproduced by the sources; "
+                "not compared with the official text",
+                ("eupen_lv_2022", "prysmian_asean_lv_electrical"),
+            ),
+        ),
+        compute=None,
+    )
+
+
 DEFINITIONS: tuple[Definition, ...] = (
     _temperature_definition("iec_60364_5_52.ambient_air_correction", "ambient_temperature", 30.0),
     _temperature_definition(
@@ -239,6 +259,53 @@ DEFINITIONS: tuple[Definition, ...] = (
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_2_loaded", "XLPE/EPR, conductor 90 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_pvc_3_loaded", "PVC, conductor 70 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_3_loaded", "XLPE/EPR, conductor 90 °C"),
+    _factor_definition(
+        "iec_60364_5_52.soil_resistivity_correction",
+        (
+            ("laying", ("Cables in buried ducts", "Cables direct in the ground")),
+            ("soil_thermal_resistivity", (0.5, 0.7, 1.0, 1.5, 2.0, 2.5, 3.0)),
+        ),
+    ),
+    _factor_definition(
+        "iec_60364_5_52.grouping_in_air",
+        (
+            (
+                "arrangement",
+                (
+                    "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+                    "2. single layer on wall, floor or unperforated tray (method C)",
+                    "3. single layer fixed directly under a wooden ceiling (method C)",
+                    "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+                    "5. single layer on ladder support or cleats (methods E, F)",
+                ),
+            ),
+            ("number_of_circuits", (1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 20)),
+        ),
+    ),
+    _factor_definition(
+        "iec_60364_5_52.grouping_buried_direct",
+        (
+            ("number_of_circuits", (2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 20)),
+            ("spacing", ("touching", "one cable diameter", "0.125 m", "0.25 m", "0.5 m")),
+        ),
+    ),
+    _factor_definition(
+        "iec_60364_5_52.grouping_buried_ducts",
+        (
+            ("number_of_circuits", tuple(range(2, 21))),
+            (
+                "spacing",
+                tuple(
+                    f"{kind}: {gap}"
+                    for kind in (
+                        "multi-core cables, one per duct",
+                        "single-core cables, non-magnetic ducts",
+                    )
+                    for gap in ("ducts touching", "0.25 m", "0.5 m", "1.0 m")
+                ),
+            ),
+        ),
+    ),
 )
 
 

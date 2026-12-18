@@ -50,14 +50,14 @@ def test_coverage_is_reported() -> None:
     assert iec["data_status"] == "partial"
     assert iec["tables_required"] == 15
     assert iec["tables_verified"] == 0
-    assert iec["tables_provisional"] == 8
+    assert iec["tables_provisional"] == 12
 
 
 def test_tables_of_a_standard() -> None:
     tables = client.get("/standards/iec/tables").json()
     k_values = next(t for t in tables if t["table_id"] == "iec_60364_4_43.k_values")
     assert k_values["state"] == "provisional"
-    grouping = next(t for t in tables if t["table_id"] == "iec_60364_5_52.grouping_in_air")
+    grouping = next(t for t in tables if t["table_id"] == "iec_60364_5_52.harmonic_reduction")
     assert grouping["state"] == "missing"
     assert k_values["locator"] == "Clause 434.5.2, Table 43A"
     assert k_values["locator_confirmed"] is False

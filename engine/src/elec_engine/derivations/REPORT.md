@@ -14,6 +14,10 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_xlpe_2_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 0 | 7 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
+| `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
+| `iec_60364_5_52.grouping_in_air` | 21 | 0 | 3 | 36 | 0 |
+| `iec_60364_5_52.grouping_buried_direct` | 55 | 0 | 0 | 0 | 0 |
+| `iec_60364_5_52.grouping_buried_ducts` | 88 | 0 | 0 | 64 | 0 |
 
 ## `iec_60364_5_52.ambient_air_correction`
 
@@ -227,6 +231,115 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
 - **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
 - **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+
+## `iec_60364_5_52.grouping_in_air`
+
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.95)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.81)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.68)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.66)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.64)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.63)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.62)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
+- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.88)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.77)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.75)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.87)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+
+## `iec_60364_5_52.grouping_buried_ducts`
+
+- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)
+- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
+- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.76)
+- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)
+- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.45)
+- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.59)
+- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
+- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
+- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.47)
+- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
+- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.75)
+- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)
+- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.43)
+- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.57)
+- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
+- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
+- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.44)
+- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
+- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.73)
+- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
+- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.39)
+- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.54)
+- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
+- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
+- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.42)
+- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
+- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
+- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
+- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)
+- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.53)
+- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
+- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
+- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.41)
+- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)
+- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
+- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
+- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)
+- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.52)
+- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)
+- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
+- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.38)
+- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
+- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
+- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
+- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.33)
+- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.5)
+- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
+- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
+- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)
+- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
+- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
+- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
+- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.31)
+- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)
+- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
+- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
+- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)
+- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)
+- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.69)
+- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
+- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.3)
+- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.48)
+- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)
+- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
 
 ## Model validations (IEC 60287)
 
