@@ -95,6 +95,19 @@
     },
     "cells_compared": 14,
     "note": "Section 2.3, pp. 14-15 (D1 multicore in ducts; D2 direct in ground)."
+   },
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 14,
+    "note": "Figure G14 (IEC table B.52.16)."
    }
   ],
   "excluded_sources": [],

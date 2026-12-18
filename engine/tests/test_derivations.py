@@ -120,8 +120,7 @@ def test_grouping_and_soil_factors() -> None:
     soil = load_table("iec_60364_5_52.soil_resistivity_correction")
     assert soil.lookup(laying="Cables direct in the ground", soil_thermal_resistivity=1.0) == 1.50
     air = load_table("iec_60364_5_52.grouping_in_air")
-    with pytest.raises(DisputedNormativeDataError, match="unconfirmed"):
-        air.lookup(
-            arrangement="5. single layer on ladder support or cleats (methods E, F)",
-            number_of_circuits=4,
-        )
+    ladder = "5. single layer on ladder support or cleats (methods E, F)"
+    assert air.lookup(arrangement=ladder, number_of_circuits=4) == 0.80
+    with pytest.raises(DisputedNormativeDataError, match="disputed"):
+        air.lookup(arrangement=ladder, number_of_circuits=12)

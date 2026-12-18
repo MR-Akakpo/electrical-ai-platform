@@ -71,43 +71,43 @@
    null
   ],
   [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null
-  ],
-  [
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
+   0.95,
+   0.81,
+   0.72,
+   0.68,
+   0.66,
+   0.64,
+   0.63,
+   0.62,
+   0.61,
    null,
    null,
    null
   ],
   [
+   1.0,
+   0.88,
+   0.82,
+   0.77,
+   0.75,
+   0.73,
+   0.73,
+   0.72,
+   0.72,
    null,
    null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
+   null
+  ],
+  [
+   1.0,
+   0.87,
+   0.82,
+   0.8,
+   0.8,
+   0.79,
+   0.79,
+   0.78,
+   0.78,
    null,
    null,
    null
@@ -155,6 +155,19 @@
     },
     "cells_compared": 24,
     "note": "Sections 4.4.1 (item 2, method C, p. 21) and 4.4.5 (item 1, method B1, p. 24)."
+   },
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 60,
+    "note": "Figure G16 (IEC table B.52.17). Rows 2 to 5 leave 12, 16 and 20 empty, with the note 'no further reduction factor for more than nine circuits'."
    }
   ],
   "excluded_sources": [
@@ -168,7 +181,7 @@
      "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
      "accessed_on": "2026-12-18"
     },
-    "reason": "Figure G22 of the simplified approach reproduces table C.52.3 (simplified method), not B.52.17; its values differ by design (e.g. 0.80 instead of 0.79), so it is not compared."
+    "reason": "Figure G22 of the simplified approach (table C.52.3) is not compared: it is the simplified method's table, not B.52.17. Figure G16 of the general method is used instead."
    }
   ],
   "flags": [
@@ -178,7 +191,7 @@
      "number_of_circuits": 12
     },
     "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty"
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
@@ -186,7 +199,7 @@
      "number_of_circuits": 16
     },
     "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty"
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
@@ -194,295 +207,79 @@
      "number_of_circuits": 20
     },
     "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 1
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.95)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 2
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.81)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 3
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 4
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.68)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.66)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 6
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.64)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 7
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.63)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 8
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.62)"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 9
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)"
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
      "number_of_circuits": 12
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
      "number_of_circuits": 16
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
      "number_of_circuits": 20
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 1
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 2
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.88)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 3
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 4
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.77)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.75)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 6
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 7
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 8
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 9
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
      "number_of_circuits": 12
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
      "number_of_circuits": 16
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
      "number_of_circuits": 20
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 1
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 2
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.87)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 3
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 4
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 6
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 7
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 8
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 9
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
      "number_of_circuits": 12
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
      "number_of_circuits": 16
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
    },
    {
     "at": {
      "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
      "number_of_circuits": 20
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
    }
   ],
   "rulings": []

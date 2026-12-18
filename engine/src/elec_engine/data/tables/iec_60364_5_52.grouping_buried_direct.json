@@ -109,7 +109,7 @@
    0.38,
    0.47,
    0.56,
-   0.68
+   null
   ],
   [
    0.29,
@@ -161,10 +161,32 @@
     },
     "cells_compared": 55,
     "note": "Section 2.6, p. 16 (method D2)."
+   },
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 55,
+    "note": "Figure G18 (IEC table B.52.18). Its 16-circuit, 0.5 m value reads 0.38, out of sequence with its column."
    }
   ],
   "excluded_sources": [],
-  "flags": [],
+  "flags": [
+   {
+    "at": {
+     "number_of_circuits": 16,
+     "spacing": "0.5 m"
+    },
+    "reason": "disputed",
+    "detail": "consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38"
+   }
+  ],
   "rulings": []
  }
 }

@@ -88,9 +88,9 @@ Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diff�
 
 | Tableau | Sources | Cases gardées | Signalées |
 | --- | --- | --- | --- |
-| Résistivité thermique du sol (B.52.16) | Eupen, Prysmian ASEAN | 14 | aucune |
-| Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN | 55 | aucune |
+| Résistivité thermique du sol (B.52.16) | Eupen, Prysmian ASEAN, Schneider EIG (figure G14) | 14 | aucune |
+| Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN, Schneider EIG (figure G18) | 54 | 1 contestée : 16 circuits à 0,5 m, Schneider imprime 0,38 contre 0,68 chez les deux autres (coquille probable, hors suite) |
 | Groupement sous conduits enterrés (B.52.19) | Eupen, Prysmian ASEAN | 88 | 64 non confirmées (10, 11, 13 à 15 et 17 à 19 circuits : Prysmian ne les donne pas) |
-| Groupement à l'air (B.52.17) | Prysmian ASEAN, Eupen (lignes 1 et 2 seulement) | 21 | 36 non confirmées (lignes 3 à 5), 3 contestées (ligne 2 au-delà de 9 circuits : Eupen laisse vide, Prysmian répète 0,70) |
+| Groupement à l'air (B.52.17) | Prysmian ASEAN, Schneider EIG (figure G16), Eupen (lignes 1 et 2) | 48 | 12 contestées : lignes 2 à 5 au-delà de 9 circuits, laissées vides par Schneider et Eupen (« pas de réduction supplémentaire au-delà de neuf circuits »), remplies par Prysmian avec la valeur à 9 circuits |
 
-La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.
+La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. La figure G16 du même guide, qui reproduit le B.52.17, est utilisée. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.

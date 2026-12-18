@@ -15,8 +15,8 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 0 | 7 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
-| `iec_60364_5_52.grouping_in_air` | 21 | 0 | 3 | 36 | 0 |
-| `iec_60364_5_52.grouping_buried_direct` | 55 | 0 | 0 | 0 | 0 |
+| `iec_60364_5_52.grouping_in_air` | 48 | 0 | 12 | 0 | 0 |
+| `iec_60364_5_52.grouping_buried_direct` | 54 | 0 | 1 | 0 | 0 |
 | `iec_60364_5_52.grouping_buried_ducts` | 88 | 0 | 0 | 64 | 0 |
 
 ## `iec_60364_5_52.ambient_air_correction`
@@ -234,45 +234,22 @@ Every value is **computed and cross-checked, pending comparison with the officia
 
 ## `iec_60364_5_52.grouping_in_air`
 
-- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
-- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
-- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.95)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.81)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.68)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.66)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.64)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.63)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.62)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
-- **unconfirmed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.61)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.88)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.77)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.75)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.73)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.72)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 1): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 1)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 2): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.87)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 3): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.82)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.8)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 7): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.79)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 8): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 9): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 12): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
-- **unconfirmed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 20): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 0.78)
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 2. single layer on wall, floor or unperforated tray (method C), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 3. single layer fixed directly under a wooden ceiling (method C), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 4. single layer on perforated horizontal or vertical tray (methods E, F), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 12): consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 16): consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty
+- **disputed** (arrangement = 5. single layer on ladder support or cleats (methods E, F), number_of_circuits = 20): consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty
+
+## `iec_60364_5_52.grouping_buried_direct`
+
+- **disputed** (number_of_circuits = 16, spacing = 0.5 m): consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38
 
 ## `iec_60364_5_52.grouping_buried_ducts`
 
