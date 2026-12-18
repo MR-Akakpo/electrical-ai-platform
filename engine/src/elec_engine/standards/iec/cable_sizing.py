@@ -1,0 +1,205 @@
+"""Choice of cross-section by current-carrying capacity, IEC 60364-5-52.
+
+Iz = I0 · k_temperature · k_soil · k_grouping, and the smallest section with
+Iz ≥ In is kept (In: rated or setting current of the protective device, which
+itself is ≥ IB). This is the overload condition of IEC 60364-4-43 for devices
+whose conventional operating current I2 ≤ 1.45 · In (circuit-breakers to
+IEC 60898-1 and IEC 60947-2). Fuses, whose I2 is higher, are refused here
+until their data are cross-checked.
+
+Every factor comes from a derived table; a factor or a capacity that is not
+confirmed stops the selection with an error naming the cell, never a guess.
+Exact lookups only: no interpolation between tabulated temperatures.
+
+Not covered yet: methods E, F, G (tables pending), harmonic currents,
+voltage drop and short-circuit conditions (separate checks).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+
+from elec_engine.core.citation import Traced
+from elec_engine.core.errors import InvalidInputError
+from elec_engine.data.tables import load_table
+
+AIR_METHODS = ("A1", "A2", "B1", "B2", "C")
+BURIED_METHODS = ("D1", "D2")
+INSULATION_KEY = {"PVC": "PVC", "XLPE": "XLPE/EPR", "EPR": "XLPE/EPR"}
+SECTIONS = (1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300)
+
+
+class ProtectiveDevice(StrEnum):
+    CIRCUIT_BREAKER = "circuit_breaker"
+    FUSE = "fuse"
+
+
+@dataclass(frozen=True, slots=True)
+class Installation:
+    method: str  # A1 ... D2
+    conductor_material: str  # copper | aluminium
+    insulation: str  # PVC | XLPE | EPR
+    loaded_conductors: int  # 2 or 3
+    ambient_temperature_c: float = 30  # air (A1 to C)
+    ground_temperature_c: float = 20  # D1, D2
+    soil_thermal_resistivity_k_m_per_w: float = 2.5  # D1, D2
+    circuits_in_group: int = 1
+    grouping_arrangement: str | None = None  # row (air) or spacing column (buried)
+
+
+@dataclass(frozen=True, slots=True)
+class SectionChoice:
+    cross_section_mm2: float
+    capacity: Traced[float]  # Iz
+    factors: tuple[Traced[float], ...]
+
+
+def _check(inst: Installation) -> None:
+    if inst.method not in AIR_METHODS + BURIED_METHODS:
+        raise InvalidInputError(f"Method {inst.method!r} is not covered (A1 to D2 only)")
+    if inst.insulation not in INSULATION_KEY:
+        raise InvalidInputError(f"Unknown insulation {inst.insulation!r}")
+    if inst.loaded_conductors not in (2, 3):
+        raise InvalidInputError("Loaded conductors must be 2 or 3")
+    if inst.circuits_in_group < 1:
+        raise InvalidInputError("A group has at least one circuit")
+    if inst.circuits_in_group > 1 and not inst.grouping_arrangement:
+        raise InvalidInputError("A group of circuits needs its arrangement or spacing")
+
+
+def correction_factors(inst: Installation, data_dir: Path | None = None) -> list[Traced[float]]:
+    """The factors that apply to ``inst``, each traced to its table."""
+    _check(inst)
+    insulation = INSULATION_KEY[inst.insulation]
+    factors: list[Traced[float]] = []
+
+    def traced(table_id: str, name: str, **at: object) -> Traced[float]:
+        table = load_table(table_id, data_dir)
+        value = table.lookup(**at)  # type: ignore[arg-type]
+        return Traced(
+            value=value,
+            unit="1",
+            formula=name,
+            sources=(table.content.source,),
+            inputs=tuple((k, str(v)) for k, v in at.items()),
+        )
+
+    if inst.method in AIR_METHODS:
+        factors.append(
+            traced(
+                "iec_60364_5_52.ambient_air_correction",
+                "k_ambient",
+                ambient_temperature=_tabulated(inst.ambient_temperature_c),
+                insulation=insulation,
+            )
+        )
+        if inst.circuits_in_group > 1:
+            assert inst.grouping_arrangement is not None
+            factors.append(
+                traced(
+                    "iec_60364_5_52.grouping_in_air",
+                    "k_grouping",
+                    arrangement=inst.grouping_arrangement,
+                    number_of_circuits=inst.circuits_in_group,
+                )
+            )
+    else:
+        factors.append(
+            traced(
+                "iec_60364_5_52.ground_temperature_correction",
+                "k_ground_temperature",
+                ground_temperature=_tabulated(inst.ground_temperature_c),
+                insulation=insulation,
+            )
+        )
+        laying = "Cables in buried ducts" if inst.method == "D1" else "Cables direct in the ground"
+        factors.append(
+            traced(
+                "iec_60364_5_52.soil_resistivity_correction",
+                "k_soil",
+                laying=laying,
+                soil_thermal_resistivity=inst.soil_thermal_resistivity_k_m_per_w,
+            )
+        )
+        if inst.circuits_in_group > 1:
+            assert inst.grouping_arrangement is not None
+            table_id = (
+                "iec_60364_5_52.grouping_buried_ducts"
+                if inst.method == "D1"
+                else "iec_60364_5_52.grouping_buried_direct"
+            )
+            factors.append(
+                traced(
+                    table_id,
+                    "k_grouping",
+                    number_of_circuits=inst.circuits_in_group,
+                    spacing=inst.grouping_arrangement,
+                )
+            )
+    return factors
+
+
+def select_section(
+    rated_current_a: float,
+    inst: Installation,
+    device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER,
+    data_dir: Path | None = None,
+) -> SectionChoice:
+    """Smallest tabulated section with Iz ≥ In."""
+    if rated_current_a <= 0:
+        raise InvalidInputError("Rated current must be positive")
+    if device is not ProtectiveDevice.CIRCUIT_BREAKER:
+        raise InvalidInputError(
+            "Only circuit-breakers (I2 ≤ 1.45 In) are covered; fuse data are not cross-checked yet"
+        )
+    factors = correction_factors(inst, data_dir)
+    product = 1.0
+    for factor in factors:
+        product *= factor.value
+    insulation = "pvc" if inst.insulation == "PVC" else "xlpe"
+    table = load_table(
+        f"iec_60364_5_52.ampacity_{insulation}_{inst.loaded_conductors}_loaded", data_dir
+    )
+    for section in SECTIONS:
+        at: dict[str, str | float] = {
+            "installation_method": inst.method,
+            "conductor_material": inst.conductor_material,
+            "cross_section": section,
+        }
+        flag = table.flag(**at)
+        if flag is not None and flag.reason == "not_tabulated":
+            continue  # the sources list no such cable (e.g. aluminium below 16 mm²)
+        # Any other flag (disputed, unconfirmed) raises here: a smaller section
+        # that cannot be confirmed is never skipped when it might be the answer.
+        base = table.lookup(**at)
+        iz = base * product
+        if iz >= rated_current_a:
+            return SectionChoice(
+                cross_section_mm2=section,
+                capacity=Traced(
+                    value=iz,
+                    unit="A",
+                    formula="Iz = I0 · Π k",
+                    sources=(table.content.source,) + tuple(s for f in factors for s in f.sources),
+                    inputs=(
+                        ("I0", f"{base} A"),
+                        ("Π k", f"{product:.4f}"),
+                        ("In", f"{rated_current_a} A"),
+                    ),
+                ),
+                factors=tuple(factors),
+            )
+    raise InvalidInputError(
+        f"No tabulated section up to 300 mm² carries {rated_current_a} A here; "
+        "use parallel conductors"
+    )
+
+
+def _tabulated(temperature: float) -> int:
+    if temperature != int(temperature) or int(temperature) % 5:
+        raise InvalidInputError(
+            "Temperatures are looked up exactly, in steps of 5 °C; round up to the next step"
+        )
+    return int(temperature)

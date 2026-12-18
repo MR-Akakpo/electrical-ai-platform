@@ -196,6 +196,10 @@ class NormativeTable:
                 f"{self.table_id} {coordinates}: {flag.reason}. {flag.detail}"
             ) from None
 
+    def flag(self, **coordinates: Key) -> Flag | None:
+        """Why a cell is empty (disputed, unconfirmed, not_tabulated), if it is flagged."""
+        return self._flag_at(coordinates)
+
     def _flag_at(self, coordinates: dict[str, Key]) -> Flag | None:
         if self.derivation is None:
             return None
