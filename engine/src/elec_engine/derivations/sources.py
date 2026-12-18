@@ -160,6 +160,14 @@ _ALL += (
         "https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf",
         edition="June 2023",
     ),
+    FreeSource(
+        "bicc_power_cables_2025",
+        "BICC (Egypt)",
+        "Power Cables Catalogue 2025",
+        "p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67",
+        "https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf",
+        edition="June 2025",
+    ),
 )
 
 SOURCES: dict[str, FreeSource] = {source.id: source for source in _ALL}

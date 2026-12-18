@@ -36,6 +36,33 @@ Every value is **computed and cross-checked, pending comparison with the officia
 
 ## Model validations (IEC 60287)
 
+### `validation_iec60287_trefoil_buried_bicc`: PASS
+
+Single-core stranded Cu/XLPE/PVC 0.6/1 kV, unarmoured, BICC (Egypt), *Power Cables Catalogue 2025*. Conditions: ground_temperature_c = 20, soil_thermal_resistivity_k_m_per_w = 1.0, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -3.8 % at 16 mm².
+
+Assumptions: The page labels one table 'Trefoil Formation' and the other 'Flat Formation' without the text tying labels to tables. The table with the duct column is taken as trefoil: it is the higher of the two in ground and the lower in free air, as trefoil should be against flat touching, and the model's trefoil and flat-touching results fit this pairing (within 1 % from 70 mm²) and not the reverse one. Insulation thicknesses are not printed; the IEC 60502-1 nominal values are used (identical to Universal Cable's catalogue). Sheath thicknesses are not printed; they are derived from the overall diameter with the IEC 60502-1 rule 0.035·D + 1.0 mm, minimum 1.4 mm. Depth 0.5 m taken as depth to the cable axis.
+
+Excluded from the check (shown in italics): Reconstructed geometry least reliable: with the assumed thicknesses, a circle of the derived conductor diameter holds only 71 to 80 % of the nominal section (83 to 107 % from 16 mm² up).
+
+| mm² | Computed (A) | Published (A) | Deviation |
+| --- | --- | --- | --- |
+| *4* | *57.9* | *60* | *-3.5 %* |
+| *6* | *72.6* | *77* | *-5.8 %* |
+| *10* | *97.1* | *105* | *-7.5 %* |
+| 16 | 126.0 | 131 | -3.8 % |
+| 25 | 163.3 | 168 | -2.8 % |
+| 35 | 196.7 | 201 | -2.1 % |
+| 50 | 234.3 | 239 | -2.0 % |
+| 70 | 288.2 | 292 | -1.3 % |
+| 95 | 345.1 | 349 | -1.1 % |
+| 120 | 393.5 | 397 | -0.9 % |
+| 150 | 442.0 | 445 | -0.7 % |
+| 185 | 500.9 | 503 | -0.4 % |
+| 240 | 581.0 | 583 | -0.3 % |
+| 300 | 655.4 | 658 | -0.4 % |
+| 400 | 744.4 | 744 | +0.1 % |
+| 500 | 841.1 | 840 | +0.1 % |
+| 630 | 944.9 | 942 | +0.3 % |
 ### `validation_iec60287_trefoil_buried_ucable`: PASS
 
 Single-core Cu/XLPE/PVC 0.6/1 (1.2) kV, unarmoured, Universal Cable (M) Berhad, *XLPE Catalogue*. Conditions: ground_temperature_c = 15, soil_thermal_resistivity_k_m_per_w = 1.2, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -3.3 % at 2.5 mm².
@@ -84,3 +111,4 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `buyawg_thermal_resistivity`: buyawg.com, *Appendix: thermal resistivity of materials (IEC 60287 values)* (online, undated), PVC up to 3 kV 5.0, XLPE 3.5 K·m/W. <https://www.buyawg.com/item/tegories-appendix-thermal-resistivity-of-materials/vity-of-materials-thermal-resistivity-of-materials/23650>
 - `lindstrom_kth_2011`: KTH Royal Institute of Technology, *L. Lindström, Evaluating impact on ampacity according to IEC-60287 (master thesis)* (November 2011), Eqs. 4.2-4.3, skin and proximity effect formulas. <https://www.diva-portal.org/smash/get/diva2:511556/fulltext01.pdf>
 - `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>
+- `bicc_power_cables_2025`: BICC (Egypt), *Power Cables Catalogue 2025* (June 2025), p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67. <https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf>

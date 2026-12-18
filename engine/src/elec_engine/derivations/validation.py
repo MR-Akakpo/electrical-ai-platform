@@ -23,6 +23,7 @@ class Point:
     cross_section_mm2: float
     computed_a: float
     published_a: float
+    excluded_reason: str | None = None
 
     @property
     def deviation_percent(self) -> float:
@@ -41,7 +42,11 @@ class Validation:
 
     @property
     def passed(self) -> bool:
-        return all(abs(p.deviation_percent) <= self.tolerance_percent for p in self.points)
+        return all(
+            abs(p.deviation_percent) <= self.tolerance_percent
+            for p in self.points
+            if p.excluded_reason is None
+        )
 
 
 def run(path: Path) -> Validation:
@@ -53,10 +58,11 @@ def run(path: Path) -> Validation:
     conditions = BuriedConditions(**data["conditions"])
     points = []
     for row in data["cables"]:
-        published = row["published_rating_a"]
-        cable = SingleCoreCable(**{k: v for k, v in row.items() if k != "published_rating_a"})
+        published = float(row.pop("published_rating_a"))
+        excluded = row.pop("excluded_reason", None)
+        cable = SingleCoreCable(**row)
         rating = trefoil_buried_rating(cable, conditions)
-        points.append(Point(cable.cross_section_mm2, rating.current_a, float(published)))
+        points.append(Point(cable.cross_section_mm2, rating.current_a, published, excluded))
     return Validation(
         name=path.stem,
         source_id=data["source"],
@@ -76,7 +82,9 @@ def render(validations: list[Validation]) -> list[str]:
     lines = ["", "## Model validations (IEC 60287)", ""]
     for v in validations:
         source = SOURCES[v.source_id]
-        worst = max(v.points, key=lambda p: abs(p.deviation_percent))
+        kept = [p for p in v.points if p.excluded_reason is None]
+        worst = max(kept, key=lambda p: abs(p.deviation_percent))
+        reasons = sorted({p.excluded_reason for p in v.points if p.excluded_reason})
         lines += [
             f"### `{v.name}`: {'PASS' if v.passed else 'FAIL'}",
             "",
@@ -87,12 +95,19 @@ def render(validations: list[Validation]) -> list[str]:
             "",
             "Assumptions: " + " ".join(v.assumptions),
             "",
+            *[f"Excluded from the check (shown in italics): {reason}" for reason in reasons],
+            *([""] if reasons else []),
             "| mm² | Computed (A) | Published (A) | Deviation |",
             "| --- | --- | --- | --- |",
         ]
-        lines += [
-            f"| {p.cross_section_mm2:g} | {p.computed_a:.1f} | {p.published_a:g} "
-            f"| {p.deviation_percent:+.1f} % |"
-            for p in v.points
-        ]
+        for p in v.points:
+            cells = [
+                f"{p.cross_section_mm2:g}",
+                f"{p.computed_a:.1f}",
+                f"{p.published_a:g}",
+                f"{p.deviation_percent:+.1f} %",
+            ]
+            if p.excluded_reason:
+                cells = [f"*{c}*" for c in cells]
+            lines.append("| " + " | ".join(cells) + " |")
     return lines

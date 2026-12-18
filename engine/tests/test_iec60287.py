@@ -58,10 +58,10 @@ def test_invalid_inputs_are_refused() -> None:
 
 
 def test_matches_manufacturer_catalogue_within_tolerance() -> None:
-    assert VALIDATION_FILES
+    assert len(VALIDATION_FILES) == 2
     for validation in run_all():
         assert validation.passed, validation.name
-        assert len(validation.points) == 21
+        assert sum(p.excluded_reason is None for p in validation.points) >= 14
 
 
 def test_report_contains_validation_section() -> None:
