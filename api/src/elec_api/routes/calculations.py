@@ -1,5 +1,12 @@
 from elec_engine.calculations import SystemType, design_current, voltage_drop
+from elec_engine.calculations.fault_protection import (
+    Curve,
+    tn_max_length,
+    trip_current_iec_60898,
+    trip_current_iec_60947,
+)
 from elec_engine.core import Traced
+from elec_engine.core.errors import InvalidInputError
 from elec_engine.standards.iec.cable_sizing import Installation, select_section
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
@@ -182,4 +189,35 @@ def post_iec_short_circuit(body: IecShortCircuitIn) -> IecShortCircuitOut:
         kappa=result.kappa,
         impedance_mohm=(result.impedance_ohm.real * 1000, result.impedance_ohm.imag * 1000),
         voltage_factors=[TracedOut.of(c) for c in used],
+    )
+
+
+class TnMaxLengthIn(BaseModel):
+    phase_section_mm2: float = Field(gt=0)
+    pe_section_mm2: float = Field(gt=0)
+    conductor_material: str = "copper"
+    u0_v: float = Field(default=230, gt=0)
+    parallel_phase_conductors: int = Field(default=1, ge=1)
+    curve: Curve | None = None
+    rated_current_a: float | None = Field(default=None, gt=0)
+    magnetic_setting_a: float | None = Field(default=None, gt=0)
+
+
+@router.post("/tn-max-length")
+def post_tn_max_length(body: TnMaxLengthIn) -> TracedOut:
+    if body.curve is not None and body.rated_current_a is not None:
+        ia = trip_current_iec_60898(body.curve, body.rated_current_a)
+    elif body.magnetic_setting_a is not None:
+        ia = trip_current_iec_60947(body.magnetic_setting_a)
+    else:
+        raise InvalidInputError("Give a curve and rated current, or a magnetic setting")
+    return TracedOut.of(
+        tn_max_length(
+            body.phase_section_mm2,
+            body.pe_section_mm2,
+            ia,
+            body.conductor_material,
+            body.u0_v,
+            body.parallel_phase_conductors,
+        )
     )

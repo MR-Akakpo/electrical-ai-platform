@@ -133,3 +133,15 @@ def test_iec_short_circuit() -> None:
     }
     out = client.post("/calculations/iec/short-circuit", json=body).json()
     assert round(out["ik3"]["value"] / 1000, 2) == 21.24
+
+
+def test_tn_max_length() -> None:
+    body = {"phase_section_mm2": 2.5, "pe_section_mm2": 2.5, "curve": "C", "rated_current_a": 16}
+    out = client.post("/calculations/tn-max-length", json=body).json()
+    assert int(out["value"]) == 62
+    assert (
+        client.post(
+            "/calculations/tn-max-length", json={"phase_section_mm2": 2.5, "pe_section_mm2": 2.5}
+        ).status_code
+        == 422
+    )

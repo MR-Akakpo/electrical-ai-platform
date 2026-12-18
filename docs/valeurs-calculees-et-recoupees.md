@@ -128,3 +128,17 @@ MOUHAMED a délégué ces choix (« utilise ton expertise la plus avancée pour 
 - **Aluminium 16 mm², méthodes A1 et A2 en PVC :** une seule source.
 - **Aluminium 16 mm² en XLPE :** une seule source, Eupen. Le calcul IEC 60287 donne 65 A en D2, contre 64 A chez Eupen, ce qui est plausible mais ne remplace pas une seconde source.
 - **XLPE, méthodes A1 et A2 :** une seule source.
+
+## Protection des personnes en schéma TN : longueur maximale protégée
+
+- **Méthode conventionnelle** (`elec_engine.calculations.fault_protection`) : Lmax = 0,8 · U0 · Sph / (ρ · (1 + m) · Ia). ρ vaut 0,023 Ω·mm²/m en cuivre et 0,037 en aluminium. La résistance est majorée de 15, 20 et 25 % pour 150, 185 et 240 mm².
+- **Deux sources concordantes :**
+  - le guide Schneider (figures F23 à F28 et exemple du chapitre G) ;
+  - le guide technique Hager, chapitre K (tableaux I3, I5 à I7).
+- **Résultats :** le moteur retrouve les longueurs des tableaux pour les courbes B et C (12 cas testés).
+- **Courbe D :**
+  - Hager tabule à 20 In, et le moteur retrouve ses longueurs.
+  - Les tableaux Schneider supposent environ 14 In, ce qui donne des longueurs plus grandes.
+  - 20 In est retenu : c'est la limite haute de la plage de déclenchement de l'IEC 60898-1, donc la valeur la plus sûre.
+- **Une seule source (Schneider) :** la majoration au-delà de 120 mm². Elle est appliquée parce qu'elle raccourcit la longueur, du côté sûr.
+- **Pas encore couvert :** les fusibles, qui demandent leurs courbes temps-courant.
