@@ -16,6 +16,7 @@ class StandardOut(BaseModel):
     data_status: str
     tables_required: int
     tables_verified: int
+    tables_provisional: int
 
     @classmethod
     def of(cls, module: StandardModule) -> "StandardOut":
@@ -31,6 +32,7 @@ class StandardOut(BaseModel):
             data_status=str(result.status),
             tables_required=len(result.required),
             tables_verified=len(result.verified),
+            tables_provisional=len(result.provisional),
         )
 
 
@@ -65,6 +67,8 @@ def list_tables(standard_id: str) -> list[TableOut]:
     for spec in module.required_tables:
         if spec.table_id in result.verified:
             state = "verified"
+        elif spec.table_id in result.provisional:
+            state = "provisional"
         elif spec.table_id in problems:
             state = "invalid"
         else:

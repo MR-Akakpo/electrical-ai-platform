@@ -18,7 +18,7 @@ from typing import Any
 
 from elec_engine.core.errors import ElecEngineError
 from elec_engine.data.entry_tools import compare, merge, template
-from elec_engine.data.tables import parse_entry, parse_verified, read_json
+from elec_engine.data.tables import parse_entry, parse_table, read_json
 from elec_engine.standards import available_standards, coverage, find_table_spec, get_standard
 
 
@@ -122,7 +122,8 @@ def _status(args: argparse.Namespace) -> int:
         result = coverage(module, args.data_dir)
         print(
             f"{module.name}: {result.status} "
-            f"({len(result.verified)}/{len(result.required)} verified)"
+            f"({len(result.verified)}/{len(result.required)} verified, "
+            f"{len(result.provisional)} provisional)"
         )
         for table_id, reason in result.invalid:
             print(f"  invalid {table_id}: {reason}")
@@ -132,7 +133,8 @@ def _status(args: argparse.Namespace) -> int:
 def _parse_any(raw: Any, path: Path) -> tuple[str, Any]:
     if isinstance(raw, dict) and "entry" in raw:
         return "entry", parse_entry(raw, path).content
-    return "verified", parse_verified(raw, path).content
+    table = parse_table(raw, path)
+    return str(table.provenance), table.content
 
 
 if __name__ == "__main__":

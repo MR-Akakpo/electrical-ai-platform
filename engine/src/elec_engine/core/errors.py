@@ -19,3 +19,7 @@ class MissingNormativeDataError(ElecEngineError):
 
 class UnverifiedDataError(ElecEngineError):
     """A normative table was found but does not meet the traceability rules."""
+
+
+class DisputedNormativeDataError(MissingNormativeDataError):
+    """Sources disagree on a value, or too few confirm it: no value is given."""

@@ -1,0 +1,245 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.ground_temperature_correction",
+ "standard": "iec",
+ "title": "Correction factors for ground temperatures other than 20 °C",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex B, Table B.52.15 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "ground_temperature",
+   "unit": "°C",
+   "keys": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80
+   ]
+  },
+  {
+   "name": "insulation",
+   "unit": "",
+   "keys": [
+    "PVC",
+    "XLPE/EPR"
+   ]
+  }
+ ],
+ "values": [
+  [
+   null,
+   1.07
+  ],
+  [
+   1.05,
+   1.04
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   0.95,
+   0.96
+  ],
+  [
+   null,
+   null
+  ],
+  [
+   0.84,
+   0.89
+  ],
+  [
+   0.77,
+   0.85
+  ],
+  [
+   0.71,
+   null
+  ],
+  [
+   0.63,
+   0.76
+  ],
+  [
+   0.55,
+   0.71
+  ],
+  [
+   0.45,
+   0.65
+  ],
+  [
+   null,
+   0.6
+  ],
+  [
+   null,
+   0.53
+  ],
+  [
+   null,
+   0.46
+  ],
+  [
+   null,
+   0.38
+  ]
+ ],
+ "derivation": {
+  "kind": "computed_cross_checked",
+  "status": "pending_official_comparison",
+  "method": "steady-state heat balance (Neher-McGrath), same thermal resistance",
+  "formula": "k = √((θc − θa) / (θc − 20))",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "θc, maximum conductor temperature in normal service",
+    "value": "PVC 70 °C, XLPE/EPR 90 °C",
+    "sources": [
+     "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "https://www.electrical-installation.org/enwiki/Verification_of_the_withstand_capabilities_of_cables_under_short-circuit_conditions",
+     "https://myelectrical.com/notes/entryid/242/calculating-cable-fault-ratings"
+    ]
+   },
+   {
+    "name": "reference temperature of the current-carrying capacity tables",
+    "value": "20 °C",
+    "sources": [
+     "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf"
+    ]
+   },
+   {
+    "name": "heat balance",
+    "value": "I²·R·T = θc − θa",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Neher%E2%80%93McGrath"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 30
+   },
+   {
+    "source": {
+     "id": "eupen_lv_2022",
+     "publisher": "Eupen Cable",
+     "title": "Technical Data for Low Voltage Power and Control cable 0,6/1 kV",
+     "edition": "Ed. 05/2022",
+     "locator": "Correction factors and short-circuit data (cites IEC 60502-1, IEC 60364-5-52)",
+     "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 30
+   },
+   {
+    "source": {
+     "id": "nexans_be_correction",
+     "publisher": "Nexans Benelux",
+     "title": "Correctiefactoren / Facteurs de correction",
+     "edition": "online, undated",
+     "locator": "Ambient and ground temperature tables (no standard cited)",
+     "url": "https://nexans.be/fr/dam/jcr:d4e8c0c5-33b5-43b8-be24-2b2b4d7e8880/Correctiefactoren%20-%20Facteurs%20de%20correction_web.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 16,
+    "note": "The source also gives a 5 °C row (PVC 1.14, XLPE 1.10), outside this table's rows."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [
+   {
+    "at": {
+     "ground_temperature": 10,
+     "insulation": "PVC"
+    },
+    "reason": "disputed",
+    "detail": "computed 1.0954 (rounded 1.1); observations: schneider_eig_cable_sizing: 1.1; eupen_lv_2022: 1.1; nexans_be_correction: 1.09"
+   },
+   {
+    "at": {
+     "ground_temperature": 30,
+     "insulation": "PVC"
+    },
+    "reason": "disputed",
+    "detail": "computed 0.8944 (rounded 0.89); observations: schneider_eig_cable_sizing: 0.89; eupen_lv_2022: 0.89; nexans_be_correction: 0.9"
+   },
+   {
+    "at": {
+     "ground_temperature": 30,
+     "insulation": "XLPE/EPR"
+    },
+    "reason": "disputed",
+    "detail": "computed 0.9258 (rounded 0.93); observations: schneider_eig_cable_sizing: 0.93; eupen_lv_2022: 0.93; nexans_be_correction: 0.92"
+   },
+   {
+    "at": {
+     "ground_temperature": 45,
+     "insulation": "XLPE/EPR"
+    },
+    "reason": "disputed",
+    "detail": "computed 0.8018 (rounded 0.8); observations: schneider_eig_cable_sizing: 0.8; eupen_lv_2022: 0.8; nexans_be_correction: 0.79"
+   },
+   {
+    "at": {
+     "ground_temperature": 65,
+     "insulation": "PVC"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty (the formula would give 0.3162)"
+   },
+   {
+    "at": {
+     "ground_temperature": 70,
+     "insulation": "PVC"
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "ground_temperature": 75,
+     "insulation": "PVC"
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "ground_temperature": 80,
+     "insulation": "PVC"
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   }
+  ]
+ }
+}

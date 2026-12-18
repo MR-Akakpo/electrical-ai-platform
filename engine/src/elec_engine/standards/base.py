@@ -17,7 +17,7 @@ class DataStatus(StrEnum):
     """No verified table yet. Calculations needing them raise MissingNormativeDataError."""
 
     PARTIAL = "partial"
-    """Some required tables are verified, others are missing or invalid."""
+    """Some required tables are available (verified or provisional), others are not."""
 
     VERIFIED = "verified"
     """Every required table is loaded, sourced and double-checked."""

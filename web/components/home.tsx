@@ -15,6 +15,7 @@ type Standard = {
   data_status: string;
   tables_required: number;
   tables_verified: number;
+  tables_provisional: number;
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -114,6 +115,11 @@ export function Home() {
                   {t.tablesVerified
                     .replace("{verified}", String(standard.tables_verified))
                     .replace("{required}", String(standard.tables_required))}
+                </p>
+              )}
+              {standard.tables_provisional > 0 && (
+                <p className="coverage provisional">
+                  {t.tablesProvisional.replace("{count}", String(standard.tables_provisional))}
                 </p>
               )}
             </article>

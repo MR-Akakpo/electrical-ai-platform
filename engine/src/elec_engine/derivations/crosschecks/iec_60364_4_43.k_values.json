@@ -1,0 +1,281 @@
+{
+ "table_id": "iec_60364_4_43.k_values",
+ "observations": [
+  {
+   "source": "schneider_eig_sc_withstand",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 115
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 103
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 76
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 68
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 94
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 94
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 141
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 141
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 93
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 93
+    }
+   ]
+  },
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 115
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 103
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 76
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 68
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 94
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 94
+    }
+   ]
+  },
+  {
+   "source": "myelectrical_fault_ratings",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 115
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 103
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 78
+    },
+    {
+     "at": {
+      "insulation": "PVC 70 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 76
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 143
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 94
+    },
+    {
+     "at": {
+      "insulation": "XLPE/EPR 90 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 94
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "copper",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 141
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "copper",
+      "section_band": "above_300mm2"
+     },
+     "value": 141
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "aluminium",
+      "section_band": "up_to_300mm2"
+     },
+     "value": 93
+    },
+    {
+     "at": {
+      "insulation": "rubber 60 °C",
+      "conductor_material": "aluminium",
+      "section_band": "above_300mm2"
+     },
+     "value": 93
+    }
+   ],
+   "note": "The page prints '76/78' for aluminium and says the lower value applies above 300 mm²; read as 78 up to 300 mm² and 76 above."
+  }
+ ],
+ "excluded": []
+}

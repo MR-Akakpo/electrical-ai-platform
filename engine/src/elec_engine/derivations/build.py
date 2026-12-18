@@ -1,0 +1,432 @@
+"""Build the derived tables and their cross-check reports.
+
+    python -m elec_engine.derivations.build          # write the tables
+    python -m elec_engine.derivations.build --check  # fail if a written table is stale
+
+Rule for every cell, without exception:
+
+* computed tables: the computed value, rounded like the table, is kept only if
+  at least two independent sources give that cell and every source that gives
+  it agrees (compared at that source's own precision);
+* consensus tables (nothing to compute): the value is kept only if at least two
+  sources give it and all of them agree;
+* otherwise the cell is left empty and flagged, with every observation, so
+  that an engineer can settle it against the official standard.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from elec_engine.data.spec import TableSpec
+from elec_engine.data.tables import (
+    BUNDLED_DATA_DIR,
+    FORMAT_VERSION,
+    MIN_INDEPENDENT_SOURCES,
+    PENDING_OFFICIAL,
+    Key,
+    Provenance,
+    parse_table,
+)
+from elec_engine.derivations.physics import adiabatic_k, round_half_up, temperature_correction
+from elec_engine.derivations.sources import SOURCES
+from elec_engine.standards import find_table_spec
+
+CROSSCHECK_DIR = Path(__file__).with_name("crosschecks")
+REPORT_PATH = Path(__file__).with_name("REPORT.md")
+EDITION = "not compared: computed or cross-checked"
+NOTE = (
+    "Computed and cross-checked against free sources, pending comparison with the "
+    "official standard. Not a transcription of the standard."
+)
+
+
+@dataclass(frozen=True, slots=True)
+class Input:
+    name: str
+    value: str
+    sources: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Definition:
+    table_id: str
+    kind: Provenance
+    method: str
+    formula: str
+    decimals: int
+    axes: tuple[tuple[str, tuple[Key, ...]], ...]
+    inputs: tuple[Input, ...]
+    compute: Callable[[dict[str, Key]], float | None] | None
+
+
+# --------------------------------------------------------------------- definitions
+
+TEMPERATURES: tuple[Key, ...] = tuple(range(10, 85, 5))
+INSULATIONS_TEMPERATURE: tuple[Key, ...] = ("PVC", "XLPE/EPR")
+MAX_CONDUCTOR_TEMPERATURE = {"PVC": 70.0, "XLPE/EPR": 90.0}
+CONDUCTOR_TEMPERATURE_SOURCES = (
+    "eupen_lv_2022",
+    "schneider_eig_sc_withstand",
+    "myelectrical_fault_ratings",
+)
+
+
+def _temperature_compute(reference: float, axis: str) -> Callable[[dict[str, Key]], float | None]:
+    def compute(at: dict[str, Key]) -> float | None:
+        theta_max = MAX_CONDUCTOR_TEMPERATURE[str(at["insulation"])]
+        ambient = float(at[axis])
+        if ambient >= theta_max:
+            return None
+        return temperature_correction(theta_max, ambient, reference)
+
+    return compute
+
+
+def _temperature_definition(table_id: str, axis: str, reference: float) -> Definition:
+    return Definition(
+        table_id=table_id,
+        kind=Provenance.COMPUTED_CROSS_CHECKED,
+        method="steady-state heat balance (Neher-McGrath), same thermal resistance",
+        formula=f"k = √((θc − θa) / (θc − {reference:g}))",
+        decimals=2,
+        axes=((axis, TEMPERATURES), ("insulation", INSULATIONS_TEMPERATURE)),
+        inputs=(
+            Input(
+                "θc, maximum conductor temperature in normal service",
+                "PVC 70 °C, XLPE/EPR 90 °C",
+                CONDUCTOR_TEMPERATURE_SOURCES,
+            ),
+            Input(
+                "reference temperature of the current-carrying capacity tables",
+                f"{reference:g} °C",
+                ("schneider_eig_cable_sizing", "eupen_lv_2022"),
+            ),
+            Input("heat balance", "I²·R·T = θc − θa", ("wikipedia_neher_mcgrath",)),
+        ),
+        compute=_temperature_compute(reference, axis),
+    )
+
+
+MATERIALS = {
+    # Qc [J/(K·mm³)], β [°C], ρ20 [Ω·mm]
+    "copper": (3.45e-3, 234.5, 17.241e-6),
+    "aluminium": (2.5e-3, 228.0, 28.267e-6),
+}
+K_TEMPERATURES = {
+    # insulation -> {section band -> (θi, θf)}
+    "PVC 70 °C": {"up_to_300mm2": (70.0, 160.0), "above_300mm2": (70.0, 140.0)},
+    "XLPE/EPR 90 °C": {"up_to_300mm2": (90.0, 250.0), "above_300mm2": (90.0, 250.0)},
+    "rubber 60 °C": {"up_to_300mm2": (60.0, 200.0), "above_300mm2": (60.0, 200.0)},
+}
+
+
+def _k_compute(at: dict[str, Key]) -> float:
+    qc, beta, rho = MATERIALS[str(at["conductor_material"])]
+    theta_i, theta_f = K_TEMPERATURES[str(at["insulation"])][str(at["section_band"])]
+    return adiabatic_k(qc, beta, rho, theta_i, theta_f)
+
+
+DEFINITIONS: tuple[Definition, ...] = (
+    _temperature_definition("iec_60364_5_52.ambient_air_correction", "ambient_temperature", 30.0),
+    _temperature_definition(
+        "iec_60364_5_52.ground_temperature_correction", "ground_temperature", 20.0
+    ),
+    Definition(
+        table_id="iec_60364_4_43.k_values",
+        kind=Provenance.COMPUTED_CROSS_CHECKED,
+        method="adiabatic heating of the conductor during a short circuit",
+        formula="k = √(Qc·(β + 20) / ρ20 · ln((β + θf) / (β + θi)))",
+        decimals=0,
+        axes=(
+            ("insulation", tuple(K_TEMPERATURES)),
+            ("conductor_material", tuple(MATERIALS)),
+            ("section_band", ("up_to_300mm2", "above_300mm2")),
+        ),
+        inputs=(
+            Input(
+                "copper: Qc, β, ρ20",
+                "3.45e-3 J/(K·mm³), 234.5 °C, 17.241e-6 Ω·mm",
+                ("mycableengineering_k", "myelectrical_fault_ratings"),
+            ),
+            Input(
+                "aluminium: Qc, β, ρ20",
+                "2.5e-3 J/(K·mm³), 228 °C, 28.267e-6 Ω·mm",
+                ("mycableengineering_k", "myelectrical_fault_ratings"),
+            ),
+            Input(
+                "θi → θf",
+                "PVC 70 → 160 °C (≤ 300 mm²), 70 → 140 °C (> 300 mm²); "
+                "XLPE/EPR 90 → 250 °C; rubber 60 → 200 °C",
+                ("schneider_eig_sc_withstand", "eupen_lv_2022", "myelectrical_fault_ratings"),
+            ),
+        ),
+        compute=_k_compute,
+    ),
+    Definition(
+        table_id="iec_60909_0.voltage_factor_c",
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free sources describing IEC 60909-0 (2001 and 2016 editions)",
+        formula="none: c is a convention of the standard, not a physical quantity",
+        decimals=2,
+        axes=(
+            (
+                "nominal_voltage_range",
+                (
+                    "LV 100 V-1 kV, tolerance +6 %",
+                    "LV 100 V-1 kV, tolerance +10 %",
+                    "MV above 1 kV up to 35 kV",
+                    "HV above 35 kV up to 230 kV",
+                ),
+            ),
+            ("case", ("cmax", "cmin")),
+        ),
+        inputs=(
+            Input(
+                "edition",
+                "2001/2016 as described by the sources; IEC 60909-0:2026 (ed. 3) not checked",
+                ("phasetophase_vision_iec60909",),
+            ),
+        ),
+        compute=None,
+    ),
+)
+
+
+# --------------------------------------------------------------------- building
+
+
+def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return the table JSON and a summary for the report."""
+    spec = find_table_spec(definition.table_id)
+    record = json.loads(
+        (CROSSCHECK_DIR / f"{definition.table_id}.json").read_text(encoding="utf-8")
+    )
+    observations = record["observations"]
+    for observation in observations:
+        if observation["source"] not in SOURCES:
+            raise ValueError(f"unknown source {observation['source']!r}")
+
+    flags: list[dict[str, Any]] = []
+    counts = {"kept": 0, "disputed": 0, "unconfirmed": 0, "not_tabulated": 0}
+
+    def cell(at: dict[str, Key]) -> float | None:
+        seen = [
+            (obs["source"], obs["decimals"], _observed(obs, at))
+            for obs in observations
+            if _covers(obs, at)
+        ]
+        computed = definition.compute(at) if definition.compute else None
+        value, reason, detail = _decide(definition, computed, seen)
+        counts[reason] += 1
+        if reason != "kept":
+            flags.append({"at": at, "reason": reason, "detail": detail})
+        return value
+
+    values = _grid(definition.axes, {}, cell)
+    checks = [
+        {
+            "source": SOURCES[obs["source"]].as_json(),
+            "cells_compared": len(obs["cells"]),
+            **({"note": obs["note"]} if "note" in obs else {}),
+        }
+        for obs in observations
+    ]
+    table = {
+        "format": FORMAT_VERSION,
+        "table_id": definition.table_id,
+        "standard": spec.standard,
+        "title": spec.title,
+        "unit": spec.unit,
+        "source": {
+            "document": spec.document,
+            "edition": EDITION,
+            "locator": f"{spec.locator} (presumed)",
+            "note": NOTE,
+        },
+        "axes": [
+            {"name": name, "unit": axis.unit, "keys": list(keys)}
+            for (name, keys), axis in zip(definition.axes, spec.axes, strict=True)
+        ],
+        "values": values,
+        "derivation": {
+            "kind": definition.kind.value,
+            "status": PENDING_OFFICIAL,
+            "method": definition.method,
+            "formula": definition.formula,
+            "decimals": definition.decimals,
+            "inputs": [
+                {
+                    "name": item.name,
+                    "value": item.value,
+                    "sources": [SOURCES[source].url for source in item.sources],
+                }
+                for item in definition.inputs
+            ],
+            "cross_checks": checks,
+            "excluded_sources": [
+                {"source": SOURCES[ex["source"]].as_json(), "reason": ex["reason"]}
+                for ex in record.get("excluded", [])
+            ],
+            "flags": flags,
+        },
+    }
+    parse_table(table, definition.table_id)  # the loader must accept what we build
+    _check_spec(spec, table)
+    return table, {"definition": definition, "counts": counts, "flags": flags}
+
+
+def _decide(
+    definition: Definition,
+    computed: float | None,
+    seen: Sequence[tuple[str, int, float | None]],
+) -> tuple[float | None, str, str]:
+    listed = "; ".join(f"{source}: {_fmt(value)}" for source, _, value in seen) or "none"
+    given = [(source, decimals, value) for source, decimals, value in seen if value is not None]
+    blank = [source for source, _, value in seen if value is None]
+
+    if definition.compute is not None and computed is None:
+        if given:
+            return None, "disputed", f"not computable, yet sources give a value ({listed})"
+        return None, "not_tabulated", "outside the formula's range; sources leave it empty"
+    if not given and blank:
+        detail = "sources leave this cell empty"
+        if computed is not None:
+            detail += f" (the formula would give {computed:.4f})"
+        return None, "not_tabulated", detail
+
+    kept: float | None
+    if definition.compute is not None:
+        assert computed is not None
+        kept = round_half_up(computed, definition.decimals)
+        disagree = [
+            (source, value)
+            for source, decimals, value in given
+            if round_half_up(computed, decimals) != value
+        ]
+        detail_head = f"computed {computed:.4f} (rounded {_fmt(kept)})"
+    else:
+        distinct = {value for _, _, value in given}
+        kept = given[0][2] if len(distinct) == 1 and given else None
+        disagree = [] if len(distinct) <= 1 else [(s, v) for s, _, v in given]
+        detail_head = "consensus"
+
+    if disagree or blank:
+        return None, "disputed", f"{detail_head}; observations: {listed}"
+    if len(given) < MIN_INDEPENDENT_SOURCES:
+        return (
+            None,
+            "unconfirmed",
+            (f"{detail_head}; only {len(given)} source(s) give this cell ({listed})"),
+        )
+    return kept, "kept", ""
+
+
+def _grid(
+    axes: tuple[tuple[str, tuple[Key, ...]], ...],
+    at: dict[str, Key],
+    cell: Callable[[dict[str, Key]], float | None],
+) -> Any:
+    if not axes:
+        return cell(dict(at))
+    (name, keys), rest = axes[0], axes[1:]
+    return [_grid(rest, {**at, name: key}, cell) for key in keys]
+
+
+def _covers(observation: dict[str, Any], at: dict[str, Key]) -> bool:
+    return any(c["at"] == at for c in observation["cells"])
+
+
+def _observed(observation: dict[str, Any], at: dict[str, Key]) -> float | None:
+    for c in observation["cells"]:
+        if c["at"] == at:
+            value = c["value"]
+            return None if value is None else float(value)
+    return None
+
+
+def _check_spec(spec: TableSpec, table: dict[str, Any]) -> None:
+    content = parse_table(table, spec.table_id).content
+    spec.require(content)
+
+
+def _fmt(value: float | None) -> str:
+    return "empty" if value is None else f"{value:g}"
+
+
+# --------------------------------------------------------------------- output
+
+
+def render_report(summaries: list[dict[str, Any]]) -> str:
+    lines = [
+        "# Cross-check report",
+        "",
+        "Generated by `python -m elec_engine.derivations.build`. Do not edit by hand.",
+        "",
+        "Every value is **computed and cross-checked, pending comparison with the official "
+        "standard**. A cell is kept only if at least two independent free sources give it "
+        "and none disagrees. Every other cell is left empty and listed below for an "
+        "engineer to settle against the standard.",
+        "",
+        "| Table | Kept | Disputed | Unconfirmed | Not tabulated |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for summary in summaries:
+        c = summary["counts"]
+        lines.append(
+            f"| `{summary['definition'].table_id}` | {c['kept']} | {c['disputed']} "
+            f"| {c['unconfirmed']} | {c['not_tabulated']} |"
+        )
+    for summary in summaries:
+        flagged = [f for f in summary["flags"] if f["reason"] != "not_tabulated"]
+        if not flagged:
+            continue
+        lines += ["", f"## `{summary['definition'].table_id}`", ""]
+        for flag in flagged:
+            where = ", ".join(f"{k} = {v}" for k, v in flag["at"].items())
+            lines.append(f"- **{flag['reason']}** ({where}): {flag['detail']}")
+    lines += ["", "## Sources", ""]
+    for source in SOURCES.values():
+        lines.append(
+            f"- `{source.id}`: {source.publisher}, *{source.title}* ({source.edition}), "
+            f"{source.locator}. <{source.url}>"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="elec_engine.derivations.build")
+    parser.add_argument("--check", action="store_true", help="fail if outputs are stale")
+    args = parser.parse_args(argv)
+
+    stale: list[str] = []
+    summaries = []
+    for definition in DEFINITIONS:
+        table, summary = build(definition)
+        summaries.append(summary)
+        path = BUNDLED_DATA_DIR / f"{definition.table_id}.json"
+        stale += _write_or_check(path, json.dumps(table, ensure_ascii=False, indent=1) + "\n", args)
+    stale += _write_or_check(REPORT_PATH, render_report(summaries), args)
+    if stale:
+        print("stale: " + ", ".join(stale), file=sys.stderr)
+        return 1
+    return 0
+
+
+def _write_or_check(path: Path, text: str, args: argparse.Namespace) -> list[str]:
+    if args.check:
+        current = path.read_text(encoding="utf-8") if path.exists() else None
+        return [] if current == text else [str(path)]
+    path.write_text(text, encoding="utf-8")
+    print(f"written {path}")
+    return []
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,570 @@
+{
+ "table_id": "iec_60364_5_52.ambient_air_correction",
+ "observations": [
+  {
+   "source": "schneider_eig_cable_sizing",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.22
+    },
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.17
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 1.06
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.94
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "ambient_temperature": 55,
+      "insulation": "PVC"
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "ambient_temperature": 55,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "ambient_temperature": 60,
+      "insulation": "PVC"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "ambient_temperature": 60,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ambient_temperature": 65,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 65,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "ambient_temperature": 70,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 70,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "ambient_temperature": 75,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 75,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "ambient_temperature": 80,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 80,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.41
+    }
+   ]
+  },
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.22
+    },
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.17
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 1.06
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.94
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "ambient_temperature": 55,
+      "insulation": "PVC"
+     },
+     "value": 0.61
+    },
+    {
+     "at": {
+      "ambient_temperature": 55,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "ambient_temperature": 60,
+      "insulation": "PVC"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "ambient_temperature": 60,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ambient_temperature": 65,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 65,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "ambient_temperature": 70,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 70,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "ambient_temperature": 75,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 75,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "ambient_temperature": 80,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ambient_temperature": 80,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.41
+    }
+   ]
+  },
+  {
+   "source": "nexans_be_correction",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.22
+    },
+    {
+     "at": {
+      "ambient_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.17
+    },
+    {
+     "at": {
+      "ambient_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "ambient_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 1.06
+    },
+    {
+     "at": {
+      "ambient_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.93
+    },
+    {
+     "at": {
+      "ambient_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.79
+    },
+    {
+     "at": {
+      "ambient_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ambient_temperature": 50,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.82
+    }
+   ]
+  }
+ ],
+ "excluded": []
+}

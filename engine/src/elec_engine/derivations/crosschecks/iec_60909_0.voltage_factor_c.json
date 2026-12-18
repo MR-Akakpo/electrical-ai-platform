@@ -1,0 +1,130 @@
+{
+ "table_id": "iec_60909_0.voltage_factor_c",
+ "observations": [
+  {
+   "source": "phasetophase_vision_iec60909",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +6 %",
+      "case": "cmax"
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +6 %",
+      "case": "cmin"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +10 %",
+      "case": "cmax"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +10 %",
+      "case": "cmin"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "MV above 1 kV up to 35 kV",
+      "case": "cmax"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "MV above 1 kV up to 35 kV",
+      "case": "cmin"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+      "case": "cmax"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+      "case": "cmin"
+     },
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "source": "filipinoengineer_sc",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +6 %",
+      "case": "cmax"
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +6 %",
+      "case": "cmin"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +10 %",
+      "case": "cmax"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "LV 100 V-1 kV, tolerance +10 %",
+      "case": "cmin"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "MV above 1 kV up to 35 kV",
+      "case": "cmax"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "nominal_voltage_range": "MV above 1 kV up to 35 kV",
+      "case": "cmin"
+     },
+     "value": 1.0
+    }
+   ],
+   "note": "The high-voltage row is blank on the page."
+  }
+ ],
+ "excluded": [
+  {
+   "source": "industrialmonitordirect_c",
+   "reason": "Gives a single low-voltage row (cmax 1.10, cmin 0.95) without the +6 % / +10 % tolerance classes, so it cannot be mapped to this table's rows without guessing."
+  },
+  {
+   "source": "schneider_ct158",
+   "reason": "Gives the values of the superseded IEC 909:1988 (LV 230/400 V: cmax 1.00, cmin 0.95; other LV: 1.05 / 1.00; HV: 1.10 / 1.00). Different edition, not a disagreement."
+  },
+  {
+   "source": "bis_is_13234_1992",
+   "reason": "Identical with IEC 909:1988; same values as Schneider CT 158. Different edition, not a disagreement."
+  }
+ ]
+}

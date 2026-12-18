@@ -2,6 +2,7 @@
 
 from elec_engine.core.citation import Source, Traced
 from elec_engine.core.errors import (
+    DisputedNormativeDataError,
     ElecEngineError,
     InvalidInputError,
     MissingNormativeDataError,
@@ -9,6 +10,7 @@ from elec_engine.core.errors import (
 )
 
 __all__ = [
+    "DisputedNormativeDataError",
     "ElecEngineError",
     "InvalidInputError",
     "MissingNormativeDataError",

@@ -7,10 +7,16 @@ A table is a JSON file named ``<table_id>.json``. There are two kinds:
 * a **verified table**: two independent entries of the same table that matched
   value for value, merged by ``elec-tables compare``
   (``"verification": {"entered_by", "checked_by", "checked_on"}``).
+* a **derived table**: values computed from published physics, or taken from
+  the consensus of several free sources, then cross-checked against at least
+  two independent sources (``"derivation": {...}``, built by
+  ``elec_engine.derivations``). Its status is always "pending comparison with
+  the official standard". A cell on which sources disagree, or that fewer than
+  two sources confirm, is left empty and flagged: looking it up raises.
 
-``load_table`` returns verified tables only. Tables under copyright are not
-shipped in the public repository: users who hold the standard keep them in a
-local folder named by ``ELEC_ENGINE_DATA_DIR``.
+``load_table`` returns verified and derived tables, never single entries.
+Tables under copyright are not shipped in the public repository: users who
+hold the standard keep them in a local folder named by ``ELEC_ENGINE_DATA_DIR``.
 
 Format (``format: 1``)::
 
@@ -37,13 +43,15 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 from elec_engine.core.citation import Source
 from elec_engine.core.errors import (
+    DisputedNormativeDataError,
     InvalidInputError,
     MissingNormativeDataError,
     UnverifiedDataError,
@@ -114,17 +122,74 @@ class TableContent:
         return float(cell)
 
 
+class Provenance(StrEnum):
+    VERIFIED_TRANSCRIPTION = "verified_transcription"
+    """Transcribed from the official standard by two people, entries matched."""
+
+    COMPUTED_CROSS_CHECKED = "computed_cross_checked"
+    """Computed from published physics, cross-checked against free sources."""
+
+    CROSS_CHECKED_CONSENSUS = "cross_checked_consensus"
+    """Not computable: taken where several free sources agree."""
+
+
+PENDING_OFFICIAL = "pending_official_comparison"
+DERIVED_KINDS = (Provenance.COMPUTED_CROSS_CHECKED, Provenance.CROSS_CHECKED_CONSENSUS)
+MIN_INDEPENDENT_SOURCES = 2
+
+
+@dataclass(frozen=True, slots=True)
+class Flag:
+    """A cell left empty on purpose, with the reason."""
+
+    at: tuple[tuple[str, Key], ...]
+    reason: str
+    detail: str
+
+
+@dataclass(frozen=True, slots=True)
+class Derivation:
+    kind: Provenance
+    method: str
+    sources_checked: tuple[str, ...]
+    flags: tuple[Flag, ...] = field(default_factory=tuple)
+    raw: Any = None
+
+
 @dataclass(frozen=True, slots=True)
 class NormativeTable:
     content: TableContent
-    verification: Verification
+    provenance: Provenance
+    verification: Verification | None = None
+    derivation: Derivation | None = None
 
     @property
     def table_id(self) -> str:
         return self.content.table_id
 
+    @property
+    def is_provisional(self) -> bool:
+        """True until the values have been compared with the official standard."""
+        return self.provenance is not Provenance.VERIFIED_TRANSCRIPTION
+
     def lookup(self, **coordinates: Key) -> float:
-        return self.content.lookup(**coordinates)
+        try:
+            return self.content.lookup(**coordinates)
+        except MissingNormativeDataError:
+            flag = self._flag_at(coordinates)
+            if flag is None:
+                raise
+            raise DisputedNormativeDataError(
+                f"{self.table_id} {coordinates}: {flag.reason}. {flag.detail}"
+            ) from None
+
+    def _flag_at(self, coordinates: dict[str, Key]) -> Flag | None:
+        if self.derivation is None:
+            return None
+        for flag in self.derivation.flags:
+            if all(_same_key(coordinates[name], key) for name, key in flag.at):
+                return flag
+        return None
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,7 +205,7 @@ def load_table(table_id: str, data_dir: Path | None = None) -> NormativeTable:
     """Load a verified table, from ``data_dir``, then ``ELEC_ENGINE_DATA_DIR``,
     then the tables bundled with the engine."""
     path = find_table_file(table_id, data_dir)
-    table = parse_verified(read_json(path), path)
+    table = parse_table(read_json(path), path)
     if table.table_id != table_id:
         raise UnverifiedDataError(f"{path}: table_id {table.table_id!r} != {table_id!r}")
     return table
@@ -174,13 +239,19 @@ def read_json(path: Path) -> Any:
         raise UnverifiedDataError(f"{path}: invalid JSON ({error})") from error
 
 
-def parse_verified(raw: Any, origin: Path | str) -> NormativeTable:
+def parse_table(raw: Any, origin: Path | str) -> NormativeTable:
+    """Parse a verified or derived table. Single entries are refused."""
     content = parse_content(raw, origin)
     if "entry" in raw:
         raise UnverifiedDataError(
             f"{origin}: this is a single entry, not a verified table. "
             "Compare it with a second, independent entry (elec-tables compare)."
         )
+    if "derivation" in raw and "verification" in raw:
+        raise UnverifiedDataError(f"{origin}: a table is either verified or derived, not both")
+    if "derivation" in raw:
+        derivation = _parse_derivation(raw["derivation"], content, origin)
+        return NormativeTable(content=content, provenance=derivation.kind, derivation=derivation)
     try:
         check = raw["verification"]
         verification = Verification(
@@ -194,7 +265,60 @@ def parse_verified(raw: Any, origin: Path | str) -> NormativeTable:
         ) from error
     if verification.entered_by.casefold() == verification.checked_by.casefold():
         raise UnverifiedDataError(f"{origin}: the checker must be a different person")
-    return NormativeTable(content=content, verification=verification)
+    return NormativeTable(
+        content=content,
+        provenance=Provenance.VERIFIED_TRANSCRIPTION,
+        verification=verification,
+    )
+
+
+def _parse_derivation(raw: Any, content: TableContent, origin: Path | str) -> Derivation:
+    kind = raw.get("kind") if isinstance(raw, dict) else None
+    if kind not in {derived.value for derived in DERIVED_KINDS}:
+        raise UnverifiedDataError(f"{origin}: unknown derivation kind {kind!r}")
+    try:
+        if raw["status"] != PENDING_OFFICIAL:
+            raise UnverifiedDataError(
+                f"{origin}: a derived table stays {PENDING_OFFICIAL!r} until it is compared "
+                "with the official standard and transcribed as a verified table"
+            )
+        checks = raw["cross_checks"]
+        sources = tuple(_text(check["source"]["url"]) for check in checks)
+        flags = tuple(
+            Flag(
+                at=tuple((str(name), key) for name, key in flag["at"].items()),
+                reason=_text(flag["reason"]),
+                detail=str(flag.get("detail", "")),
+            )
+            for flag in raw["flags"]
+        )
+        derivation = Derivation(
+            kind=Provenance(raw["kind"]),
+            method=_text(raw["method"]),
+            sources_checked=sources,
+            flags=flags,
+            raw=raw,
+        )
+    except UnverifiedDataError:
+        raise
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        raise UnverifiedDataError(f"{origin}: malformed derivation ({error})") from error
+    if len(set(sources)) < MIN_INDEPENDENT_SOURCES:
+        raise UnverifiedDataError(
+            f"{origin}: a derived table needs at least {MIN_INDEPENDENT_SOURCES} "
+            "independent cross-check sources"
+        )
+    for flag in flags:
+        coordinates = dict(flag.at)
+        try:
+            cell: Any = content.values
+            for axis in content.axes:
+                cell = cell[axis.index(coordinates[axis.name])]
+        except (KeyError, InvalidInputError) as error:
+            raise UnverifiedDataError(f"{origin}: flag at unknown cell {coordinates}") from error
+        if cell is not None:
+            raise UnverifiedDataError(f"{origin}: flagged cell {coordinates} must be empty")
+    return derivation
 
 
 def parse_entry(raw: Any, origin: Path | str) -> TableEntry:

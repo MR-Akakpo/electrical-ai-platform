@@ -15,6 +15,7 @@ web (Next.js, FR/EN/ES)  ──HTTP──▶  api (FastAPI)  ──▶  engine (
 - **`regional`** : `RegionalSettings` (fréquence, tensions nominales, système d'unités, langue). Ces réglages ne remplacent jamais une règle normative.
 - **`standards`** : chaque norme est un `StandardModule` enregistré dans le registre. Les modules nationaux déclarent le module qu'ils étendent. Chaque module liste ses tables requises (`required_tables`). Son état (`not_loaded`, `partial`, `verified`) est calculé à partir des tables réellement disponibles, jamais déclaré à la main.
 - **`data`** : format des tables (axes nommés avec unités, valeurs imbriquées, `null` pour une case vide), recherche exacte sans interpolation, `load_table()` (dossier donné, puis `ELEC_ENGINE_DATA_DIR`, puis tables publiques livrées). Un `TableSpec` décrit ce qu'un module attend d'une table. L'outil `elec-tables` gère la double saisie : modèle vide, validation, comparaison cellule par cellule, fusion. Voir [saisie-des-tables.md](saisie-des-tables.md).
+- **`derivations`** : tables calculées par la physique (ou par consensus de sources) et recoupées avec au moins deux sources gratuites indépendantes, avec un rapport des cases signalées. Voir [valeurs-calculees-et-recoupees.md](valeurs-calculees-et-recoupees.md).
 - **`calculations`** : fonctions pures qui renvoient des `Traced`.
 
 ## API

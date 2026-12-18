@@ -12,9 +12,13 @@ from elec_engine.standards.base import DataStatus, StandardModule
 
 @dataclass(frozen=True, slots=True)
 class Coverage:
+    """``verified``: transcribed from the official standard by two people.
+    ``provisional``: computed and cross-checked, pending official comparison."""
+
     module_id: str
     required: tuple[str, ...]
     verified: tuple[str, ...]
+    provisional: tuple[str, ...]
     missing: tuple[str, ...]
     invalid: tuple[tuple[str, str], ...]
 
@@ -22,11 +26,12 @@ class Coverage:
     def status(self) -> DataStatus:
         if self.required and len(self.verified) == len(self.required):
             return DataStatus.VERIFIED
-        return DataStatus.PARTIAL if self.verified else DataStatus.NOT_LOADED
+        return DataStatus.PARTIAL if self.verified or self.provisional else DataStatus.NOT_LOADED
 
 
 def coverage(module: StandardModule, data_dir: Path | None = None) -> Coverage:
     verified: list[str] = []
+    provisional: list[str] = []
     missing: list[str] = []
     invalid: list[tuple[str, str]] = []
     for spec in module.required_tables:
@@ -38,11 +43,12 @@ def coverage(module: StandardModule, data_dir: Path | None = None) -> Coverage:
         except UnverifiedDataError as error:
             invalid.append((spec.table_id, str(error)))
         else:
-            verified.append(spec.table_id)
+            (provisional if table.is_provisional else verified).append(spec.table_id)
     return Coverage(
         module_id=module.id,
         required=tuple(spec.table_id for spec in module.required_tables),
         verified=tuple(verified),
+        provisional=tuple(provisional),
         missing=tuple(missing),
         invalid=tuple(invalid),
     )

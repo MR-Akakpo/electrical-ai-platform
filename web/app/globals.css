@@ -138,3 +138,7 @@ dd {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+.coverage.provisional {
+  color: var(--warn);
+}

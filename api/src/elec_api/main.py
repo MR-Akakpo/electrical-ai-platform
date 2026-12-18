@@ -5,7 +5,12 @@ not start, instead of starting with a module silently missing.
 """
 
 from elec_engine import __version__ as engine_version
-from elec_engine.core import ElecEngineError, InvalidInputError, MissingNormativeDataError
+from elec_engine.core import (
+    DisputedNormativeDataError,
+    ElecEngineError,
+    InvalidInputError,
+    MissingNormativeDataError,
+)
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -36,6 +41,8 @@ def create_app() -> FastAPI:
         status = 422 if isinstance(error, InvalidInputError) else 409
         if isinstance(error, MissingNormativeDataError):
             status = 503
+        if isinstance(error, DisputedNormativeDataError):
+            status = 409
         return JSONResponse(
             status_code=status,
             content={"error": type(error).__name__, "detail": str(error)},

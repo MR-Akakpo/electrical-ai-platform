@@ -4,7 +4,7 @@
 
 Plateforme open source de calcul pour les bureaux d'études électriques, les concepteurs et les étudiants. Elle repose sur un cœur IEC commun, auquel se branchent des normes nationales. Chaque résultat affiche sa formule et sa référence normative.
 
-> **État : Phase 0, socle.** La structure est en place, mais aucune table normative n'est encore saisie. Tant qu'une donnée n'est pas vérifiée, le moteur refuse de conclure. L'ancien code, jugé non fiable, est archivé dans [`legacy/`](legacy/README.md) et n'est jamais appelé.
+> **État : Phase 1.** Quatre tables du cœur IEC sont calculées et recoupées. Elles restent provisoires tant qu'elles n'ont pas été comparées à la norme officielle. Aucune table officielle n'est encore saisie. Tant qu'une donnée n'est pas vérifiée, le moteur refuse de conclure. L'ancien code, jugé non fiable, est archivé dans [`legacy/`](legacy/README.md) et n'est jamais appelé.
 
 ## Principes
 
@@ -49,6 +49,10 @@ Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && np
 ## Tables normatives sous droits
 
 Les normes sont payantes, et leurs tables ne peuvent pas être publiées ici. Si vous détenez une norme, saisissez ses tables avec l'outil `elec-tables`, en suivant le guide [docs/saisie-des-tables.md](docs/saisie-des-tables.md) (double saisie par deux personnes, comparaison automatique). Les fichiers restent dans `local-data/`, ou dans le dossier indiqué par `ELEC_ENGINE_DATA_DIR`. Ce dossier est ignoré par Git.
+
+## Valeurs calculées et recoupées
+
+Sans accès aux normes payantes, certaines tables sont **calculées à partir de la physique publiée et recoupées avec au moins deux sources gratuites indépendantes** (guides Schneider Electric, catalogues de fabricants, littérature ouverte). Elles portent le statut « en attente de comparaison avec la norme officielle ». Toute case sur laquelle les sources divergent est laissée vide et signalée, jamais choisie. Voir [docs/valeurs-calculees-et-recoupees.md](docs/valeurs-calculees-et-recoupees.md).
 
 ## Contribuer
 
