@@ -110,8 +110,12 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
     assert (
         pvc.lookup(installation_method="A1", conductor_material="copper", cross_section=1.5) == 13.5
     )
-    with pytest.raises(DisputedNormativeDataError, match="disputed"):
-        pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16)
+    # Ruled: Eupen and Schneider agree, Prysmian lists no 16 mm² aluminium cable.
+    assert (
+        pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16) == 53
+    )
+    with pytest.raises(DisputedNormativeDataError, match="unconfirmed|disputed"):
+        pvc.lookup(installation_method="A1", conductor_material="aluminium", cross_section=16)
 
 
 def test_grouping_and_soil_factors() -> None:
@@ -122,5 +126,6 @@ def test_grouping_and_soil_factors() -> None:
     air = load_table("iec_60364_5_52.grouping_in_air")
     ladder = "5. single layer on ladder support or cleats (methods E, F)"
     assert air.lookup(arrangement=ladder, number_of_circuits=4) == 0.80
-    with pytest.raises(DisputedNormativeDataError, match="disputed"):
-        air.lookup(arrangement=ladder, number_of_circuits=12)
+    # Ruled from the table's note: no further reduction beyond nine circuits.
+    assert air.lookup(arrangement=ladder, number_of_circuits=12) == 0.78
+    assert direct.lookup(number_of_circuits=16, spacing="0.5 m") == 0.68

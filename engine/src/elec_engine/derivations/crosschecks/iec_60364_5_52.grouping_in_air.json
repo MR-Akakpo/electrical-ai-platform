@@ -1037,5 +1037,138 @@
    "reason": "Figure G22 of the simplified approach (table C.52.3) is not compared: it is the simplified method's table, not B.52.17. Figure G16 of the general method is used instead."
   }
  ],
- "rulings": []
+ "rulings": [
+  {
+   "at": {
+    "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+    "number_of_circuits": 12
+   },
+   "value": 0.7,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+    "number_of_circuits": 16
+   },
+   "value": 0.7,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+    "number_of_circuits": 20
+   },
+   "value": 0.7,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+    "number_of_circuits": 12
+   },
+   "value": 0.61,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+    "number_of_circuits": 16
+   },
+   "value": 0.61,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+    "number_of_circuits": 20
+   },
+   "value": 0.61,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+    "number_of_circuits": 12
+   },
+   "value": 0.72,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+    "number_of_circuits": 16
+   },
+   "value": 0.72,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+    "number_of_circuits": 20
+   },
+   "value": 0.72,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+    "number_of_circuits": 12
+   },
+   "value": 0.78,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+    "number_of_circuits": 16
+   },
+   "value": 0.78,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  },
+  {
+   "at": {
+    "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+    "number_of_circuits": 20
+   },
+   "value": 0.78,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Note du tableau appliquée (the table's own note applied)",
+   "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value."
+  }
+ ]
 }

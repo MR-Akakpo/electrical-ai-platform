@@ -113,3 +113,18 @@ La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simpl
 - **Second exemple indépendant :** [ECalPro](https://ecalpro.com/blog/short-circuit-calculation-iec-60909-walkthrough), transformateur de 1000 kVA. Le calcul retrouve 18,21 kA, κ = 1,325 et ip = 34,1 kA.
 - **Version IEC** (`elec_engine.standards.iec.short_circuit`) : les facteurs c viennent du tableau recoupé.
 - **Pas encore couvert :** les courants minimaux, les défauts monophasés et biphasés, l'apport des moteurs et les réseaux maillés.
+
+## Arbitrages techniques du 18/12/2026 (délégués par le propriétaire du projet)
+
+MOUHAMED a délégué ces choix (« utilise ton expertise la plus avancée pour faire des choix fiables »). Chaque arbitrage est enregistré dans la table avec son auteur, sa règle et sa raison.
+
+| Cases | Valeur retenue | Raison |
+| --- | --- | --- |
+| Groupement enterré, 16 circuits à 0,5 m | 0,68 | Eupen et Prysmian donnent 0,68. Le 0,38 de Schneider casse sa propre colonne, qui décroît de 0,71 (12 circuits) à 0,66 (20 circuits) : c'est une coquille, pas un désaccord. |
+| Groupement à l'air, lignes 2 à 5, à 12, 16 et 20 circuits (12 cases) | La valeur à 9 circuits (0,70, 0,61, 0,72, 0,78) | La norme laisse ces cases vides avec la note « pas de facteur de réduction supplémentaire au-delà de neuf circuits ». Le facteur à appliquer est donc celui de 9 circuits, que Prysmian imprime et sur lequel les trois sources concordent. |
+| Courant admissible PVC 3 chargés, aluminium 16 mm², méthodes B1 à D2 (5 cases) | 53, 48, 59, 50, 53 A | Eupen et Schneider donnent la même valeur. Prysmian n'a aucun câble aluminium de 16 mm² (ses lignes commencent à 25 mm²) : sa case vide ne dit rien de la valeur. |
+
+**Cases laissées refusées :**
+- **Aluminium 16 mm², méthodes A1 et A2 en PVC :** une seule source.
+- **Aluminium 16 mm² en XLPE :** une seule source, Eupen. Le calcul IEC 60287 donne 65 A en D2, contre 64 A chez Eupen, ce qui est plausible mais ne remplace pas une seconde source.
+- **XLPE, méthodes A1 et A2 :** une seule source.

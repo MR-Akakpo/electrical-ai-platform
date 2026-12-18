@@ -157,7 +157,7 @@
     null,
     null,
     null,
-    null,
+    53.0,
     70.0,
     86.0,
     104.0,
@@ -195,7 +195,7 @@
     null,
     null,
     null,
-    null,
+    48.0,
     62.0,
     77.0,
     92.0,
@@ -233,7 +233,7 @@
     null,
     null,
     null,
-    null,
+    59.0,
     73.0,
     90.0,
     110.0,
@@ -271,7 +271,7 @@
     null,
     null,
     null,
-    null,
+    50.0,
     64.0,
     77.0,
     91.0,
@@ -309,7 +309,7 @@
     null,
     null,
     null,
-    null,
+    53.0,
     69.0,
     83.0,
     99.0,
@@ -537,57 +537,198 @@
    },
    {
     "at": {
+     "installation_method": "B2",
+     "conductor_material": "aluminium",
+     "cross_section": 1.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "B2",
+     "conductor_material": "aluminium",
+     "cross_section": 2.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "B2",
+     "conductor_material": "aluminium",
+     "cross_section": 4
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "B2",
+     "conductor_material": "aluminium",
+     "cross_section": 6
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "B2",
+     "conductor_material": "aluminium",
+     "cross_section": 10
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "C",
+     "conductor_material": "aluminium",
+     "cross_section": 1.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "C",
+     "conductor_material": "aluminium",
+     "cross_section": 2.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "C",
+     "conductor_material": "aluminium",
+     "cross_section": 4
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "C",
+     "conductor_material": "aluminium",
+     "cross_section": 6
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "C",
+     "conductor_material": "aluminium",
+     "cross_section": 10
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D1",
+     "conductor_material": "aluminium",
+     "cross_section": 1.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D1",
+     "conductor_material": "aluminium",
+     "cross_section": 2.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D1",
+     "conductor_material": "aluminium",
+     "cross_section": 4
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D1",
+     "conductor_material": "aluminium",
+     "cross_section": 6
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D1",
+     "conductor_material": "aluminium",
+     "cross_section": 10
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D2",
+     "conductor_material": "aluminium",
+     "cross_section": 1.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D2",
+     "conductor_material": "aluminium",
+     "cross_section": 2.5
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D2",
+     "conductor_material": "aluminium",
+     "cross_section": 4
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D2",
+     "conductor_material": "aluminium",
+     "cross_section": 6
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "installation_method": "D2",
+     "conductor_material": "aluminium",
+     "cross_section": 10
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   }
+  ],
+  "rulings": [
+   {
+    "at": {
      "installation_method": "B1",
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "value": 53.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+    "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53"
    },
    {
     "at": {
@@ -595,53 +736,12 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 48; schneider_eig_cable_sizing: 48"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "value": 48.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+    "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 48; schneider_eig_cable_sizing: 48"
    },
    {
     "at": {
@@ -649,53 +749,12 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59; schneider_eig_cable_sizing: 59"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "value": 59.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+    "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59; schneider_eig_cable_sizing: 59"
    },
    {
     "at": {
@@ -703,53 +762,12 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 50; schneider_eig_cable_sizing: 50"
-   },
-   {
-    "at": {
-     "installation_method": "D2",
-     "conductor_material": "aluminium",
-     "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D2",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D2",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D2",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D2",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "value": 50.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+    "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 50; schneider_eig_cable_sizing: 50"
    },
    {
     "at": {
@@ -757,10 +775,13 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53"
+    "value": 53.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+    "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53"
    }
-  ],
-  "rulings": []
+  ]
  }
 }

@@ -1179,5 +1179,17 @@
   }
  ],
  "excluded": [],
- "rulings": []
+ "rulings": [
+  {
+   "at": {
+    "number_of_circuits": 16,
+    "spacing": "0.5 m"
+   },
+   "value": 0.68,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Coquille manifeste écartée (obvious misprint set aside)",
+   "reason": "Eupen and Prysmian give 0.68. Schneider's 0.38 breaks its own column, which must decrease steadily with the number of circuits (0.71 at 12, 0.66 at 20): 0.38 at 16 is impossible between them, so it is a misprint, not a disagreement."
+  }
+ ]
 }

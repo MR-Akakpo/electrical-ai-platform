@@ -4608,5 +4608,66 @@
   }
  ],
  "excluded": [],
- "rulings": []
+ "rulings": [
+  {
+   "at": {
+    "installation_method": "B1",
+    "conductor_material": "aluminium",
+    "cross_section": 16
+   },
+   "value": 53.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+   "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value."
+  },
+  {
+   "at": {
+    "installation_method": "B2",
+    "conductor_material": "aluminium",
+    "cross_section": 16
+   },
+   "value": 48.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+   "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value."
+  },
+  {
+   "at": {
+    "installation_method": "C",
+    "conductor_material": "aluminium",
+    "cross_section": 16
+   },
+   "value": 59.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+   "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value."
+  },
+  {
+   "at": {
+    "installation_method": "D1",
+    "conductor_material": "aluminium",
+    "cross_section": 16
+   },
+   "value": 50.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+   "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value."
+  },
+  {
+   "at": {
+    "installation_method": "D2",
+    "conductor_material": "aluminium",
+    "cross_section": 16
+   },
+   "value": 53.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "Case vide d'une source n'est pas un désaccord (an empty cell is not a disagreement)",
+   "reason": "Eupen and Schneider give the same value; Prysmian lists no 16 mm² aluminium cable at all (its aluminium rows start at 25 mm²), so its empty cell says nothing about the value."
+  }
+ ]
 }
