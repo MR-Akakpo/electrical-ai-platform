@@ -43,7 +43,7 @@
  ],
  "values": [
   [
-   null,
+   1.1,
    1.07
   ],
   [
@@ -59,8 +59,8 @@
    0.96
   ],
   [
-   null,
-   null
+   0.89,
+   0.93
   ],
   [
    0.84,
@@ -72,7 +72,7 @@
   ],
   [
    0.71,
-   null
+   0.8
   ],
   [
    0.63,
@@ -178,38 +178,6 @@
   "flags": [
    {
     "at": {
-     "ground_temperature": 10,
-     "insulation": "PVC"
-    },
-    "reason": "disputed",
-    "detail": "computed 1.0954 (rounded 1.1); observations: schneider_eig_cable_sizing: 1.1; eupen_lv_2022: 1.1; nexans_be_correction: 1.09"
-   },
-   {
-    "at": {
-     "ground_temperature": 30,
-     "insulation": "PVC"
-    },
-    "reason": "disputed",
-    "detail": "computed 0.8944 (rounded 0.89); observations: schneider_eig_cable_sizing: 0.89; eupen_lv_2022: 0.89; nexans_be_correction: 0.9"
-   },
-   {
-    "at": {
-     "ground_temperature": 30,
-     "insulation": "XLPE/EPR"
-    },
-    "reason": "disputed",
-    "detail": "computed 0.9258 (rounded 0.93); observations: schneider_eig_cable_sizing: 0.93; eupen_lv_2022: 0.93; nexans_be_correction: 0.92"
-   },
-   {
-    "at": {
-     "ground_temperature": 45,
-     "insulation": "XLPE/EPR"
-    },
-    "reason": "disputed",
-    "detail": "computed 0.8018 (rounded 0.8); observations: schneider_eig_cable_sizing: 0.8; eupen_lv_2022: 0.8; nexans_be_correction: 0.79"
-   },
-   {
-    "at": {
      "ground_temperature": 65,
      "insulation": "PVC"
     },
@@ -239,6 +207,56 @@
     },
     "reason": "not_tabulated",
     "detail": "outside the formula's range; sources leave it empty"
+   }
+  ],
+  "rulings": [
+   {
+    "at": {
+     "ground_temperature": 10,
+     "insulation": "PVC"
+    },
+    "value": 1.1,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree.",
+    "settled": "disputed: computed 1.0954 (rounded 1.1); observations: schneider_eig_cable_sizing: 1.1; eupen_lv_2022: 1.1; nexans_be_correction: 1.09"
+   },
+   {
+    "at": {
+     "ground_temperature": 30,
+     "insulation": "PVC"
+    },
+    "value": 0.89,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree.",
+    "settled": "disputed: computed 0.8944 (rounded 0.89); observations: schneider_eig_cable_sizing: 0.89; eupen_lv_2022: 0.89; nexans_be_correction: 0.9"
+   },
+   {
+    "at": {
+     "ground_temperature": 30,
+     "insulation": "XLPE/EPR"
+    },
+    "value": 0.93,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree.",
+    "settled": "disputed: computed 0.9258 (rounded 0.93); observations: schneider_eig_cable_sizing: 0.93; eupen_lv_2022: 0.93; nexans_be_correction: 0.92"
+   },
+   {
+    "at": {
+     "ground_temperature": 45,
+     "insulation": "XLPE/EPR"
+    },
+    "value": 0.8,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree.",
+    "settled": "disputed: computed 0.8018 (rounded 0.8); observations: schneider_eig_cable_sizing: 0.8; eupen_lv_2022: 0.8; nexans_be_correction: 0.79"
    }
   ]
  }

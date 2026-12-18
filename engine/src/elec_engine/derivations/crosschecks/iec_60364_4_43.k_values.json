@@ -277,5 +277,55 @@
    "note": "The page prints '76/78' for aluminium and says the lower value applies above 300 mm²; read as 78 up to 300 mm² and 76 above."
   }
  ],
- "excluded": []
+ "excluded": [],
+ "rulings": [
+  {
+   "at": {
+    "insulation": "PVC 70 °C",
+    "conductor_material": "aluminium",
+    "section_band": "up_to_300mm2"
+   },
+   "value": 76,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Lower (safer) of the observed values; agrees with the calculation, Schneider and Eupen. myElectrical's '76/78' is taken as a misprint."
+  },
+  {
+   "at": {
+    "insulation": "PVC 70 °C",
+    "conductor_material": "aluminium",
+    "section_band": "above_300mm2"
+   },
+   "value": 68,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Lower (safer) of the observed values; agrees with the calculation, Schneider and Eupen. myElectrical's '76/78' is taken as a misprint."
+  },
+  {
+   "at": {
+    "insulation": "XLPE/EPR 90 °C",
+    "conductor_material": "aluminium",
+    "section_band": "up_to_300mm2"
+   },
+   "value": 94,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Published value of all three sources; lower (safer) than the computed 94.55."
+  },
+  {
+   "at": {
+    "insulation": "XLPE/EPR 90 °C",
+    "conductor_material": "aluminium",
+    "section_band": "above_300mm2"
+   },
+   "value": 94,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Published value of all three sources; lower (safer) than the computed 94.55."
+  }
+ ]
 }

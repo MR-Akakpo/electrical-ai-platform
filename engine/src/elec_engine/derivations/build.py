@@ -11,7 +11,11 @@ Rule for every cell, without exception:
 * consensus tables (nothing to compute): the value is kept only if at least two
   sources give it and all of them agree;
 * otherwise the cell is left empty and flagged, with every observation, so
-  that an engineer can settle it against the official standard.
+  that an engineer can settle it against the official standard;
+* an engineer's ruling (``rulings`` in the cross-check record: value, who,
+  when, rule, reason) fills a flagged cell. The ruling and the observations it
+  settled stay recorded in the table. A ruling on a cell that is not flagged
+  is an error, so rulings never override agreeing sources silently.
 """
 
 from __future__ import annotations
@@ -214,7 +218,13 @@ def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
             raise ValueError(f"unknown source {observation['source']!r}")
 
     flags: list[dict[str, Any]] = []
-    counts = {"kept": 0, "disputed": 0, "unconfirmed": 0, "not_tabulated": 0}
+    rulings_applied: list[dict[str, Any]] = []
+    rulings = list(record.get("rulings", []))
+    for ruling in rulings:
+        for field in ("at", "value", "decided_by", "decided_on", "rule", "reason"):
+            if not ruling.get(field) and ruling.get(field) != 0:
+                raise ValueError(f"ruling {ruling.get('at')} lacks {field!r}")
+    counts = {"kept": 0, "ruled": 0, "disputed": 0, "unconfirmed": 0, "not_tabulated": 0}
 
     def cell(at: dict[str, Key]) -> float | None:
         seen = [
@@ -224,12 +234,22 @@ def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
         ]
         computed = definition.compute(at) if definition.compute else None
         value, reason, detail = _decide(definition, computed, seen)
+        ruling = next((r for r in rulings if r["at"] == at), None)
+        if ruling is not None:
+            if reason not in ("disputed", "unconfirmed"):
+                raise ValueError(f"ruling on {at}, which is {reason}, not flagged")
+            rulings.remove(ruling)
+            rulings_applied.append({**ruling, "settled": f"{reason}: {detail}"})
+            counts["ruled"] += 1
+            return float(ruling["value"])
         counts[reason] += 1
         if reason != "kept":
             flags.append({"at": at, "reason": reason, "detail": detail})
         return value
 
     values = _grid(definition.axes, {}, cell)
+    if rulings:
+        raise ValueError(f"rulings on unknown cells: {[r['at'] for r in rulings]}")
     checks = [
         {
             "source": SOURCES[obs["source"]].as_json(),
@@ -275,11 +295,17 @@ def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
                 for ex in record.get("excluded", [])
             ],
             "flags": flags,
+            "rulings": rulings_applied,
         },
     }
     parse_table(table, definition.table_id)  # the loader must accept what we build
     _check_spec(spec, table)
-    return table, {"definition": definition, "counts": counts, "flags": flags}
+    return table, {
+        "definition": definition,
+        "counts": counts,
+        "flags": flags,
+        "rulings": rulings_applied,
+    }
 
 
 def _decide(
@@ -371,26 +397,33 @@ def render_report(summaries: list[dict[str, Any]]) -> str:
         "",
         "Every value is **computed and cross-checked, pending comparison with the official "
         "standard**. A cell is kept only if at least two independent free sources give it "
-        "and none disagrees. Every other cell is left empty and listed below for an "
-        "engineer to settle against the standard.",
+        "and none disagrees. Every other cell is left empty and listed below, unless "
+        "an engineer's ruling (who, when, rule, reason) settles it.",
         "",
-        "| Table | Kept | Disputed | Unconfirmed | Not tabulated |",
-        "| --- | --- | --- | --- | --- |",
+        "| Table | Kept | Ruled | Disputed | Unconfirmed | Not tabulated |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for summary in summaries:
         c = summary["counts"]
         lines.append(
-            f"| `{summary['definition'].table_id}` | {c['kept']} | {c['disputed']} "
-            f"| {c['unconfirmed']} | {c['not_tabulated']} |"
+            f"| `{summary['definition'].table_id}` | {c['kept']} | {c['ruled']} "
+            f"| {c['disputed']} | {c['unconfirmed']} | {c['not_tabulated']} |"
         )
     for summary in summaries:
         flagged = [f for f in summary["flags"] if f["reason"] != "not_tabulated"]
-        if not flagged:
+        if not flagged and not summary["rulings"]:
             continue
         lines += ["", f"## `{summary['definition'].table_id}`", ""]
         for flag in flagged:
             where = ", ".join(f"{k} = {v}" for k, v in flag["at"].items())
             lines.append(f"- **{flag['reason']}** ({where}): {flag['detail']}")
+        for ruling in summary["rulings"]:
+            where = ", ".join(f"{k} = {v}" for k, v in ruling["at"].items())
+            lines.append(
+                f"- **ruled {ruling['value']:g}** ({where}) by {ruling['decided_by']} on "
+                f"{ruling['decided_on']}, rule: {ruling['rule']}. {ruling['reason']} "
+                f"Settled: {ruling['settled']}"
+            )
     lines += ["", "## Sources", ""]
     for source in SOURCES.values():
         lines.append(

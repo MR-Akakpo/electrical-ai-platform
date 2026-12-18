@@ -148,11 +148,24 @@ class Flag:
 
 
 @dataclass(frozen=True, slots=True)
+class Ruling:
+    """An engineer's decision on a cell the sources did not settle."""
+
+    at: tuple[tuple[str, Key], ...]
+    value: float
+    decided_by: str
+    decided_on: date
+    rule: str
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class Derivation:
     kind: Provenance
     method: str
     sources_checked: tuple[str, ...]
     flags: tuple[Flag, ...] = field(default_factory=tuple)
+    rulings: tuple[Ruling, ...] = field(default_factory=tuple)
     raw: Any = None
 
 
@@ -292,11 +305,23 @@ def _parse_derivation(raw: Any, content: TableContent, origin: Path | str) -> De
             )
             for flag in raw["flags"]
         )
+        rulings = tuple(
+            Ruling(
+                at=tuple((str(name), key) for name, key in ruling["at"].items()),
+                value=float(ruling["value"]),
+                decided_by=_name(ruling["decided_by"]),
+                decided_on=date.fromisoformat(ruling["decided_on"]),
+                rule=_text(ruling["rule"]),
+                reason=_text(ruling["reason"]),
+            )
+            for ruling in raw.get("rulings", [])
+        )
         derivation = Derivation(
             kind=Provenance(raw["kind"]),
             method=_text(raw["method"]),
             sources_checked=sources,
             flags=flags,
+            rulings=rulings,
             raw=raw,
         )
     except UnverifiedDataError:
@@ -318,6 +343,14 @@ def _parse_derivation(raw: Any, content: TableContent, origin: Path | str) -> De
             raise UnverifiedDataError(f"{origin}: flag at unknown cell {coordinates}") from error
         if cell is not None:
             raise UnverifiedDataError(f"{origin}: flagged cell {coordinates} must be empty")
+    for ruling in derivation.rulings:
+        coordinates = dict(ruling.at)
+        try:
+            ruled = content.lookup(**coordinates)
+        except (InvalidInputError, MissingNormativeDataError) as error:
+            raise UnverifiedDataError(f"{origin}: ruling on unusable cell {coordinates}") from error
+        if ruled != ruling.value:
+            raise UnverifiedDataError(f"{origin}: cell {coordinates} differs from its ruling")
     return derivation
 
 

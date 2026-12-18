@@ -44,8 +44,8 @@
    1.0
   ],
   [
-   null,
-   null
+   1.1,
+   1.0
   ]
  ],
  "derivation": {
@@ -128,22 +128,31 @@
     "reason": "Identical with IEC 909:1988; same values as Schneider CT 158. Different edition, not a disagreement."
    }
   ],
-  "flags": [
+  "flags": [],
+  "rulings": [
    {
     "at": {
      "nominal_voltage_range": "HV above 35 kV up to 230 kV",
      "case": "cmax"
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1.1)"
+    "value": 1.1,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV).",
+    "settled": "unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1.1)"
    },
    {
     "at": {
      "nominal_voltage_range": "HV above 35 kV up to 230 kV",
      "case": "cmin"
     },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1)"
+    "value": 1.0,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV).",
+    "settled": "unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1)"
    }
   ]
  }

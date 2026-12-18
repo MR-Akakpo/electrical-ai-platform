@@ -126,5 +126,29 @@
    "source": "bis_is_13234_1992",
    "reason": "Identical with IEC 909:1988; same values as Schneider CT 158. Different edition, not a disagreement."
   }
+ ],
+ "rulings": [
+  {
+   "at": {
+    "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+    "case": "cmax"
+   },
+   "value": 1.1,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV)."
+  },
+  {
+   "at": {
+    "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+    "case": "cmin"
+   },
+   "value": 1.0,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV)."
+  }
  ]
 }

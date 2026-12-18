@@ -37,22 +37,33 @@ def test_provisional_values_are_usable_and_marked() -> None:
     assert "pending comparison" in table.content.source.note
 
 
-def test_disputed_cells_raise_with_the_observations() -> None:
+def test_rulings_settle_flagged_cells_and_stay_recorded() -> None:
     table = load_table("iec_60364_4_43.k_values")
-    assert (
-        table.lookup(
-            insulation="PVC 70 °C", conductor_material="copper", section_band="up_to_300mm2"
-        )
-        == 115
-    )
-    with pytest.raises(DisputedNormativeDataError, match="myelectrical_fault_ratings: 78"):
-        table.lookup(
-            insulation="PVC 70 °C", conductor_material="aluminium", section_band="up_to_300mm2"
-        )
+    assert table.derivation is not None
+    at = {
+        "insulation": "XLPE/EPR 90 °C",
+        "conductor_material": "aluminium",
+        "section_band": "up_to_300mm2",
+    }
+    assert table.lookup(**at) == 94
+    [ruling] = [r for r in table.derivation.rulings if dict(r.at) == at]
+    assert ruling.decided_by.startswith("MOUHAMED")
+    assert ruling.value == 94
 
 
-def test_unconfirmed_cells_raise() -> None:
-    table = load_table("iec_60909_0.voltage_factor_c")
+def test_flagged_cells_raise() -> None:
+    raw = copy.deepcopy(_raw("iec_60909_0.voltage_factor_c"))
+    raw["derivation"]["rulings"] = []
+    raw["values"][3] = [None, None]
+    raw["derivation"]["flags"] = [
+        {
+            "at": {"nominal_voltage_range": "HV above 35 kV up to 230 kV", "case": case},
+            "reason": "unconfirmed",
+            "detail": "only 1 source",
+        }
+        for case in ("cmax", "cmin")
+    ]
+    table = parse_table(raw, "test")
     assert table.lookup(nominal_voltage_range="LV 100 V-1 kV, tolerance +6 %", case="cmax") == 1.05
     with pytest.raises(DisputedNormativeDataError, match="unconfirmed"):
         table.lookup(nominal_voltage_range="HV above 35 kV up to 230 kV", case="cmax")
@@ -70,7 +81,7 @@ def _raw(table_id: str) -> dict[str, Any]:
         lambda t: t["derivation"].update(status="approved"),
         lambda t: t["derivation"].update(cross_checks=t["derivation"]["cross_checks"][:1]),
         lambda t: t["derivation"].update(kind="guessed"),
-        lambda t: t["values"][0][1].__setitem__(0, 76.0),  # fill a flagged cell
+        lambda t: t["values"][0][1].__setitem__(0, 78.0),  # contradict a ruling
         lambda t: t.update(
             verification={"entered_by": "A", "checked_by": "B", "checked_on": "2026-12-18"}
         ),

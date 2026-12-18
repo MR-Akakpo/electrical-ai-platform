@@ -12,7 +12,7 @@ Le code est dans `engine/src/elec_engine/derivations/`. Les observations relevé
 
 ## État au 18/12/2026
 
-| Table | Méthode | Cases gardées | Cases signalées |
+| Table | Méthode | Cases gardées | Cases arbitrées |
 | --- | --- | --- | --- |
 | Correction de température de l'air (réf. 30 °C) | Bilan thermique : k = √((θc − θa)/(θc − 30)) | 25 | 1 |
 | Correction de température du sol (réf. 20 °C) | Même formule, référence 20 °C | 22 | 4 |
@@ -21,13 +21,23 @@ Le code est dans `engine/src/elec_engine/derivations/`. Les observations relevé
 
 Pour toutes les cases gardées, le calcul retombe exactement sur les valeurs publiées par Schneider Electric (Electrical Installation Guide) et par Eupen.
 
-### Cases à trancher avec la norme
+### Arbitrages (MOUHAMED, 18/12/2026, règle : en cas de doute, la valeur la plus sûre)
 
-1. **Température de l'air, PVC à 35 °C :** le calcul donne 0,935, arrondi à 0,94. Schneider et Eupen donnent 0,94, Nexans Benelux donne 0,93.
-2. **Température du sol, 4 cases :** Nexans Benelux s'écarte de 0,01 de Schneider, d'Eupen et du calcul (PVC à 10 et 30 °C, XLPE à 30 et 45 °C). Le document Nexans ne cite aucune norme, et il s'agit peut-être d'une autre base de calcul.
-3. **k pour l'aluminium sous PVC :** myElectrical imprime « 76/78 », alors que Schneider, Eupen et le calcul donnent 76 (jusqu'à 300 mm²) et 68 (au-delà). C'est probablement une coquille de myElectrical, mais la règle impose de signaler l'écart.
-4. **k pour l'aluminium sous XLPE :** le calcul donne 94,55, arrondi à 95. Les trois sources donnent 94. Il faut vérifier dans la norme les constantes de l'aluminium ou la règle d'arrondi retenues.
-5. **Facteur c en haute tension :** une seule source le donne. Il faut une deuxième source.
+Chaque arbitrage est enregistré dans la table, avec son auteur, sa date, sa règle, sa raison et les observations qu'il tranche. Un arbitrage sur une case non signalée est refusé : il ne peut jamais écraser en silence des sources concordantes.
+
+| Case | Observations | Valeur retenue | Raison |
+| --- | --- | --- | --- |
+| Air, PVC à 35 °C | Calcul 0,935 ; Schneider et Eupen 0,94 ; Nexans 0,93 | 0,94 | Écart de 0,01 de Nexans (aucune norme citée) traité comme un arrondi |
+| Sol, PVC à 10 °C | Calcul, Schneider et Eupen 1,10 ; Nexans 1,09 | 1,10 | Idem |
+| Sol, PVC à 30 °C | Calcul, Schneider et Eupen 0,89 ; Nexans 0,90 | 0,89 | Idem |
+| Sol, XLPE à 30 °C | Calcul, Schneider et Eupen 0,93 ; Nexans 0,92 | 0,93 | Idem |
+| Sol, XLPE à 45 °C | Calcul, Schneider et Eupen 0,80 ; Nexans 0,79 | 0,80 | Idem |
+| k aluminium PVC ≤ 300 mm² | Calcul, Schneider et Eupen 76 ; myElectrical 78 | 76 | Valeur la plus basse, donc la plus sûre ; « 76/78 » pris pour une coquille |
+| k aluminium PVC > 300 mm² | Calcul, Schneider et Eupen 68 ; myElectrical 76 | 68 | Idem |
+| k aluminium XLPE (toutes sections) | Calcul 94,55 ; trois sources 94 | 94 | Valeur publiée, plus basse que le calcul, donc plus sûre |
+| c haute tension, cmax et cmin | Une seule source : 1,10 et 1,00 | 1,10 et 1,00 | Mêmes valeurs que la moyenne tension (c identique au-dessus de 1 kV) |
+
+À noter : pour les cinq facteurs de température, la valeur retenue n'est pas la plus basse observée. C'est celle sur laquelle le calcul, Schneider et Eupen concordent, conformément à votre décision de traiter l'écart Nexans comme un arrondi.
 
 ### Sources écartées, avec la raison
 

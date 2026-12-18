@@ -63,7 +63,7 @@
    1.0
   ],
   [
-   null,
+   0.94,
    0.96
   ],
   [
@@ -177,14 +177,6 @@
   "flags": [
    {
     "at": {
-     "ambient_temperature": 35,
-     "insulation": "PVC"
-    },
-    "reason": "disputed",
-    "detail": "computed 0.9354 (rounded 0.94); observations: schneider_eig_cable_sizing: 0.94; eupen_lv_2022: 0.94; nexans_be_correction: 0.93"
-   },
-   {
-    "at": {
      "ambient_temperature": 65,
      "insulation": "PVC"
     },
@@ -214,6 +206,20 @@
     },
     "reason": "not_tabulated",
     "detail": "outside the formula's range; sources leave it empty"
+   }
+  ],
+  "rulings": [
+   {
+    "at": {
+     "ambient_temperature": 35,
+     "insulation": "PVC"
+    },
+    "value": 0.94,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree.",
+    "settled": "disputed: computed 0.9354 (rounded 0.94); observations: schneider_eig_cable_sizing: 0.94; eupen_lv_2022: 0.94; nexans_be_correction: 0.93"
    }
   ]
  }

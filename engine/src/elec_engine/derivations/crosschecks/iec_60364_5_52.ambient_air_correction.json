@@ -566,5 +566,18 @@
    ]
   }
  ],
- "excluded": []
+ "excluded": [],
+ "rulings": [
+  {
+   "at": {
+    "ambient_temperature": 35,
+    "insulation": "PVC"
+   },
+   "value": 0.94,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree."
+  }
+ ]
 }
