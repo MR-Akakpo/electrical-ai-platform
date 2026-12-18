@@ -78,3 +78,35 @@ def test_voltage_drop_is_traced_and_validated() -> None:
     assert out["percent"]["unit"] == "%"
     missing_pf = {**body, "power_factor": None}
     assert client.post("/calculations/voltage-drop", json=missing_pf).status_code == 422
+
+
+def test_iec_cable_section_and_refusal() -> None:
+    body = {
+        "rated_current_a": 90,
+        "method": "C",
+        "conductor_material": "copper",
+        "insulation": "XLPE",
+        "loaded_conductors": 3,
+    }
+    out = client.post("/calculations/iec/cable-section", json=body).json()
+    assert out["cross_section_mm2"] == 16
+    assert out["capacity"]["sources"]
+    refused = client.post("/calculations/iec/cable-section", json={**body, "method": "A1"})
+    assert refused.status_code == 409
+
+
+def test_iec_voltage_drop_check() -> None:
+    body = {
+        "current_a": 16,
+        "length_m": 60,
+        "nominal_voltage_v": 230,
+        "system": "single_phase",
+        "conductor_material": "copper",
+        "cross_section_mm2": 1.5,
+        "power_factor": 1,
+        "installation_type": "A: supplied directly from a public LV distribution system",
+        "use": "lighting",
+    }
+    out = client.post("/calculations/iec/voltage-drop", json=body).json()
+    assert out["limit"]["value"] == 3
+    assert out["compliant"] is False

@@ -1,5 +1,7 @@
 from elec_engine.calculations import SystemType, design_current, voltage_drop
 from elec_engine.core import Traced
+from elec_engine.standards.iec.cable_sizing import Installation, select_section
+from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
@@ -75,3 +77,65 @@ def post_voltage_drop(body: VoltageDropIn) -> VoltageDropOut:
         body.power_factor,
     )
     return VoltageDropOut(volts=TracedOut.of(drop.volts), percent=TracedOut.of(drop.percent))
+
+
+class IecSectionIn(BaseModel):
+    rated_current_a: float = Field(gt=0)
+    method: str
+    conductor_material: str
+    insulation: str
+    loaded_conductors: int
+    ambient_temperature_c: float = 30
+    ground_temperature_c: float = 20
+    soil_thermal_resistivity_k_m_per_w: float = 2.5
+    circuits_in_group: int = Field(default=1, ge=1)
+    grouping_arrangement: str | None = None
+
+
+class IecSectionOut(BaseModel):
+    cross_section_mm2: float
+    capacity: TracedOut
+    factors: list[TracedOut]
+
+
+@router.post("/iec/cable-section")
+def post_iec_cable_section(body: IecSectionIn) -> IecSectionOut:
+    choice = select_section(
+        body.rated_current_a,
+        Installation(**body.model_dump(exclude={"rated_current_a"})),
+    )
+    return IecSectionOut(
+        cross_section_mm2=choice.cross_section_mm2,
+        capacity=TracedOut.of(choice.capacity),
+        factors=[TracedOut.of(f) for f in choice.factors],
+    )
+
+
+class IecVoltageDropIn(BaseModel):
+    current_a: float = Field(ge=0)
+    length_m: float = Field(ge=0)
+    nominal_voltage_v: float = Field(gt=0)
+    system: SystemType
+    conductor_material: str
+    cross_section_mm2: float = Field(gt=0)
+    power_factor: float = Field(gt=0, le=1)
+    installation_type: str
+    use: str
+
+
+class IecVoltageDropOut(BaseModel):
+    volts: TracedOut
+    percent: TracedOut
+    limit: TracedOut
+    compliant: bool
+
+
+@router.post("/iec/voltage-drop")
+def post_iec_voltage_drop(body: IecVoltageDropIn) -> IecVoltageDropOut:
+    check = check_voltage_drop(**body.model_dump())
+    return IecVoltageDropOut(
+        volts=TracedOut.of(check.drop.volts),
+        percent=TracedOut.of(check.drop.percent),
+        limit=TracedOut.of(check.limit),
+        compliant=check.compliant,
+    )
