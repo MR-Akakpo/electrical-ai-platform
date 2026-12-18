@@ -28,7 +28,7 @@ class FreeSource:
         }
 
 
-_ALL = (
+_ALL: tuple[FreeSource, ...] = (
     FreeSource(
         "schneider_eig_cable_sizing",
         "Schneider Electric",
@@ -124,6 +124,41 @@ _ALL = (
         "Table I, voltage factor c",
         "https://law.resource.org/pub/in/bis/S05/is.13234.1992.pdf",
         edition="1992",
+    ),
+)
+
+_ALL += (
+    FreeSource(
+        "ucable_xlpe_catalogue",
+        "Universal Cable (M) Berhad",
+        "XLPE Catalogue",
+        "Single-core Cu/XLPE/PVC 0.6/1 kV: dimensions p. 15, Table 20, Table 7a",
+        "https://www.ucable.com.my/images/products/UC%20XLPE%20Catalogue.pdf",
+    ),
+    FreeSource(
+        "buyawg_thermal_resistivity",
+        "buyawg.com",
+        "Appendix: thermal resistivity of materials (IEC 60287 values)",
+        "PVC up to 3 kV 5.0, XLPE 3.5 K·m/W",
+        "https://www.buyawg.com/item/tegories-appendix-thermal-resistivity-of-materials/"
+        "vity-of-materials-thermal-resistivity-of-materials/23650",
+    ),
+    FreeSource(
+        "lindstrom_kth_2011",
+        "KTH Royal Institute of Technology",
+        "L. Lindström, Evaluating impact on ampacity according to IEC-60287 (master thesis)",
+        "Eqs. 4.2-4.3, skin and proximity effect formulas",
+        "https://www.diva-portal.org/smash/get/diva2:511556/fulltext01.pdf",
+        edition="November 2011",
+    ),
+    FreeSource(
+        "karlstrand_jicable_2023",
+        "Jicable'23",
+        "J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 "
+        "for touching formations in IEC 60287-2-1, paper P3-5",
+        "Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6)",
+        "https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf",
+        edition="June 2023",
     ),
 )
 

@@ -40,6 +40,8 @@ from elec_engine.data.tables import (
 )
 from elec_engine.derivations.physics import adiabatic_k, round_half_up, temperature_correction
 from elec_engine.derivations.sources import SOURCES
+from elec_engine.derivations.validation import render as render_validations
+from elec_engine.derivations.validation import run_all as run_validations
 from elec_engine.standards import find_table_spec
 
 CROSSCHECK_DIR = Path(__file__).with_name("crosschecks")
@@ -424,6 +426,7 @@ def render_report(summaries: list[dict[str, Any]]) -> str:
                 f"{ruling['decided_on']}, rule: {ruling['rule']}. {ruling['reason']} "
                 f"Settled: {ruling['settled']}"
             )
+    lines += render_validations(run_validations())
     lines += ["", "## Sources", ""]
     for source in SOURCES.values():
         lines.append(

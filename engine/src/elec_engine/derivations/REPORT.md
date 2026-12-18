@@ -34,6 +34,38 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **ruled 1.1** (nominal_voltage_range = HV above 35 kV up to 230 kV, case = cmax) by MOUHAMED (project owner) on 2026-12-18, rule: En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value). Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV). Settled: unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1.1)
 - **ruled 1** (nominal_voltage_range = HV above 35 kV up to 230 kV, case = cmin) by MOUHAMED (project owner) on 2026-12-18, rule: En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value). Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV). Settled: unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1)
 
+## Model validations (IEC 60287)
+
+### `validation_iec60287_trefoil_buried_ucable`: PASS
+
+Single-core Cu/XLPE/PVC 0.6/1 (1.2) kV, unarmoured, Universal Cable (M) Berhad, *XLPE Catalogue*. Conditions: ground_temperature_c = 15, soil_thermal_resistivity_k_m_per_w = 1.2, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -3.3 % at 2.5 mm².
+
+Assumptions: Trefoil touching: the catalogue gives trefoil group factors but does not label Table 7a's arrangement. Depth 0.5 m taken as depth to the cable axis. Conductor diameter derived as De − 2·(sheath + insulation).
+
+| mm² | Computed (A) | Published (A) | Deviation |
+| --- | --- | --- | --- |
+| 1.5 | 34.1 | 35 | -2.5 % |
+| 2.5 | 44.5 | 46 | -3.3 % |
+| 4 | 57.9 | 59 | -1.9 % |
+| 6 | 72.1 | 73 | -1.3 % |
+| 10 | 96.3 | 98 | -1.8 % |
+| 16 | 123.5 | 125 | -1.2 % |
+| 25 | 159.5 | 161 | -0.9 % |
+| 35 | 191.8 | 193 | -0.6 % |
+| 50 | 227.3 | 228 | -0.3 % |
+| 70 | 279.2 | 279 | +0.1 % |
+| 95 | 334.4 | 335 | -0.2 % |
+| 120 | 381.3 | 380 | +0.3 % |
+| 150 | 427.8 | 426 | +0.4 % |
+| 185 | 484.5 | 482 | +0.5 % |
+| 240 | 561.4 | 558 | +0.6 % |
+| 300 | 632.8 | 629 | +0.6 % |
+| 400 | 717.6 | 712 | +0.8 % |
+| 500 | 809.4 | 802 | +0.9 % |
+| 630 | 908.3 | 900 | +0.9 % |
+| 800 | 1001.4 | 1002 | -0.1 % |
+| 1000 | 1103.7 | 1090 | +1.3 % |
+
 ## Sources
 
 - `schneider_eig_cable_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), General method for cable sizing* (online, undated), Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15). <https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing>
@@ -48,3 +80,7 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - `industrialmonitordirect_c`: Industrial Monitor Direct, *IEC 60909 c-factor Short Circuit Calculation Requirements* (online, undated), Voltage factor table (cites IEC 60909-0:2016). <https://industrialmonitordirect.com/blogs/knowledgebase/iec-60909-c-factor-short-circuit-calculation-requirements>
 - `schneider_ct158`: Schneider Electric, *Cahier Technique no. 158, Calculation of short-circuit currents* (June 2000), Figure 25 (values of IEC 909:1988). <https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3357/3357-ect158.pdf>
 - `bis_is_13234_1992`: Bureau of Indian Standards (via Public.Resource.Org), *IS 13234:1992, identical with IEC 909 (1988)* (1992), Table I, voltage factor c. <https://law.resource.org/pub/in/bis/S05/is.13234.1992.pdf>
+- `ucable_xlpe_catalogue`: Universal Cable (M) Berhad, *XLPE Catalogue* (online, undated), Single-core Cu/XLPE/PVC 0.6/1 kV: dimensions p. 15, Table 20, Table 7a. <https://www.ucable.com.my/images/products/UC%20XLPE%20Catalogue.pdf>
+- `buyawg_thermal_resistivity`: buyawg.com, *Appendix: thermal resistivity of materials (IEC 60287 values)* (online, undated), PVC up to 3 kV 5.0, XLPE 3.5 K·m/W. <https://www.buyawg.com/item/tegories-appendix-thermal-resistivity-of-materials/vity-of-materials-thermal-resistivity-of-materials/23650>
+- `lindstrom_kth_2011`: KTH Royal Institute of Technology, *L. Lindström, Evaluating impact on ampacity according to IEC-60287 (master thesis)* (November 2011), Eqs. 4.2-4.3, skin and proximity effect formulas. <https://www.diva-portal.org/smash/get/diva2:511556/fulltext01.pdf>
+- `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>

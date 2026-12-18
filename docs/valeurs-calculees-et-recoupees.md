@@ -56,3 +56,11 @@ I = √((Δθ − Wd·T) / (R·T1 + n·R(1 + λ1)·T2 + n·R(1 + λ1 + λ2)·(T3
 - **Écarts attendus :** quelques pour cent, selon les hypothèses de géométrie. La règle reste la même : une case sur laquelle les sources ne concordent pas est signalée, jamais choisie.
 
 Si un article payant devient nécessaire (Neher et McGrath 1957, rapports ERA), il pourra être consulté via les bases de données de votre université.
+
+### Premier modèle validé : câbles unipolaires enterrés en trèfle
+
+Le module `elec_engine.derivations.iec60287` calcule le courant admissible d'un circuit de trois câbles unipolaires cuivre/XLPE/PVC basse tension, posés en trèfle jointif et enterrés directement : résistance en courant alternatif (effets de peau et de proximité), résistances thermiques T1 (isolant), T3 (gaine, facteur 1,6 du trèfle) et T4 (sol, formule du trèfle avec δ = 0,630). Les constantes viennent de sources publiques nommées dans le code (Lindström, KTH 2011 ; Karlstrand et al., Jicable'23 ; buyawg pour les résistivités thermiques).
+
+Le modèle est comparé au catalogue XLPE de Universal Cable (Malaisie), tableau 7a, aux conditions du fabricant (sol à 15 °C, 1,2 K·m/W, 0,5 m, 90 °C), avec la géométrie de ce même catalogue. Sur les 21 sections de 1,5 à 1 000 mm², l'écart va de −3,3 % à +1,3 %. La tolérance de l'essai automatique est ±5 %. Le détail section par section figure dans `engine/src/elec_engine/derivations/REPORT.md`.
+
+Hypothèses à confirmer : le catalogue ne précise pas la disposition du tableau 7a (le trèfle est supposé), ni si 0,5 m est la profondeur de l'axe. Ce modèle ne produit encore aucun tableau normatif. Il faudra d'abord une seconde source indépendante de courants admissibles pour des câbles non armés enterrés en trèfle, puis l'extension aux conditions de référence de l'IEC 60364-5-52 (méthode D, 20 °C, 2,5 K·m/W, 0,7 m).
