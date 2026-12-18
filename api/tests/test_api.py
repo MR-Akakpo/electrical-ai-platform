@@ -61,3 +61,20 @@ def test_tables_of_a_standard() -> None:
     assert grouping["state"] == "missing"
     assert k_values["locator"] == "Clause 434.5.2, Table 43A"
     assert k_values["locator_confirmed"] is False
+
+
+def test_voltage_drop_is_traced_and_validated() -> None:
+    body = {
+        "current_a": 20,
+        "length_m": 20,
+        "nominal_voltage_v": 230,
+        "system": "single_phase",
+        "resistance_ohm_per_km": 9.48,
+        "reactance_ohm_per_km": 0.08,
+        "power_factor": 1,
+    }
+    out = client.post("/calculations/voltage-drop", json=body).json()
+    assert round(out["volts"]["value"], 2) == 7.58
+    assert out["percent"]["unit"] == "%"
+    missing_pf = {**body, "power_factor": None}
+    assert client.post("/calculations/voltage-drop", json=missing_pf).status_code == 422
