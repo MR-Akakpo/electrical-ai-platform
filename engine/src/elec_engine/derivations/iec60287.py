@@ -5,7 +5,9 @@ Scope of this first version, kept narrow on purpose:
 * low-voltage cables (dielectric losses Wd neglected, as IEC 60287-1-1 allows
   below the voltage thresholds it gives), 100 % load factor;
 * single-core cables without metallic screen or armour (λ1 = λ2 = 0), three
-  cables in trefoil touching, laid directly in the ground, no soil drying.
+  cables in trefoil touching, laid directly in the ground, no soil drying;
+* copper or aluminium round stranded conductors (ks = kp = 1). Validated up to
+  630 mm²: above that one catalogue disagrees by more than 5 % (see REPORT.md).
 
 Every relation and constant used here was found in at least one free source,
 listed next to it. The whole chain is then validated against manufacturers'
@@ -22,6 +24,10 @@ from elec_engine.core.errors import InvalidInputError
 # Copper temperature coefficient of resistance at 20 °C (1/K): IACS value,
 # consistent with β = 234.5 °C used for k (1/0.00393 − 20 ≈ 234.5).
 ALPHA20_COPPER = 0.00393
+# Aluminium: 0.00403, i.e. 1/(β + 20) with β = 228 °C, the same β as used for
+# the adiabatic k values (see physics.py and the k cross-checks).
+ALPHA20_ALUMINIUM = 0.00403
+ALPHA20 = {"copper": ALPHA20_COPPER, "aluminium": ALPHA20_ALUMINIUM}
 
 # Thermal resistivities (K·m/W), as listed under "IEC 60287" by buyawg.com
 # (Appendix: thermal resistivity of materials); XLPE 3.5 also used by
@@ -46,6 +52,11 @@ class SingleCoreCable:
     insulation_thickness_mm: float
     sheath_thickness_mm: float
     overall_diameter_mm: float
+    conductor: str = "copper"
+
+    def __post_init__(self) -> None:
+        if self.conductor not in ALPHA20:
+            raise InvalidInputError(f"Unknown conductor material {self.conductor!r}")
 
     @property
     def conductor_diameter_mm(self) -> float:
@@ -94,7 +105,11 @@ def ac_resistance(
     stranded conductors). Formulas as given by Lindström (KTH, 2011):
     ys = xs⁴/(192 + 0.8·xs⁴), xs² = 8πf/R'·10⁻⁷·ks, and the three-cable
     proximity factor yp = F·(dc/s)²·[0.312·(dc/s)² + 1.18/(F + 0.27)]."""
-    r_dc = cable.dc_resistance_20c_ohm_per_km * 1e-3 * (1 + ALPHA20_COPPER * (temperature_c - 20))
+    r_dc = (
+        cable.dc_resistance_20c_ohm_per_km
+        * 1e-3
+        * (1 + ALPHA20[cable.conductor] * (temperature_c - 20))
+    )
     xs2 = 8 * math.pi * frequency_hz / r_dc * 1e-7
     skin = xs2**2 / (192 + 0.8 * xs2**2)
     ratio = cable.conductor_diameter_mm / spacing_mm

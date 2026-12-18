@@ -36,6 +36,62 @@ Every value is **computed and cross-checked, pending comparison with the officia
 
 ## Model validations (IEC 60287)
 
+### `validation_iec60287_trefoil_buried_alfanar`: PASS
+
+Single-core Cu/XLPE/PVC 0.6/1 kV, unarmoured, alfanar, *Low Voltage Power and Control Cables Technical Catalogue*. Conditions: ground_temperature_c = 35, soil_thermal_resistivity_k_m_per_w = 1.5, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation +4.1 % at 630 mm².
+
+Assumptions: The page does not say whether the ground ratings are for trefoil or flat; trefoil touching is assumed. The laying conditions do not state the conductor temperature; 90 °C is taken from the 'AC at 90 °C' resistance column and the XLPE rating. Insulation thicknesses are not printed; the IEC 60502-1 nominal values are used (identical to Universal Cable's catalogue). Sheath thicknesses are not printed; they are derived from the overall diameter with the IEC 60502-1 rule 0.035·D + 1.0 mm, minimum 1.4 mm. Depth 0.5 m taken as depth to the cable axis.
+
+Excluded from the check (shown in italics): Above 630 mm² the model exceeds this catalogue by 4.9 to 5.8 % (unsafe side). The conductor construction is not given (large conductors may be segmental, which lowers skin effect differently); the model is not validated above 630 mm² until this is explained.
+
+| mm² | Computed (A) | Published (A) | Deviation |
+| --- | --- | --- | --- |
+| 1.5 | 26.9 | 27 | -0.3 % |
+| 2.5 | 35.0 | 36 | -2.7 % |
+| 4 | 45.4 | 46 | -1.3 % |
+| 6 | 56.5 | 57 | -0.9 % |
+| 10 | 74.5 | 75 | -0.7 % |
+| 16 | 96.2 | 97 | -0.8 % |
+| 25 | 124.1 | 124 | +0.1 % |
+| 35 | 148.6 | 149 | -0.3 % |
+| 50 | 176.0 | 175 | +0.6 % |
+| 70 | 215.8 | 214 | +0.8 % |
+| 95 | 258.2 | 257 | +0.5 % |
+| 120 | 293.4 | 291 | +0.8 % |
+| 150 | 329.8 | 327 | +0.9 % |
+| 185 | 372.4 | 369 | +0.9 % |
+| 240 | 432.4 | 425 | +1.7 % |
+| 300 | 487.8 | 479 | +1.8 % |
+| 400 | 552.9 | 539 | +2.6 % |
+| 500 | 624.4 | 604 | +3.4 % |
+| 630 | 701.5 | 674 | +4.1 % |
+| *800* | *775.4* | *739* | *+4.9 %* |
+| *1000* | *854.1* | *807* | *+5.8 %* |
+### `validation_iec60287_trefoil_buried_alfanar_al`: PASS
+
+Single-core Al/XLPE/PVC 0.6/1 kV, unarmoured, alfanar, *Low Voltage Power and Control Cables Technical Catalogue*. Conditions: ground_temperature_c = 35, soil_thermal_resistivity_k_m_per_w = 1.5, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -4.6 % at 10 mm².
+
+Assumptions: The page does not say whether the ground ratings are for trefoil or flat; trefoil touching is assumed. The laying conditions do not state the conductor temperature; 90 °C is taken from the 'AC at 90 °C' resistance column and the XLPE rating. Insulation thicknesses are not printed; the IEC 60502-1 nominal values are used (identical to Universal Cable's catalogue). Sheath thicknesses are not printed; they are derived from the overall diameter with the IEC 60502-1 rule 0.035·D + 1.0 mm, minimum 1.4 mm. Depth 0.5 m taken as depth to the cable axis.
+
+| mm² | Computed (A) | Published (A) | Deviation |
+| --- | --- | --- | --- |
+| 10 | 57.3 | 60 | -4.6 % |
+| 16 | 74.4 | 75 | -0.7 % |
+| 25 | 96.3 | 96 | +0.3 % |
+| 35 | 115.1 | 116 | -0.7 % |
+| 50 | 136.4 | 136 | +0.3 % |
+| 70 | 167.5 | 166 | +0.9 % |
+| 95 | 200.2 | 199 | +0.6 % |
+| 120 | 228.1 | 226 | +0.9 % |
+| 150 | 256.0 | 254 | +0.8 % |
+| 185 | 290.2 | 288 | +0.8 % |
+| 240 | 337.9 | 333 | +1.5 % |
+| 300 | 382.6 | 378 | +1.2 % |
+| 400 | 438.2 | 430 | +1.9 % |
+| 500 | 501.1 | 490 | +2.3 % |
+| 630 | 571.7 | 557 | +2.6 % |
+| 800 | 643.4 | 622 | +3.4 % |
+| 1000 | 723.4 | 692 | +4.5 % |
 ### `validation_iec60287_trefoil_buried_bicc`: PASS
 
 Single-core stranded Cu/XLPE/PVC 0.6/1 kV, unarmoured, BICC (Egypt), *Power Cables Catalogue 2025*. Conditions: ground_temperature_c = 20, soil_thermal_resistivity_k_m_per_w = 1.0, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -3.8 % at 16 mm².
@@ -92,6 +148,31 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 | 630 | 908.3 | 900 | +0.9 % |
 | 800 | 1001.4 | 1002 | -0.1 % |
 | 1000 | 1103.7 | 1090 | +1.3 % |
+### `validation_iec60287_trefoil_buried_ucable_al`: PASS
+
+Single-core Al/XLPE/PVC 0.6/1 (1.2) kV, unarmoured, Universal Cable (M) Berhad, *XLPE Catalogue*. Conditions: ground_temperature_c = 15, soil_thermal_resistivity_k_m_per_w = 1.2, depth_to_axis_m = 0.5, max_conductor_temperature_c = 90, frequency_hz = 50. Tolerance ±5 %. Largest deviation -1.5 % at 16 mm².
+
+Assumptions: Trefoil touching: the catalogue gives trefoil group factors but does not label Table 7a's arrangement. Depth 0.5 m taken as depth to the cable axis. Conductor diameter derived as De − 2·(sheath + insulation). 6 mm² is left out: the catalogue's 6 mm² aluminium resistance (4.61 Ω/km) is the copper value for 4 mm², and IEC 60228 aluminium class 2 conductors start at 10 mm².
+
+| mm² | Computed (A) | Published (A) | Deviation |
+| --- | --- | --- | --- |
+| 10 | 74.0 | 75 | -1.3 % |
+| 16 | 95.6 | 97 | -1.5 % |
+| 25 | 123.8 | 125 | -0.9 % |
+| 35 | 148.7 | 149 | -0.2 % |
+| 50 | 176.2 | 177 | -0.4 % |
+| 70 | 216.7 | 217 | -0.1 % |
+| 95 | 259.4 | 259 | +0.1 % |
+| 120 | 296.3 | 295 | +0.5 % |
+| 150 | 332.1 | 331 | +0.3 % |
+| 185 | 377.6 | 375 | +0.7 % |
+| 240 | 438.9 | 436 | +0.7 % |
+| 300 | 496.4 | 492 | +0.9 % |
+| 400 | 569.0 | 564 | +0.9 % |
+| 500 | 649.9 | 643 | +1.1 % |
+| 630 | 740.5 | 733 | +1.0 % |
+| 800 | 830.9 | 825 | +0.7 % |
+| 1000 | 935.4 | 924 | +1.2 % |
 
 ## Sources
 
@@ -112,3 +193,4 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `lindstrom_kth_2011`: KTH Royal Institute of Technology, *L. Lindström, Evaluating impact on ampacity according to IEC-60287 (master thesis)* (November 2011), Eqs. 4.2-4.3, skin and proximity effect formulas. <https://www.diva-portal.org/smash/get/diva2:511556/fulltext01.pdf>
 - `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>
 - `bicc_power_cables_2025`: BICC (Egypt), *Power Cables Catalogue 2025* (June 2025), p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67. <https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf>
+- `alfanar_lv_power_cables`: alfanar, *Low Voltage Power and Control Cables Technical Catalogue* (online, undated), p. 38 (Cu/XLPE/PVC single core) and p. 40 (Al/XLPE/PVC single core), with their laying conditions. <https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf>

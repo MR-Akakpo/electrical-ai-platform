@@ -168,6 +168,14 @@ _ALL += (
         "https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf",
         edition="June 2025",
     ),
+    FreeSource(
+        "alfanar_lv_power_cables",
+        "alfanar",
+        "Low Voltage Power and Control Cables Technical Catalogue",
+        "p. 38 (Cu/XLPE/PVC single core) and p. 40 (Al/XLPE/PVC single core), "
+        "with their laying conditions",
+        "https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf",
+    ),
 )
 
 SOURCES: dict[str, FreeSource] = {source.id: source for source in _ALL}
