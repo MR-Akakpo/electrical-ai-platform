@@ -172,20 +172,25 @@ def _ampacity_definition(table_id: str, insulation: str) -> Definition:
     )
 
 
-def _factor_definition(table_id: str, axes: tuple[tuple[str, tuple[Key, ...]], ...]) -> Definition:
+def _factor_definition(
+    table_id: str,
+    axes: tuple[tuple[str, tuple[Key, ...]], ...],
+    decimals: int = 2,
+    sources: tuple[str, ...] = ("eupen_lv_2022", "prysmian_asean_lv_electrical"),
+) -> Definition:
     return Definition(
         table_id=table_id,
         kind=Provenance.CROSS_CHECKED_CONSENSUS,
         method="consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
-        formula="none: empirical factors of the standard, from test and calculation reports",
-        decimals=2,
+        formula="none: values set by the standard, not computed here",
+        decimals=decimals,
         axes=axes,
         inputs=(
             Input(
                 "edition",
                 "IEC 60364-5-52:2009 as reproduced by the sources; "
                 "not compared with the official text",
-                ("eupen_lv_2022", "prysmian_asean_lv_electrical"),
+                sources,
             ),
         ),
         compute=None,
@@ -305,6 +310,27 @@ DEFINITIONS: tuple[Definition, ...] = (
                 ),
             ),
         ),
+    ),
+    _factor_definition(
+        "iec_60364_5_52.voltage_drop_limits",
+        (
+            (
+                "installation_type",
+                (
+                    "A: supplied directly from a public LV distribution system",
+                    "B: supplied from a private LV supply",
+                ),
+            ),
+            ("use", ("lighting", "other uses")),
+        ),
+        decimals=0,
+        sources=("schneider_eig_voltage_drop", "cabledatasheet_voltage_drop"),
+    ),
+    _factor_definition(
+        "iec_60364_5_52.voltage_drop_resistivity",
+        (("conductor_material", ("copper", "aluminium")),),
+        decimals=4,
+        sources=("prysmian_asean_lv_electrical", "cabledatasheet_voltage_drop"),
     ),
 )
 

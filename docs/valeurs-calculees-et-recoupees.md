@@ -94,3 +94,11 @@ Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diff�
 | Groupement à l'air (B.52.17) | Prysmian ASEAN, Schneider EIG (figure G16), Eupen (lignes 1 et 2) | 48 | 12 contestées : lignes 2 à 5 au-delà de 9 circuits, laissées vides par Schneider et Eupen (« pas de réduction supplémentaire au-delà de neuf circuits »), remplies par Prysmian avec la valeur à 9 circuits |
 
 La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. La figure G16 du même guide, qui reproduit le B.52.17, est utilisée. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.
+
+## Chute de tension (IEC 60364-5-52, annexe G)
+
+- **Calcul générique** (`elec_engine.calculations.voltage_drop`) : ΔU = b · I · L · (R cos φ + X sin φ). Il retrouve les valeurs en V/A/km et les exemples chiffrés du guide Schneider (figures G29 à G32).
+- **Vérification IEC** (`elec_engine.standards.iec.voltage_drop`) : R = ρ1 / S, X = λ = 0,08 mΩ/m, résultat comparé au tableau G.52.1.
+- **ρ1** : 0,0225 Ω·mm²/m (cuivre) et 0,036 Ω·mm²/m (aluminium), donnés par Prysmian et cabledatasheet.com. Le guide Schneider utilise une autre convention (23,7 Ω·mm²/km, issue de l'IEC 60909-0) ; il n'est donc pas comparé sur ce point.
+- **Limites** : 3 % (éclairage) et 5 % (autres usages) sur réseau public, 6 % et 8 % sur poste privé. Deux sources concordent (Schneider, figure G27, et cabledatasheet.com).
+- **Non appliqué** : la tolérance de +0,005 % par mètre au-delà de 100 m (au plus +0,5 %). Une seule source gratuite la donne.

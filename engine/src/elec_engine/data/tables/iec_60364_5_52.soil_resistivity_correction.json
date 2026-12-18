@@ -57,7 +57,7 @@
   "kind": "cross_checked_consensus",
   "status": "pending_official_comparison",
   "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
-  "formula": "none: empirical factors of the standard, from test and calculation reports",
+  "formula": "none: values set by the standard, not computed here",
   "decimals": 2,
   "inputs": [
    {

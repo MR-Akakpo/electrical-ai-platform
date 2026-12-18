@@ -48,9 +48,9 @@ def test_engine_validation_errors_are_422() -> None:
 def test_coverage_is_reported() -> None:
     iec = client.get("/standards/iec").json()
     assert iec["data_status"] == "partial"
-    assert iec["tables_required"] == 15
+    assert iec["tables_required"] == 17
     assert iec["tables_verified"] == 0
-    assert iec["tables_provisional"] == 12
+    assert iec["tables_provisional"] == 14
 
 
 def test_tables_of_a_standard() -> None:

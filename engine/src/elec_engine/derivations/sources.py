@@ -185,6 +185,20 @@ _ALL += (
         "241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
         edition="file dated 2024-12-18",
     ),
+    FreeSource(
+        "schneider_eig_voltage_drop",
+        "Schneider Electric",
+        "Electrical Installation Guide (wiki), Maximum voltage drop limit",
+        "Figure G27 (citing IEC 60364-5-52 Table G.52.1)",
+        "https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit",
+    ),
+    FreeSource(
+        "cabledatasheet_voltage_drop",
+        "cabledatasheet.com",
+        "Maximum value of voltage drop, IEC 60364-5-52",
+        "Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20)",
+        "https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52",
+    ),
 )
 
 SOURCES: dict[str, FreeSource] = {source.id: source for source in _ALL}

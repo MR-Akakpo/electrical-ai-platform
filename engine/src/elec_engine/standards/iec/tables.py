@@ -190,4 +190,25 @@ TABLES: tuple[TableSpec, ...] = (
             AxisSpec("case", "", "cmax or cmin"),
         ),
     ),
+    TableSpec(
+        table_id="iec_60364_5_52.voltage_drop_limits",
+        standard=STANDARD,
+        title="Maximum voltage drop between the origin of the installation and any load point",
+        unit="%",
+        document=IEC_60364_5_52,
+        locator="Annex G, Table G.52.1",
+        axes=(
+            AxisSpec("installation_type", "", "A: public LV supply; B: private LV supply"),
+            AxisSpec("use", "", "Lighting, or other uses"),
+        ),
+    ),
+    TableSpec(
+        table_id="iec_60364_5_52.voltage_drop_resistivity",
+        standard=STANDARD,
+        title="Conductor resistivity in normal service for the voltage drop formula",
+        unit="Ω·mm²/m",
+        document=IEC_60364_5_52,
+        locator="Annex G, clause G.2 (ρ1 = 1.25 × ρ at 20 °C)",
+        axes=(MATERIAL,),
+    ),
 )
