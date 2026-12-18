@@ -18,7 +18,7 @@ Merci de votre aide. Ce projet calcule des installations électriques réelles :
 ## Ajouter la norme de votre pays
 
 1. Créez `engine/src/elec_engine/standards/<id>/__init__.py` et enregistrez un `StandardModule`. Indiquez `extends=IEC_CORE.id` si votre norme dérive de l'IEC 60364.
-2. Listez dans `required_tables` les tables dont le module a besoin.
+2. Décrivez dans `tables.py` les tables dont le module a besoin (`TableSpec` : axes, unité, document, référence présumée), et passez-les à `required_tables`. Les valeurs se saisissent ensuite selon [docs/saisie-des-tables.md](docs/saisie-des-tables.md).
 3. Ajoutez des tests avec des cas de validation publiés pour votre norme.
 4. Ouvrez une pull request. Elle doit être relue par un ingénieur qui pratique cette norme.
 

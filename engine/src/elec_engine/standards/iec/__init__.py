@@ -1,12 +1,13 @@
 """IEC core: the international base shared by most national standards.
 
-Normative tables are entered in Phase 1, each one sourced and double-checked.
-Until then the module exposes its structure only.
+The tables it needs are listed in ``tables.py``. Their values are entered by
+people who hold the standards, twice and independently, then merged.
 """
 
 from elec_engine.core.units import UnitSystem
 from elec_engine.regional.settings import Frequency
 from elec_engine.standards.base import StandardModule
+from elec_engine.standards.iec.tables import TABLES
 from elec_engine.standards.registry import register
 
 MODULE = register(
@@ -21,5 +22,6 @@ MODULE = register(
         regions=("international",),
         default_frequency=Frequency.HZ_50,
         default_unit_system=UnitSystem.METRIC,
+        required_tables=TABLES,
     )
 )

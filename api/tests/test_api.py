@@ -43,3 +43,18 @@ def test_engine_validation_errors_are_422() -> None:
         json={"active_power_w": 2300, "voltage_v": 230, "system": "single_phase"},
     )
     assert response.status_code == 422
+
+
+def test_coverage_is_reported() -> None:
+    iec = client.get("/standards/iec").json()
+    assert iec["data_status"] == "not_loaded"
+    assert iec["tables_required"] == 15
+    assert iec["tables_verified"] == 0
+
+
+def test_tables_of_a_standard() -> None:
+    tables = client.get("/standards/iec/tables").json()
+    k_values = next(t for t in tables if t["table_id"] == "iec_60364_4_43.k_values")
+    assert k_values["state"] == "missing"
+    assert k_values["locator"] == "Clause 434.5.2, Table 43A"
+    assert k_values["locator_confirmed"] is False

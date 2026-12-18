@@ -13,14 +13,15 @@ web (Next.js, FR/EN/ES)  ──HTTP──▶  api (FastAPI)  ──▶  engine (
 
 - **`core`** : `Source` (document, édition, localisation) et `Traced` (valeur, unité, formule, entrées, sources). Erreurs : `InvalidInputError`, `MissingNormativeDataError`, `UnverifiedDataError`.
 - **`regional`** : `RegionalSettings` (fréquence, tensions nominales, système d'unités, langue). Ces réglages ne remplacent jamais une règle normative.
-- **`standards`** : chaque norme est un `StandardModule` enregistré dans le registre. Les modules nationaux déclarent le module qu'ils étendent. `data_status` indique honnêtement si les tables sont saisies.
-- **`data`** : `load_table()` cherche une table dans le dossier donné, puis dans `ELEC_ENGINE_DATA_DIR`, puis dans les tables publiques livrées. Il refuse toute table sans source ou sans double vérification.
+- **`standards`** : chaque norme est un `StandardModule` enregistré dans le registre. Les modules nationaux déclarent le module qu'ils étendent. Chaque module liste ses tables requises (`required_tables`). Son état (`not_loaded`, `partial`, `verified`) est calculé à partir des tables réellement disponibles, jamais déclaré à la main.
+- **`data`** : format des tables (axes nommés avec unités, valeurs imbriquées, `null` pour une case vide), recherche exacte sans interpolation, `load_table()` (dossier donné, puis `ELEC_ENGINE_DATA_DIR`, puis tables publiques livrées). Un `TableSpec` décrit ce qu'un module attend d'une table. L'outil `elec-tables` gère la double saisie : modèle vide, validation, comparaison cellule par cellule, fusion. Voir [saisie-des-tables.md](saisie-des-tables.md).
 - **`calculations`** : fonctions pures qui renvoient des `Traced`.
 
 ## API
 
 - `GET /health`
-- `GET /standards`, `GET /standards/{id}`
+- `GET /standards`, `GET /standards/{id}` (avec la couverture des tables)
+- `GET /standards/{id}/tables` (état de chaque table : vérifiée, manquante, invalide)
 - `POST /calculations/design-current`
 
 Les erreurs du moteur deviennent des réponses HTTP explicites : 422 pour une entrée invalide, 409 pour une donnée non vérifiée, 503 pour une donnée manquante. Les routeurs sont importés directement, donc un module cassé empêche le démarrage au lieu de disparaître en silence.

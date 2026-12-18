@@ -2,7 +2,7 @@ import pytest
 
 from elec_engine.core import InvalidInputError
 from elec_engine.regional import Frequency
-from elec_engine.standards import DataStatus, available_standards, get_standard
+from elec_engine.standards import DataStatus, available_standards, coverage, get_standard
 
 
 def test_builtin_modules_are_registered() -> None:
@@ -19,8 +19,15 @@ def test_nec_defaults_to_60_hz() -> None:
     assert get_standard("nec").default_frequency is Frequency.HZ_60
 
 
-def test_no_module_claims_verified_data_yet() -> None:
-    assert all(m.data_status is DataStatus.NOT_LOADED for m in available_standards())
+def test_status_is_computed_from_available_tables() -> None:
+    assert all(coverage(m).status is DataStatus.NOT_LOADED for m in available_standards())
+
+
+def test_iec_core_lists_its_tables_with_locators_to_confirm() -> None:
+    tables = get_standard("iec").required_tables
+    assert len(tables) == 15
+    assert not any(spec.locator_confirmed for spec in tables)
+    assert all(spec.standard == "iec" for spec in tables)
 
 
 def test_unknown_module() -> None:

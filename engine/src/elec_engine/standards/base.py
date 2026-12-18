@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 from elec_engine.core.units import UnitSystem
+from elec_engine.data.spec import TableSpec
 from elec_engine.regional.settings import Frequency
 
 
@@ -13,13 +14,13 @@ class DataStatus(StrEnum):
     """How far a module's normative data has been entered and verified."""
 
     NOT_LOADED = "not_loaded"
-    """Structure only. Calculations needing its tables raise MissingNormativeDataError."""
+    """No verified table yet. Calculations needing them raise MissingNormativeDataError."""
 
     PARTIAL = "partial"
-    """Some tables are loaded and verified, others are still missing."""
+    """Some required tables are verified, others are missing or invalid."""
 
     VERIFIED = "verified"
-    """Every table the module needs is loaded, sourced and double-checked."""
+    """Every required table is loaded, sourced and double-checked."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,8 +28,9 @@ class StandardModule:
     """Description of a standard module.
 
     A national module names the module it builds on (``extends``). The IEC core
-    extends nothing. ``required_tables`` lists the table identifiers the module
-    needs before it can produce final results.
+    extends nothing. ``required_tables`` lists the tables the module needs before
+    it can produce final results. Its data status is computed from the tables
+    actually available (``standards.coverage``), never declared by hand.
     """
 
     id: str
@@ -38,5 +40,4 @@ class StandardModule:
     default_frequency: Frequency
     default_unit_system: UnitSystem
     extends: str | None = None
-    required_tables: tuple[str, ...] = field(default_factory=tuple)
-    data_status: DataStatus = DataStatus.NOT_LOADED
+    required_tables: tuple[TableSpec, ...] = field(default_factory=tuple)

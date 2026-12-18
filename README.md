@@ -48,7 +48,7 @@ Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && np
 
 ## Tables normatives sous droits
 
-Les normes sont payantes, et leurs tables ne peuvent pas être publiées ici. Si vous détenez une norme, placez ses tables au format décrit dans [`engine/src/elec_engine/data/tables.py`](engine/src/elec_engine/data/tables.py) dans `local-data/`, ou dans le dossier indiqué par `ELEC_ENGINE_DATA_DIR`. Ce dossier est ignoré par Git.
+Les normes sont payantes, et leurs tables ne peuvent pas être publiées ici. Si vous détenez une norme, saisissez ses tables avec l'outil `elec-tables`, en suivant le guide [docs/saisie-des-tables.md](docs/saisie-des-tables.md) (double saisie par deux personnes, comparaison automatique). Les fichiers restent dans `local-data/`, ou dans le dossier indiqué par `ELEC_ENGINE_DATA_DIR`. Ce dossier est ignoré par Git.
 
 ## Contribuer
 

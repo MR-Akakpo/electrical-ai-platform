@@ -13,6 +13,7 @@ export type Messages = {
   units: string;
   dataStatus: Record<string, string>;
   unitSystem: Record<string, string>;
+  tablesVerified: string;
   loading: string;
   apiUnavailable: string;
   principleTitle: string;
@@ -32,11 +33,12 @@ export const messages: Record<Locale, Messages> = {
     frequency: "Fréquence par défaut",
     units: "Unités par défaut",
     dataStatus: {
-      not_loaded: "Tables pas encore saisies",
+      not_loaded: "Aucune table vérifiée",
       partial: "Tables partiellement vérifiées",
       verified: "Tables vérifiées",
     },
     unitSystem: { metric: "métriques", imperial: "impériales" },
+    tablesVerified: "{verified} / {required} tables normatives vérifiées",
     loading: "Chargement…",
     apiUnavailable: "L'API ne répond pas. Vérifiez qu'elle est démarrée.",
     principleTitle: "Principe",
@@ -54,11 +56,12 @@ export const messages: Record<Locale, Messages> = {
     frequency: "Default frequency",
     units: "Default units",
     dataStatus: {
-      not_loaded: "Tables not entered yet",
+      not_loaded: "No verified table yet",
       partial: "Tables partly verified",
       verified: "Tables verified",
     },
     unitSystem: { metric: "metric", imperial: "imperial" },
+    tablesVerified: "{verified} / {required} normative tables verified",
     loading: "Loading…",
     apiUnavailable: "The API is not responding. Check that it is running.",
     principleTitle: "Principle",
@@ -77,11 +80,12 @@ export const messages: Record<Locale, Messages> = {
     frequency: "Frecuencia por defecto",
     units: "Unidades por defecto",
     dataStatus: {
-      not_loaded: "Tablas aún no introducidas",
+      not_loaded: "Ninguna tabla verificada",
       partial: "Tablas parcialmente verificadas",
       verified: "Tablas verificadas",
     },
     unitSystem: { metric: "métricas", imperial: "imperiales" },
+    tablesVerified: "{verified} / {required} tablas normativas verificadas",
     loading: "Cargando…",
     apiUnavailable: "La API no responde. Compruebe que está en marcha.",
     principleTitle: "Principio",

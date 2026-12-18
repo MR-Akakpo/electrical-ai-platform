@@ -13,6 +13,8 @@ type Standard = {
   default_frequency_hz: number;
   default_unit_system: string;
   data_status: string;
+  tables_required: number;
+  tables_verified: number;
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -107,6 +109,13 @@ export function Home() {
               <p className={`status status-${standard.data_status}`}>
                 {t.dataStatus[standard.data_status] ?? standard.data_status}
               </p>
+              {standard.tables_required > 0 && (
+                <p className="coverage">
+                  {t.tablesVerified
+                    .replace("{verified}", String(standard.tables_verified))
+                    .replace("{required}", String(standard.tables_required))}
+                </p>
+              )}
             </article>
           ))}
         </div>

@@ -132,3 +132,9 @@ dd {
   border-left: 4px solid var(--accent);
   padding-left: 16px;
 }
+
+.coverage {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
