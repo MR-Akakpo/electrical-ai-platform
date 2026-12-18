@@ -68,3 +68,16 @@ Seconde source : le catalogue BICC 2025 (page 67), aux conditions de BICC (sol �
 Extension à l'aluminium et troisième source (catalogue alfanar, pages 38 et 40, sol à 35 °C, 1,5 K·m/W, 0,5 m). L'aluminium est désormais validé par deux sources indépendantes : Universal Cable (écart de −1,5 % à +1,2 %, de 10 à 1 000 mm²) et alfanar (de −4,6 % à +4,5 %). Pour le cuivre, alfanar confirme le modèle à ±4,1 % jusqu'à 630 mm². Au-delà, le modèle dépasse ce catalogue de 4,9 % et 5,8 %, du côté non sûr. Le modèle n'est donc **pas validé au-delà de 630 mm²** tant que cet écart n'est pas expliqué (âme segmentée possible, non précisée par le catalogue). La page aluminium de BICC n'est pas utilisée : ses deux tableaux ne sont pas cohérents avec la page cuivre (rapport aluminium/cuivre de 0,91 au lieu d'environ 0,8).
 
 Hypothèses à confirmer : le catalogue Universal Cable ne précise pas la disposition du tableau 7a (le trèfle est supposé), ni si 0,5 m est la profondeur de l'axe. Ce modèle ne produit encore aucun tableau normatif. Il faudra d'abord une seconde source indépendante de courants admissibles pour des câbles non armés enterrés en trèfle, puis l'extension aux conditions de référence de l'IEC 60364-5-52 (méthode D, 20 °C, 2,5 K·m/W, 0,7 m).
+
+## Tableaux de courants admissibles, trois conducteurs chargés (méthodes A1 à D2)
+
+Les tableaux `ampacity_pvc_3_loaded` et `ampacity_xlpe_3_loaded` sont remplis par **consensus de sources gratuites** qui reproduisent l'IEC 60364-5-52 (édition 2009 et suivantes, avec D1 sous conduit et D2 en pleine terre). Une case n'est gardée que si au moins deux sources la donnent, et que toutes concordent.
+
+| Tableau | Sources | Cases gardées | Signalées |
+| --- | --- | --- | --- |
+| PVC, 3 chargés | Prysmian ASEAN (tableaux 3.1 à 3.7), Eupen (§ 4.2.3), Schneider EIG (figure G20) | 182 | 7 contestées (aluminium 16 mm² : Prysmian laisse la case vide), 35 non tabulées |
+| XLPE, 3 chargés | Prysmian ASEAN, Eupen | 130 | 52 non confirmées (A1 et A2 : une seule source gratuite), 5 contestées, 37 non tabulées |
+
+Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diffère. Les cases signalées sont refusées par le moteur (erreur 409) tant qu'elles ne sont pas confirmées ou arbitrées. La figure G23 de Schneider (méthode D unique, ancienne édition) n'est pas utilisée. Les copies de la norme qui circulent sans autorisation ne sont pas utilisées non plus.
+
+**Contrôle physique de la colonne D2 :** le modèle IEC 60287 (trois unipolaires en trèfle, géométrie Universal Cable, sol à 20 °C, 2,5 K·m/W, 0,7 m) retombe sur la colonne D2 XLPE à moins de 1,3 % de 16 à 300 mm² en cuivre, et à +2,5 % au plus en aluminium. Les petites sections en cuivre s'écartent jusqu'à +4,8 % à 1,5 mm². C'est attendu : la colonne D2 de la norme vise aussi les câbles multipolaires.

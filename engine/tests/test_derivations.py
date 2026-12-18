@@ -92,3 +92,23 @@ def test_loader_refuses_tampered_derived_tables(change: Any) -> None:
     change(table)
     with pytest.raises(UnverifiedDataError):
         parse_table(table, "tampered")
+
+
+def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> None:
+    xlpe = load_table("iec_60364_5_52.ampacity_xlpe_3_loaded")
+    assert (
+        xlpe.lookup(installation_method="D2", conductor_material="copper", cross_section=95) == 226
+    )
+    assert (
+        xlpe.lookup(installation_method="C", conductor_material="aluminium", cross_section=240)
+        == 382
+    )
+    # A1/A2 for XLPE come from one free source only: refused until confirmed.
+    with pytest.raises(DisputedNormativeDataError, match="unconfirmed"):
+        xlpe.lookup(installation_method="A1", conductor_material="copper", cross_section=16)
+    pvc = load_table("iec_60364_5_52.ampacity_pvc_3_loaded")
+    assert (
+        pvc.lookup(installation_method="A1", conductor_material="copper", cross_section=1.5) == 13.5
+    )
+    with pytest.raises(DisputedNormativeDataError, match="disputed"):
+        pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16)

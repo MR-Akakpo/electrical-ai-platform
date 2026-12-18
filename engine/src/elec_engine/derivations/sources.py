@@ -176,6 +176,15 @@ _ALL += (
         "with their laying conditions",
         "https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf",
     ),
+    FreeSource(
+        "prysmian_asean_lv_electrical",
+        "Prysmian Group (ASEAN)",
+        "Electrical Information for Low Voltage Cables",
+        "Tables 3.1 to 3.7, pp. 20-26 (methods A1 to D2, non-armoured cables)",
+        "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/"
+        "241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
+        edition="file dated 2024-12-18",
+    ),
 )
 
 SOURCES: dict[str, FreeSource] = {source.id: source for source in _ALL}

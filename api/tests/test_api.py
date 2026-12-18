@@ -50,7 +50,7 @@ def test_coverage_is_reported() -> None:
     assert iec["data_status"] == "partial"
     assert iec["tables_required"] == 15
     assert iec["tables_verified"] == 0
-    assert iec["tables_provisional"] == 4
+    assert iec["tables_provisional"] == 6
 
 
 def test_tables_of_a_standard() -> None:

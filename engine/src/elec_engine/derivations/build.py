@@ -139,6 +139,39 @@ def _k_compute(at: dict[str, Key]) -> float:
     return adiabatic_k(qc, beta, rho, theta_i, theta_f)
 
 
+METHODS: tuple[Key, ...] = ("A1", "A2", "B1", "B2", "C", "D1", "D2")
+SECTIONS: tuple[Key, ...] = (1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300)
+
+
+def _ampacity_definition(table_id: str, insulation: str) -> Definition:
+    return Definition(
+        table_id=table_id,
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method=(
+            "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards, "
+            "with D1 in ducts and D2 direct in ground)"
+        ),
+        formula=(
+            "none used to fill cells; the D2 column is checked for plausibility against "
+            "the IEC 60287 model (see Model validations)"
+        ),
+        decimals=1,
+        axes=(
+            ("installation_method", METHODS),
+            ("conductor_material", ("copper", "aluminium")),
+            ("cross_section", SECTIONS),
+        ),
+        inputs=(
+            Input(
+                "reference conditions",
+                f"{insulation}; air 30 °C (A1 to C); ground 20 °C, 2.5 K·m/W, 0.7 m (D1, D2)",
+                ("eupen_lv_2022", "prysmian_asean_lv_electrical"),
+            ),
+        ),
+        compute=None,
+    )
+
+
 DEFINITIONS: tuple[Definition, ...] = (
     _temperature_definition("iec_60364_5_52.ambient_air_correction", "ambient_temperature", 30.0),
     _temperature_definition(
@@ -202,6 +235,8 @@ DEFINITIONS: tuple[Definition, ...] = (
         ),
         compute=None,
     ),
+    _ampacity_definition("iec_60364_5_52.ampacity_pvc_3_loaded", "PVC, conductor 70 °C"),
+    _ampacity_definition("iec_60364_5_52.ampacity_xlpe_3_loaded", "XLPE/EPR, conductor 90 °C"),
 )
 
 

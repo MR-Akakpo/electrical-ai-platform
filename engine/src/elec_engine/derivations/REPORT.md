@@ -10,6 +10,8 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ground_temperature_correction` | 22 | 4 | 0 | 0 | 4 |
 | `iec_60364_4_43.k_values` | 8 | 4 | 0 | 0 | 0 |
 | `iec_60909_0.voltage_factor_c` | 6 | 2 | 0 | 0 | 0 |
+| `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 0 | 7 | 0 | 35 |
+| `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
 
 ## `iec_60364_5_52.ambient_air_correction`
 
@@ -33,6 +35,76 @@ Every value is **computed and cross-checked, pending comparison with the officia
 
 - **ruled 1.1** (nominal_voltage_range = HV above 35 kV up to 230 kV, case = cmax) by MOUHAMED (project owner) on 2026-12-18, rule: En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value). Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV). Settled: unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1.1)
 - **ruled 1** (nominal_voltage_range = HV above 35 kV up to 230 kV, case = cmin) by MOUHAMED (project owner) on 2026-12-18, rule: En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value). Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV). Settled: unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1)
+
+## `iec_60364_5_52.ampacity_pvc_3_loaded`
+
+- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; schneider_eig_cable_sizing: 43
+- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; schneider_eig_cable_sizing: 41
+- **disputed** (installation_method = B1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53
+- **disputed** (installation_method = B2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 48; schneider_eig_cable_sizing: 48
+- **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59; schneider_eig_cable_sizing: 59
+- **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 50; schneider_eig_cable_sizing: 50
+- **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 53; schneider_eig_cable_sizing: 53
+
+## `iec_60364_5_52.ampacity_xlpe_3_loaded`
+
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 1.5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 17)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 2.5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 23)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 31)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 40)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 10): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 54)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 73)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 25): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 95)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 35): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 117)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 50): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 141)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 70): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 179)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 95): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 216)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 120): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 249)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 150): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 285)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 185): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 324)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 240): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 380)
+- **unconfirmed** (installation_method = A1, conductor_material = copper, cross_section = 300): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 435)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 25): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 76)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 35): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 94)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 50): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 113)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 70): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 142)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 95): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 171)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 120): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 197)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 150): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 226)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 185): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 256)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 240): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 300)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 300): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 344)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 1.5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 16.5)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 2.5): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 22)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 4): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 30)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 6): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 38)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 10): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 51)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 16): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 68)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 25): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 89)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 35): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 109)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 50): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 130)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 70): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 164)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 95): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 197)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 120): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 227)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 150): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 259)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 185): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 295)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 240): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 346)
+- **unconfirmed** (installation_method = A2, conductor_material = copper, cross_section = 300): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 396)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 25): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 71)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 35): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 87)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 50): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 104)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 70): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 131)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 95): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 157)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 120): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 180)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 150): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 206)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 185): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 233)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 240): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 273)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 300): consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 313)
+- **disputed** (installation_method = B1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 71
+- **disputed** (installation_method = B2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+- **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
+- **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
+- **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
 
 ## Model validations (IEC 60287)
 
@@ -194,3 +266,4 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>
 - `bicc_power_cables_2025`: BICC (Egypt), *Power Cables Catalogue 2025* (June 2025), p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67. <https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf>
 - `alfanar_lv_power_cables`: alfanar, *Low Voltage Power and Control Cables Technical Catalogue* (online, undated), p. 38 (Cu/XLPE/PVC single core) and p. 40 (Al/XLPE/PVC single core), with their laying conditions. <https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf>
+- `prysmian_asean_lv_electrical`: Prysmian Group (ASEAN), *Electrical Information for Low Voltage Cables* (file dated 2024-12-18), Tables 3.1 to 3.7, pp. 20-26 (methods A1 to D2, non-armoured cables). <https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf>
