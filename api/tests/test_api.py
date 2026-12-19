@@ -214,3 +214,19 @@ def test_it_and_tt() -> None:
         "/calculations/tt-max-earth-resistance", json={"rcd_rated_residual_current_a": 0.5}
     )
     assert tt.json()["value"] == 100
+
+
+def test_pv_string() -> None:
+    body = {
+        "modules_in_series": 20,
+        "open_circuit_voltage_stc_v": 49.5,
+        "voltage_temperature_coefficient_per_k": -0.0029,
+        "minimum_cell_temperature_c": -10,
+        "parallel_strings": 4,
+        "module_short_circuit_current_a": 13.9,
+        "module_max_overcurrent_protection_a": 25,
+    }
+    out = client.post("/calculations/pv-string", json=body).json()
+    assert out["protection_required"] is True
+    assert out["fuse_max_a"] == 25
+    assert round(out["max_voltage"]["value"], 1) == 1090.5

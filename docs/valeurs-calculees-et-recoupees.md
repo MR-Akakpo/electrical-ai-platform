@@ -264,3 +264,19 @@ Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circui
   identiques (43 A, 51,6 A, 55,5 A). À 50 %, le guide lit 16 mm² sur sa propre figure de
   capacités. Avec la valeur recoupée de 57 A pour 10 mm², 55,5 A tient en 10 mm². Le test le
   documente.
+
+## Photovoltaïque : tension maximale de chaîne et protection des chaînes
+
+- **Tension maximale** : Uoc,max = Ns · Uoc,STC · (1 + βUoc (Tmin − 25)). Les données viennent
+  de la fiche du module (physique, sans tableau).
+- **Calibre de la protection de chaîne** : 1,5 Isc,MOD < In < 2,4 Isc,MOD, et
+  In ≤ IMOD_MAX_OCPR.
+  - Sources : guide Schneider (citant l'IEC 60364-7-712:2017, 712.433.1.101.2) et GSES
+    (AS/NZS 5033:2014). Les deux concordent.
+- **Quand protéger** : les sources divergent.
+  - Le guide Schneider demande une protection si 1,35 IRM < (Np − 1) Isc.
+  - L'AS/NZS 5033:2014 la demande si (Np − 1) Isc > IMOD_MAX_OCPR.
+  - Le second critère, plus strict, est retenu : il exige une protection dans tous les cas où
+    le premier l'exige.
+- **Pas encore couvert** : le choix de section des câbles de chaîne, car les éditions diffèrent
+  sur le facteur appliqué à Isc.

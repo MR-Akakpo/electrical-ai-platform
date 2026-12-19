@@ -12,6 +12,7 @@ from elec_engine.calculations.fault_protection import (
     trip_current_iec_60947,
     tt_max_earth_resistance,
 )
+from elec_engine.calculations.photovoltaic import max_string_voltage, string_protection
 from elec_engine.calculations.power_balance import (
     Group,
     Load,
@@ -397,4 +398,46 @@ class TtEarthIn(BaseModel):
 def post_tt_earth(body: TtEarthIn) -> TracedOut:
     return TracedOut.of(
         tt_max_earth_resistance(body.rcd_rated_residual_current_a, body.special_location)
+    )
+
+
+class PvStringIn(BaseModel):
+    modules_in_series: int = Field(ge=1)
+    open_circuit_voltage_stc_v: float = Field(gt=0)
+    voltage_temperature_coefficient_per_k: float
+    minimum_cell_temperature_c: float
+    parallel_strings: int = Field(ge=1)
+    module_short_circuit_current_a: float = Field(gt=0)
+    module_max_overcurrent_protection_a: float = Field(gt=0)
+
+
+class PvStringOut(BaseModel):
+    max_voltage: TracedOut
+    protection_required: bool
+    fuse_min_a: float
+    fuse_max_a: float
+    reverse_current_a: float
+    notes: list[str]
+
+
+@router.post("/pv-string")
+def post_pv_string(body: PvStringIn) -> PvStringOut:
+    voltage = max_string_voltage(
+        body.modules_in_series,
+        body.open_circuit_voltage_stc_v,
+        body.voltage_temperature_coefficient_per_k,
+        body.minimum_cell_temperature_c,
+    )
+    protection = string_protection(
+        body.parallel_strings,
+        body.module_short_circuit_current_a,
+        body.module_max_overcurrent_protection_a,
+    )
+    return PvStringOut(
+        max_voltage=TracedOut.of(voltage),
+        protection_required=protection.required,
+        fuse_min_a=protection.min_rating_a,
+        fuse_max_a=protection.max_rating_a,
+        reverse_current_a=protection.reverse_current_a,
+        notes=list(protection.notes),
     )
