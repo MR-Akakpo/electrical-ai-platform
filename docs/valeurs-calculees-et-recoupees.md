@@ -395,3 +395,14 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   logements neufs.
 - **Point d'API** : `/calculations/nf-c-15-100/dwelling-circuit`. Le module NF C 15-100 passe en
   « données partielles ».
+
+## Module BS 7671 : impédance de boucle maximale
+
+- **Formule** : Zs ≤ U0 · Cmin / Ia, avec Cmin = 0,95 (BS 7671:2018, annexe 3). Sources : IET,
+  *Wiring Matters* (mars 2023) ; NICEIC.
+- **Valeur de Ia** : pour le déclenchement instantané (0,4 s) des disjoncteurs BS EN 60898, Ia
+  est la borne haute de la bande (B 5 In, C 10 In, D 20 In). Pour un autre temps, Ia se lit sur
+  la courbe de l'appareil.
+- **Vérification** : on retrouve les exemples des deux sources (D50 : 0,22 Ω ; C45 : environ
+  0,48 Ω) et la valeur usuelle du B32 (1,37 Ω).
+- **Point d'API** : `/calculations/bs-7671/max-zs`.

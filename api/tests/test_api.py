@@ -382,3 +382,8 @@ def test_nf_dwelling_circuit() -> None:
     assert len(out["failures"]) == 2
     vmc = {"circuit_type": "ventilation (VMC)", "section_mm2": 1.5, "breaker_a": 2}
     assert client.post("/calculations/nf-c-15-100/dwelling-circuit", json=vmc).status_code == 409
+
+
+def test_bs7671_max_zs() -> None:
+    out = client.post("/calculations/bs-7671/max-zs", json={"curve": "B", "rated_current_a": 32})
+    assert round(out.json()["value"], 2) == 1.37

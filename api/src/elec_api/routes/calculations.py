@@ -30,6 +30,7 @@ from elec_engine.reports.cable_schedule import to_csv as schedule_csv
 from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
 from elec_engine.reports.network import Link, analyse
 from elec_engine.reports.network import Source as NetworkSource
+from elec_engine.standards.bs_7671.earth_fault_loop import max_zs, max_zs_mcb
 from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
 from elec_engine.standards.iec.protective_conductor import (
     adiabatic_pe_section,
@@ -778,3 +779,19 @@ def post_dwelling(body: DwellingIn) -> DwellingOut:
         max_breaker=TracedOut.of(check.max_breaker),
         max_points=TracedOut.of(check.max_points) if check.max_points else None,
     )
+
+
+class MaxZsIn(BaseModel):
+    u0_v: float = Field(default=230, gt=0)
+    curve: Curve | None = None
+    rated_current_a: float | None = Field(default=None, gt=0)
+    trip_current_a: float | None = Field(default=None, gt=0)
+
+
+@router.post("/bs-7671/max-zs")
+def post_max_zs(body: MaxZsIn) -> TracedOut:
+    if body.curve is not None and body.rated_current_a is not None:
+        return TracedOut.of(max_zs_mcb(body.curve, body.rated_current_a, body.u0_v))
+    if body.trip_current_a is not None:
+        return TracedOut.of(max_zs(body.trip_current_a, body.u0_v))
+    raise InvalidInputError("Give a curve and rated current, or the trip current Ia")
