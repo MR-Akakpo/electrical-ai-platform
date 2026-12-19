@@ -167,3 +167,36 @@ def test_selectivity() -> None:
     assert out["limit"]["value"] == 2000
     bad = {**body, "downstream": {"ir_a": 32, "standard": "iec_60898_1"}}
     assert client.post("/calculations/selectivity", json=bad).status_code == 422
+
+
+def test_power_factor_correction_and_balance() -> None:
+    out = client.post(
+        "/calculations/power-factor-correction",
+        json={
+            "active_power_kw": 100,
+            "pf_initial": 0.8,
+            "pf_target": 1.0,
+            "short_circuit_power_kva": 7500,
+        },
+    ).json()
+    assert round(out["reactive_power"]["value"], 6) == 75
+    assert round(out["resonance_order"]["value"], 6) == 10
+    body = {
+        "root": {
+            "name": "main",
+            "simultaneity_factor": 0.9,
+            "loads": [{"name": "heaters", "rated_power_kw": 100, "power_factor": 1.0}],
+            "groups": [
+                {
+                    "name": "board",
+                    "loads": [{"name": "m", "rated_power_kw": 40, "power_factor": 0.8}],
+                }
+            ],
+        },
+        "reserve_factor": 1.2,
+    }
+    res = client.post("/calculations/power-balance", json=body).json()
+    assert round(res["active_kw"]["value"], 6) == 126
+    assert res["transformer_kva"] == 160  # 0.9 × |140 + 30j| × 1.2 = 154.7
+    bad = {**body, "root": {**body["root"], "simultaneity_factor": 0}}
+    assert client.post("/calculations/power-balance", json=bad).status_code == 422

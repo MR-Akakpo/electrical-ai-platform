@@ -204,3 +204,19 @@ Choix les plus sûrs, faits sur délégation :
 - **Pas encore couvert** : les zones temps-courant (« gates ») et la protection des personnes
   par fusible. Aucune source gratuite lisible ne donne les valeurs de façon fiable pour
   l'instant.
+
+## Bilan de puissance et compensation de l'énergie réactive
+
+Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circuits.
+
+- **Compensation** :
+  - puissance réactive à installer : Qc = P (tan φ1 − tan φ2) ;
+  - le courant varie comme cos φ1/cos φ2, et les pertes Joule comme son carré ;
+  - rang de résonance parallèle batterie/réseau : h0 = √(Scc/Qc).
+  - Ces formules sont vérifiées par rapport au guide Schneider (chapitre L).
+- **Bilan de puissance** :
+  - somme vectorielle de P et Q, niveau par niveau (groupes imbriqués) ;
+  - facteurs ku et ks saisis par le concepteur. Aucun tableau de ks n'est imposé tant que deux
+    sources gratuites n'en concordent pas ;
+  - transformateur choisi dans la série R10 (ISO 3, utilisée par l'IEC 60076-1) de 25 à
+    3150 kVA, avec une réserve au choix.

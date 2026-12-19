@@ -1,9 +1,20 @@
 from elec_engine.calculations import SystemType, design_current, voltage_drop
+from elec_engine.calculations.compensation import (
+    correction_effect,
+    required_reactive_power,
+    resonance_order,
+)
 from elec_engine.calculations.fault_protection import (
     Curve,
     tn_max_length,
     trip_current_iec_60898,
     trip_current_iec_60947,
+)
+from elec_engine.calculations.power_balance import (
+    Group,
+    Load,
+    balance,
+    standard_transformer_rating,
 )
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
@@ -268,4 +279,79 @@ def post_selectivity(body: SelectivityIn) -> SelectivityOut:
         total=result.total,
         overload_ratio=result.overload_ratio,
         notes=list(result.notes),
+    )
+
+
+class PfCorrectionIn(BaseModel):
+    active_power_kw: float = Field(gt=0)
+    pf_initial: float = Field(gt=0, le=1)
+    pf_target: float = Field(gt=0, le=1)
+    short_circuit_power_kva: float | None = Field(default=None, gt=0)
+
+
+class PfCorrectionOut(BaseModel):
+    reactive_power: TracedOut
+    current_ratio: float
+    loss_ratio: float
+    resonance_order: TracedOut | None
+
+
+@router.post("/power-factor-correction")
+def post_pf_correction(body: PfCorrectionIn) -> PfCorrectionOut:
+    q = required_reactive_power(body.active_power_kw, body.pf_initial, body.pf_target)
+    effect = correction_effect(body.active_power_kw, body.pf_initial, body.pf_target)
+    h0 = None
+    if body.short_circuit_power_kva is not None and q.value > 0:
+        h0 = TracedOut.of(resonance_order(body.short_circuit_power_kva, q.value))
+    return PfCorrectionOut(
+        reactive_power=TracedOut.of(q),
+        current_ratio=effect.current_ratio,
+        loss_ratio=effect.loss_ratio,
+        resonance_order=h0,
+    )
+
+
+class LoadIn(BaseModel):
+    name: str
+    rated_power_kw: float = Field(ge=0)
+    power_factor: float
+    efficiency: float = 1.0
+    utilisation_factor: float = 1.0
+    quantity: int = 1
+
+
+class GroupIn(BaseModel):
+    name: str
+    simultaneity_factor: float = 1.0
+    loads: list[LoadIn] = []
+    groups: list["GroupIn"] = []
+
+    def build(self) -> Group:
+        items: list[Load | Group] = [Load(**load.model_dump()) for load in self.loads]
+        items += [g.build() for g in self.groups]
+        return Group(self.name, items, self.simultaneity_factor)
+
+
+class PowerBalanceIn(BaseModel):
+    root: GroupIn
+    reserve_factor: float = Field(default=1.0, ge=1)
+
+
+class PowerBalanceOut(BaseModel):
+    active_kw: TracedOut
+    reactive_kvar: TracedOut
+    apparent_kva: TracedOut
+    power_factor: float
+    transformer_kva: float
+
+
+@router.post("/power-balance")
+def post_power_balance(body: PowerBalanceIn) -> PowerBalanceOut:
+    result = balance(body.root.build())
+    return PowerBalanceOut(
+        active_kw=TracedOut.of(result.active_kw),
+        reactive_kvar=TracedOut.of(result.reactive_kvar),
+        apparent_kva=TracedOut.of(result.apparent_kva),
+        power_factor=result.power_factor,
+        transformer_kva=standard_transformer_rating(result.apparent_kva.value, body.reserve_factor),
     )
