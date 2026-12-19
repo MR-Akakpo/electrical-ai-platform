@@ -351,3 +351,20 @@ def test_load_flow_two_buses() -> None:
     v2 = next(b for b in out["buses"] if b["id"] == 2)["voltage_pu"]
     assert 0.97 < v2 < 0.99
     assert 0 < out["losses_mw"] < 1
+
+
+def test_arc_flash_lee() -> None:
+    body = {
+        "voltage_v": 480,
+        "bolted_fault_ka": 25,
+        "arcing_time_s": 0.1,
+        "working_distance_mm": 457,
+        "enclosed": False,
+        "boundary_energy_cal_cm2": 1.2,
+    }
+    out = client.post("/calculations/arc-flash-lee", json=body).json()
+    assert round(out["incident_energy"]["value"], 2) == 2.94
+    assert (
+        client.post("/calculations/arc-flash-lee", json={**body, "enclosed": True}).status_code
+        == 422
+    )

@@ -356,3 +356,19 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   - Pertes : 13,39 MW.
 - **Limites de puissance réactive des générateurs** : pas encore appliquées. Le Q de chaque
   nœud PV est donné pour que le concepteur le vérifie.
+
+## Arc électrique : méthode de Lee (arcs à l'air libre seulement)
+
+- **Formule** : E = 5,12·10⁵ · V · Ibf · t / D², en cal/cm² (V en kV, Ibf en kA, t en s, D en
+  mm).
+- **Écart d'unité entre sources** : ABB donne cette constante en cal/cm², la source DEV
+  Community en J/cm², soit un facteur 4,184. La lecture en cal/cm², qui donne l'énergie la plus
+  élevée, est retenue.
+- **Domaine** : d'après l'OSHA (29 CFR 1926, sous-partie V, annexe E, tableau 3), la méthode
+  de Lee est acceptable pour un arc à l'air libre jusqu'à 15 kV, et non pour un arc triphasé en
+  enveloppe.
+  - Les arcs en enveloppe (tableaux, armoires) relèvent de l'IEEE 1584-2018. Ses coefficients ne
+    sont pas recoupés par deux sources gratuites : le moteur refuse ces cas au lieu de les
+    estimer.
+- **Limite de la zone d'arc** : l'énergie seuil est saisie par le concepteur. Le moteur
+  n'impose aucune valeur par défaut.

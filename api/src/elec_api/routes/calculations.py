@@ -1,4 +1,5 @@
 from elec_engine.calculations import SystemType, design_current, voltage_drop
+from elec_engine.calculations.arc_flash import lee_flash_boundary, lee_incident_energy
 from elec_engine.calculations.compensation import (
     correction_effect,
     required_reactive_power,
@@ -712,3 +713,40 @@ def post_load_flow(body: LoadFlowIn) -> LoadFlowOut:
         iterations=result.iterations,
         losses_mw=generation - load,
     )
+
+
+class ArcFlashIn(BaseModel):
+    voltage_v: float = Field(gt=0)
+    bolted_fault_ka: float = Field(gt=0)
+    arcing_time_s: float = Field(gt=0)
+    working_distance_mm: float = Field(gt=0)
+    enclosed: bool
+    boundary_energy_cal_cm2: float | None = Field(default=None, gt=0)
+
+
+class ArcFlashOut(BaseModel):
+    incident_energy: TracedOut
+    flash_boundary: TracedOut | None
+
+
+@router.post("/arc-flash-lee")
+def post_arc_flash(body: ArcFlashIn) -> ArcFlashOut:
+    energy = lee_incident_energy(
+        body.voltage_v,
+        body.bolted_fault_ka,
+        body.arcing_time_s,
+        body.working_distance_mm,
+        body.enclosed,
+    )
+    boundary = None
+    if body.boundary_energy_cal_cm2 is not None:
+        boundary = TracedOut.of(
+            lee_flash_boundary(
+                body.voltage_v,
+                body.bolted_fault_ka,
+                body.arcing_time_s,
+                body.boundary_energy_cal_cm2,
+                body.enclosed,
+            )
+        )
+    return ArcFlashOut(incident_energy=TracedOut.of(energy), flash_boundary=boundary)
