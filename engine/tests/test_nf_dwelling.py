@@ -26,3 +26,26 @@ def test_single_source_cells_are_refused() -> None:
 def test_points_required_where_limited() -> None:
     with pytest.raises(InvalidInputError, match="number of points"):
         check_dwelling_circuit("kitchen worktop sockets", 2.5, 20)
+
+
+def test_nf_voltage_drop_matches_iec_limits() -> None:
+    from elec_engine.calculations.design_current import SystemType
+    from elec_engine.data.tables import load_table
+    from elec_engine.standards.nf_c_15_100.voltage_drop import (
+        IEC_KEYS,
+        IEC_USE,
+        LIMITS_PERCENT,
+        check_voltage_drop,
+    )
+
+    iec = load_table("iec_60364_5_52.voltage_drop_limits")
+    for (supply, use), value in LIMITS_PERCENT.items():
+        assert iec.lookup(installation_type=IEC_KEYS[supply], use=IEC_USE[use]) == value
+    # 16 A over 40 m of 2.5 mm² copper, single-phase 230 V, cos φ 1:
+    # 2 · 0.0225 · 40 / 2.5 · 16 = 11.52 V = 5.0 %: above 3 % for lighting.
+    result = check_voltage_drop(
+        16, 40, 230, SystemType.SINGLE_PHASE, "copper", 2.5, 1.0, use="lighting"
+    )
+    assert result.drop.percent.value > 3
+    assert not result.compliant
+    assert result.limit.value == 3

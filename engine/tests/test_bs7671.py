@@ -31,3 +31,12 @@ def test_bs_voltage_drop_ring_example() -> None:
     assert LIMITS_PERCENT[("private", "other")] == iec.lookup(installation_type=b, use="other uses")
     with pytest.raises(InvalidInputError):
         check_voltage_drop(0, 20, 30)
+
+
+def test_twin_and_earth_mv_values_follow_from_physics() -> None:
+    # 2 x R at 70 °C from the IEC 60228 maximum resistance at 20 °C (class 1 copper)
+    # and α20 = 0.00393 /K reproduces the published 70 °C T&E values within 2 %.
+    r20 = {1.5: 12.1, 2.5: 7.41, 4: 4.61, 6: 3.08, 10: 1.83, 16: 1.15}
+    published = {1.5: 29, 2.5: 18, 4: 11, 6: 7.3, 10: 4.4, 16: 2.8}
+    for section, r in r20.items():
+        assert 2 * r * (1 + 0.00393 * 50) == pytest.approx(published[section], rel=0.02)

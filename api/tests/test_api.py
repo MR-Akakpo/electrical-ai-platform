@@ -411,3 +411,20 @@ def test_bs_voltage_drop() -> None:
         client.post("/calculations/bs-7671/voltage-drop", json=lighting).json()["compliant"]
         is False
     )
+
+
+def test_nf_voltage_drop() -> None:
+    body = {
+        "current_a": 16,
+        "length_m": 40,
+        "nominal_voltage_v": 230,
+        "system": "single_phase",
+        "conductor_material": "copper",
+        "cross_section_mm2": 2.5,
+        "power_factor": 1,
+        "use": "lighting",
+    }
+    out = client.post("/calculations/nf-c-15-100/voltage-drop", json=body).json()
+    assert out["limit"]["value"] == 3
+    assert out["compliant"] is False
+    assert "52W" in out["limit"]["formula"]

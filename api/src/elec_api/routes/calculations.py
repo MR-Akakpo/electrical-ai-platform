@@ -42,6 +42,9 @@ from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 from elec_engine.standards.nec.conductor_sizing import Material, size_conductor
 from elec_engine.standards.nf_c_15_100.dwelling import check_dwelling_circuit
+from elec_engine.standards.nf_c_15_100.voltage_drop import Supply as NfSupply
+from elec_engine.standards.nf_c_15_100.voltage_drop import Use as NfUse
+from elec_engine.standards.nf_c_15_100.voltage_drop import check_voltage_drop as nf_voltage_drop
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
@@ -859,4 +862,27 @@ def post_bs_voltage_drop(body: BsVoltageDropIn) -> BsVoltageDropOut:
         percent=TracedOut.of(result.percent),
         limit=TracedOut.of(result.limit),
         compliant=result.compliant,
+    )
+
+
+class NfVoltageDropIn(BaseModel):
+    current_a: float = Field(ge=0)
+    length_m: float = Field(ge=0)
+    nominal_voltage_v: float = Field(gt=0)
+    system: SystemType
+    conductor_material: str
+    cross_section_mm2: float = Field(gt=0)
+    power_factor: float = Field(gt=0, le=1)
+    supply: NfSupply = "public"
+    use: NfUse = "other"
+
+
+@router.post("/nf-c-15-100/voltage-drop")
+def post_nf_voltage_drop(body: NfVoltageDropIn) -> IecVoltageDropOut:
+    check = nf_voltage_drop(**body.model_dump())
+    return IecVoltageDropOut(
+        volts=TracedOut.of(check.drop.volts),
+        percent=TracedOut.of(check.drop.percent),
+        limit=TracedOut.of(check.limit),
+        compliant=check.compliant,
     )

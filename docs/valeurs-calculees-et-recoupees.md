@@ -396,6 +396,15 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
 - **Point d'API** : `/calculations/nf-c-15-100/dwelling-circuit`. Le module NF C 15-100 passe en
   « données partielles ».
 
+## Module NF C 15-100 : chute de tension (tableau 52W)
+
+- **Limites** : réseau public BT 3 % (éclairage) et 5 % (autres usages) ; poste privé HTA/BT
+  6 % et 8 %. Sources : macalculatriceenligne.com (partie 5-52, tableau 52W) et le dossier
+  ressources du BTS Électrotechnique 2025 publié par Eduscol (figure G25 de Schneider, citée
+  pour la NF C 15-100). Un test vérifie qu'elles sont égales au tableau G.52.1 de la CEI.
+- **Calcul** : celui du noyau CEI (ρ1 recoupé, λ = 0,08 mΩ/m par défaut).
+- **Point d'API** : `/calculations/nf-c-15-100/voltage-drop`.
+
 ## Module BS 7671 : impédance de boucle maximale
 
 - **Formule** : Zs ≤ U0 · Cmin / Ia, avec Cmin = 0,95 (BS 7671:2018, annexe 3). Sources : IET,
