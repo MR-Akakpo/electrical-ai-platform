@@ -1,8 +1,17 @@
 import pytest
 
-from elec_engine.core.errors import InvalidInputError, MissingNormativeDataError
+from elec_engine.core.errors import (
+    DisputedNormativeDataError,
+    InvalidInputError,
+    MissingNormativeDataError,
+)
 from elec_engine.data.tables import load_table
-from elec_engine.standards.nec.conductor_sizing import required_ampacity, size_conductor
+from elec_engine.standards.nec.conductor_sizing import (
+    adjustment_factor,
+    ambient_factor,
+    required_ampacity,
+    size_conductor,
+)
 
 
 def test_table_ruled_cells_and_monotony() -> None:
@@ -55,11 +64,40 @@ def test_aluminum_starts_at_12() -> None:
 
 
 def test_refusals() -> None:
+    with pytest.raises(DisputedNormativeDataError):
+        size_conductor("copper", 90, noncontinuous_a=20, ambient_c=63)
+    with pytest.raises(InvalidInputError):
+        size_conductor("copper", 60, noncontinuous_a=20, ambient_c=58)  # not tabulated
     with pytest.raises(MissingNormativeDataError):
-        size_conductor("copper", 90, noncontinuous_a=20, ambient_c=40)
-    with pytest.raises(MissingNormativeDataError):
-        size_conductor("copper", 90, noncontinuous_a=20, current_carrying_conductors=4)
+        size_conductor("copper", 90, noncontinuous_a=20, ambient_c=90)
     with pytest.raises(InvalidInputError):
         size_conductor("copper", 105, noncontinuous_a=20)
     with pytest.raises(InvalidInputError):
         size_conductor("copper", 90, noncontinuous_a=5000)
+
+
+def test_factors() -> None:
+    assert ambient_factor(90, 40) == 0.91
+    assert ambient_factor(90, 40.5) == 0.87  # between ranges: the warmer one
+    assert ambient_factor(75, 5) == 1.20
+    assert adjustment_factor(3) == 1.0
+    assert adjustment_factor(6) == 0.80
+    assert adjustment_factor(12) == 0.50
+    assert adjustment_factor(50) == 0.35
+
+
+def test_derating_from_90c_column() -> None:
+    # Classic case: 9 current-carrying THHN copper conductors at 40 °C, 30 A
+    # noncontinuous, 75 °C terminations. 10 AWG: 40 A x 0.91 x 0.70 = 25.5 A < 30 A;
+    # 8 AWG: 55 x 0.91 x 0.70 = 35.0 A, and 50 A at 75 °C.
+    result = size_conductor(
+        "copper",
+        90,
+        noncontinuous_a=30,
+        ocpd_a=30,
+        termination_rating_c=75,
+        ambient_c=40,
+        current_carrying_conductors=9,
+    )
+    assert result.size == "8"
+    assert result.corrected_ampacity.value == pytest.approx(55 * 0.91 * 0.70)

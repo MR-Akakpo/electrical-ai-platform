@@ -397,5 +397,5 @@ def test_nec_conductor_size() -> None:
     assert data["size"] == "6"
     assert data["column_c"] == 60
     assert data["required_ampacity"]["value"] == 50
-    hot = client.post("/calculations/nec/conductor-size", json={**body, "ambient_c": 40})
-    assert hot.status_code == 503
+    hot = client.post("/calculations/nec/conductor-size", json={**body, "ambient_c": 63})
+    assert hot.status_code == 409  # single-source cell, refused

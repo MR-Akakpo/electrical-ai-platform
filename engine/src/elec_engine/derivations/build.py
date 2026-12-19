@@ -224,6 +224,17 @@ NF_DWELLING_CIRCUITS: tuple[Key, ...] = (
 )
 
 
+NEC_AMBIENT_UPPER: tuple[Key, ...] = tuple(range(10, 90, 5))
+
+
+def _nec_ambient_compute(at: dict[str, Key]) -> float | None:
+    rating = float(at["temperature_rating"])
+    ambient = float(at["ambient_upper_c"])  # the table uses the warmest value of each range
+    if ambient >= rating:
+        return None
+    return temperature_correction(rating, ambient, 30.0)
+
+
 NEC_SIZES: tuple[Key, ...] = (
     "14",
     "12",
@@ -392,6 +403,40 @@ DEFINITIONS: tuple[Definition, ...] = (
                 "edition",
                 "NEC 2017 and later as reproduced by the sources; not compared with NFPA 70",
                 ("omnicable_nec_ampacity", "schneider_nec_2017_ampacity"),
+            ),
+        ),
+        compute=None,
+    ),
+    Definition(
+        table_id="nec.ambient_correction",
+        kind=Provenance.COMPUTED_CROSS_CHECKED,
+        method="steady-state heat balance (Neher-McGrath) at the warmest ambient of each range",
+        formula="k = √((Tc − Ta) / (Tc − 30))",
+        decimals=2,
+        axes=(("temperature_rating", (60, 75, 90)), ("ambient_upper_c", NEC_AMBIENT_UPPER)),
+        inputs=(
+            Input("Tc, conductor temperature rating", "the column: 60, 75 or 90 °C", ()),
+            Input(
+                "reference ambient of Table 310.16",
+                "30 °C",
+                ("elliott_nec_2020_ambient", "schneider_nec_correction_adjustment"),
+            ),
+            Input("heat balance", "I²·R·T = Tc − Ta", ("wikipedia_neher_mcgrath",)),
+        ),
+        compute=_nec_ambient_compute,
+    ),
+    Definition(
+        table_id="nec.adjustment_factors",
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free publications reproducing the NEC adjustment table",
+        formula="none: values set by the standard, not computed here",
+        decimals=2,
+        axes=(("conductors", ("4-6", "7-9", "10-20", "21-30", "31-40", "41+")),),
+        inputs=(
+            Input(
+                "edition",
+                "NEC 2017 and later as reproduced by the sources",
+                ("omnicable_nec_ampacity_pdf", "schneider_nec_correction_adjustment"),
             ),
         ),
         compute=None,

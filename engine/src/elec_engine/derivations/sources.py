@@ -37,6 +37,48 @@ _ALL: tuple[FreeSource, ...] = (
         "https://omnicable.com/technical-resources/nec-ampacity-data",
     ),
     FreeSource(
+        "elliott_nec_2020_ambient",
+        "Elliott Electric Supply",
+        "Ambient Temperature Correction Factors Based on 30°C (86°F)",
+        "NEC 2020 Table 310.15(B)(1)",
+        "https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/"
+        "ambient-temperature-correction-factors.aspx",
+        edition="NEC 2020",
+    ),
+    FreeSource(
+        "schneider_nec_correction_adjustment",
+        "Schneider Electric",
+        "Correction and Adjustment Factors, See NEC Tables 310.15(B)(2)(a) and 310.15(B)(3)(a)",
+        "data bulletin, conductor ampacity tables",
+        "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/"
+        "5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5",
+        edition="NEC 2017",
+    ),
+    FreeSource(
+        "omnicable_nec_ampacity_pdf",
+        "Omni Cable",
+        "NEC Ampacity Data (PDF)",
+        "Table 310.15(B)(3)(a), adjustment factors",
+        "https://www.omnicable.com/docs/default-source/technical-resources/nec-ampacity-data.pdf",
+    ),
+    FreeSource(
+        "open_exam_prep_ak_ambient",
+        "Open Exam Prep",
+        "Alaska electrician study guide, 4.2 Ambient Temperature Correction",
+        "NEC 2020 Table 310.15(B)(1)",
+        "https://open-exam-prep.com/study-guides/ak-electrician/ch04/ch04-sec02",
+        edition="NEC 2020",
+    ),
+    FreeSource(
+        "eaton_conductor_ampacities_2005",
+        "Eaton (Bussmann)",
+        "Conductor Ampacities (technical library)",
+        "correction factors at the foot of Table 310.16",
+        "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/"
+        "solution-center/bus-ele-tech-lib-conductor-ampacities.pdf",
+        edition="2005 (NEC 2005)",
+    ),
+    FreeSource(
         "border_states_nec_1996",
         "Border States",
         "Allowable Ampacities of Insulated Conductors",

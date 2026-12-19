@@ -432,8 +432,18 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   - l'intensité admissible doit être au moins égale au calibre de la protection. C'est plus
     strict que 240.4(B), qui autorise le calibre normalisé immédiatement supérieur jusqu'à
     800 A : la lecture la plus sûre est retenue ;
-  - refusés : ambiance autre que 30 °C et plus de trois conducteurs chargés (facteurs de
-    310.15 pas encore recoupés), ainsi que les 18 et 16 AWG.
+  - correction d'ambiance et regroupement (310.15(B)(1) et (C)(1)) appliqués à la colonne de
+    l'isolant : le résultat doit porter 100 % de la charge (seconde condition de
+    210.19(A)(1)) ;
+  - refusés : les 18 et 16 AWG.
+- **Facteurs de température ambiante (tableau 310.15(B)(1), base 30 °C)** : calculés par la
+  physique, k = √((Tc − Ta)/(Tc − 30)) à la température la plus chaude de chaque plage, puis
+  recoupés avec Elliott Electric (NEC 2020), Open Exam Prep (NEC 2020), Eaton (NEC 2005, plages
+  identiques de 21 à 60 °C) et Schneider. 36 cellules sont confirmées. Trois cellules ne sont
+  données que par une source (75 °C à 61-65 °C ; 90 °C à 61-65 et 71-75 °C) : elles sont
+  refusées. Une ambiance entre deux plages (40,5 °C) prend la plage la plus chaude.
+- **Facteurs de regroupement (tableau 310.15(C)(1))** : 4-6 : 0,80 ; 7-9 : 0,70 ; 10-20 : 0,50 ;
+  21-30 : 0,45 ; 31-40 : 0,40 ; 41 et plus : 0,35. Omni Cable et Schneider concordent.
   - Sources des règles : EEPower ; Schneider (bulletin 210.19) ; EC&M, *Conductor Sizing,
     Part 1* ; IAEI Magazine, *The Fourth Conductor* (NFPA 70 éditions 2023 et 2026).
 - **Point d'API** : `/calculations/nec/conductor-size`. Le module NEC passe en « données

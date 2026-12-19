@@ -1,0 +1,91 @@
+{
+ "table_id": "nec.adjustment_factors",
+ "observations": [
+  {
+   "source": "omnicable_nec_ampacity_pdf",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "conductors": "4-6"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "conductors": "7-9"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "conductors": "10-20"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "conductors": "21-30"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "conductors": "31-40"
+     },
+     "value": 0.4
+    },
+    {
+     "at": {
+      "conductors": "41+"
+     },
+     "value": 0.35
+    }
+   ]
+  },
+  {
+   "source": "schneider_nec_correction_adjustment",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "conductors": "4-6"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "conductors": "7-9"
+     },
+     "value": 0.7
+    },
+    {
+     "at": {
+      "conductors": "10-20"
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "conductors": "21-30"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "conductors": "31-40"
+     },
+     "value": 0.4
+    },
+    {
+     "at": {
+      "conductors": "41+"
+     },
+     "value": 0.35
+    }
+   ]
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

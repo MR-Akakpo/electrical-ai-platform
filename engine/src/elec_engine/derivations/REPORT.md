@@ -16,6 +16,8 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.harmonic_reduction` | 4 | 0 | 0 | 0 | 4 |
 | `nec.ampacity_raceway` | 161 | 4 | 0 | 0 | 3 |
+| `nec.ambient_correction` | 36 | 0 | 0 | 3 | 9 |
+| `nec.adjustment_factors` | 6 | 0 | 0 | 0 | 0 |
 | `nf_c_15_100.dwelling_min_section` | 9 | 0 | 4 | 0 | 0 |
 | `nf_c_15_100.dwelling_max_breaker` | 9 | 0 | 4 | 0 | 0 |
 | `nf_c_15_100.dwelling_max_points` | 3 | 0 | 1 | 0 | 9 |
@@ -247,6 +249,12 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **ruled 195** (conductor_material = copper, temperature_rating = 90, size = 2/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 195; schneider_nec_2017_ampacity: 145
 - **ruled 225** (conductor_material = copper, temperature_rating = 90, size = 3/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 225; schneider_nec_2017_ampacity: 165
 - **ruled 260** (conductor_material = copper, temperature_rating = 90, size = 4/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 260; schneider_nec_2017_ampacity: 195
+
+## `nec.ambient_correction`
+
+- **unconfirmed** (temperature_rating = 75, ambient_upper_c = 65): computed 0.4714 (rounded 0.47); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.47)
+- **unconfirmed** (temperature_rating = 90, ambient_upper_c = 65): computed 0.6455 (rounded 0.65); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.65)
+- **unconfirmed** (temperature_rating = 90, ambient_upper_c = 75): computed 0.5000 (rounded 0.5); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.5)
 
 ## `nf_c_15_100.dwelling_min_section`
 
@@ -505,6 +513,11 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 ## Sources
 
 - `omnicable_nec_ampacity`: Omni Cable, *NEC Ampacity Data* (online, undated), Table 310.15(B)(16) (formerly 310.16). <https://omnicable.com/technical-resources/nec-ampacity-data>
+- `elliott_nec_2020_ambient`: Elliott Electric Supply, *Ambient Temperature Correction Factors Based on 30°C (86°F)* (NEC 2020), NEC 2020 Table 310.15(B)(1). <https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/ambient-temperature-correction-factors.aspx>
+- `schneider_nec_correction_adjustment`: Schneider Electric, *Correction and Adjustment Factors, See NEC Tables 310.15(B)(2)(a) and 310.15(B)(3)(a)* (NEC 2017), data bulletin, conductor ampacity tables. <https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5>
+- `omnicable_nec_ampacity_pdf`: Omni Cable, *NEC Ampacity Data (PDF)* (online, undated), Table 310.15(B)(3)(a), adjustment factors. <https://www.omnicable.com/docs/default-source/technical-resources/nec-ampacity-data.pdf>
+- `open_exam_prep_ak_ambient`: Open Exam Prep, *Alaska electrician study guide, 4.2 Ambient Temperature Correction* (NEC 2020), NEC 2020 Table 310.15(B)(1). <https://open-exam-prep.com/study-guides/ak-electrician/ch04/ch04-sec02>
+- `eaton_conductor_ampacities_2005`: Eaton (Bussmann), *Conductor Ampacities (technical library)* (2005 (NEC 2005)), correction factors at the foot of Table 310.16. <https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/solution-center/bus-ele-tech-lib-conductor-ampacities.pdf>
 - `border_states_nec_1996`: Border States, *Allowable Ampacities of Insulated Conductors* (NEC 1996), Table 310-16, reproduced from NEC 1996. <https://solutions.borderstates.com/resources/allowable-ampacities-insulated-conductors/>
 - `schneider_nec_2017_ampacity`: Schneider Electric, *Conductor Ampacity Based on the 2017 National Electrical Code (data bulletin)* (NEC 2017), NEC 2017 Table 310.15(B)(16). <https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318>
 - `nexans_sections_calibres`: Nexans France, *Tableau section et calibres (NF C 15-100)* (file dated 2022-03), single-page table of circuits, sections and maximum breaker ratings. <https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf>

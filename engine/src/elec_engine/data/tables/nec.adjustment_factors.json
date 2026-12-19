@@ -1,0 +1,81 @@
+{
+ "format": 1,
+ "table_id": "nec.adjustment_factors",
+ "standard": "nec",
+ "title": "Adjustment factors for more than three current-carrying conductors",
+ "unit": "1",
+ "source": {
+  "document": "NFPA 70, National Electrical Code (2020 and later)",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Table 310.15(C)(1) (2017: Table 310.15(B)(3)(a)) (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "conductors",
+   "unit": "",
+   "keys": [
+    "4-6",
+    "7-9",
+    "10-20",
+    "21-30",
+    "31-40",
+    "41+"
+   ]
+  }
+ ],
+ "values": [
+  0.8,
+  0.7,
+  0.5,
+  0.45,
+  0.4,
+  0.35
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free publications reproducing the NEC adjustment table",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "NEC 2017 and later as reproduced by the sources",
+    "sources": [
+     "https://www.omnicable.com/docs/default-source/technical-resources/nec-ampacity-data.pdf",
+     "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "omnicable_nec_ampacity_pdf",
+     "publisher": "Omni Cable",
+     "title": "NEC Ampacity Data (PDF)",
+     "edition": "online, undated",
+     "locator": "Table 310.15(B)(3)(a), adjustment factors",
+     "url": "https://www.omnicable.com/docs/default-source/technical-resources/nec-ampacity-data.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 6
+   },
+   {
+    "source": {
+     "id": "schneider_nec_correction_adjustment",
+     "publisher": "Schneider Electric",
+     "title": "Correction and Adjustment Factors, See NEC Tables 310.15(B)(2)(a) and 310.15(B)(3)(a)",
+     "edition": "NEC 2017",
+     "locator": "data bulletin, conductor ampacity tables",
+     "url": "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 6
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [],
+  "rulings": []
+ }
+}

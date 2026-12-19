@@ -1,0 +1,825 @@
+{
+ "table_id": "nec.ambient_correction",
+ "observations": [
+  {
+   "source": "elliott_nec_2020_ambient",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 10
+     },
+     "value": 1.29
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 15
+     },
+     "value": 1.22
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 20
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 25
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 35
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 40
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 45
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 50
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 55
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 60
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 65
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 70
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 75
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 80
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 85
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 10
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 15
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 20
+     },
+     "value": 1.11
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 25
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 35
+     },
+     "value": 0.94
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 40
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 45
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 50
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 55
+     },
+     "value": 0.67
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 60
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 65
+     },
+     "value": 0.47
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 70
+     },
+     "value": 0.33
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 75
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 80
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 85
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 10
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 15
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 20
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 25
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 35
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 40
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 45
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 50
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 55
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 60
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 65
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 70
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 75
+     },
+     "value": 0.5
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 80
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 85
+     },
+     "value": 0.29
+    }
+   ]
+  },
+  {
+   "source": "schneider_nec_correction_adjustment",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 55
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 85
+     },
+     "value": 0.29
+    }
+   ],
+   "note": "Only the cells read with certainty from the online bulletin."
+  },
+  {
+   "source": "open_exam_prep_ak_ambient",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 10
+     },
+     "value": 1.29
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 15
+     },
+     "value": 1.22
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 20
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 25
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 35
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 40
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 45
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 50
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 55
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 60
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 10
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 15
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 20
+     },
+     "value": 1.11
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 25
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 35
+     },
+     "value": 0.94
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 40
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 45
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 50
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 55
+     },
+     "value": 0.67
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 60
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 10
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 15
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 20
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 25
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 30
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 35
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 40
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 45
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 50
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 55
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 60
+     },
+     "value": 0.71
+    }
+   ],
+   "note": "Table shown up to 56-60 °C."
+  },
+  {
+   "source": "eaton_conductor_ampacities_2005",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 25
+     },
+     "value": 1.08
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 25
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 25
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 30
+     },
+     "value": 1
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 30
+     },
+     "value": 1
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 30
+     },
+     "value": 1
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 35
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 35
+     },
+     "value": 0.94
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 35
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 40
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 40
+     },
+     "value": 0.88
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 40
+     },
+     "value": 0.91
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 45
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 45
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 45
+     },
+     "value": 0.87
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 50
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 50
+     },
+     "value": 0.75
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 50
+     },
+     "value": 0.82
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 55
+     },
+     "value": 0.41
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 55
+     },
+     "value": 0.67
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 55
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "temperature_rating": 60,
+      "ambient_upper_c": 60
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 60
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 60
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "temperature_rating": 75,
+      "ambient_upper_c": 70
+     },
+     "value": 0.33
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 70
+     },
+     "value": 0.58
+    },
+    {
+     "at": {
+      "temperature_rating": 90,
+      "ambient_upper_c": 80
+     },
+     "value": 0.41
+    }
+   ],
+   "note": "NEC 2005 bands: identical 5 °C bands from 21 to 60 °C; above 60 °C the 2005 bands were 61-70 and 71-80, so only their warmest value (70 and 80 °C), which the 2020 table keeps, is compared. No rows below 21 °C."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

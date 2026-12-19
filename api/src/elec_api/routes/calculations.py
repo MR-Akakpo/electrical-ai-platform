@@ -815,6 +815,7 @@ class NecSizeOut(BaseModel):
     column_c: int
     required_ampacity: TracedOut
     ampacity: TracedOut
+    corrected_ampacity: TracedOut
     rejected_sizes: list[str]
 
 
@@ -826,5 +827,6 @@ def post_nec_conductor_size(body: NecSizeIn) -> NecSizeOut:
         column_c=result.column_c,
         required_ampacity=TracedOut.of(result.required_ampacity),
         ampacity=TracedOut.of(result.ampacity),
+        corrected_ampacity=TracedOut.of(result.corrected_ampacity),
         rejected_sizes=list(result.reasons),
     )

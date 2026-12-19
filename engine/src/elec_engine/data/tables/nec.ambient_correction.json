@@ -1,0 +1,284 @@
+{
+ "format": 1,
+ "table_id": "nec.ambient_correction",
+ "standard": "nec",
+ "title": "Ambient temperature correction factors, based on 30 °C",
+ "unit": "1",
+ "source": {
+  "document": "NFPA 70, National Electrical Code (2020 and later)",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Table 310.15(B)(1) (2017: Table 310.15(B)(2)(a)) (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "temperature_rating",
+   "unit": "°C",
+   "keys": [
+    60,
+    75,
+    90
+   ]
+  },
+  {
+   "name": "ambient_upper_c",
+   "unit": "°C",
+   "keys": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85
+   ]
+  }
+ ],
+ "values": [
+  [
+   1.29,
+   1.22,
+   1.15,
+   1.08,
+   1.0,
+   0.91,
+   0.82,
+   0.71,
+   0.58,
+   0.41,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   1.2,
+   1.15,
+   1.11,
+   1.05,
+   1.0,
+   0.94,
+   0.88,
+   0.82,
+   0.75,
+   0.67,
+   0.58,
+   null,
+   0.33,
+   null,
+   null,
+   null
+  ],
+  [
+   1.15,
+   1.12,
+   1.08,
+   1.04,
+   1.0,
+   0.96,
+   0.91,
+   0.87,
+   0.82,
+   0.76,
+   0.71,
+   null,
+   0.58,
+   null,
+   0.41,
+   0.29
+  ]
+ ],
+ "derivation": {
+  "kind": "computed_cross_checked",
+  "status": "pending_official_comparison",
+  "method": "steady-state heat balance (Neher-McGrath) at the warmest ambient of each range",
+  "formula": "k = √((Tc − Ta) / (Tc − 30))",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "Tc, conductor temperature rating",
+    "value": "the column: 60, 75 or 90 °C",
+    "sources": []
+   },
+   {
+    "name": "reference ambient of Table 310.16",
+    "value": "30 °C",
+    "sources": [
+     "https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/ambient-temperature-correction-factors.aspx",
+     "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5"
+    ]
+   },
+   {
+    "name": "heat balance",
+    "value": "I²·R·T = Tc − Ta",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Neher%E2%80%93McGrath"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "elliott_nec_2020_ambient",
+     "publisher": "Elliott Electric Supply",
+     "title": "Ambient Temperature Correction Factors Based on 30°C (86°F)",
+     "edition": "NEC 2020",
+     "locator": "NEC 2020 Table 310.15(B)(1)",
+     "url": "https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/ambient-temperature-correction-factors.aspx",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 48
+   },
+   {
+    "source": {
+     "id": "schneider_nec_correction_adjustment",
+     "publisher": "Schneider Electric",
+     "title": "Correction and Adjustment Factors, See NEC Tables 310.15(B)(2)(a) and 310.15(B)(3)(a)",
+     "edition": "NEC 2017",
+     "locator": "data bulletin, conductor ampacity tables",
+     "url": "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 5,
+    "note": "Only the cells read with certainty from the online bulletin."
+   },
+   {
+    "source": {
+     "id": "open_exam_prep_ak_ambient",
+     "publisher": "Open Exam Prep",
+     "title": "Alaska electrician study guide, 4.2 Ambient Temperature Correction",
+     "edition": "NEC 2020",
+     "locator": "NEC 2020 Table 310.15(B)(1)",
+     "url": "https://open-exam-prep.com/study-guides/ak-electrician/ch04/ch04-sec02",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 33,
+    "note": "Table shown up to 56-60 °C."
+   },
+   {
+    "source": {
+     "id": "eaton_conductor_ampacities_2005",
+     "publisher": "Eaton (Bussmann)",
+     "title": "Conductor Ampacities (technical library)",
+     "edition": "2005 (NEC 2005)",
+     "locator": "correction factors at the foot of Table 310.16",
+     "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/solution-center/bus-ele-tech-lib-conductor-ampacities.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 27,
+    "note": "NEC 2005 bands: identical 5 °C bands from 21 to 60 °C; above 60 °C the 2005 bands were 61-70 and 71-80, so only their warmest value (70 and 80 °C), which the 2020 table keeps, is compared. No rows below 21 °C."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 60
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 65
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 70
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 75
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 80
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 60,
+     "ambient_upper_c": 85
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 75,
+     "ambient_upper_c": 65
+    },
+    "reason": "unconfirmed",
+    "detail": "computed 0.4714 (rounded 0.47); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.47)"
+   },
+   {
+    "at": {
+     "temperature_rating": 75,
+     "ambient_upper_c": 75
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 75,
+     "ambient_upper_c": 80
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 75,
+     "ambient_upper_c": 85
+    },
+    "reason": "not_tabulated",
+    "detail": "outside the formula's range; sources leave it empty"
+   },
+   {
+    "at": {
+     "temperature_rating": 90,
+     "ambient_upper_c": 65
+    },
+    "reason": "unconfirmed",
+    "detail": "computed 0.6455 (rounded 0.65); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.65)"
+   },
+   {
+    "at": {
+     "temperature_rating": 90,
+     "ambient_upper_c": 75
+    },
+    "reason": "unconfirmed",
+    "detail": "computed 0.5000 (rounded 0.5); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.5)"
+   }
+  ],
+  "rulings": []
+ }
+}
