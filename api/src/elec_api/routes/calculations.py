@@ -37,6 +37,7 @@ from elec_engine.standards.iec.protective_conductor import (
 )
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
+from elec_engine.standards.nf_c_15_100.dwelling import check_dwelling_circuit
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
@@ -750,3 +751,30 @@ def post_arc_flash(body: ArcFlashIn) -> ArcFlashOut:
             )
         )
     return ArcFlashOut(incident_energy=TracedOut.of(energy), flash_boundary=boundary)
+
+
+class DwellingIn(BaseModel):
+    circuit_type: str
+    section_mm2: float = Field(gt=0)
+    breaker_a: float = Field(gt=0)
+    points: int | None = Field(default=None, ge=1)
+
+
+class DwellingOut(BaseModel):
+    compliant: bool
+    failures: list[str]
+    min_section: TracedOut
+    max_breaker: TracedOut
+    max_points: TracedOut | None
+
+
+@router.post("/nf-c-15-100/dwelling-circuit")
+def post_dwelling(body: DwellingIn) -> DwellingOut:
+    check = check_dwelling_circuit(body.circuit_type, body.section_mm2, body.breaker_a, body.points)
+    return DwellingOut(
+        compliant=check.compliant,
+        failures=list(check.failures),
+        min_section=TracedOut.of(check.min_section),
+        max_breaker=TracedOut.of(check.max_breaker),
+        max_points=TracedOut.of(check.max_points) if check.max_points else None,
+    )

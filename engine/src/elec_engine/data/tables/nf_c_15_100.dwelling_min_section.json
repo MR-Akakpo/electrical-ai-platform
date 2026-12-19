@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "table_id": "nf_c_15_100.dwelling_min_section",
+ "standard": "nf_c_15_100",
+ "title": "Dwellings: minimum copper conductor cross-section per circuit",
+ "unit": "mm²",
+ "source": {
+  "document": "NF C 15-100",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Part 7-771, table of conductor sections and protective devices (dwellings) (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "circuit_type",
+   "unit": "",
+   "keys": [
+    "lighting",
+    "sockets 16 A on 1.5 mm²",
+    "sockets 16 A on 2.5 mm²",
+    "kitchen worktop sockets",
+    "dedicated appliance circuit (dishwasher, washing machine, dryer, oven, freezer)",
+    "roller shutters",
+    "electric heating up to 4500 W",
+    "cooking hob or cooker, single-phase",
+    "electric vehicle socket or 16 A charging point",
+    "ventilation (VMC)",
+    "non-instantaneous water heater",
+    "cooking hob or cooker, three-phase",
+    "electric vehicle charging point 32 A"
+   ]
+  }
+ ],
+ "values": [
+  1.5,
+  1.5,
+  2.5,
+  2.5,
+  2.5,
+  1.5,
+  2.5,
+  6.0,
+  2.5,
+  null,
+  null,
+  null,
+  null
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free publications reproducing NF C 15-100 part 7-771",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 1,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "NF C 15-100 as reproduced by the sources (2015 edition and amendments); not compared with the official text",
+    "sources": [
+     "https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf",
+     "https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "nexans_sections_calibres",
+     "publisher": "Nexans France",
+     "title": "Tableau section et calibres (NF C 15-100)",
+     "edition": "file dated 2022-03",
+     "locator": "single-page table of circuits, sections and maximum breaker ratings",
+     "url": "https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 13,
+    "note": "Empty: the source does not state it."
+   },
+   {
+    "source": {
+     "id": "legrand_infographie_nfc15100",
+     "publisher": "Legrand France",
+     "title": "Infographie norme NF C 15-100 (grand public)",
+     "edition": "online, undated",
+     "locator": "room-by-room slides: circuits, sections, breakers, number of points",
+     "url": "https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 13,
+    "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table)."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [
+   {
+    "at": {
+     "circuit_type": "ventilation (VMC)"
+    },
+    "reason": "disputed",
+    "detail": "consensus; observations: nexans_sections_calibres: 1.5; legrand_infographie_nfc15100: empty"
+   },
+   {
+    "at": {
+     "circuit_type": "non-instantaneous water heater"
+    },
+    "reason": "disputed",
+    "detail": "consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty"
+   },
+   {
+    "at": {
+     "circuit_type": "cooking hob or cooker, three-phase"
+    },
+    "reason": "disputed",
+    "detail": "consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty"
+   },
+   {
+    "at": {
+     "circuit_type": "electric vehicle charging point 32 A"
+    },
+    "reason": "disputed",
+    "detail": "consensus; observations: nexans_sections_calibres: 10; legrand_infographie_nfc15100: empty"
+   }
+  ],
+  "rulings": []
+ }
+}

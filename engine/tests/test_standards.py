@@ -24,7 +24,10 @@ def test_status_is_computed_from_available_tables() -> None:
     assert iec.status is DataStatus.PARTIAL
     assert iec.verified == ()
     assert len(iec.provisional) == 17
-    others = [m for m in available_standards() if m.id != "iec"]
+    nf = coverage(get_standard("nf_c_15_100"))
+    assert nf.status is DataStatus.PARTIAL
+    assert len(nf.provisional) == 3
+    others = [m for m in available_standards() if m.id not in ("iec", "nf_c_15_100")]
     assert all(coverage(m).status is DataStatus.NOT_LOADED for m in others)
 
 

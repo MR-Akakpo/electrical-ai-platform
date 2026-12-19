@@ -372,3 +372,26 @@ un tableau alimenté deux fois ou une boucle sont refusés.
     estimer.
 - **Limite de la zone d'arc** : l'énergie seuil est saisie par le concepteur. Le moteur
   n'impose aucune valeur par défaut.
+
+## Module NF C 15-100 : circuits des logements (partie 7-771)
+
+Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et
+Legrand, infographie NF C 15-100. Ils donnent, par type de circuit, la section minimale de
+cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
+
+- **Confirmés par les deux sources (9 circuits)** :
+  - éclairage : 1,5 mm², 16 A ;
+  - prises sur 1,5 mm² : 16 A, 8 prises au plus ;
+  - prises sur 2,5 mm² : 20 A, 12 prises au plus ;
+  - prises du plan de travail de la cuisine : 2,5 mm², 20 A, 6 prises au plus ;
+  - circuits spécialisés (électroménager) : 2,5 mm², 20 A ;
+  - volets roulants : 1,5 mm², 16 A ;
+  - chauffage jusqu'à 4 500 W : 2,5 mm², 20 A ;
+  - cuisson monophasée : 6 mm², 32 A ;
+  - prise ou borne de recharge 16 A pour véhicule électrique : 2,5 mm², 20 A.
+- **Source unique, donc refusés** : VMC, chauffe-eau, cuisson triphasée, borne 32 A, et le
+  nombre de points lumineux (8, donné par Legrand seul).
+- **Disjoncteurs seulement** : Legrand indique que les fusibles ne sont plus admis dans les
+  logements neufs.
+- **Point d'API** : `/calculations/nf-c-15-100/dwelling-circuit`. Le module NF C 15-100 passe en
+  « données partielles ».

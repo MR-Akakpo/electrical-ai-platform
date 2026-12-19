@@ -368,3 +368,17 @@ def test_arc_flash_lee() -> None:
         client.post("/calculations/arc-flash-lee", json={**body, "enclosed": True}).status_code
         == 422
     )
+
+
+def test_nf_dwelling_circuit() -> None:
+    body = {
+        "circuit_type": "sockets 16 A on 1.5 mm²",
+        "section_mm2": 1.5,
+        "breaker_a": 20,
+        "points": 9,
+    }
+    out = client.post("/calculations/nf-c-15-100/dwelling-circuit", json=body).json()
+    assert out["compliant"] is False
+    assert len(out["failures"]) == 2
+    vmc = {"circuit_type": "ventilation (VMC)", "section_mm2": 1.5, "breaker_a": 2}
+    assert client.post("/calculations/nf-c-15-100/dwelling-circuit", json=vmc).status_code == 409

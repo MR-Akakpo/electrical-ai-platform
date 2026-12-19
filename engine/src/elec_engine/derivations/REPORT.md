@@ -15,6 +15,9 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 5 | 2 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.harmonic_reduction` | 4 | 0 | 0 | 0 | 4 |
+| `nf_c_15_100.dwelling_min_section` | 9 | 0 | 4 | 0 | 0 |
+| `nf_c_15_100.dwelling_max_breaker` | 9 | 0 | 4 | 0 | 0 |
+| `nf_c_15_100.dwelling_max_points` | 3 | 0 | 1 | 0 | 9 |
 | `iec_60364_5_52.ampacity_pvc_methods_efg` | 182 | 0 | 2 | 0 | 82 |
 | `iec_60364_5_52.ampacity_xlpe_methods_efg` | 182 | 0 | 2 | 0 | 82 |
 | `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
@@ -236,6 +239,24 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
 - **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
 - **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+
+## `nf_c_15_100.dwelling_min_section`
+
+- **disputed** (circuit_type = ventilation (VMC)): consensus; observations: nexans_sections_calibres: 1.5; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = non-instantaneous water heater): consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = cooking hob or cooker, three-phase): consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = electric vehicle charging point 32 A): consensus; observations: nexans_sections_calibres: 10; legrand_infographie_nfc15100: empty
+
+## `nf_c_15_100.dwelling_max_breaker`
+
+- **disputed** (circuit_type = ventilation (VMC)): consensus; observations: nexans_sections_calibres: 2; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = non-instantaneous water heater): consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = cooking hob or cooker, three-phase): consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty
+- **disputed** (circuit_type = electric vehicle charging point 32 A): consensus; observations: nexans_sections_calibres: 40; legrand_infographie_nfc15100: empty
+
+## `nf_c_15_100.dwelling_max_points`
+
+- **disputed** (circuit_type = lighting): consensus; observations: nexans_sections_calibres: empty; legrand_infographie_nfc15100: 8
 
 ## `iec_60364_5_52.ampacity_pvc_methods_efg`
 
@@ -475,6 +496,8 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 
 ## Sources
 
+- `nexans_sections_calibres`: Nexans France, *Tableau section et calibres (NF C 15-100)* (file dated 2022-03), single-page table of circuits, sections and maximum breaker ratings. <https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf>
+- `legrand_infographie_nfc15100`: Legrand France, *Infographie norme NF C 15-100 (grand public)* (online, undated), room-by-room slides: circuits, sections, breakers, number of points. <https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf>
 - `schneider_eig_neutral_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), Sizing the neutral conductor* (online, undated), Figure G67 (citing IEC 60364-5-52 Table E.52.1). <https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor>
 - `baggini_neutral_sizing`: Angelo Baggini, University of Bergamo (Leonardo Energy), *Neutral sizing in harmonic rich installations* (online, undated), slide on reduction factors for four-core and five-core cables (citing IEC 60364-5-52 Annex D, 2001 edition, same values). <https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938>
 - `schneider_eig_cable_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), General method for cable sizing* (online, undated), Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15). <https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing>

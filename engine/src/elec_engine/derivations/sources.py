@@ -30,6 +30,22 @@ class FreeSource:
 
 _ALL: tuple[FreeSource, ...] = (
     FreeSource(
+        "nexans_sections_calibres",
+        "Nexans France",
+        "Tableau section et calibres (NF C 15-100)",
+        "single-page table of circuits, sections and maximum breaker ratings",
+        "https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf",
+        edition="file dated 2022-03",
+    ),
+    FreeSource(
+        "legrand_infographie_nfc15100",
+        "Legrand France",
+        "Infographie norme NF C 15-100 (grand public)",
+        "room-by-room slides: circuits, sections, breakers, number of points",
+        "https://assets.legrand.com/editorial/legrandfr/normes/"
+        "infographie-norme-nfc15100-grand-public.pdf",
+    ),
+    FreeSource(
         "schneider_eig_neutral_sizing",
         "Schneider Electric",
         "Electrical Installation Guide (wiki), Sizing the neutral conductor",

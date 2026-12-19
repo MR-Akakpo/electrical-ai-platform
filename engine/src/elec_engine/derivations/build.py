@@ -207,6 +207,43 @@ def _efg_definition(table_id: str, insulation: str) -> Definition:
     )
 
 
+NF_DWELLING_CIRCUITS: tuple[Key, ...] = (
+    "lighting",
+    "sockets 16 A on 1.5 mm²",
+    "sockets 16 A on 2.5 mm²",
+    "kitchen worktop sockets",
+    "dedicated appliance circuit (dishwasher, washing machine, dryer, oven, freezer)",
+    "roller shutters",
+    "electric heating up to 4500 W",
+    "cooking hob or cooker, single-phase",
+    "electric vehicle socket or 16 A charging point",
+    "ventilation (VMC)",
+    "non-instantaneous water heater",
+    "cooking hob or cooker, three-phase",
+    "electric vehicle charging point 32 A",
+)
+
+
+def _nf_dwelling_definition(table_id: str, decimals: int) -> Definition:
+    return Definition(
+        table_id=table_id,
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free publications reproducing NF C 15-100 part 7-771",
+        formula="none: values set by the standard, not computed here",
+        decimals=decimals,
+        axes=(("circuit_type", NF_DWELLING_CIRCUITS),),
+        inputs=(
+            Input(
+                "edition",
+                "NF C 15-100 as reproduced by the sources (2015 edition and amendments); "
+                "not compared with the official text",
+                ("nexans_sections_calibres", "legrand_infographie_nfc15100"),
+            ),
+        ),
+        compute=None,
+    )
+
+
 def _factor_definition(
     table_id: str,
     axes: tuple[tuple[str, tuple[Key, ...]], ...],
@@ -307,6 +344,9 @@ DEFINITIONS: tuple[Definition, ...] = (
         ),
         sources=("schneider_eig_neutral_sizing", "baggini_neutral_sizing"),
     ),
+    _nf_dwelling_definition("nf_c_15_100.dwelling_min_section", 1),
+    _nf_dwelling_definition("nf_c_15_100.dwelling_max_breaker", 0),
+    _nf_dwelling_definition("nf_c_15_100.dwelling_max_points", 0),
     _efg_definition("iec_60364_5_52.ampacity_pvc_methods_efg", "PVC, conductor 70 °C"),
     _efg_definition("iec_60364_5_52.ampacity_xlpe_methods_efg", "XLPE/EPR, conductor 90 °C"),
     _factor_definition(
