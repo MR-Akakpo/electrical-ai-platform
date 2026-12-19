@@ -120,6 +120,22 @@ La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simpl
 - **Défaut phase-terre :** I"k1 = √3 · c · Un / |Z1 + Z2 + Z0|. Le calcul retrouve 24,08 kA sur le cas TS-1 d'ieccalc.com. Les impédances homopolaires restent des données d'entrée, car elles dépendent du schéma de terre et du chemin de retour.
 - **Pas encore couvert :** les défauts biphasés, l'apport des moteurs et les réseaux maillés.
 
+## Pose à l'air libre : méthodes E, F et G
+
+Deux tableaux nouveaux (PVC et PR/EPR), sept dispositions chacun : E multiconducteur 2 ou 3
+conducteurs chargés, F unipolaire jointif (2 chargés), en trèfle ou en nappe jointive
+(3 chargés), G unipolaire espacé en nappe horizontale ou verticale. Sections 1,5 à 630 mm².
+
+- Sources : Eupen (§4.2.4 PVC et §4.2.5 PR) et Prysmian ASEAN (tableaux 3.9 à 3.11).
+  Les deux concordent sur **toutes** les valeurs : 182 cases retenues par tableau.
+- Seule réserve : aluminium 16 mm² en méthode E (Eupen le donne, Prysmian commence à
+  25 mm²). Case laissée contestée, donc refusée par le moteur.
+- Dimensionnement : `select_section` accepte E, F et G. Un groupement en E ou F prend les
+  lignes 1, 4 ou 5 du tableau B.52.17 (chemin de câbles perforé, échelle, corbeau). Ce
+  tableau simplifié est retenu volontairement : pour des circuits unipolaires il est plus
+  prudent que les tableaux détaillés B.52.20 et B.52.21, pas encore recoupés. Un groupement
+  de câbles espacés (G) est refusé pour la même raison.
+
 ## Arbitrages techniques du 18/12/2026 (délégués par le propriétaire du projet)
 
 MOUHAMED a délégué ces choix (« utilise ton expertise la plus avancée pour faire des choix fiables »). Chaque arbitrage est enregistré dans la table avec son auteur, sa règle et sa raison.

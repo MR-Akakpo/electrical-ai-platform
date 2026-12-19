@@ -52,10 +52,73 @@ def test_unconfirmed_cells_are_refused_not_skipped() -> None:
 
 def test_inputs_outside_the_scope_are_refused() -> None:
     with pytest.raises(InvalidInputError):
-        select_section(10, Installation("E", "copper", "XLPE", 3))
+        select_section(10, Installation("H", "copper", "XLPE", 3))
     with pytest.raises(InvalidInputError):
         select_section(10, Installation("C", "copper", "XLPE", 3), ProtectiveDevice.FUSE)
     with pytest.raises(InvalidInputError):
         select_section(10, Installation("C", "copper", "XLPE", 3, ambient_temperature_c=37))
     with pytest.raises(InvalidInputError):
         select_section(10, Installation("C", "copper", "XLPE", 3, circuits_in_group=2))
+
+
+def test_method_f_trefoil_on_ladder_reaches_630() -> None:
+    inst = Installation("F", "copper", "XLPE", 3, single_core_arrangement="trefoil")
+    assert select_section(1000, inst).cross_section_mm2 == 630  # 1088 A
+    grouped = Installation(
+        "F",
+        "copper",
+        "XLPE",
+        3,
+        single_core_arrangement="trefoil",
+        circuits_in_group=3,
+        grouping_arrangement="5. single layer on ladder support or cleats (methods E, F)",
+    )
+    choice = select_section(400, grouped)
+    # k = 0.82; 240 mm²: 607 × 0.82 = 497.7 A; 185 mm²: 510 × 0.82 = 418.2 A
+    assert choice.cross_section_mm2 == 185
+    assert choice.capacity.value == pytest.approx(510 * 0.82)
+
+
+def test_method_e_multicore_and_g_spaced() -> None:
+    assert select_section(40, Installation("E", "copper", "PVC", 3)).cross_section_mm2 == 6
+    g = Installation("G", "aluminium", "PVC", 3, single_core_arrangement="flat spaced vertically")
+    assert select_section(150, g).cross_section_mm2 == 50  # 152 A
+
+
+def test_method_e_aluminium_16_is_disputed_and_refused() -> None:
+    with pytest.raises(DisputedNormativeDataError):
+        select_section(50, Installation("E", "aluminium", "XLPE", 3))
+
+
+def test_free_air_scope_is_checked() -> None:
+    with pytest.raises(InvalidInputError, match="not tabulated"):
+        select_section(100, Installation("F", "copper", "PVC", 3))
+    with pytest.raises(InvalidInputError, match="method G"):
+        select_section(
+            100,
+            Installation(
+                "G",
+                "copper",
+                "PVC",
+                3,
+                single_core_arrangement="flat spaced horizontally",
+                circuits_in_group=2,
+                grouping_arrangement="4. single layer on perforated horizontal or vertical tray",
+            ),
+        )
+    with pytest.raises(InvalidInputError, match="rows 1, 4 or 5"):
+        select_section(
+            100,
+            Installation(
+                "E",
+                "copper",
+                "PVC",
+                3,
+                circuits_in_group=2,
+                grouping_arrangement="2. single layer on wall (method C)",
+            ),
+        )
+    with pytest.raises(InvalidInputError, match="methods F and G only"):
+        select_section(
+            100, Installation("C", "copper", "PVC", 3, single_core_arrangement="trefoil")
+        )

@@ -172,6 +172,41 @@ def _ampacity_definition(table_id: str, insulation: str) -> Definition:
     )
 
 
+EFG_ARRANGEMENTS: tuple[Key, ...] = (
+    "E: multi-core, 2 loaded conductors",
+    "E: multi-core, 3 loaded conductors",
+    "F: single-core, 2 loaded conductors, touching",
+    "F: single-core, 3 loaded conductors, trefoil",
+    "F: single-core, 3 loaded conductors, flat touching",
+    "G: single-core, 3 loaded conductors, flat spaced horizontally",
+    "G: single-core, 3 loaded conductors, flat spaced vertically",
+)
+EFG_SECTIONS: tuple[Key, ...] = SECTIONS + (400, 500, 630)
+
+
+def _efg_definition(table_id: str, insulation: str) -> Definition:
+    return Definition(
+        table_id=table_id,
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free sources reproducing IEC 60364-5-52 (methods E, F, G)",
+        formula="none used to fill cells",
+        decimals=1,
+        axes=(
+            ("arrangement", EFG_ARRANGEMENTS),
+            ("conductor_material", ("copper", "aluminium")),
+            ("cross_section", EFG_SECTIONS),
+        ),
+        inputs=(
+            Input(
+                "reference conditions",
+                f"{insulation}; free air at 30 °C",
+                ("eupen_lv_2022", "prysmian_asean_lv_electrical"),
+            ),
+        ),
+        compute=None,
+    )
+
+
 def _factor_definition(
     table_id: str,
     axes: tuple[tuple[str, tuple[Key, ...]], ...],
@@ -264,6 +299,8 @@ DEFINITIONS: tuple[Definition, ...] = (
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_2_loaded", "XLPE/EPR, conductor 90 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_pvc_3_loaded", "PVC, conductor 70 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_3_loaded", "XLPE/EPR, conductor 90 °C"),
+    _efg_definition("iec_60364_5_52.ampacity_pvc_methods_efg", "PVC, conductor 70 °C"),
+    _efg_definition("iec_60364_5_52.ampacity_xlpe_methods_efg", "XLPE/EPR, conductor 90 °C"),
     _factor_definition(
         "iec_60364_5_52.soil_resistivity_correction",
         (

@@ -98,6 +98,7 @@ class IecSectionIn(BaseModel):
     soil_thermal_resistivity_k_m_per_w: float = 2.5
     circuits_in_group: int = Field(default=1, ge=1)
     grouping_arrangement: str | None = None
+    single_core_arrangement: str | None = None
 
 
 class IecSectionOut(BaseModel):

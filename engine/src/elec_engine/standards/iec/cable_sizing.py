@@ -11,8 +11,15 @@ Every factor comes from a derived table; a factor or a capacity that is not
 confirmed stops the selection with an error naming the cell, never a guess.
 Exact lookups only: no interpolation between tabulated temperatures.
 
-Not covered yet: methods E, F, G (tables pending), harmonic currents,
-voltage drop and short-circuit conditions (separate checks).
+Methods E, F and G (free air) use the E/F/G tables; a group of circuits on
+trays or ladders takes rows 1, 4 or 5 of the grouping table (B.52.17). This
+simplified table is kept on purpose: for single-core circuits it is more
+conservative than the detailed tray tables (B.52.20, B.52.21), which are not
+cross-checked yet. A group of spaced single-core cables (method G) is refused
+for the same reason.
+
+Not covered yet: harmonic currents; voltage drop and short-circuit conditions
+are separate checks.
 """
 
 from __future__ import annotations
@@ -26,9 +33,27 @@ from elec_engine.core.errors import InvalidInputError
 from elec_engine.data.tables import load_table
 
 AIR_METHODS = ("A1", "A2", "B1", "B2", "C")
+FREE_AIR_METHODS = ("E", "F", "G")
+# Row keys of the grouping table allowed for methods E and F.
+EF_GROUPING_ROWS = ("1.", "4.", "5.")
+# (method, loaded conductors, single-core arrangement) -> arrangement key of the E/F/G table
+EFG_KEYS: dict[tuple[str, int, str | None], str] = {
+    ("E", 2, None): "E: multi-core, 2 loaded conductors",
+    ("E", 3, None): "E: multi-core, 3 loaded conductors",
+    ("F", 2, "touching"): "F: single-core, 2 loaded conductors, touching",
+    ("F", 3, "trefoil"): "F: single-core, 3 loaded conductors, trefoil",
+    ("F", 3, "flat touching"): "F: single-core, 3 loaded conductors, flat touching",
+    ("G", 3, "flat spaced horizontally"): (
+        "G: single-core, 3 loaded conductors, flat spaced horizontally"
+    ),
+    ("G", 3, "flat spaced vertically"): (
+        "G: single-core, 3 loaded conductors, flat spaced vertically"
+    ),
+}
 BURIED_METHODS = ("D1", "D2")
 INSULATION_KEY = {"PVC": "PVC", "XLPE": "XLPE/EPR", "EPR": "XLPE/EPR"}
 SECTIONS = (1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300)
+EFG_SECTIONS = SECTIONS + (400, 500, 630)
 
 
 class ProtectiveDevice(StrEnum):
@@ -38,7 +63,7 @@ class ProtectiveDevice(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class Installation:
-    method: str  # A1 ... D2
+    method: str  # A1 ... D2, E, F, G
     conductor_material: str  # copper | aluminium
     insulation: str  # PVC | XLPE | EPR
     loaded_conductors: int  # 2 or 3
@@ -47,6 +72,7 @@ class Installation:
     soil_thermal_resistivity_k_m_per_w: float = 2.5  # D1, D2
     circuits_in_group: int = 1
     grouping_arrangement: str | None = None  # row (air) or spacing column (buried)
+    single_core_arrangement: str | None = None  # F, G: touching, trefoil, flat touching, ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,8 +83,8 @@ class SectionChoice:
 
 
 def _check(inst: Installation) -> None:
-    if inst.method not in AIR_METHODS + BURIED_METHODS:
-        raise InvalidInputError(f"Method {inst.method!r} is not covered (A1 to D2 only)")
+    if inst.method not in AIR_METHODS + FREE_AIR_METHODS + BURIED_METHODS:
+        raise InvalidInputError(f"Method {inst.method!r} is not covered (A1 to G)")
     if inst.insulation not in INSULATION_KEY:
         raise InvalidInputError(f"Unknown insulation {inst.insulation!r}")
     if inst.loaded_conductors not in (2, 3):
@@ -67,6 +93,35 @@ def _check(inst: Installation) -> None:
         raise InvalidInputError("A group has at least one circuit")
     if inst.circuits_in_group > 1 and not inst.grouping_arrangement:
         raise InvalidInputError("A group of circuits needs its arrangement or spacing")
+    if inst.method in FREE_AIR_METHODS:
+        _efg_key(inst)
+        if inst.circuits_in_group > 1:
+            if inst.method == "G":
+                raise InvalidInputError(
+                    "Groups of spaced single-core cables (method G) are not covered yet"
+                )
+            assert inst.grouping_arrangement is not None
+            if not inst.grouping_arrangement.startswith(EF_GROUPING_ROWS):
+                raise InvalidInputError(
+                    "Methods E and F take grouping rows 1, 4 or 5 (bunched, perforated tray, "
+                    "ladder or cleats)"
+                )
+    elif inst.single_core_arrangement is not None:
+        raise InvalidInputError("A single-core arrangement applies to methods F and G only")
+
+
+def _efg_key(inst: Installation) -> str:
+    key = EFG_KEYS.get((inst.method, inst.loaded_conductors, inst.single_core_arrangement))
+    if key is None:
+        allowed = sorted(
+            f"{m}, {n} loaded, {a or 'multi-core'}" for m, n, a in EFG_KEYS if m == inst.method
+        )
+        raise InvalidInputError(
+            f"Method {inst.method} with {inst.loaded_conductors} loaded conductors and "
+            f"arrangement {inst.single_core_arrangement!r} is not tabulated; "
+            f"choose one of: {'; '.join(allowed)}"
+        )
+    return key
 
 
 def correction_factors(inst: Installation, data_dir: Path | None = None) -> list[Traced[float]]:
@@ -86,7 +141,7 @@ def correction_factors(inst: Installation, data_dir: Path | None = None) -> list
             inputs=tuple((k, str(v)) for k, v in at.items()),
         )
 
-    if inst.method in AIR_METHODS:
+    if inst.method in AIR_METHODS + FREE_AIR_METHODS:
         factors.append(
             traced(
                 "iec_60364_5_52.ambient_air_correction",
@@ -159,12 +214,19 @@ def select_section(
     for factor in factors:
         product *= factor.value
     insulation = "pvc" if inst.insulation == "PVC" else "xlpe"
-    table = load_table(
-        f"iec_60364_5_52.ampacity_{insulation}_{inst.loaded_conductors}_loaded", data_dir
-    )
-    for section in SECTIONS:
+    if inst.method in FREE_AIR_METHODS:
+        table = load_table(f"iec_60364_5_52.ampacity_{insulation}_methods_efg", data_dir)
+        sections: tuple[float, ...] = EFG_SECTIONS
+        position: dict[str, str] = {"arrangement": _efg_key(inst)}
+    else:
+        table = load_table(
+            f"iec_60364_5_52.ampacity_{insulation}_{inst.loaded_conductors}_loaded", data_dir
+        )
+        sections = SECTIONS
+        position = {"installation_method": inst.method}
+    for section in sections:
         at: dict[str, str | float] = {
-            "installation_method": inst.method,
+            **position,
             "conductor_material": inst.conductor_material,
             "cross_section": section,
         }
@@ -192,7 +254,7 @@ def select_section(
                 factors=tuple(factors),
             )
     raise InvalidInputError(
-        f"No tabulated section up to 300 mm² carries {rated_current_a} A here; "
+        f"No tabulated section up to {sections[-1]} mm² carries {rated_current_a} A here; "
         "use parallel conductors"
     )
 

@@ -50,7 +50,7 @@ def test_coverage_is_reported() -> None:
     assert iec["data_status"] == "partial"
     assert iec["tables_required"] == 17
     assert iec["tables_verified"] == 0
-    assert iec["tables_provisional"] == 14
+    assert iec["tables_provisional"] == 16
 
 
 def test_tables_of_a_standard() -> None:
@@ -93,6 +93,11 @@ def test_iec_cable_section_and_refusal() -> None:
     assert out["capacity"]["sources"]
     refused = client.post("/calculations/iec/cable-section", json={**body, "method": "A1"})
     assert refused.status_code == 409
+    trefoil = {**body, "rated_current_a": 1000, "method": "F", "single_core_arrangement": "trefoil"}
+    assert (
+        client.post("/calculations/iec/cable-section", json=trefoil).json()["cross_section_mm2"]
+        == 630
+    )
 
 
 def test_iec_voltage_drop_check() -> None:

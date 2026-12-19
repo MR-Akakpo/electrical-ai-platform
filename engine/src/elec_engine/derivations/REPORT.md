@@ -14,6 +14,8 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_xlpe_2_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 5 | 2 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
+| `iec_60364_5_52.ampacity_pvc_methods_efg` | 182 | 0 | 2 | 0 | 82 |
+| `iec_60364_5_52.ampacity_xlpe_methods_efg` | 182 | 0 | 2 | 0 | 82 |
 | `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
 | `iec_60364_5_52.grouping_in_air` | 48 | 12 | 0 | 0 | 0 |
 | `iec_60364_5_52.grouping_buried_direct` | 54 | 1 | 0 | 0 | 0 |
@@ -233,6 +235,16 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
 - **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
 - **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+
+## `iec_60364_5_52.ampacity_pvc_methods_efg`
+
+- **disputed** (arrangement = E: multi-core, 2 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 73; prysmian_asean_lv_electrical: empty
+- **disputed** (arrangement = E: multi-core, 3 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 61; prysmian_asean_lv_electrical: empty
+
+## `iec_60364_5_52.ampacity_xlpe_methods_efg`
+
+- **disputed** (arrangement = E: multi-core, 2 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 91; prysmian_asean_lv_electrical: empty
+- **disputed** (arrangement = E: multi-core, 3 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 77; prysmian_asean_lv_electrical: empty
 
 ## `iec_60364_5_52.grouping_in_air`
 
@@ -480,6 +492,6 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>
 - `bicc_power_cables_2025`: BICC (Egypt), *Power Cables Catalogue 2025* (June 2025), p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67. <https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf>
 - `alfanar_lv_power_cables`: alfanar, *Low Voltage Power and Control Cables Technical Catalogue* (online, undated), p. 38 (Cu/XLPE/PVC single core) and p. 40 (Al/XLPE/PVC single core), with their laying conditions. <https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf>
-- `prysmian_asean_lv_electrical`: Prysmian Group (ASEAN), *Electrical Information for Low Voltage Cables* (file dated 2024-12-18), Tables 3.1 to 3.7, pp. 20-26 (methods A1 to D2, non-armoured cables). <https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf>
+- `prysmian_asean_lv_electrical`: Prysmian Group (ASEAN), *Electrical Information for Low Voltage Cables* (file dated 2024-12-18), Tables 2.5 to 2.7 (factors), 3.1 to 3.7 (methods A1 to D2, pp. 20-26) and 3.9 to 3.11 (methods E, F, G, pp. 28-33), non-armoured cables. <https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf>
 - `schneider_eig_voltage_drop`: Schneider Electric, *Electrical Installation Guide (wiki), Maximum voltage drop limit* (online, undated), Figure G27 (citing IEC 60364-5-52 Table G.52.1). <https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit>
 - `cabledatasheet_voltage_drop`: cabledatasheet.com, *Maximum value of voltage drop, IEC 60364-5-52* (online, undated), Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20). <https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52>

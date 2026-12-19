@@ -24,7 +24,7 @@ def test_full_two_person_workflow(tmp_path: Path, capsys: pytest.CaptureFixture[
     assert main(["validate", str(out)]) == 0
     capsys.readouterr()
     assert main(["status", "--data-dir", str(data)]) == 0
-    assert "IEC core: partial (1/17 verified, 13 provisional)" in capsys.readouterr().out
+    assert "IEC core: partial (1/17 verified, 15 provisional)" in capsys.readouterr().out
 
 
 def test_compare_reports_differences(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
