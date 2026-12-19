@@ -407,6 +407,22 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   0,48 Ω) et la valeur usuelle du B32 (1,37 Ω).
 - **Point d'API** : `/calculations/bs-7671/max-zs`.
 
+## Module BS 7671 : chute de tension (Appendix 4)
+
+- **Méthode** : Vd = (mV/A/m) · Ib · L / 1000, plus la chute des circuits en amont. La valeur
+  mV/A/m est une donnée d'entrée (tableaux BS 7671 4D1B, 4D5... ou fabricant), car les tableaux
+  BS ne sont pas reproduits.
+- **Limites depuis l'origine** : alimentation publique BT 3 % (éclairage) et 5 % (autres
+  usages) ; alimentation privée 6 % et 8 %. Sources : myCableEngineering (BS 7671:2018+A4:2026)
+  et Open Exam Prep (City & Guilds 2365). Ce sont les valeurs du tableau G.52.1 de la CEI, déjà
+  recoupé : un test vérifie que les deux concordent.
+- **Correction Ct non appliquée** : elle réduit la chute d'un câble peu chargé, mais une seule
+  source libre la donne. Sans elle, la chute calculée est plus forte, donc du côté sûr.
+- **Vérification physique** : les valeurs mV/A/m du câble plat « twin and earth » citées
+  (1,5 mm² : 29 ; 2,5 : 18 ; 4 : 11 ; 6 : 7,3 ; 10 : 4,4 ; 16 : 2,8) se retrouvent à partir de la
+  résistance IEC 60228 portée à 70 °C (2 × R70).
+- **Point d'API** : `/calculations/bs-7671/voltage-drop`.
+
 ## Module NEC : intensités admissibles (tableau 310.16) et choix du conducteur
 
 - **Tableau 310.16 (NEC 2017 et suivants, ex-310.15(B)(16))** : cuivre et aluminium, colonnes

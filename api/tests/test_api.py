@@ -399,3 +399,15 @@ def test_nec_conductor_size() -> None:
     assert data["required_ampacity"]["value"] == 50
     hot = client.post("/calculations/nec/conductor-size", json={**body, "ambient_c": 63})
     assert hot.status_code == 409  # single-source cell, refused
+
+
+def test_bs_voltage_drop() -> None:
+    body = {"mv_per_a_m": 18, "design_current_a": 20, "length_m": 30}
+    data = client.post("/calculations/bs-7671/voltage-drop", json=body).json()
+    assert data["compliant"] is True
+    assert data["limit"]["value"] == 5
+    lighting = {**body, "use": "lighting"}
+    assert (
+        client.post("/calculations/bs-7671/voltage-drop", json=lighting).json()["compliant"]
+        is False
+    )

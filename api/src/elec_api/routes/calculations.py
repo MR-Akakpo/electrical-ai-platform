@@ -31,6 +31,8 @@ from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
 from elec_engine.reports.network import Link, analyse
 from elec_engine.reports.network import Source as NetworkSource
 from elec_engine.standards.bs_7671.earth_fault_loop import max_zs, max_zs_mcb
+from elec_engine.standards.bs_7671.voltage_drop import Supply, Use
+from elec_engine.standards.bs_7671.voltage_drop import check_voltage_drop as bs_voltage_drop
 from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
 from elec_engine.standards.iec.protective_conductor import (
     adiabatic_pe_section,
@@ -829,4 +831,32 @@ def post_nec_conductor_size(body: NecSizeIn) -> NecSizeOut:
         ampacity=TracedOut.of(result.ampacity),
         corrected_ampacity=TracedOut.of(result.corrected_ampacity),
         rejected_sizes=list(result.reasons),
+    )
+
+
+class BsVoltageDropIn(BaseModel):
+    mv_per_a_m: float = Field(gt=0)
+    design_current_a: float = Field(gt=0)
+    length_m: float = Field(gt=0)
+    nominal_voltage_v: float = Field(default=230.0, gt=0)
+    supply: Supply = "public"
+    use: Use = "other"
+    upstream_drop_v: float = Field(default=0.0, ge=0)
+
+
+class BsVoltageDropOut(BaseModel):
+    volts: TracedOut
+    percent: TracedOut
+    limit: TracedOut
+    compliant: bool
+
+
+@router.post("/bs-7671/voltage-drop")
+def post_bs_voltage_drop(body: BsVoltageDropIn) -> BsVoltageDropOut:
+    result = bs_voltage_drop(**body.model_dump())
+    return BsVoltageDropOut(
+        volts=TracedOut.of(result.volts),
+        percent=TracedOut.of(result.percent),
+        limit=TracedOut.of(result.limit),
+        compliant=result.compliant,
     )
