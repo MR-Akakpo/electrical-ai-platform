@@ -15,6 +15,7 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 5 | 2 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.harmonic_reduction` | 4 | 0 | 0 | 0 | 4 |
+| `nec.ampacity_raceway` | 161 | 4 | 0 | 0 | 3 |
 | `nf_c_15_100.dwelling_min_section` | 9 | 0 | 4 | 0 | 0 |
 | `nf_c_15_100.dwelling_max_breaker` | 9 | 0 | 4 | 0 | 0 |
 | `nf_c_15_100.dwelling_max_points` | 3 | 0 | 1 | 0 | 9 |
@@ -239,6 +240,13 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
 - **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
 - **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+
+## `nec.ampacity_raceway`
+
+- **ruled 655** (conductor_material = copper, temperature_rating = 75, size = 2000) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: En cas de doute, la valeur la plus sûre (when in doubt, the safer value). Omni Cable gives 665 A, Schneider 655 A, and no third free source for this edition covers 2000 kcmil. The lower ampacity, 655 A, is the safer one: a cable sized on it is never undersized if the true value is 665 A. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 665; schneider_nec_2017_ampacity: 655
+- **ruled 195** (conductor_material = copper, temperature_rating = 90, size = 2/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 195; schneider_nec_2017_ampacity: 145
+- **ruled 225** (conductor_material = copper, temperature_rating = 90, size = 3/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 225; schneider_nec_2017_ampacity: 165
+- **ruled 260** (conductor_material = copper, temperature_rating = 90, size = 4/0) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-19, rule: Valeur physiquement impossible écartée (physically impossible value set aside). Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed. Settled: disputed: consensus; observations: omnicable_nec_ampacity: 260; schneider_nec_2017_ampacity: 195
 
 ## `nf_c_15_100.dwelling_min_section`
 
@@ -496,6 +504,9 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 
 ## Sources
 
+- `omnicable_nec_ampacity`: Omni Cable, *NEC Ampacity Data* (online, undated), Table 310.15(B)(16) (formerly 310.16). <https://omnicable.com/technical-resources/nec-ampacity-data>
+- `border_states_nec_1996`: Border States, *Allowable Ampacities of Insulated Conductors* (NEC 1996), Table 310-16, reproduced from NEC 1996. <https://solutions.borderstates.com/resources/allowable-ampacities-insulated-conductors/>
+- `schneider_nec_2017_ampacity`: Schneider Electric, *Conductor Ampacity Based on the 2017 National Electrical Code (data bulletin)* (NEC 2017), NEC 2017 Table 310.15(B)(16). <https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318>
 - `nexans_sections_calibres`: Nexans France, *Tableau section et calibres (NF C 15-100)* (file dated 2022-03), single-page table of circuits, sections and maximum breaker ratings. <https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf>
 - `legrand_infographie_nfc15100`: Legrand France, *Infographie norme NF C 15-100 (grand public)* (online, undated), room-by-room slides: circuits, sections, breakers, number of points. <https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf>
 - `schneider_eig_neutral_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), Sizing the neutral conductor* (online, undated), Figure G67 (citing IEC 60364-5-52 Table E.52.1). <https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor>

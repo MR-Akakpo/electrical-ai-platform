@@ -224,6 +224,38 @@ NF_DWELLING_CIRCUITS: tuple[Key, ...] = (
 )
 
 
+NEC_SIZES: tuple[Key, ...] = (
+    "14",
+    "12",
+    "10",
+    "8",
+    "6",
+    "4",
+    "3",
+    "2",
+    "1",
+    "1/0",
+    "2/0",
+    "3/0",
+    "4/0",
+    "250",
+    "300",
+    "350",
+    "400",
+    "500",
+    "600",
+    "700",
+    "750",
+    "800",
+    "900",
+    "1000",
+    "1250",
+    "1500",
+    "1750",
+    "2000",
+)
+
+
 def _nf_dwelling_definition(table_id: str, decimals: int) -> Definition:
     return Definition(
         table_id=table_id,
@@ -343,6 +375,26 @@ DEFINITIONS: tuple[Definition, ...] = (
             ("size_selection_basis", ("phase current", "neutral current")),
         ),
         sources=("schneider_eig_neutral_sizing", "baggini_neutral_sizing"),
+    ),
+    Definition(
+        table_id="nec.ampacity_raceway",
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free publications reproducing NEC 2017+ Table 310.16",
+        formula="none: values set by the standard, not computed here",
+        decimals=0,
+        axes=(
+            ("conductor_material", ("copper", "aluminum")),
+            ("temperature_rating", (60, 75, 90)),
+            ("size", NEC_SIZES),
+        ),
+        inputs=(
+            Input(
+                "edition",
+                "NEC 2017 and later as reproduced by the sources; not compared with NFPA 70",
+                ("omnicable_nec_ampacity", "schneider_nec_2017_ampacity"),
+            ),
+        ),
+        compute=None,
     ),
     _nf_dwelling_definition("nf_c_15_100.dwelling_min_section", 1),
     _nf_dwelling_definition("nf_c_15_100.dwelling_max_breaker", 0),

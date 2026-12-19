@@ -387,3 +387,15 @@ def test_nf_dwelling_circuit() -> None:
 def test_bs7671_max_zs() -> None:
     out = client.post("/calculations/bs-7671/max-zs", json={"curve": "B", "rated_current_a": 32})
     assert round(out.json()["value"], 2) == 1.37
+
+
+def test_nec_conductor_size() -> None:
+    body = {"material": "copper", "insulation_rating_c": 90, "continuous_a": 40, "ocpd_a": 50}
+    out = client.post("/calculations/nec/conductor-size", json=body)
+    assert out.status_code == 200
+    data = out.json()
+    assert data["size"] == "6"
+    assert data["column_c"] == 60
+    assert data["required_ampacity"]["value"] == 50
+    hot = client.post("/calculations/nec/conductor-size", json={**body, "ambient_c": 40})
+    assert hot.status_code == 503

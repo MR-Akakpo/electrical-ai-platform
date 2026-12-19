@@ -406,3 +406,35 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
 - **Vérification** : on retrouve les exemples des deux sources (D50 : 0,22 Ω ; C45 : environ
   0,48 Ω) et la valeur usuelle du B32 (1,37 Ω).
 - **Point d'API** : `/calculations/bs-7671/max-zs`.
+
+## Module NEC : intensités admissibles (tableau 310.16) et choix du conducteur
+
+- **Tableau 310.16 (NEC 2017 et suivants, ex-310.15(B)(16))** : cuivre et aluminium, colonnes
+  60, 75 et 90 °C, de 14 AWG à 2000 kcmil, 30 °C ambiants, trois conducteurs chargés au plus.
+  Recoupé entre Omni Cable et le bulletin Schneider « Conductor Ampacity Based on the 2017
+  NEC ». 161 cellules sont confirmées par les deux sources ; l'aluminium 14 AWG n'est pas
+  tabulé.
+- **Quatre arbitrages documentés** :
+  - cuivre 90 °C en 2/0, 3/0 et 4/0 : 195, 225 et 260 A. Le bulletin Schneider, tel qu'il est
+    publié, donne 145, 165 et 195 A, valeurs inférieures à sa propre colonne 75 °C, ce qui est
+    physiquement impossible. Omni Cable et l'édition 1996 donnent 195, 225 et 260 A ;
+  - cuivre 75 °C en 2000 kcmil : 655 A (Schneider) plutôt que 665 A (Omni Cable). C'est la
+    valeur la plus sûre.
+- **Édition écartée** : la reproduction de l'édition 1996 (Border States) diffère sur plusieurs
+  lignes. Elle n'est pas comparée, elle sert seulement à confirmer les trois valeurs ci-dessus.
+- **Choix du conducteur** (`standards/nec/conductor_sizing.py`) :
+  - intensité requise : charge non continue + 125 % de la charge continue (210.19(A)(1)), ou
+    100 % si l'ensemble est listé pour 100 % ;
+  - colonne : la plus basse des températures de l'isolant et des bornes (110.14(C)(1)). Sans
+    bornes connues, on prend 60 °C jusqu'à 100 A ou de 14 à 1 AWG, et 75 °C au-delà ;
+  - plafonds 240.4(D) : 14 AWG Cu 15 A, 12 AWG Cu 20 A, 10 AWG Cu 30 A, 12 AWG Al 15 A,
+    10 AWG Al 25 A ;
+  - l'intensité admissible doit être au moins égale au calibre de la protection. C'est plus
+    strict que 240.4(B), qui autorise le calibre normalisé immédiatement supérieur jusqu'à
+    800 A : la lecture la plus sûre est retenue ;
+  - refusés : ambiance autre que 30 °C et plus de trois conducteurs chargés (facteurs de
+    310.15 pas encore recoupés), ainsi que les 18 et 16 AWG.
+  - Sources des règles : EEPower ; Schneider (bulletin 210.19) ; EC&M, *Conductor Sizing,
+    Part 1* ; IAEI Magazine, *The Fourth Conductor* (NFPA 70 éditions 2023 et 2026).
+- **Point d'API** : `/calculations/nec/conductor-size`. Le module NEC passe en « données
+  partielles ».

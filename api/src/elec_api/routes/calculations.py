@@ -38,6 +38,7 @@ from elec_engine.standards.iec.protective_conductor import (
 )
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
+from elec_engine.standards.nec.conductor_sizing import Material, size_conductor
 from elec_engine.standards.nf_c_15_100.dwelling import check_dwelling_circuit
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -795,3 +796,35 @@ def post_max_zs(body: MaxZsIn) -> TracedOut:
     if body.trip_current_a is not None:
         return TracedOut.of(max_zs(body.trip_current_a, body.u0_v))
     raise InvalidInputError("Give a curve and rated current, or the trip current Ia")
+
+
+class NecSizeIn(BaseModel):
+    material: Material
+    insulation_rating_c: int
+    noncontinuous_a: float = Field(default=0.0, ge=0)
+    continuous_a: float = Field(default=0.0, ge=0)
+    ocpd_a: float | None = Field(default=None, gt=0)
+    termination_rating_c: int | None = None
+    listed_100_percent: bool = False
+    ambient_c: float = 30.0
+    current_carrying_conductors: int = Field(default=3, ge=1)
+
+
+class NecSizeOut(BaseModel):
+    size: str
+    column_c: int
+    required_ampacity: TracedOut
+    ampacity: TracedOut
+    rejected_sizes: list[str]
+
+
+@router.post("/nec/conductor-size")
+def post_nec_conductor_size(body: NecSizeIn) -> NecSizeOut:
+    result = size_conductor(**body.model_dump())
+    return NecSizeOut(
+        size=result.size,
+        column_c=result.column_c,
+        required_ampacity=TracedOut.of(result.required_ampacity),
+        ampacity=TracedOut.of(result.ampacity),
+        rejected_sizes=list(result.reasons),
+    )

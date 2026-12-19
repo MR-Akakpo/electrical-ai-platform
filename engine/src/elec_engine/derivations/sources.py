@@ -30,6 +30,30 @@ class FreeSource:
 
 _ALL: tuple[FreeSource, ...] = (
     FreeSource(
+        "omnicable_nec_ampacity",
+        "Omni Cable",
+        "NEC Ampacity Data",
+        "Table 310.15(B)(16) (formerly 310.16)",
+        "https://omnicable.com/technical-resources/nec-ampacity-data",
+    ),
+    FreeSource(
+        "border_states_nec_1996",
+        "Border States",
+        "Allowable Ampacities of Insulated Conductors",
+        "Table 310-16, reproduced from NEC 1996",
+        "https://solutions.borderstates.com/resources/allowable-ampacities-insulated-conductors/",
+        edition="NEC 1996",
+    ),
+    FreeSource(
+        "schneider_nec_2017_ampacity",
+        "Schneider Electric",
+        "Conductor Ampacity Based on the 2017 National Electrical Code (data bulletin)",
+        "NEC 2017 Table 310.15(B)(16)",
+        "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/"
+        "5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318",
+        edition="NEC 2017",
+    ),
+    FreeSource(
         "nexans_sections_calibres",
         "Nexans France",
         "Tableau section et calibres (NF C 15-100)",
