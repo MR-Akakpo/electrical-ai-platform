@@ -1,3 +1,6 @@
+import math
+from typing import Literal
+
 from elec_engine.calculations import SystemType, design_current, voltage_drop
 from elec_engine.calculations.arc_flash import lee_flash_boundary, lee_incident_energy
 from elec_engine.calculations.compensation import (
@@ -6,6 +9,13 @@ from elec_engine.calculations.compensation import (
     resonance_order,
 )
 from elec_engine.calculations.earthing import rod_resistance
+from elec_engine.calculations.emergency_lighting import (
+    Luminaire,
+    en1838_escape_route,
+    fr_erp_ambiance,
+    nfpa101_egress,
+    point_illuminance,
+)
 from elec_engine.calculations.fault_protection import (
     Curve,
     it_max_length,
@@ -885,4 +895,85 @@ def post_nf_voltage_drop(body: NfVoltageDropIn) -> IecVoltageDropOut:
         percent=TracedOut.of(check.drop.percent),
         limit=TracedOut.of(check.limit),
         compliant=check.compliant,
+    )
+
+
+class LuminaireIn(BaseModel):
+    x_m: float
+    y_m: float
+    height_m: float = Field(gt=0)
+    intensity_cd: list[tuple[float, float]] = Field(min_length=2)
+
+
+class EmergencyRouteIn(BaseModel):
+    regime: Literal["en_1838", "nfpa_101"]
+    luminaires: list[LuminaireIn] = Field(min_length=1)
+    start: tuple[float, float]
+    end: tuple[float, float]
+    step_m: float = Field(default=0.25, gt=0)
+    end_of_duration: bool = False
+
+
+class EmergencyCheckOut(BaseModel):
+    minimum_lx: float
+    maximum_lx: float
+    average_lx: float
+    requirements: list[tuple[str, bool]]
+    compliant: bool
+    sources: list[str]
+
+
+@router.post("/emergency-lighting/route")
+def post_emergency_route(body: EmergencyRouteIn) -> EmergencyCheckOut:
+    """Illuminance along a route's centre line (point by point, direct light),
+    checked against EN 1838 (escape route) or NFPA 101 (egress path)."""
+    lums = [
+        Luminaire(lum.x_m, lum.y_m, lum.height_m, tuple(lum.intensity_cd))
+        for lum in body.luminaires
+    ]
+    (x0, y0), (x1, y1) = body.start, body.end
+    length = math.hypot(x1 - x0, y1 - y0)
+    steps = max(1, math.ceil(length / body.step_m))
+    if steps > 10000:
+        raise InvalidInputError("Too many points: increase step_m")
+    values = [
+        point_illuminance(lums, x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps).value
+        for i in range(steps + 1)
+    ]
+    check = (
+        en1838_escape_route(values)
+        if body.regime == "en_1838"
+        else nfpa101_egress(values, body.end_of_duration)
+    )
+    return EmergencyCheckOut(
+        minimum_lx=check.minimum_lx,
+        maximum_lx=check.maximum_lx,
+        average_lx=check.average_lx,
+        requirements=list(check.requirements),
+        compliant=check.compliant,
+        sources=[f"{s.document} ({s.edition}), {s.locator}" for s in check.sources],
+    )
+
+
+class ErpAmbianceIn(BaseModel):
+    floor_area_m2: float = Field(gt=0)
+    luminaire_flux_lm: float = Field(gt=0)
+    luminaires: int = Field(ge=1)
+    mounting_height_m: float = Field(gt=0)
+    spacing_m: float = Field(ge=0)
+
+
+class ErpAmbianceOut(BaseModel):
+    required_flux: TracedOut
+    compliant: bool
+    failures: list[str]
+
+
+@router.post("/emergency-lighting/fr-erp-ambiance")
+def post_fr_erp_ambiance(body: ErpAmbianceIn) -> ErpAmbianceOut:
+    result = fr_erp_ambiance(**body.model_dump())
+    return ErpAmbianceOut(
+        required_flux=TracedOut.of(result.required_flux_lm),
+        compliant=result.compliant,
+        failures=list(result.failures),
     )

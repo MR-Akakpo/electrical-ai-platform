@@ -428,3 +428,33 @@ def test_nf_voltage_drop() -> None:
     assert out["limit"]["value"] == 3
     assert out["compliant"] is False
     assert "52W" in out["limit"]["formula"]
+
+
+def test_emergency_lighting_route() -> None:
+    lum = {"height_m": 2.5, "y_m": 0, "intensity_cd": [[0, 100], [90, 100]]}
+    body = {
+        "regime": "en_1838",
+        "luminaires": [{**lum, "x_m": 0}, {**lum, "x_m": 10}],
+        "start": [0, 0],
+        "end": [10, 0],
+    }
+    data = client.post("/calculations/emergency-lighting/route", json=body).json()
+    assert data["compliant"] is True
+    assert data["minimum_lx"] > 1
+    nfpa = client.post(
+        "/calculations/emergency-lighting/route", json={**body, "regime": "nfpa_101"}
+    ).json()
+    assert nfpa["compliant"] is False  # average below 1 fc
+
+
+def test_fr_erp_ambiance() -> None:
+    body = {
+        "floor_area_m2": 200,
+        "luminaire_flux_lm": 360,
+        "luminaires": 2,
+        "mounting_height_m": 3,
+        "spacing_m": 10,
+    }
+    data = client.post("/calculations/emergency-lighting/fr-erp-ambiance", json=body).json()
+    assert data["compliant"] is False
+    assert data["required_flux"]["value"] == 1000

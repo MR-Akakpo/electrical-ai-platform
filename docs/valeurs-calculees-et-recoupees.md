@@ -473,3 +473,33 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
     Part 1* ; IAEI Magazine, *The Fourth Conductor* (NFPA 70 éditions 2023 et 2026).
 - **Point d'API** : `/calculations/nec/conductor-size`. Le module NEC passe en « données
   partielles ».
+
+## Éclairage de sécurité (`calculations/emergency_lighting.py`)
+
+- **Calcul point par point** : E = Σ I(θ) · cos³θ / h², lumière directe seulement (sans
+  réflexions, comme l'exigent les règles de conception). Sources : notes de cours de
+  l'université Cornell (DEA 3500) et cours d'éclairage d'Iwasaki Electric. L'intensité est
+  donnée par une table (angle, cd) ; un point hors de la table est refusé, jamais extrapolé.
+- **EN 1838** (Europe ; même pratique pour ISO 30061 et BS 5266-1). Sources : Tridonic, Thorn,
+  Eaton (EN 1838:2013).
+  - Chemin d'évacuation : au moins 1 lx sur l'axe, 0,5 lx sur la bande centrale, max/min ≤ 40.
+  - Zone ouverte (anti-panique) : au moins 0,5 lx, bordure de 0,5 m exclue, max/min ≤ 40.
+  - Poste à haut risque : au moins 10 % de l'éclairement de la tâche et jamais moins de
+    15 lx, max/min ≤ 10.
+  - Durée minimale : une seule source la donne (1 h), donc c'est une donnée d'entrée.
+- **NFPA 101 §7.9.2** (États-Unis ; mêmes valeurs dans l'IBC 1008.3). Sources :
+  Consulting-Specifying Engineer (NFPA 101-2015) et Signify (Bodine).
+  - Valeurs initiales : moyenne ≥ 1 fc (10,76 lx), minimum ≥ 0,1 fc, max/min ≤ 40.
+  - Fin des 1 h 30 : moyenne ≥ 0,6 fc, minimum ≥ 0,06 fc.
+  - Une troisième page (université du Colorado, édition 2009) donne 0,6 fc pour le minimum en
+    fin de durée, soit la même valeur que la moyenne. Elle est lue comme une erreur de
+    rédaction : les deux autres sources concordent sur 0,06 fc.
+- **France, ERP** (arrêté du 19 novembre 2001 ; NF C 71-800 et 71-801). Sources :
+  electrotoile.eu et Anitec.
+  - Évacuation : blocs d'au moins 45 lm, espacés de 15 m au plus. Il faut aussi un bloc à
+    chaque sortie, obstacle et changement de direction : le concepteur les compte.
+  - Ambiance : au moins 5 lm par m² de sol, au moins deux foyers par local, espacement au
+    plus égal à 4 fois la hauteur.
+  - Durée assignée : 1 h au moins.
+- **Points d'API** : `/calculations/emergency-lighting/route` (EN 1838 ou NFPA 101, calcul le
+  long de l'axe) et `/calculations/emergency-lighting/fr-erp-ambiance`.
