@@ -30,7 +30,7 @@ from __future__ import annotations
 import math
 from enum import StrEnum
 
-from elec_engine.core.citation import Traced
+from elec_engine.core.citation import Source, Traced
 from elec_engine.core.errors import InvalidInputError
 
 RHO_COPPER = 0.023  # Ω·mm²/m, ρ1 of the conventional method (guide above)
@@ -39,6 +39,14 @@ RHO_COPPER = 0.023  # Ω·mm²/m, ρ1 of the conventional method (guide above)
 RHO_ALUMINIUM = 0.037
 RHO = {"copper": RHO_COPPER, "aluminium": RHO_ALUMINIUM}
 LARGE_SECTION_FACTOR = {150: 1.15, 185: 1.20, 240: 1.25}
+TN_SOURCES = (
+    Source(
+        "Schneider Electric, Electrical Installation Guide",
+        "wiki edition",
+        "TN system - Earth-fault current calculation, conventional method (Fig. F23 to F28)",
+    ),
+    Source("Hager, technical guide", "online", "chapter K, tables I3 and I5 to I7"),
+)
 
 
 class Curve(StrEnum):
@@ -96,6 +104,7 @@ def tn_max_length(
         value=length,
         unit="m",
         formula="Lmax = 0.8 · U0 · Sph / (ρ · k_R · (1 + m) · Ia)",
+        sources=TN_SOURCES,
         inputs=(
             ("U0", f"{u0_v} V"),
             ("Sph", f"{parallel_phase_conductors} × {phase_section_mm2} mm²"),

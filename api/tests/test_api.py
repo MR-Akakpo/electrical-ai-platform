@@ -230,3 +230,29 @@ def test_pv_string() -> None:
     assert out["protection_required"] is True
     assert out["fuse_max_a"] == 25
     assert round(out["max_voltage"]["value"], 1) == 1090.5
+
+
+def test_circuit_note() -> None:
+    body = {
+        "name": "Atelier",
+        "design_current_a": 39,
+        "installation": {
+            "rated_current_a": 40,
+            "method": "C",
+            "conductor_material": "copper",
+            "insulation": "PVC",
+            "loaded_conductors": 3,
+        },
+        "length_m": 80,
+        "nominal_voltage_v": 400,
+        "system": "three_phase",
+        "power_factor": 0.85,
+        "installation_type": "B: supplied from a private LV supply",
+        "use": "other uses",
+        "trip_current_a": 400,
+        "pe_section_mm2": 6,
+    }
+    out = client.post("/calculations/circuit-note", json=body).json()
+    assert out["cross_section_mm2"] == 6
+    assert out["compliant"] is False  # 80 m > Lmax 60 m
+    assert "NON CONFORME" in out["markdown"]

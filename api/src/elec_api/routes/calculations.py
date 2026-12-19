@@ -22,6 +22,7 @@ from elec_engine.calculations.power_balance import (
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
+from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
 from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
@@ -440,4 +441,59 @@ def post_pv_string(body: PvStringIn) -> PvStringOut:
         fuse_max_a=protection.max_rating_a,
         reverse_current_a=protection.reverse_current_a,
         notes=list(protection.notes),
+    )
+
+
+class CircuitNoteIn(BaseModel):
+    name: str
+    design_current_a: float = Field(gt=0)
+    installation: IecSectionIn
+    length_m: float = Field(ge=0)
+    nominal_voltage_v: float = Field(gt=0)
+    system: SystemType
+    power_factor: float = Field(gt=0, le=1)
+    installation_type: str
+    use: str
+    upstream_drop_percent: float = Field(default=0, ge=0)
+    let_through_energy_a2s: float | None = Field(default=None, gt=0)
+    fault_current_a: float | None = Field(default=None, gt=0)
+    clearing_time_s: float | None = Field(default=None, gt=0)
+    trip_current_a: float | None = Field(default=None, gt=0)
+    pe_section_mm2: float | None = Field(default=None, gt=0)
+    u0_v: float = Field(default=230, gt=0)
+    language: str = "fr"
+
+
+class CheckOut(BaseModel):
+    key: str
+    value: str
+    requirement: str
+    compliant: bool
+
+
+class CircuitNoteOut(BaseModel):
+    cross_section_mm2: float
+    compliant: bool
+    checks: list[CheckOut]
+    markdown: str
+
+
+@router.post("/circuit-note")
+def post_circuit_note(body: CircuitNoteIn) -> CircuitNoteOut:
+    inst = body.installation
+    circuit = Circuit(
+        **body.model_dump(exclude={"installation", "language"}),
+        rated_current_a=inst.rated_current_a,
+        installation=Installation(**inst.model_dump(exclude={"rated_current_a", "device"})),
+        device=inst.device,
+    )
+    note = circuit_note(circuit)
+    return CircuitNoteOut(
+        cross_section_mm2=note.cross_section_mm2,
+        compliant=note.compliant,
+        checks=[
+            CheckOut(key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant)
+            for c in note.checks
+        ],
+        markdown=to_markdown(note, body.language),
     )

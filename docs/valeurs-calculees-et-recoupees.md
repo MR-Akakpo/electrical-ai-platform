@@ -280,3 +280,18 @@ Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circui
     le premier l'exige.
 - **Pas encore couvert** : le choix de section des câbles de chaîne, car les éditions diffèrent
   sur le facteur appliqué à Isc.
+
+## Note de calcul d'un circuit (livrable)
+
+`reports/circuit_note.py`, point d'API `/calculations/circuit-note`. La note enchaîne les
+vérifications du moteur sur un circuit :
+
+1. IB ≤ In ;
+2. section par courant admissible, avec tous les facteurs ;
+3. chute de tension depuis l'origine (amont + circuit), par rapport au tableau G.52.1 ;
+4. contrainte thermique en court-circuit, k²S² ≥ I²t (tableau 43A recoupé) ;
+5. longueur maximale protégée en TN.
+
+Elle produit un tableau en Markdown (français ou anglais) : valeur, exigence et verdict pour
+chaque ligne, puis la liste des sources. La note ne calcule rien de plus que les
+vérifications elles-mêmes.
