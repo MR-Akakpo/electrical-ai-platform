@@ -150,3 +150,16 @@ def test_tn_max_length() -> None:
         ).status_code
         == 422
     )
+
+
+def test_selectivity() -> None:
+    body = {
+        "upstream": {"ir_a": 250, "instantaneous_a": 2500},
+        "downstream": {"ir_a": 32, "standard": "iec_60898_1", "curve": "C"},
+        "max_fault_current_a": 1500,
+    }
+    out = client.post("/calculations/selectivity", json=body).json()
+    assert (out["method"], out["total"]) == ("current", True)
+    assert out["limit"]["value"] == 2000
+    bad = {**body, "downstream": {"ir_a": 32, "standard": "iec_60898_1"}}
+    assert client.post("/calculations/selectivity", json=bad).status_code == 422

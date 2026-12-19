@@ -5,6 +5,7 @@ from elec_engine.calculations.fault_protection import (
     trip_current_iec_60898,
     trip_current_iec_60947,
 )
+from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
 from elec_engine.standards.iec.cable_sizing import Installation, select_section
@@ -221,4 +222,48 @@ def post_tn_max_length(body: TnMaxLengthIn) -> TracedOut:
             body.u0_v,
             body.parallel_phase_conductors,
         )
+    )
+
+
+class BreakerIn(BaseModel):
+    ir_a: float = Field(gt=0)
+    standard: BreakerStandard = BreakerStandard.IEC_60947_2
+    curve: str | None = None
+    instantaneous_a: float | None = None
+    short_time_a: float | None = None
+    short_time_delay_s: float | None = None
+    instantaneous_tolerance: float = 0.20
+    short_time_tolerance: float = 0.20
+    icw_a: float | None = None
+
+
+class SelectivityIn(BaseModel):
+    upstream: BreakerIn
+    downstream: BreakerIn
+    max_fault_current_a: float = Field(gt=0)
+    tested_limit_a: float | None = Field(default=None, gt=0)
+
+
+class SelectivityOut(BaseModel):
+    method: str
+    limit: TracedOut
+    total: bool
+    overload_ratio: float
+    notes: list[str]
+
+
+@router.post("/selectivity")
+def post_selectivity(body: SelectivityIn) -> SelectivityOut:
+    result = check_selectivity(
+        Breaker(**body.upstream.model_dump()),
+        Breaker(**body.downstream.model_dump()),
+        body.max_fault_current_a,
+        body.tested_limit_a,
+    )
+    return SelectivityOut(
+        method=result.method,
+        limit=TracedOut.of(result.limit),
+        total=result.total,
+        overload_ratio=result.overload_ratio,
+        notes=list(result.notes),
     )

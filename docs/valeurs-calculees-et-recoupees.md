@@ -164,3 +164,28 @@ MOUHAMED a délégué ces choix (« utilise ton expertise la plus avancée pour 
   - 20 In est retenu : c'est la limite haute de la plage de déclenchement de l'IEC 60898-1, donc la valeur la plus sûre.
 - **Une seule source (Schneider) :** la majoration au-delà de 120 mm². Elle est appliquée parce qu'elle raccourcit la longueur, du côté sûr.
 - **Pas encore couvert :** les fusibles, qui demandent leurs courbes temps-courant.
+
+## Sélectivité entre disjoncteurs (à partir des réglages)
+
+Module `calculations/selectivity.py`, point d'API `/calculations/selectivity`. Chaque règle a
+au moins deux sources gratuites et indépendantes :
+
+| Règle | Valeur retenue | Sources |
+| --- | --- | --- |
+| Zone de surcharge | Ir amont / Ir aval ≥ 1,6 | Schneider Cahier Technique 201 p. 4 ; Legrand, guide « Coordination » p. 7 |
+| Sélectivité ampèremétrique | seuil maxi aval (tolérance comprise) < seuil mini amont ; limite = seuil mini amont | CT 201 p. 6 et 12 ; ABB QT1 p. 8 ; Legrand p. 7 |
+| Sélectivité chronométrique | écart de temporisation ≥ 100 ms ; limite = seuil instantané amont, ou Icw s'il est désactivé | CT 201 p. 10, 13, 19-21 ; ABB QT1 p. 28 ; guide Schneider « Coordination between circuit-breakers » |
+| Tolérance du déclencheur instantané | ± 20 % (IEC 60947-2, 7.2.1.2.4 a) | rapports d'essais publiés ; reproduction de la norme |
+| Disjoncteurs IEC 60898-1 | bande entière : B 3-5, C 5-10, D 10-20 × In | déjà recoupé (longueur max TN) |
+
+Choix les plus sûrs, faits sur délégation :
+
+- **Pas de 100 ms au lieu de 50 ms.** ABB admet 50 ms plus les tolérances pour les disjoncteurs
+  en boîtier moulé. Le pas de 100 ms est commun aux deux sources.
+- **± 20 % par défaut sur le court-retard.** La norme laisse cette tolérance au constructeur
+  (souvent ± 10 %). La valeur réelle du constructeur peut être saisie.
+- **Seuil court-retard amont trop bas.** S'il n'est pas au-dessus de la bande aval, la limite est
+  ramenée à ce seuil, car l'aval peut encore être dans sa zone thermique lente.
+- **Au-delà du seuil amont, le moteur ne devine rien.** La sélectivité énergétique et la
+  filiation reposent sur les tableaux d'essais des constructeurs. Une limite issue d'un tel
+  tableau peut être saisie (`tested_limit_a`). Elle n'est retenue que si elle est plus haute.
