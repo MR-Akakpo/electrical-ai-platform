@@ -90,7 +90,7 @@ def circuit_note(circuit: Circuit) -> CircuitNote:
         Check(
             "section",
             f"S = {section:g} mm², Iz = {choice.capacity.value:.1f} A",
-            "Iz ≥ " + dict(choice.capacity.inputs).get("Iz required", f"{c.rated_current_a} A"),
+            "Iz ≥ " + dict(choice.capacity.inputs)["Iz required"].split(" (")[0],
             True,
             (choice.capacity, *choice.factors),
         )
@@ -191,12 +191,29 @@ LABELS = {
         "overall": "Conclusion",
         "data": "Data",
     },
+    "es": {
+        "title": "Nota de cálculo",
+        "check": "Verificación",
+        "value": "Valor",
+        "requirement": "Exigencia",
+        "verdict": "Resultado",
+        "ok": "conforme",
+        "ko": "NO CONFORME",
+        "sources": "Fuentes",
+        "ib_le_in": "Corriente de empleo y calibre",
+        "section": "Sección (corriente admisible)",
+        "voltage_drop": "Caída de tensión",
+        "thermal_withstand": "Esfuerzo térmico en cortocircuito",
+        "tn_length": "Protección de las personas (TN)",
+        "overall": "Conclusión",
+        "data": "Datos",
+    },
 }
 
 
 def to_markdown(note: CircuitNote, language: str = "fr") -> str:
     if language not in LABELS:
-        raise InvalidInputError(f"Language {language!r} not available (fr, en)")
+        raise InvalidInputError(f"Language {language!r} not available (fr, en, es)")
     t = LABELS[language]
     c = note.circuit
     inst = c.installation

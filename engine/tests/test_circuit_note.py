@@ -47,6 +47,7 @@ def test_markdown_flags_a_failure_and_lists_sources() -> None:
     assert "## Sources" in text
     assert "IEC 60364-5-52" in text
     assert "Calculation note" in to_markdown(note, "en")
+    assert "NO CONFORME" in to_markdown(note, "es")
     with pytest.raises(InvalidInputError):
         to_markdown(note, "de")
 

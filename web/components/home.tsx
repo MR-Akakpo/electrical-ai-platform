@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import { CircuitNote } from "@/components/circuit-note";
 import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
 
 type Standard = {
@@ -126,6 +127,8 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      <CircuitNote apiUrl={API_URL} locale={locale} t={t} />
 
       <section className="principle">
         <h2>{t.principleTitle}</h2>

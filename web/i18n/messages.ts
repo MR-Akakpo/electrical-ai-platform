@@ -20,6 +20,51 @@ export type Messages = {
   principleTitle: string;
   principle: string;
   language: string;
+  circuit: {
+    title: string;
+    intro: string;
+    name: string;
+    defaultName: string;
+    design: string;
+    rated: string;
+    device: string;
+    breaker: string;
+    fuse: string;
+    method: string;
+    material: string;
+    copper: string;
+    aluminium: string;
+    insulation: string;
+    loaded: string;
+    length: string;
+    voltage: string;
+    system: string;
+    threePhase: string;
+    singlePhase: string;
+    supply: string;
+    supplyPublic: string;
+    supplyPrivate: string;
+    use: string;
+    lighting: string;
+    otherUses: string;
+    upstream: string;
+    trip: string;
+    pe: string;
+    energy: string;
+    compute: string;
+    refused: string;
+    invalid: string;
+    compliant: string;
+    notCompliant: string;
+    check: string;
+    value: string;
+    requirement: string;
+    result: string;
+    ok: string;
+    ko: string;
+    download: string;
+    checks: Record<string, string>;
+  };
 };
 
 export const messages: Record<Locale, Messages> = {
@@ -47,6 +92,58 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "Aucune valeur n'est utilisée sans sa référence normative et une double vérification. Sans donnée vérifiée, le calcul refuse de conclure.",
     language: "Langue",
+    circuit: {
+      title: "Note de calcul d'un circuit",
+      intro:
+        "Section, chute de tension, contrainte thermique et protection des personnes (TN), avec les sources de chaque valeur. Laissez vides les vérifications optionnelles.",
+      name: "Nom du circuit",
+      defaultName: "Circuit",
+      design: "Courant d'emploi IB",
+      rated: "Calibre In",
+      device: "Protection",
+      breaker: "Disjoncteur",
+      fuse: "Fusible gG",
+      method: "Mode de pose",
+      material: "Âme",
+      copper: "Cuivre",
+      aluminium: "Aluminium",
+      insulation: "Isolant",
+      loaded: "Conducteurs chargés",
+      length: "Longueur",
+      voltage: "Tension nominale",
+      system: "Réseau",
+      threePhase: "Triphasé",
+      singlePhase: "Monophasé",
+      supply: "Alimentation",
+      supplyPublic: "A : réseau public BT",
+      supplyPrivate: "B : poste privé",
+      use: "Usage",
+      lighting: "Éclairage",
+      otherUses: "Autres usages",
+      upstream: "Chute de tension amont",
+      trip: "Courant de déclenchement Ia (TN)",
+      pe: "Section du PE",
+      energy: "I²t de la protection",
+      compute: "Calculer",
+      refused: "Calcul refusé :",
+      invalid: "données invalides.",
+      compliant: "Conforme",
+      notCompliant: "Non conforme",
+      check: "Vérification",
+      value: "Valeur",
+      requirement: "Exigence",
+      result: "Résultat",
+      ok: "conforme",
+      ko: "non conforme",
+      download: "Télécharger la note (.md)",
+      checks: {
+        ib_le_in: "Courant d'emploi et calibre",
+        section: "Section (courant admissible)",
+        voltage_drop: "Chute de tension",
+        thermal_withstand: "Contrainte thermique en court-circuit",
+        tn_length: "Protection des personnes (TN)",
+      },
+    },
   },
   en: {
     languageName: "English",
@@ -71,6 +168,58 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "No value is used without its normative reference and a second check. Without verified data, a calculation refuses to conclude.",
     language: "Language",
+    circuit: {
+      title: "Circuit calculation note",
+      intro:
+        "Cross-section, voltage drop, thermal withstand and fault protection (TN), with the source of every value. Leave optional checks empty.",
+      name: "Circuit name",
+      defaultName: "Circuit",
+      design: "Design current IB",
+      rated: "Rating In",
+      device: "Protection",
+      breaker: "Circuit-breaker",
+      fuse: "gG fuse",
+      method: "Installation method",
+      material: "Conductor",
+      copper: "Copper",
+      aluminium: "Aluminium",
+      insulation: "Insulation",
+      loaded: "Loaded conductors",
+      length: "Length",
+      voltage: "Nominal voltage",
+      system: "System",
+      threePhase: "Three-phase",
+      singlePhase: "Single-phase",
+      supply: "Supply",
+      supplyPublic: "A: public LV network",
+      supplyPrivate: "B: private substation",
+      use: "Use",
+      lighting: "Lighting",
+      otherUses: "Other uses",
+      upstream: "Upstream voltage drop",
+      trip: "Trip current Ia (TN)",
+      pe: "PE cross-section",
+      energy: "Device I²t",
+      compute: "Calculate",
+      refused: "Calculation refused:",
+      invalid: "invalid data.",
+      compliant: "Compliant",
+      notCompliant: "Not compliant",
+      check: "Check",
+      value: "Value",
+      requirement: "Requirement",
+      result: "Result",
+      ok: "compliant",
+      ko: "not compliant",
+      download: "Download the note (.md)",
+      checks: {
+        ib_le_in: "Design current and rating",
+        section: "Cross-section (current-carrying capacity)",
+        voltage_drop: "Voltage drop",
+        thermal_withstand: "Short-circuit thermal withstand",
+        tn_length: "Fault protection (TN)",
+      },
+    },
   },
   es: {
     languageName: "Español",
@@ -96,6 +245,58 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "Ningún valor se usa sin su referencia normativa y una doble verificación. Sin datos verificados, el cálculo se niega a concluir.",
     language: "Idioma",
+    circuit: {
+      title: "Nota de cálculo de un circuito",
+      intro:
+        "Sección, caída de tensión, esfuerzo térmico y protección de las personas (TN), con la fuente de cada valor. Deje vacías las verificaciones opcionales.",
+      name: "Nombre del circuito",
+      defaultName: "Circuito",
+      design: "Corriente de empleo IB",
+      rated: "Calibre In",
+      device: "Protección",
+      breaker: "Interruptor automático",
+      fuse: "Fusible gG",
+      method: "Método de instalación",
+      material: "Conductor",
+      copper: "Cobre",
+      aluminium: "Aluminio",
+      insulation: "Aislamiento",
+      loaded: "Conductores cargados",
+      length: "Longitud",
+      voltage: "Tensión nominal",
+      system: "Red",
+      threePhase: "Trifásica",
+      singlePhase: "Monofásica",
+      supply: "Alimentación",
+      supplyPublic: "A: red pública BT",
+      supplyPrivate: "B: centro de transformación propio",
+      use: "Uso",
+      lighting: "Alumbrado",
+      otherUses: "Otros usos",
+      upstream: "Caída de tensión aguas arriba",
+      trip: "Corriente de disparo Ia (TN)",
+      pe: "Sección del PE",
+      energy: "I²t de la protección",
+      compute: "Calcular",
+      refused: "Cálculo rechazado:",
+      invalid: "datos no válidos.",
+      compliant: "Conforme",
+      notCompliant: "No conforme",
+      check: "Verificación",
+      value: "Valor",
+      requirement: "Exigencia",
+      result: "Resultado",
+      ok: "conforme",
+      ko: "no conforme",
+      download: "Descargar la nota (.md)",
+      checks: {
+        ib_le_in: "Corriente de empleo y calibre",
+        section: "Sección (corriente admisible)",
+        voltage_drop: "Caída de tensión",
+        thermal_withstand: "Esfuerzo térmico en cortocircuito",
+        tn_length: "Protección de las personas (TN)",
+      },
+    },
   },
 };
 
