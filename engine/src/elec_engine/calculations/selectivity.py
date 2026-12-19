@@ -253,3 +253,35 @@ def check_selectivity(
         overload_ratio=ratio,
         notes=tuple(notes),
     )
+
+
+GG_SELECTIVITY_RATIO = 1.6
+GG_SOURCES = (
+    Source(
+        "Siemens, Fuse information (Tietoa sulakkeista)",
+        "2012, English edition",
+        "p. 4: selectivity ratio 1:1.6 given by the standard",
+    ),
+    Source(
+        "Legrand, gG cartridge fuses, technical data sheet F00189EN",
+        "edition 06",
+        "p. 1: discrimination ratio 1.6",
+    ),
+)
+
+
+def gg_fuses_selective(upstream_rating_a: float, downstream_rating_a: float) -> Traced[float]:
+    """Selectivity of two gG fuses (IEC 60269), from 16 A: total when In up / In down ≥ 1.6.
+
+    Returns the ratio; ``value >= GG_SELECTIVITY_RATIO`` means selective for
+    every overcurrent up to the breaking capacity.
+    """
+    if min(upstream_rating_a, downstream_rating_a) < 16:
+        raise InvalidInputError("The 1.6 ratio is stated for gG fuses from 16 A only")
+    return Traced(
+        value=upstream_rating_a / downstream_rating_a,
+        unit="1",
+        formula="In(upstream) / In(downstream) ≥ 1.6",
+        sources=GG_SOURCES,
+        inputs=(("In up", f"{upstream_rating_a} A"), ("In down", f"{downstream_rating_a} A")),
+    )

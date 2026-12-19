@@ -93,6 +93,10 @@ def test_iec_cable_section_and_refusal() -> None:
     assert out["capacity"]["sources"]
     refused = client.post("/calculations/iec/cable-section", json={**body, "method": "A1"})
     assert refused.status_code == 409
+    fuse = {**body, "device": "fuse"}
+    assert (
+        client.post("/calculations/iec/cable-section", json=fuse).json()["cross_section_mm2"] == 25
+    )
     trefoil = {**body, "rated_current_a": 1000, "method": "F", "single_core_arrangement": "trefoil"}
     assert (
         client.post("/calculations/iec/cable-section", json=trefoil).json()["cross_section_mm2"]

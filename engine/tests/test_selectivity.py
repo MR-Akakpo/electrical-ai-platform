@@ -76,3 +76,12 @@ def test_inconsistent_settings_are_refused() -> None:
         Breaker(400, short_time_a=4000, instantaneous_a=6000)  # delay missing
     with pytest.raises(InvalidInputError):
         check_selectivity(Breaker(250, instantaneous_a=2500), Breaker(32, MCB, curve="C"), 0)
+
+
+def test_gg_fuse_ratio() -> None:
+    from elec_engine.calculations.selectivity import GG_SELECTIVITY_RATIO, gg_fuses_selective
+
+    assert gg_fuses_selective(100, 63).value < 1.6
+    assert gg_fuses_selective(160, 100).value >= GG_SELECTIVITY_RATIO
+    with pytest.raises(InvalidInputError):
+        gg_fuses_selective(16, 10)

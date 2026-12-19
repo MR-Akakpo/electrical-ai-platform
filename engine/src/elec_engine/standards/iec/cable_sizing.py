@@ -4,8 +4,14 @@ Iz = I0 · k_temperature · k_soil · k_grouping, and the smallest section with
 Iz ≥ In is kept (In: rated or setting current of the protective device, which
 itself is ≥ IB). This is the overload condition of IEC 60364-4-43 for devices
 whose conventional operating current I2 ≤ 1.45 · In (circuit-breakers to
-IEC 60898-1 and IEC 60947-2). Fuses, whose I2 is higher, are refused here
-until their data are cross-checked.
+IEC 60898-1 and IEC 60947-2).
+
+gG fuses rated 16 A or more have I2 = If = 1.6 · In, so I2 ≤ 1.45 · Iz gives
+Iz ≥ In · 1.6 / 1.45 (k3 = 1.10). Sources: Schneider Electric, Electrical
+Installation Guide, "Practical values for a protective scheme" (k3 = 1.10 for
+In ≥ 16 A) and its fuse catalogue CA908036E p. 2 (If = 1.6 In); VIOX, IEC 60269
+fuse selection guide (If = 1.6 In). Below 16 A (If = 1.9 In for 4 A to 16 A in
+the guide) no second free source was found: such fuses are refused.
 
 Every factor comes from a derived table; a factor or a capacity that is not
 confirmed stops the selection with an error naming the cell, never a guess.
@@ -58,7 +64,11 @@ EFG_SECTIONS = SECTIONS + (400, 500, 630)
 
 class ProtectiveDevice(StrEnum):
     CIRCUIT_BREAKER = "circuit_breaker"
-    FUSE = "fuse"
+    FUSE = "fuse"  # gG to IEC 60269, In >= 16 A
+
+
+GG_FUSE_MIN_RATING_A = 16.0
+GG_FUSING_FACTOR = 1.6  # If / In, gG fuses from 16 A
 
 
 @dataclass(frozen=True, slots=True)
@@ -202,13 +212,16 @@ def select_section(
     device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER,
     data_dir: Path | None = None,
 ) -> SectionChoice:
-    """Smallest tabulated section with Iz ≥ In."""
+    """Smallest tabulated section with Iz ≥ In (circuit-breaker) or Iz ≥ 1.6 In / 1.45 (gG)."""
     if rated_current_a <= 0:
         raise InvalidInputError("Rated current must be positive")
-    if device is not ProtectiveDevice.CIRCUIT_BREAKER:
-        raise InvalidInputError(
-            "Only circuit-breakers (I2 ≤ 1.45 In) are covered; fuse data are not cross-checked yet"
-        )
+    required = rated_current_a
+    if device is ProtectiveDevice.FUSE:
+        if rated_current_a < GG_FUSE_MIN_RATING_A:
+            raise InvalidInputError(
+                "gG fuses below 16 A are not covered: their fusing current is not cross-checked"
+            )
+        required = rated_current_a * GG_FUSING_FACTOR / 1.45
     factors = correction_factors(inst, data_dir)
     product = 1.0
     for factor in factors:
@@ -237,7 +250,7 @@ def select_section(
         # that cannot be confirmed is never skipped when it might be the answer.
         base = table.lookup(**at)
         iz = base * product
-        if iz >= rated_current_a:
+        if iz >= required:
             return SectionChoice(
                 cross_section_mm2=section,
                 capacity=Traced(
@@ -249,6 +262,7 @@ def select_section(
                         ("I0", f"{base} A"),
                         ("Π k", f"{product:.4f}"),
                         ("In", f"{rated_current_a} A"),
+                        ("Iz required", f"{required:.1f} A ({device.value})"),
                     ),
                 ),
                 factors=tuple(factors),

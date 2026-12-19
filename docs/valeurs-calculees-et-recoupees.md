@@ -189,3 +189,18 @@ Choix les plus sûrs, faits sur délégation :
 - **Au-delà du seuil amont, le moteur ne devine rien.** La sélectivité énergétique et la
   filiation reposent sur les tableaux d'essais des constructeurs. Une limite issue d'un tel
   tableau peut être saisie (`tested_limit_a`). Elle n'est retenue que si elle est plus haute.
+
+## Fusibles gG (IEC 60269)
+
+- **Surcharge** : un fusible gG de 16 A ou plus a un courant conventionnel de fusion
+  If = 1,6 In. La condition I2 ≤ 1,45 Iz donne Iz ≥ 1,6 In / 1,45 (k3 = 1,10).
+  - Sources : guide Schneider, « Practical values for a protective scheme » (k3 = 1,10), et
+    catalogue Schneider CA908036E, p. 2 ; guide VIOX sur l'IEC 60269 (If = 1,6 In).
+  - Le choix de section accepte désormais les fusibles gG à partir de 16 A.
+- **Fusibles de moins de 16 A** : refusés. If = 1,9 In entre 4 et 16 A n'a qu'une source
+  gratuite.
+- **Sélectivité entre fusibles gG** : rapport des calibres ≥ 1,6. Sources : Siemens,
+  « Fuse information » p. 4 ; Legrand, fiche F00189EN p. 1.
+- **Pas encore couvert** : les zones temps-courant (« gates ») et la protection des personnes
+  par fusible. Aucune source gratuite lisible ne donne les valeurs de façon fiable pour
+  l'instant.

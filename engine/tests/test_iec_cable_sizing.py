@@ -54,7 +54,7 @@ def test_inputs_outside_the_scope_are_refused() -> None:
     with pytest.raises(InvalidInputError):
         select_section(10, Installation("H", "copper", "XLPE", 3))
     with pytest.raises(InvalidInputError):
-        select_section(10, Installation("C", "copper", "XLPE", 3), ProtectiveDevice.FUSE)
+        select_section(10, Installation("C", "copper", "XLPE", 3), ProtectiveDevice.FUSE)  # < 16 A
     with pytest.raises(InvalidInputError):
         select_section(10, Installation("C", "copper", "XLPE", 3, ambient_temperature_c=37))
     with pytest.raises(InvalidInputError):
@@ -122,3 +122,11 @@ def test_free_air_scope_is_checked() -> None:
         select_section(
             100, Installation("C", "copper", "PVC", 3, single_core_arrangement="trefoil")
         )
+
+
+def test_gg_fuse_needs_iz_of_1_6_in_over_1_45() -> None:
+    inst = Installation("C", "copper", "XLPE", 3)
+    assert select_section(80, inst, ProtectiveDevice.FUSE).cross_section_mm2 == 16  # 88.3 ≤ 96
+    # 90 A breaker: 16 mm²; 90 A gG fuse needs 99.3 A, so 25 mm² (119 A)
+    assert select_section(90, inst).cross_section_mm2 == 16
+    assert select_section(90, inst, ProtectiveDevice.FUSE).cross_section_mm2 == 25

@@ -8,7 +8,7 @@ from elec_engine.calculations.fault_protection import (
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
-from elec_engine.standards.iec.cable_sizing import Installation, select_section
+from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 from fastapi import APIRouter
@@ -100,6 +100,7 @@ class IecSectionIn(BaseModel):
     circuits_in_group: int = Field(default=1, ge=1)
     grouping_arrangement: str | None = None
     single_core_arrangement: str | None = None
+    device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER
 
 
 class IecSectionOut(BaseModel):
@@ -112,7 +113,8 @@ class IecSectionOut(BaseModel):
 def post_iec_cable_section(body: IecSectionIn) -> IecSectionOut:
     choice = select_section(
         body.rated_current_a,
-        Installation(**body.model_dump(exclude={"rated_current_a"})),
+        Installation(**body.model_dump(exclude={"rated_current_a", "device"})),
+        body.device,
     )
     return IecSectionOut(
         cross_section_mm2=choice.cross_section_mm2,
