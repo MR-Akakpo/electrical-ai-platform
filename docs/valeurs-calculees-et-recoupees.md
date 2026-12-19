@@ -309,3 +309,13 @@ liaisons tableau par tableau, le moteur donne pour chaque tableau :
 Le réseau ne fait qu'enchaîner les calculs IEC 60909 et de chute de tension déjà validés. Le
 tableau principal du test retrouve l'exemple de l'IEC TR 60909-4 (21,24 kA). Un réseau maillé,
 un tableau alimenté deux fois ou une boucle sont refusés.
+
+## Section des conducteurs de protection (IEC 60364-5-54)
+
+- **Méthode simplifiée** (tableau 54.2, PE de même métal) : S ≤ 16 → SPE = S ; 16 < S ≤ 35 → 16 ;
+  S > 35 → S/2. Le résultat est arrondi à la section normalisée supérieure (95 → 50 mm²).
+  Sources : guide Schneider, fig. G58 ; TLC Direct, § 5.4.4 (BS 7671).
+- **Méthode adiabatique** : SPE ≥ √(I²t)/k.
+  - Couverte pour un PE incorporé à un câble multiconducteur. Son k est celui des conducteurs
+    actifs (tableau 43A recoupé, identique à la colonne « multiconducteur » de la fig. G60).
+  - Pas couverte pour un PE séparé : ses valeurs de k n'ont qu'une source gratuite.

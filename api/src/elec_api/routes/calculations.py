@@ -26,6 +26,10 @@ from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
 from elec_engine.reports.network import Link, analyse
 from elec_engine.reports.network import Source as NetworkSource
 from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
+from elec_engine.standards.iec.protective_conductor import (
+    adiabatic_pe_section,
+    simplified_pe_section,
+)
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 from fastapi import APIRouter
@@ -566,3 +570,30 @@ def post_network(body: NetworkIn) -> list[BoardOut]:
         )
         for r in results.values()
     ]
+
+
+class PeSectionIn(BaseModel):
+    phase_section_mm2: float = Field(gt=0)
+    let_through_energy_a2s: float | None = Field(default=None, gt=0)
+    conductor_material: str = "copper"
+    insulation: str = "PVC"
+
+
+class PeSectionOut(BaseModel):
+    simplified: TracedOut
+    adiabatic: TracedOut | None
+
+
+@router.post("/iec/pe-section")
+def post_pe_section(body: PeSectionIn) -> PeSectionOut:
+    adiabatic = None
+    if body.let_through_energy_a2s is not None:
+        adiabatic = TracedOut.of(
+            adiabatic_pe_section(
+                body.let_through_energy_a2s, body.conductor_material, body.insulation
+            )
+        )
+    return PeSectionOut(
+        simplified=TracedOut.of(simplified_pe_section(body.phase_section_mm2)),
+        adiabatic=adiabatic,
+    )

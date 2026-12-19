@@ -304,3 +304,12 @@ def test_network() -> None:
     assert boards["TD1"]["path"] == ["TGBT", "TD1"]
     body["links"][1]["parent"] = "missing"
     assert client.post("/calculations/network", json=body).status_code == 422
+
+
+def test_pe_section() -> None:
+    out = client.post(
+        "/calculations/iec/pe-section",
+        json={"phase_section_mm2": 95, "let_through_energy_a2s": 1e6},
+    ).json()
+    assert out["simplified"]["value"] == 50
+    assert out["adiabatic"]["value"] == 10
