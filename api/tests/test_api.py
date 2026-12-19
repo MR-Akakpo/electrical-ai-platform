@@ -337,3 +337,17 @@ def test_earth_rod_against_tt_limit() -> None:
     out = client.post("/calculations/earth-rod", json=body).json()
     assert round(out["resistance"]["value"], 1) == 33.5
     assert out["tt_compliant"] is True  # ≤ 100 Ω
+
+
+def test_load_flow_two_buses() -> None:
+    body = {
+        "buses": [
+            {"id": 1, "type": "slack", "voltage_pu": 1.0},
+            {"id": 2, "type": "pq", "load_mw": 50, "load_mvar": 20},
+        ],
+        "branches": [{"from_bus": 1, "to_bus": 2, "r_pu": 0.01, "x_pu": 0.1}],
+    }
+    out = client.post("/calculations/load-flow", json=body).json()
+    v2 = next(b for b in out["buses"] if b["id"] == 2)["voltage_pu"]
+    assert 0.97 < v2 < 0.99
+    assert 0 < out["losses_mw"] < 1

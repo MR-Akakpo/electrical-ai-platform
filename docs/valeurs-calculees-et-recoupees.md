@@ -340,3 +340,19 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   type n'est supposée.
 - **Pas encore couverts** : plusieurs piquets, les conducteurs horizontaux et les mailles. Leurs
   formules n'ont qu'une source gratuite pour l'instant.
+
+## Écoulement de charge (Newton-Raphson)
+
+`calculations/load_flow.py`, point d'API `/calculations/load-flow`.
+
+- **Méthode** : forme polaire, jacobien complet.
+- **Modèle** : modèle en π des lignes ; transformateurs à rapport et déphasage côté « from »
+  (convention IEEE CDF et MATPOWER) ; nœuds bilan, PV et PQ ; shunts.
+- **Validation** : cas IEEE 14 nœuds (archive de l'Université de Washington). Le moteur converge
+  en 4 itérations.
+  - Écart avec la solution publiée : au plus 0,0015 p.u. et 0,02°. C'est l'écart connu de la
+    solution d'origine de 1962 ; recalculé sur les mêmes données, le nœud 4 bouge de
+    0,0013 p.u.
+  - Pertes : 13,39 MW.
+- **Limites de puissance réactive des générateurs** : pas encore appliquées. Le Q de chaque
+  nœud PV est donné pour que le concepteur le vérifie.

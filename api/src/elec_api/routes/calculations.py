@@ -13,6 +13,7 @@ from elec_engine.calculations.fault_protection import (
     trip_current_iec_60947,
     tt_max_earth_resistance,
 )
+from elec_engine.calculations.load_flow import Branch, Bus, BusType, load_flow
 from elec_engine.calculations.photovoltaic import max_string_voltage, string_protection
 from elec_engine.calculations.power_balance import (
     Group,
@@ -644,4 +645,70 @@ def post_earth_rod(body: EarthRodIn) -> EarthRodOut:
         resistance=TracedOut.of(r),
         tt_limit=TracedOut.of(limit),
         tt_compliant=r.value <= limit.value,
+    )
+
+
+class BusIn(BaseModel):
+    id: int
+    type: BusType
+    load_mw: float = 0
+    load_mvar: float = 0
+    generation_mw: float = 0
+    voltage_pu: float = Field(default=1.0, gt=0)
+    angle_deg: float = 0
+    shunt_mw: float = 0
+    shunt_mvar: float = 0
+
+
+class BranchIn(BaseModel):
+    from_bus: int
+    to_bus: int
+    r_pu: float = Field(ge=0)
+    x_pu: float
+    b_pu: float = 0
+    ratio: float = Field(default=1.0, ge=0)
+    shift_deg: float = 0
+
+
+class LoadFlowIn(BaseModel):
+    buses: list[BusIn]
+    branches: list[BranchIn]
+    base_mva: float = Field(default=100, gt=0)
+
+
+class BusOut(BaseModel):
+    id: int
+    voltage_pu: float
+    angle_deg: float
+    generation_mw: float | None
+    generation_mvar: float | None
+
+
+class LoadFlowOut(BaseModel):
+    buses: list[BusOut]
+    iterations: int
+    losses_mw: float
+
+
+@router.post("/load-flow")
+def post_load_flow(body: LoadFlowIn) -> LoadFlowOut:
+    buses = [Bus(**b.model_dump()) for b in body.buses]
+    result = load_flow(buses, [Branch(**b.model_dump()) for b in body.branches], body.base_mva)
+    load = sum(b.load_mw for b in buses)
+    generation = sum(result.generation_mw.values()) + sum(
+        b.generation_mw for b in buses if b.id not in result.generation_mw
+    )
+    return LoadFlowOut(
+        buses=[
+            BusOut(
+                id=b.id,
+                voltage_pu=result.voltage_pu[b.id],
+                angle_deg=result.angle_deg[b.id],
+                generation_mw=result.generation_mw.get(b.id),
+                generation_mvar=result.generation_mvar.get(b.id),
+            )
+            for b in buses
+        ],
+        iterations=result.iterations,
+        losses_mw=generation - load,
     )
