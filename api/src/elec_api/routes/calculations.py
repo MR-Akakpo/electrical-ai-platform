@@ -4,6 +4,7 @@ from elec_engine.calculations.compensation import (
     required_reactive_power,
     resonance_order,
 )
+from elec_engine.calculations.earthing import rod_resistance
 from elec_engine.calculations.fault_protection import (
     Curve,
     it_max_length,
@@ -617,3 +618,30 @@ class CableScheduleOut(BaseModel):
 def post_cable_schedule(body: CableScheduleIn) -> CableScheduleOut:
     rows = cable_schedule([_circuit(c) for c in body.circuits])
     return CableScheduleOut(rows=[r.values for r in rows], csv=schedule_csv(rows))
+
+
+class EarthRodIn(BaseModel):
+    soil_resistivity_ohm_m: float = Field(gt=0)
+    rod_length_m: float = Field(gt=0)
+    rod_diameter_m: float = Field(gt=0)
+    rcd_rated_residual_current_a: float | None = Field(default=None, gt=0)
+    special_location: bool = False
+
+
+class EarthRodOut(BaseModel):
+    resistance: TracedOut
+    tt_limit: TracedOut | None
+    tt_compliant: bool | None
+
+
+@router.post("/earth-rod")
+def post_earth_rod(body: EarthRodIn) -> EarthRodOut:
+    r = rod_resistance(body.soil_resistivity_ohm_m, body.rod_length_m, body.rod_diameter_m)
+    if body.rcd_rated_residual_current_a is None:
+        return EarthRodOut(resistance=TracedOut.of(r), tt_limit=None, tt_compliant=None)
+    limit = tt_max_earth_resistance(body.rcd_rated_residual_current_a, body.special_location)
+    return EarthRodOut(
+        resistance=TracedOut.of(r),
+        tt_limit=TracedOut.of(limit),
+        tt_compliant=r.value <= limit.value,
+    )

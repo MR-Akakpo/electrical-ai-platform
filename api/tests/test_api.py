@@ -325,3 +325,15 @@ def test_cable_schedule() -> None:
     ).json()
     assert [r["compliant"] for r in out["rows"]] == ["no", "yes"]
     assert out["csv"].startswith("circuit,method")
+
+
+def test_earth_rod_against_tt_limit() -> None:
+    body = {
+        "soil_resistivity_ohm_m": 100,
+        "rod_length_m": 3,
+        "rod_diameter_m": 0.016,
+        "rcd_rated_residual_current_a": 0.5,
+    }
+    out = client.post("/calculations/earth-rod", json=body).json()
+    assert round(out["resistance"]["value"], 1) == 33.5
+    assert out["tt_compliant"] is True  # ≤ 100 Ω

@@ -330,3 +330,13 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - Un circuit refusé (donnée non recoupée, hors domaine) reste dans le carnet avec la raison :
   il n'est jamais retiré en silence.
 - Export CSV, lisible par un tableur.
+
+## Prise de terre : piquet vertical
+
+- **Formule de Dwight (1936)** : R = ρ/(2πL) · (ln(4L/a) − 1), avec L la longueur et a le rayon
+  du piquet. Sources : FHWA, *Traffic Detector Handbook*, annexe N § 3.1 ; EEPower.
+- Le résultat se compare à la limite TT RA ≤ 50 V/IΔn (point d'API `/calculations/earth-rod`).
+- **Résistivité du sol** : celle mesurée par le concepteur (méthode de Wenner). Aucune valeur
+  type n'est supposée.
+- **Pas encore couverts** : plusieurs piquets, les conducteurs horizontaux et les mailles. Leurs
+  formules n'ont qu'une source gratuite pour l'instant.
