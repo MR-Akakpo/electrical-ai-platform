@@ -220,3 +220,15 @@ Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circui
     sources gratuites n'en concordent pas ;
   - transformateur choisi dans la série R10 (ISO 3, utilisée par l'IEC 60076-1) de 25 à
     3150 kVA, avec une réserve au choix.
+
+## Moteurs : courant nominal et creux de tension au démarrage
+
+- **Courant nominal** : In = Pn / (√3 U η cos φ).
+- **Creux au démarrage direct** : ΔU/U = √3 Id (R cos φd + X sin φd) / U. C'est la même
+  projection que pour la chute de tension en régime (annexe G), appliquée au courant de
+  démarrage. On peut ajouter le courant des autres charges pour obtenir le creux vu au
+  tableau.
+- **Données du moteur** (Id/In, cos φd, η) : prises sur la fiche du constructeur. Le moteur
+  n'en suppose aucune.
+- **Limite de creux** : laissée au concepteur. Les guides gratuits ne s'accordent pas sur une
+  valeur unique.
