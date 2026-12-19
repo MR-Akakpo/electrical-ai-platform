@@ -22,6 +22,8 @@ from elec_engine.calculations.power_balance import (
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
+from elec_engine.reports.cable_schedule import cable_schedule
+from elec_engine.reports.cable_schedule import to_csv as schedule_csv
 from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
 from elec_engine.reports.network import Link, analyse
 from elec_engine.reports.network import Source as NetworkSource
@@ -484,16 +486,19 @@ class CircuitNoteOut(BaseModel):
     markdown: str
 
 
-@router.post("/circuit-note")
-def post_circuit_note(body: CircuitNoteIn) -> CircuitNoteOut:
+def _circuit(body: CircuitNoteIn) -> Circuit:
     inst = body.installation
-    circuit = Circuit(
+    return Circuit(
         **body.model_dump(exclude={"installation", "language"}),
         rated_current_a=inst.rated_current_a,
         installation=Installation(**inst.model_dump(exclude={"rated_current_a", "device"})),
         device=inst.device,
     )
-    note = circuit_note(circuit)
+
+
+@router.post("/circuit-note")
+def post_circuit_note(body: CircuitNoteIn) -> CircuitNoteOut:
+    note = circuit_note(_circuit(body))
     return CircuitNoteOut(
         cross_section_mm2=note.cross_section_mm2,
         compliant=note.compliant,
@@ -597,3 +602,18 @@ def post_pe_section(body: PeSectionIn) -> PeSectionOut:
         simplified=TracedOut.of(simplified_pe_section(body.phase_section_mm2)),
         adiabatic=adiabatic,
     )
+
+
+class CableScheduleIn(BaseModel):
+    circuits: list[CircuitNoteIn]
+
+
+class CableScheduleOut(BaseModel):
+    rows: list[dict[str, str]]
+    csv: str
+
+
+@router.post("/cable-schedule")
+def post_cable_schedule(body: CableScheduleIn) -> CableScheduleOut:
+    rows = cable_schedule([_circuit(c) for c in body.circuits])
+    return CableScheduleOut(rows=[r.values for r in rows], csv=schedule_csv(rows))

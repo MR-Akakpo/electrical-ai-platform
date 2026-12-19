@@ -319,3 +319,14 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   - Couverte pour un PE incorporé à un câble multiconducteur. Son k est celui des conducteurs
     actifs (tableau 43A recoupé, identique à la colonne « multiconducteur » de la fig. G60).
   - Pas couverte pour un PE séparé : ses valeurs de k n'ont qu'une source gratuite.
+
+## Carnet de câbles
+
+`reports/cable_schedule.py`, point d'API `/calculations/cable-schedule`.
+
+- Une ligne par circuit, issue de sa note de calcul : mode de pose, âme, isolant, section, PE,
+  longueur, IB, In, Iz, chute cumulée, verdict et vérifications en défaut.
+- Le PE est celui saisi, ou à défaut la section donnée par la méthode simplifiée.
+- Un circuit refusé (donnée non recoupée, hors domaine) reste dans le carnet avec la raison :
+  il n'est jamais retiré en silence.
+- Export CSV, lisible par un tableur.

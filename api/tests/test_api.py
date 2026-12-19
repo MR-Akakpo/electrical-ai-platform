@@ -232,26 +232,29 @@ def test_pv_string() -> None:
     assert round(out["max_voltage"]["value"], 1) == 1090.5
 
 
+CIRCUIT_BODY = {
+    "name": "Atelier",
+    "design_current_a": 39,
+    "installation": {
+        "rated_current_a": 40,
+        "method": "C",
+        "conductor_material": "copper",
+        "insulation": "PVC",
+        "loaded_conductors": 3,
+    },
+    "length_m": 80,
+    "nominal_voltage_v": 400,
+    "system": "three_phase",
+    "power_factor": 0.85,
+    "installation_type": "B: supplied from a private LV supply",
+    "use": "other uses",
+    "trip_current_a": 400,
+    "pe_section_mm2": 6,
+}
+
+
 def test_circuit_note() -> None:
-    body = {
-        "name": "Atelier",
-        "design_current_a": 39,
-        "installation": {
-            "rated_current_a": 40,
-            "method": "C",
-            "conductor_material": "copper",
-            "insulation": "PVC",
-            "loaded_conductors": 3,
-        },
-        "length_m": 80,
-        "nominal_voltage_v": 400,
-        "system": "three_phase",
-        "power_factor": 0.85,
-        "installation_type": "B: supplied from a private LV supply",
-        "use": "other uses",
-        "trip_current_a": 400,
-        "pe_section_mm2": 6,
-    }
+    body = CIRCUIT_BODY
     out = client.post("/calculations/circuit-note", json=body).json()
     assert out["cross_section_mm2"] == 6
     assert out["compliant"] is False  # 80 m > Lmax 60 m
@@ -313,3 +316,12 @@ def test_pe_section() -> None:
     ).json()
     assert out["simplified"]["value"] == 50
     assert out["adiabatic"]["value"] == 10
+
+
+def test_cable_schedule() -> None:
+    out = client.post(
+        "/calculations/cable-schedule",
+        json={"circuits": [CIRCUIT_BODY, {**CIRCUIT_BODY, "name": "B", "length_m": 30}]},
+    ).json()
+    assert [r["compliant"] for r in out["rows"]] == ["no", "yes"]
+    assert out["csv"].startswith("circuit,method")
