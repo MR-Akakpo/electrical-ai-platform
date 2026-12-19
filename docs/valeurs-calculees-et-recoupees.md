@@ -112,7 +112,13 @@ La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simpl
   - Au point F1 : 21,24 kA, κ = 1,438, ip = 43,19 kA.
 - **Second exemple indépendant :** [ECalPro](https://ecalpro.com/blog/short-circuit-calculation-iec-60909-walkthrough), transformateur de 1000 kVA. Le calcul retrouve 18,21 kA, κ = 1,325 et ip = 34,1 kA.
 - **Version IEC** (`elec_engine.standards.iec.short_circuit`) : les facteurs c viennent du tableau recoupé.
-- **Pas encore couvert :** les courants minimaux, les défauts monophasés et biphasés, l'apport des moteurs et les réseaux maillés.
+- **Courants minimaux :**
+  - facteur cmin du tableau recoupé et niveau minimal du réseau amont ;
+  - câbles à la température de fin de défaut, R = [1 + 0,004 (θe − 20)] · R20 ;
+  - le coefficient 0,004 vient de Phase to Phase, et il est cohérent avec les coefficients physiques donnés par Eupen (0,00393 pour le cuivre, 0,00403 pour l'aluminium) ;
+  - KT garde cmax.
+- **Défaut phase-terre :** I"k1 = √3 · c · Un / |Z1 + Z2 + Z0|. Le calcul retrouve 24,08 kA sur le cas TS-1 d'ieccalc.com. Les impédances homopolaires restent des données d'entrée, car elles dépendent du schéma de terre et du chemin de retour.
+- **Pas encore couvert :** les défauts biphasés, l'apport des moteurs et les réseaux maillés.
 
 ## Arbitrages techniques du 18/12/2026 (délégués par le propriétaire du projet)
 

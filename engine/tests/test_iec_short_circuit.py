@@ -32,3 +32,21 @@ def test_ten_percent_class_gives_more_current() -> None:
 def test_feeder_voltage_out_of_range() -> None:
     with pytest.raises(InvalidInputError):
         lv_three_phase_max(400, 10_000, 630_000, 410, 4, 6_500, 400)
+
+
+def test_minimum_current_with_c_from_the_table() -> None:
+    from elec_engine.standards.iec.short_circuit import lv_three_phase_min
+
+    result, used = lv_three_phase_min(
+        20_000,
+        8_000,
+        630_000,
+        410,
+        4,
+        6_500,
+        400,
+        cables=(Cable(0.077, 0.079, 10, parallel=2),),
+        end_temperature_c=160,
+    )
+    assert [c.value for c in used] == [1.00, 0.95, 1.10]
+    assert 15_000 < result.ik3.value < 21_240

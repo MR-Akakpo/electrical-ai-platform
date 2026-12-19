@@ -70,3 +70,27 @@ def test_second_published_example_ecalpro() -> None:
     assert sc.ik3.value / 1000 == pytest.approx(18.21, abs=0.03)
     assert sc.kappa == pytest.approx(1.325, abs=0.002)
     assert sc.ip.value / 1000 == pytest.approx(34.1, abs=0.1)
+
+
+def test_line_to_earth_matches_ieccalc_ts1() -> None:
+    """ieccalc.com, TS-1 at LV-MAIN: |Z1| = 10.30 mΩ, |Z0| = 9.60 mΩ, c 1.05,
+    400 V → I"k1 = 24.08 kA (impedances taken with the same angle)."""
+    from elec_engine.calculations.short_circuit import line_to_earth
+
+    angle = complex(0.2, 0.98) / abs(complex(0.2, 0.98))
+    ik1 = line_to_earth(1.05, 400, 10.30e-3 * angle, 9.60e-3 * angle)
+    assert ik1.value / 1000 == pytest.approx(24.08, abs=0.02)
+
+
+def test_minimum_current_uses_hot_cables_and_cmin() -> None:
+    from elec_engine.calculations.short_circuit import cable_impedance_hot
+
+    hot = cable_impedance_hot(0.077, 0.079, 10, end_temperature_c=160, parallel=2)
+    assert hot.real == pytest.approx(L1.real * (1 + 0.004 * 140))
+    assert hot.imag == pytest.approx(L1.imag)
+    zq_min = feeder_impedance(1.0, 20_000, 8_000, 20 / 0.41)
+    minimum = three_phase_max(0.95, 400, zq_min, T1.corrected, hot)
+    maximum = three_phase_max(1.05, 400, ZQT, T1.corrected, L1)
+    assert minimum.ik3.value < 0.92 * maximum.ik3.value
+    with pytest.raises(InvalidInputError):
+        cable_impedance_hot(0.1, 0.08, 10, end_temperature_c=500)

@@ -10,6 +10,7 @@ from pathlib import Path
 from elec_engine.calculations.short_circuit import (
     ShortCircuit,
     cable_impedance,
+    cable_impedance_hot,
     feeder_impedance,
     three_phase_max,
     transformer_impedance,
@@ -94,5 +95,66 @@ def lv_three_phase_max(
             sources=(source,),
             inputs=(("range", LV_RANGE[lv_tolerance_percent]),),
         ),
+    )
+    return result, used
+
+
+def lv_three_phase_min(
+    feeder_voltage_v: float,
+    feeder_min_sc_current_a: float,
+    transformer_power_va: float,
+    transformer_lv_voltage_v: float,
+    transformer_ukr_percent: float,
+    transformer_losses_w: float,
+    nominal_voltage_v: float,
+    cables: tuple[Cable, ...],
+    end_temperature_c: float,
+    lv_tolerance_percent: int = 10,
+    feeder_r_over_x: float = 0.1,
+    data_dir: Path | None = None,
+) -> tuple[ShortCircuit, tuple[Traced[float], ...]]:
+    """I"k3 min: cmin, minimum feeder level, cables at ``end_temperature_c``.
+
+    KT keeps cmax (IEC 60909-0). For a protection check, take the conductor
+    temperature limit at the end of the fault (e.g. 160 °C PVC, 250 °C XLPE).
+    """
+    if lv_tolerance_percent not in LV_RANGE:
+        raise InvalidInputError("LV tolerance class must be 6 or 10 (%)")
+    table = load_table(C_TABLE, data_dir)
+    hv_key = _hv_range(feeder_voltage_v)
+    lv_key = LV_RANGE[lv_tolerance_percent]
+    c_hv_min = table.lookup(nominal_voltage_range=hv_key, case="cmin")
+    c_lv_min = table.lookup(nominal_voltage_range=lv_key, case="cmin")
+    c_lv_max = table.lookup(nominal_voltage_range=lv_key, case="cmax")
+    ratio = feeder_voltage_v / transformer_lv_voltage_v
+    zq = feeder_impedance(
+        c_hv_min, feeder_voltage_v, feeder_min_sc_current_a, ratio, feeder_r_over_x
+    )
+    zt = transformer_impedance(
+        transformer_power_va,
+        transformer_lv_voltage_v,
+        transformer_ukr_percent,
+        transformer_losses_w,
+        c_lv_max,
+    )
+    zl = [
+        cable_impedance_hot(
+            c.resistance_ohm_per_km,
+            c.reactance_ohm_per_km,
+            c.length_m,
+            end_temperature_c,
+            c.parallel,
+        )
+        for c in cables
+    ]
+    result = three_phase_max(c_lv_min, nominal_voltage_v, zq, zt.corrected, *zl)
+    source = table.content.source
+    used = tuple(
+        Traced(value=v, unit="1", formula=name, sources=(source,), inputs=(("range", key),))
+        for v, name, key in (
+            (c_hv_min, "cmin (feeder)", hv_key),
+            (c_lv_min, "cmin (LV)", lv_key),
+            (c_lv_max, "cmax (LV, for KT)", lv_key),
+        )
     )
     return result, used
