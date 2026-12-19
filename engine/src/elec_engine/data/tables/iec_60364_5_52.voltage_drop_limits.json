@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.voltage_drop_limits",
+ "standard": "iec",
+ "title": "Maximum voltage drop between the origin of the installation and any load point",
+ "unit": "%",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex G, Table G.52.1 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "installation_type",
+   "unit": "",
+   "keys": [
+    "A: supplied directly from a public LV distribution system",
+    "B: supplied from a private LV supply"
+   ]
+  },
+  {
+   "name": "use",
+   "unit": "",
+   "keys": [
+    "lighting",
+    "other uses"
+   ]
+  }
+ ],
+ "values": [
+  [
+   3.0,
+   5.0
+  ],
+  [
+   6.0,
+   8.0
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 0,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "IEC 60364-5-52:2009 as reproduced by the sources; not compared with the official text",
+    "sources": [
+     "https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit",
+     "https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "schneider_eig_voltage_drop",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), Maximum voltage drop limit",
+     "edition": "online, undated",
+     "locator": "Figure G27 (citing IEC 60364-5-52 Table G.52.1)",
+     "url": "https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 4,
+    "note": "Figure G27."
+   },
+   {
+    "source": {
+     "id": "cabledatasheet_voltage_drop",
+     "publisher": "cabledatasheet.com",
+     "title": "Maximum value of voltage drop, IEC 60364-5-52",
+     "edition": "online, undated",
+     "locator": "Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20)",
+     "url": "https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 4,
+    "note": "Table G.52.1 and its notes (+0.005 % per metre beyond 100 m, at most +0.5 %; motor starting excluded)."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [],
+  "rulings": []
+ }
+}

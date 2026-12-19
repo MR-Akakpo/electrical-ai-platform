@@ -1,0 +1,177 @@
+{
+ "table_id": "nf_c_15_100.dwelling_max_breaker",
+ "observations": [
+  {
+   "source": "nexans_sections_calibres",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "circuit_type": "lighting"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "sockets 16 A on 1.5 mm²"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "sockets 16 A on 2.5 mm²"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "kitchen worktop sockets"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "dedicated appliance circuit (dishwasher, washing machine, dryer, oven, freezer)"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "roller shutters"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "electric heating up to 4500 W"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, single-phase"
+     },
+     "value": 32
+    },
+    {
+     "at": {
+      "circuit_type": "electric vehicle socket or 16 A charging point"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "ventilation (VMC)"
+     },
+     "value": 2
+    },
+    {
+     "at": {
+      "circuit_type": "non-instantaneous water heater"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, three-phase"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "electric vehicle charging point 32 A"
+     },
+     "value": 40
+    }
+   ],
+   "note": "Empty: the source does not state it."
+  },
+  {
+   "source": "legrand_infographie_nfc15100",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "circuit_type": "lighting"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "sockets 16 A on 1.5 mm²"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "sockets 16 A on 2.5 mm²"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "kitchen worktop sockets"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "dedicated appliance circuit (dishwasher, washing machine, dryer, oven, freezer)"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "roller shutters"
+     },
+     "value": 16
+    },
+    {
+     "at": {
+      "circuit_type": "electric heating up to 4500 W"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, single-phase"
+     },
+     "value": 32
+    },
+    {
+     "at": {
+      "circuit_type": "electric vehicle socket or 16 A charging point"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "ventilation (VMC)"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "circuit_type": "non-instantaneous water heater"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, three-phase"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "circuit_type": "electric vehicle charging point 32 A"
+     },
+     "value": null
+    }
+   ],
+   "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

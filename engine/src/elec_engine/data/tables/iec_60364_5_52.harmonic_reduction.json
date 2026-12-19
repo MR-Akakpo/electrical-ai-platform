@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.harmonic_reduction",
+ "standard": "iec",
+ "title": "Reduction factors for harmonic currents in four-core and five-core cables",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex E, Table E.52.1 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "third_harmonic_band",
+   "unit": "%",
+   "keys": [
+    "0-15 %",
+    "15-33 %",
+    "33-45 %",
+    "> 45 %"
+   ]
+  },
+  {
+   "name": "size_selection_basis",
+   "unit": "",
+   "keys": [
+    "phase current",
+    "neutral current"
+   ]
+  }
+ ],
+ "values": [
+  [
+   1.0,
+   null
+  ],
+  [
+   0.86,
+   null
+  ],
+  [
+   null,
+   0.86
+  ],
+  [
+   null,
+   1.0
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "IEC 60364-5-52:2009 as reproduced by the sources; not compared with the official text",
+    "sources": [
+     "https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor",
+     "https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "schneider_eig_neutral_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), Sizing the neutral conductor",
+     "edition": "online, undated",
+     "locator": "Figure G67 (citing IEC 60364-5-52 Table E.52.1)",
+     "url": "https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 8,
+    "note": "Figure G67; empty cells are printed as not applicable. Note: above 135 % neutral current, no factor for the phase conductors."
+   },
+   {
+    "source": {
+     "id": "baggini_neutral_sizing",
+     "publisher": "Angelo Baggini, University of Bergamo (Leonardo Energy)",
+     "title": "Neutral sizing in harmonic rich installations",
+     "edition": "online, undated",
+     "locator": "slide on reduction factors for four-core and five-core cables (citing IEC 60364-5-52 Annex D, 2001 edition, same values)",
+     "url": "https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 8,
+    "note": "Same four bands and factors; empty cells not applicable."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [
+   {
+    "at": {
+     "third_harmonic_band": "0-15 %",
+     "size_selection_basis": "neutral current"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "third_harmonic_band": "15-33 %",
+     "size_selection_basis": "neutral current"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "third_harmonic_band": "33-45 %",
+     "size_selection_basis": "phase current"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "third_harmonic_band": "> 45 %",
+     "size_selection_basis": "phase current"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   }
+  ],
+  "rulings": []
+ }
+}

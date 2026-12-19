@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.soil_resistivity_correction",
+ "standard": "iec",
+ "title": "Correction factors for soil thermal resistivities other than 2.5 K·m/W",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex B, Table B.52.16 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "laying",
+   "unit": "",
+   "keys": [
+    "Cables in buried ducts",
+    "Cables direct in the ground"
+   ]
+  },
+  {
+   "name": "soil_thermal_resistivity",
+   "unit": "K·m/W",
+   "keys": [
+    0.5,
+    0.7,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0
+   ]
+  }
+ ],
+ "values": [
+  [
+   1.28,
+   1.2,
+   1.18,
+   1.1,
+   1.05,
+   1.0,
+   0.96
+  ],
+  [
+   1.88,
+   1.62,
+   1.5,
+   1.28,
+   1.12,
+   1.0,
+   0.9
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "IEC 60364-5-52:2009 as reproduced by the sources; not compared with the official text",
+    "sources": [
+     "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "eupen_lv_2022",
+     "publisher": "Eupen Cable",
+     "title": "Technical Data for Low Voltage Power and Control cable 0,6/1 kV",
+     "edition": "Ed. 05/2022",
+     "locator": "Correction factors and short-circuit data (cites IEC 60502-1, IEC 60364-5-52)",
+     "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 14,
+    "note": "Section 4.3.3, p. 21 (ducts: valid up to 0.8 m depth)."
+   },
+   {
+    "source": {
+     "id": "prysmian_asean_lv_electrical",
+     "publisher": "Prysmian Group (ASEAN)",
+     "title": "Electrical Information for Low Voltage Cables",
+     "edition": "file dated 2024-12-18",
+     "locator": "Tables 2.5 to 2.7 (factors), 3.1 to 3.7 (methods A1 to D2, pp. 20-26) and 3.9 to 3.11 (methods E, F, G, pp. 28-33), non-armoured cables",
+     "url": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 14,
+    "note": "Section 2.3, pp. 14-15 (D1 multicore in ducts; D2 direct in ground)."
+   },
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 14,
+    "note": "Figure G14 (IEC table B.52.16)."
+   }
+  ],
+  "excluded_sources": [],
+  "flags": [],
+  "rulings": []
+ }
+}

@@ -1,0 +1,2763 @@
+{
+ "table_id": "nec.ampacity_raceway",
+ "observations": [
+  {
+   "source": "omnicable_nec_ampacity",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "14"
+     },
+     "value": 15.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "14"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "14"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "12"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "12"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "12"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "12"
+     },
+     "value": 15.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "12"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "12"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "10"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "10"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "10"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "10"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "10"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "10"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "8"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "8"
+     },
+     "value": 50.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "8"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "8"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "8"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "8"
+     },
+     "value": 45.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "6"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "6"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "6"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "6"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "6"
+     },
+     "value": 50.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "6"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4"
+     },
+     "value": 70.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4"
+     },
+     "value": 95.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "4"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "4"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "4"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "3"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "3"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "3"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2"
+     },
+     "value": 95.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2"
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1"
+     },
+     "value": 110.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1/0"
+     },
+     "value": 125.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1/0"
+     },
+     "value": 170.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1/0"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1/0"
+     },
+     "value": 120.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1/0"
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 165.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 200.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 155.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 180.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 205.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "250"
+     },
+     "value": 215.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "250"
+     },
+     "value": 255.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "250"
+     },
+     "value": 290.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "250"
+     },
+     "value": 170.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "250"
+     },
+     "value": 205.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "250"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "300"
+     },
+     "value": 240.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "300"
+     },
+     "value": 285.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "300"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "300"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "300"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "300"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "350"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "350"
+     },
+     "value": 310.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "350"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "350"
+     },
+     "value": 210.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "350"
+     },
+     "value": 250.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "350"
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "400"
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "400"
+     },
+     "value": 335.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "400"
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "400"
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "400"
+     },
+     "value": 270.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "400"
+     },
+     "value": 305.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "500"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "500"
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "500"
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "500"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "500"
+     },
+     "value": 310.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "500"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "600"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "600"
+     },
+     "value": 420.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "600"
+     },
+     "value": 475.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "600"
+     },
+     "value": 285.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "600"
+     },
+     "value": 340.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "600"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "700"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "700"
+     },
+     "value": 460.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "700"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "700"
+     },
+     "value": 315.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "700"
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "700"
+     },
+     "value": 425.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "750"
+     },
+     "value": 400.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "750"
+     },
+     "value": 475.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "750"
+     },
+     "value": 535.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "750"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "750"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "750"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "800"
+     },
+     "value": 410.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "800"
+     },
+     "value": 490.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "800"
+     },
+     "value": 555.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "800"
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "800"
+     },
+     "value": 395.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "800"
+     },
+     "value": 445.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "900"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "900"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "900"
+     },
+     "value": 585.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "900"
+     },
+     "value": 355.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "900"
+     },
+     "value": 425.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "900"
+     },
+     "value": 480.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1000"
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1000"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1000"
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1000"
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1000"
+     },
+     "value": 445.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1000"
+     },
+     "value": 500.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1250"
+     },
+     "value": 495.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1250"
+     },
+     "value": 590.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1250"
+     },
+     "value": 665.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1250"
+     },
+     "value": 405.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1250"
+     },
+     "value": 485.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1250"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1500"
+     },
+     "value": 525.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1500"
+     },
+     "value": 625.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1500"
+     },
+     "value": 705.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1500"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1500"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1500"
+     },
+     "value": 585.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1750"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1750"
+     },
+     "value": 650.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1750"
+     },
+     "value": 735.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1750"
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1750"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1750"
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2000"
+     },
+     "value": 555.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2000"
+     },
+     "value": 665.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2000"
+     },
+     "value": 750.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2000"
+     },
+     "value": 470.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2000"
+     },
+     "value": 560.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2000"
+     },
+     "value": 630.0
+    }
+   ],
+   "note": "Aluminum starts at 12 AWG."
+  },
+  {
+   "source": "schneider_nec_2017_ampacity",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "14"
+     },
+     "value": 15.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "14"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "14"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "14"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "12"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "12"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "12"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "12"
+     },
+     "value": 15.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "12"
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "12"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "10"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "10"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "10"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "10"
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "10"
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "10"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "8"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "8"
+     },
+     "value": 50.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "8"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "8"
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "8"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "8"
+     },
+     "value": 45.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "6"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "6"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "6"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "6"
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "6"
+     },
+     "value": 50.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "6"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4"
+     },
+     "value": 70.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4"
+     },
+     "value": 95.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "4"
+     },
+     "value": 55.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "4"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "4"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "3"
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "3"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "3"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2"
+     },
+     "value": 95.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2"
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2"
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1"
+     },
+     "value": 110.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1"
+     },
+     "value": 85.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1/0"
+     },
+     "value": 125.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1/0"
+     },
+     "value": 170.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1/0"
+     },
+     "value": 100.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1/0"
+     },
+     "value": 120.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1/0"
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 165.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 200.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 165.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 155.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 180.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 205.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "250"
+     },
+     "value": 215.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "250"
+     },
+     "value": 255.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "250"
+     },
+     "value": 290.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "250"
+     },
+     "value": 170.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "250"
+     },
+     "value": 205.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "250"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "300"
+     },
+     "value": 240.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "300"
+     },
+     "value": 285.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "300"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "300"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "300"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "300"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "350"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "350"
+     },
+     "value": 310.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "350"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "350"
+     },
+     "value": 210.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "350"
+     },
+     "value": 250.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "350"
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "400"
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "400"
+     },
+     "value": 335.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "400"
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "400"
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "400"
+     },
+     "value": 270.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "400"
+     },
+     "value": 305.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "500"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "500"
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "500"
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "500"
+     },
+     "value": 260.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "500"
+     },
+     "value": 310.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "500"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "600"
+     },
+     "value": 350.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "600"
+     },
+     "value": 420.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "600"
+     },
+     "value": 475.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "600"
+     },
+     "value": 285.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "600"
+     },
+     "value": 340.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "600"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "700"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "700"
+     },
+     "value": 460.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "700"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "700"
+     },
+     "value": 315.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "700"
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "700"
+     },
+     "value": 425.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "750"
+     },
+     "value": 400.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "750"
+     },
+     "value": 475.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "750"
+     },
+     "value": 535.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "750"
+     },
+     "value": 320.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "750"
+     },
+     "value": 385.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "750"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "800"
+     },
+     "value": 410.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "800"
+     },
+     "value": 490.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "800"
+     },
+     "value": 555.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "800"
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "800"
+     },
+     "value": 395.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "800"
+     },
+     "value": 445.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "900"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "900"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "900"
+     },
+     "value": 585.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "900"
+     },
+     "value": 355.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "900"
+     },
+     "value": 425.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "900"
+     },
+     "value": 480.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1000"
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1000"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1000"
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1000"
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1000"
+     },
+     "value": 445.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1000"
+     },
+     "value": 500.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1250"
+     },
+     "value": 495.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1250"
+     },
+     "value": 590.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1250"
+     },
+     "value": 665.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1250"
+     },
+     "value": 405.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1250"
+     },
+     "value": 485.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1250"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1500"
+     },
+     "value": 525.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1500"
+     },
+     "value": 625.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1500"
+     },
+     "value": 705.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1500"
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1500"
+     },
+     "value": 520.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1500"
+     },
+     "value": 585.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1750"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1750"
+     },
+     "value": 650.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1750"
+     },
+     "value": 735.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "1750"
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "1750"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "1750"
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2000"
+     },
+     "value": 555.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2000"
+     },
+     "value": 655.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2000"
+     },
+     "value": 750.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 60,
+      "size": "2000"
+     },
+     "value": 470.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 75,
+      "size": "2000"
+     },
+     "value": 560.0
+    },
+    {
+     "at": {
+      "conductor_material": "aluminum",
+      "temperature_rating": 90,
+      "size": "2000"
+     },
+     "value": 630.0
+    }
+   ],
+   "note": "As read from the online bulletin; 18 and 16 AWG (90 °C only) not compared."
+  }
+ ],
+ "excluded": [
+  {
+   "source": "border_states_nec_1996",
+   "reason": "Reproduces the 1996 edition of Table 310-16, which differs from 2017 and later on several rows (14 AWG 60 °C 20 A, aluminum 8 AWG 60 °C 30 A, copper 3 AWG 90 °C 110 A, ...). Not compared: another edition. Consulted only to confirm that the copper 90 °C values for 2/0 to 4/0 (195, 225, 260 A) are long-standing."
+  }
+ ],
+ "rulings": [
+  {
+   "at": {
+    "conductor_material": "copper",
+    "temperature_rating": 90,
+    "size": "2/0"
+   },
+   "value": 195.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-19",
+   "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+   "reason": "Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed."
+  },
+  {
+   "at": {
+    "conductor_material": "copper",
+    "temperature_rating": 90,
+    "size": "3/0"
+   },
+   "value": 225.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-19",
+   "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+   "reason": "Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed."
+  },
+  {
+   "at": {
+    "conductor_material": "copper",
+    "temperature_rating": 90,
+    "size": "4/0"
+   },
+   "value": 260.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-19",
+   "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+   "reason": "Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed."
+  },
+  {
+   "at": {
+    "conductor_material": "copper",
+    "temperature_rating": 75,
+    "size": "2000"
+   },
+   "value": 655.0,
+   "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+   "decided_on": "2026-12-19",
+   "rule": "En cas de doute, la valeur la plus sûre (when in doubt, the safer value)",
+   "reason": "Omni Cable gives 665 A, Schneider 655 A, and no third free source for this edition covers 2000 kcmil. The lower ampacity, 655 A, is the safer one: a cable sized on it is never undersized if the true value is 665 A."
+  }
+ ]
+}

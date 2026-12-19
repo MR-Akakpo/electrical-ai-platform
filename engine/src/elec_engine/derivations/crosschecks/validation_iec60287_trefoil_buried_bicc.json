@@ -1,0 +1,164 @@
+{
+ "model": "trefoil_buried_rating",
+ "source": "bicc_power_cables_2025",
+ "product": "Single-core stranded Cu/XLPE/PVC 0.6/1 kV, unarmoured",
+ "locators": {
+  "ratings": "p. 67, table with an 'in Duct' column, 'in Ground' values",
+  "conditions": "p. 67 'Installation Conditions for above ratings'"
+ },
+ "conditions": {
+  "ground_temperature_c": 20,
+  "soil_thermal_resistivity_k_m_per_w": 1.0,
+  "depth_to_axis_m": 0.5,
+  "max_conductor_temperature_c": 90,
+  "frequency_hz": 50
+ },
+ "assumptions": [
+  "The page labels one table 'Trefoil Formation' and the other 'Flat Formation' without the text tying labels to tables. The table with the duct column is taken as trefoil: it is the higher of the two in ground and the lower in free air, as trefoil should be against flat touching, and the model's trefoil and flat-touching results fit this pairing (within 1 % from 70 mm²) and not the reverse one.",
+  "Insulation thicknesses are not printed; the IEC 60502-1 nominal values are used (identical to Universal Cable's catalogue).",
+  "Sheath thicknesses are not printed; they are derived from the overall diameter with the IEC 60502-1 rule 0.035·D + 1.0 mm, minimum 1.4 mm.",
+  "Depth 0.5 m taken as depth to the cable axis."
+ ],
+ "tolerance_percent": 5,
+ "cables": [
+  {
+   "cross_section_mm2": 4,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 6.1,
+   "dc_resistance_20c_ohm_per_km": 4.61,
+   "published_rating_a": 60,
+   "excluded_reason": "Reconstructed geometry least reliable: with the assumed thicknesses, a circle of the derived conductor diameter holds only 71 to 80 % of the nominal section (83 to 107 % from 16 mm² up)."
+  },
+  {
+   "cross_section_mm2": 6,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 6.6,
+   "dc_resistance_20c_ohm_per_km": 3.08,
+   "published_rating_a": 77,
+   "excluded_reason": "Reconstructed geometry least reliable: with the assumed thicknesses, a circle of the derived conductor diameter holds only 71 to 80 % of the nominal section (83 to 107 % from 16 mm² up)."
+  },
+  {
+   "cross_section_mm2": 10,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 7.4,
+   "dc_resistance_20c_ohm_per_km": 1.83,
+   "published_rating_a": 105,
+   "excluded_reason": "Reconstructed geometry least reliable: with the assumed thicknesses, a circle of the derived conductor diameter holds only 71 to 80 % of the nominal section (83 to 107 % from 16 mm² up)."
+  },
+  {
+   "cross_section_mm2": 16,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 8.3,
+   "dc_resistance_20c_ohm_per_km": 1.15,
+   "published_rating_a": 131
+  },
+  {
+   "cross_section_mm2": 25,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 9.8,
+   "dc_resistance_20c_ohm_per_km": 0.727,
+   "published_rating_a": 168
+  },
+  {
+   "cross_section_mm2": 35,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 10.9,
+   "dc_resistance_20c_ohm_per_km": 0.524,
+   "published_rating_a": 201
+  },
+  {
+   "cross_section_mm2": 50,
+   "insulation_thickness_mm": 1,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 12.4,
+   "dc_resistance_20c_ohm_per_km": 0.387,
+   "published_rating_a": 239
+  },
+  {
+   "cross_section_mm2": 70,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 14.2,
+   "dc_resistance_20c_ohm_per_km": 0.268,
+   "published_rating_a": 292
+  },
+  {
+   "cross_section_mm2": 95,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 15.9,
+   "dc_resistance_20c_ohm_per_km": 0.193,
+   "published_rating_a": 349
+  },
+  {
+   "cross_section_mm2": 120,
+   "insulation_thickness_mm": 1.2,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 17.5,
+   "dc_resistance_20c_ohm_per_km": 0.153,
+   "published_rating_a": 397
+  },
+  {
+   "cross_section_mm2": 150,
+   "insulation_thickness_mm": 1.4,
+   "sheath_thickness_mm": 1.6,
+   "overall_diameter_mm": 19.5,
+   "dc_resistance_20c_ohm_per_km": 0.124,
+   "published_rating_a": 445
+  },
+  {
+   "cross_section_mm2": 185,
+   "insulation_thickness_mm": 1.6,
+   "sheath_thickness_mm": 1.6,
+   "overall_diameter_mm": 21.6,
+   "dc_resistance_20c_ohm_per_km": 0.0991,
+   "published_rating_a": 503
+  },
+  {
+   "cross_section_mm2": 240,
+   "insulation_thickness_mm": 1.7,
+   "sheath_thickness_mm": 1.7,
+   "overall_diameter_mm": 24.3,
+   "dc_resistance_20c_ohm_per_km": 0.0754,
+   "published_rating_a": 583
+  },
+  {
+   "cross_section_mm2": 300,
+   "insulation_thickness_mm": 1.8,
+   "sheath_thickness_mm": 1.8,
+   "overall_diameter_mm": 26.9,
+   "dc_resistance_20c_ohm_per_km": 0.0601,
+   "published_rating_a": 658
+  },
+  {
+   "cross_section_mm2": 400,
+   "insulation_thickness_mm": 2,
+   "sheath_thickness_mm": 1.9,
+   "overall_diameter_mm": 30.3,
+   "dc_resistance_20c_ohm_per_km": 0.047,
+   "published_rating_a": 744
+  },
+  {
+   "cross_section_mm2": 500,
+   "insulation_thickness_mm": 2.2,
+   "sheath_thickness_mm": 2.0,
+   "overall_diameter_mm": 34,
+   "dc_resistance_20c_ohm_per_km": 0.0366,
+   "published_rating_a": 840
+  },
+  {
+   "cross_section_mm2": 630,
+   "insulation_thickness_mm": 2.4,
+   "sheath_thickness_mm": 2.2,
+   "overall_diameter_mm": 38.5,
+   "dc_resistance_20c_ohm_per_km": 0.0283,
+   "published_rating_a": 942
+  }
+ ]
+}

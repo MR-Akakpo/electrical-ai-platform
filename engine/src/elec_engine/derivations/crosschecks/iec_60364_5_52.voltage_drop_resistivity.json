@@ -1,0 +1,50 @@
+{
+ "table_id": "iec_60364_5_52.voltage_drop_resistivity",
+ "observations": [
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 4,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper"
+     },
+     "value": 0.0225
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium"
+     },
+     "value": 0.036
+    }
+   ],
+   "note": "Section 5, p. 34 (ρ1 = 1.25 × ρ20)."
+  },
+  {
+   "source": "cabledatasheet_voltage_drop",
+   "decimals": 4,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper"
+     },
+     "value": 0.0225
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium"
+     },
+     "value": 0.036
+    }
+   ],
+   "note": "Formula variables (ρ1 = 1.25 × ρ20)."
+  }
+ ],
+ "excluded": [
+  {
+   "source": "schneider_eig_voltage_drop",
+   "reason": "The Schneider guide uses R = 23.7 / S Ω/km for copper (ρ from IEC 60909-0 and CENELEC TR 50480): a different convention, not a disagreement on Annex G."
+  }
+ ],
+ "rulings": []
+}

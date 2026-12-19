@@ -1,0 +1,603 @@
+{
+ "table_id": "iec_60364_5_52.ground_temperature_correction",
+ "observations": [
+  {
+   "source": "schneider_eig_cable_sizing",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.07
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 0.89
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.93
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.89
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "ground_temperature": 50,
+      "insulation": "PVC"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "ground_temperature": 50,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "ground_temperature": 55,
+      "insulation": "PVC"
+     },
+     "value": 0.55
+    },
+    {
+     "at": {
+      "ground_temperature": 55,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ground_temperature": 60,
+      "insulation": "PVC"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "ground_temperature": 60,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "ground_temperature": 65,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 65,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "ground_temperature": 70,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 70,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.53
+    },
+    {
+     "at": {
+      "ground_temperature": 75,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 75,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.46
+    },
+    {
+     "at": {
+      "ground_temperature": 80,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 80,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.38
+    }
+   ]
+  },
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.07
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 0.89
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.93
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.89
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.8
+    },
+    {
+     "at": {
+      "ground_temperature": 50,
+      "insulation": "PVC"
+     },
+     "value": 0.63
+    },
+    {
+     "at": {
+      "ground_temperature": 50,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.76
+    },
+    {
+     "at": {
+      "ground_temperature": 55,
+      "insulation": "PVC"
+     },
+     "value": 0.55
+    },
+    {
+     "at": {
+      "ground_temperature": 55,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ground_temperature": 60,
+      "insulation": "PVC"
+     },
+     "value": 0.45
+    },
+    {
+     "at": {
+      "ground_temperature": 60,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.65
+    },
+    {
+     "at": {
+      "ground_temperature": 65,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 65,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.6
+    },
+    {
+     "at": {
+      "ground_temperature": 70,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 70,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.53
+    },
+    {
+     "at": {
+      "ground_temperature": 75,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 75,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.46
+    },
+    {
+     "at": {
+      "ground_temperature": 80,
+      "insulation": "PVC"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "ground_temperature": 80,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.38
+    }
+   ]
+  },
+  {
+   "source": "nexans_be_correction",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "PVC"
+     },
+     "value": 1.09
+    },
+    {
+     "at": {
+      "ground_temperature": 10,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.07
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "PVC"
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "ground_temperature": 15,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.04
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "PVC"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 20,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "PVC"
+     },
+     "value": 0.95
+    },
+    {
+     "at": {
+      "ground_temperature": 25,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "PVC"
+     },
+     "value": 0.9
+    },
+    {
+     "at": {
+      "ground_temperature": 30,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.92
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "PVC"
+     },
+     "value": 0.84
+    },
+    {
+     "at": {
+      "ground_temperature": 35,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.89
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "PVC"
+     },
+     "value": 0.77
+    },
+    {
+     "at": {
+      "ground_temperature": 40,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.85
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "PVC"
+     },
+     "value": 0.71
+    },
+    {
+     "at": {
+      "ground_temperature": 45,
+      "insulation": "XLPE/EPR"
+     },
+     "value": 0.79
+    }
+   ],
+   "note": "The source also gives a 5 °C row (PVC 1.14, XLPE 1.10), outside this table's rows."
+  }
+ ],
+ "excluded": [],
+ "rulings": [
+  {
+   "at": {
+    "ground_temperature": 10,
+    "insulation": "PVC"
+   },
+   "value": 1.1,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree."
+  },
+  {
+   "at": {
+    "ground_temperature": 30,
+    "insulation": "PVC"
+   },
+   "value": 0.89,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree."
+  },
+  {
+   "at": {
+    "ground_temperature": 30,
+    "insulation": "XLPE/EPR"
+   },
+   "value": 0.93,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree."
+  },
+  {
+   "at": {
+    "ground_temperature": 45,
+    "insulation": "XLPE/EPR"
+   },
+   "value": 0.8,
+   "decided_by": "MOUHAMED (project owner)",
+   "decided_on": "2026-12-18",
+   "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+   "reason": "Nexans Benelux differs by 0.01 and cites no standard; the gap is taken as rounding. Kept the value on which the calculation, Schneider and Eupen agree."
+  }
+ ]
+}

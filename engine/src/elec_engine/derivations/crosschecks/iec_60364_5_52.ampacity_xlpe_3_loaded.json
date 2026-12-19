@@ -1,0 +1,3093 @@
+{
+ "table_id": "iec_60364_5_52.ampacity_xlpe_3_loaded",
+ "observations": [
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 17.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 23.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 31.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 54.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 73.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 95.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 141.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 179.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 216.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 249.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 285.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 324.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 435.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 16.5
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 38.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 51.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 68.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 89.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 109.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 164.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 227.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 259.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 295.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 346.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 396.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 37.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 48.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 66.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 88.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 144.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 222.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 269.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 312.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 342.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 384.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 450.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 514.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 19.5
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 26.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 44.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 60.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 80.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 105.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 128.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 154.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 194.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 233.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 268.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 300.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 340.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 398.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 52.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 71.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 119.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 147.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 179.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 229.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 278.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 322.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 371.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 424.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 500.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 576.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 21.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 36.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 44.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 58.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 167.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 223.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 281.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 324.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 365.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 23.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 39.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 49.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 107.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 129.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 153.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 188.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 226.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 257.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 287.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 324.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 419.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 76.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 94.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 113.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 142.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 171.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 226.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 256.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 300.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 344.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 71.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 87.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 104.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 131.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 157.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 180.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 206.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 233.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 273.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 313.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 93.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 116.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 140.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 179.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 217.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 267.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 300.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 351.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 402.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 103.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 124.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 156.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 188.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 216.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 240.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 272.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 318.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 364.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 112.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 136.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 211.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 245.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 283.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 323.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 382.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 440.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 106.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 154.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 220.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 253.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 286.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 82.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 98.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 144.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 172.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 220.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 250.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 290.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 326.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    }
+   ],
+   "note": "Tables 3.1 to 3.7 (non-armoured cables, three-phase columns). The catalogue does not say it reproduces IEC 60364-5-52; it states D1/D2 at 0.8 m depth."
+  },
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 20.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 37.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 48.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 66.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 88.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 144.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 222.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 269.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 312.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 342.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 384.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 450.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 514.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 19.5
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 26.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 35.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 44.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 60.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 80.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 105.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 128.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 154.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 194.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 233.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 268.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 300.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 340.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 398.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 52.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 71.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 119.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 147.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 179.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 229.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 278.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 322.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 371.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 424.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 500.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 576.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 21.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 36.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 44.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 58.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 115.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 167.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 223.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 281.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 324.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 365.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 23.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 39.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 49.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 65.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 107.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 129.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 153.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 188.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 226.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 257.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 287.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 324.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 419.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 71.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 93.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 116.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 140.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 179.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 217.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 267.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 300.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 351.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 402.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 64.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 103.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 124.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 156.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 188.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 216.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 240.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 272.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 318.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 364.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 76.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 112.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 136.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 211.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 245.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 283.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 323.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 382.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 440.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 59.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 75.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 90.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 106.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 154.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 220.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 253.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 286.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 64.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 82.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 98.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 144.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 172.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 220.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 250.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 290.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 326.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    }
+   ],
+   "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

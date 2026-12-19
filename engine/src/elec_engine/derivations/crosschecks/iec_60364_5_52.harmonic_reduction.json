@@ -1,0 +1,133 @@
+{
+ "table_id": "iec_60364_5_52.harmonic_reduction",
+ "observations": [
+  {
+   "source": "schneider_eig_neutral_sizing",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "third_harmonic_band": "0-15 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "third_harmonic_band": "15-33 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "third_harmonic_band": "33-45 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "> 45 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "0-15 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "15-33 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "33-45 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "third_harmonic_band": "> 45 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": 1.0
+    }
+   ],
+   "note": "Figure G67; empty cells are printed as not applicable. Note: above 135 % neutral current, no factor for the phase conductors."
+  },
+  {
+   "source": "baggini_neutral_sizing",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "third_harmonic_band": "0-15 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "third_harmonic_band": "15-33 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "third_harmonic_band": "33-45 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "> 45 %",
+      "size_selection_basis": "phase current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "0-15 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "15-33 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "third_harmonic_band": "33-45 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": 0.86
+    },
+    {
+     "at": {
+      "third_harmonic_band": "> 45 %",
+      "size_selection_basis": "neutral current"
+     },
+     "value": 1.0
+    }
+   ],
+   "note": "Same four bands and factors; empty cells not applicable."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}
