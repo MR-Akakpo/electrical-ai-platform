@@ -299,6 +299,14 @@ DEFINITIONS: tuple[Definition, ...] = (
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_2_loaded", "XLPE/EPR, conductor 90 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_pvc_3_loaded", "PVC, conductor 70 °C"),
     _ampacity_definition("iec_60364_5_52.ampacity_xlpe_3_loaded", "XLPE/EPR, conductor 90 °C"),
+    _factor_definition(
+        "iec_60364_5_52.harmonic_reduction",
+        (
+            ("third_harmonic_band", ("0-15 %", "15-33 %", "33-45 %", "> 45 %")),
+            ("size_selection_basis", ("phase current", "neutral current")),
+        ),
+        sources=("schneider_eig_neutral_sizing", "baggini_neutral_sizing"),
+    ),
     _efg_definition("iec_60364_5_52.ampacity_pvc_methods_efg", "PVC, conductor 70 °C"),
     _efg_definition("iec_60364_5_52.ampacity_xlpe_methods_efg", "XLPE/EPR, conductor 90 °C"),
     _factor_definition(

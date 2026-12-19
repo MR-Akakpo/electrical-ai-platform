@@ -130,3 +130,37 @@ def test_gg_fuse_needs_iz_of_1_6_in_over_1_45() -> None:
     # 90 A breaker: 16 mm²; 90 A gG fuse needs 99.3 A, so 25 mm² (119 A)
     assert select_section(90, inst).cross_section_mm2 == 16
     assert select_section(90, inst, ProtectiveDevice.FUSE).cross_section_mm2 == 25
+
+
+@pytest.mark.parametrize(
+    ("h", "section"),
+    [(0, 6), (20, 10), (40, 10), (50, 16)],
+)
+def test_third_harmonic_bands(h: float, section: float) -> None:
+    # 39 A, four-core PVC cable on a wall (method C), copper; capacities 41/57/76 A:
+    # 0 %: 39 ≤ 41; 20 %: 39/0.86 = 45.3; 40 %: 3·0.4·39/0.86 = 54.4; 50 %: 3·0.5·39 = 58.5
+    inst = Installation("C", "copper", "PVC", 3, third_harmonic_percent=h)
+    choice = select_section(39, inst)
+    assert choice.cross_section_mm2 == section
+
+
+def test_harmonic_boundary_keeps_the_larger_requirement() -> None:
+    # At exactly 33 %: phase basis 39/0.86 = 45.3 A; neutral basis 3·0.33·39/0.86 = 44.9 A
+    choice = select_section(39, Installation("C", "copper", "PVC", 3, third_harmonic_percent=33))
+    assert choice.cross_section_mm2 == 10
+    assert choice.factors[-1].formula == "k_harmonic"
+    with pytest.raises(InvalidInputError, match="three loaded"):
+        select_section(39, Installation("C", "copper", "PVC", 2, third_harmonic_percent=20))
+
+
+def test_schneider_worked_example_37_a() -> None:
+    # Schneider guide, "Sizing the neutral conductor": 37 A, method C, PVC, copper.
+    # Same steps (43 A, 51.6 A, 55.5 A). The guide reads 16 mm² at 50 % from its own
+    # capacity figure; with the cross-checked 57 A for 10 mm², 55.5 A fits in 10 mm².
+    results = [
+        select_section(
+            37, Installation("C", "copper", "PVC", 3, third_harmonic_percent=h)
+        ).cross_section_mm2
+        for h in (0, 20, 40, 50)
+    ]
+    assert results == [6, 10, 10, 10]

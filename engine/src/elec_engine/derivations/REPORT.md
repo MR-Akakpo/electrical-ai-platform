@@ -14,6 +14,7 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ampacity_xlpe_2_loaded` | 130 | 0 | 5 | 52 | 37 |
 | `iec_60364_5_52.ampacity_pvc_3_loaded` | 182 | 5 | 2 | 0 | 35 |
 | `iec_60364_5_52.ampacity_xlpe_3_loaded` | 130 | 0 | 5 | 52 | 37 |
+| `iec_60364_5_52.harmonic_reduction` | 4 | 0 | 0 | 0 | 4 |
 | `iec_60364_5_52.ampacity_pvc_methods_efg` | 182 | 0 | 2 | 0 | 82 |
 | `iec_60364_5_52.ampacity_xlpe_methods_efg` | 182 | 0 | 2 | 0 | 82 |
 | `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
@@ -474,6 +475,8 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 
 ## Sources
 
+- `schneider_eig_neutral_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), Sizing the neutral conductor* (online, undated), Figure G67 (citing IEC 60364-5-52 Table E.52.1). <https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor>
+- `baggini_neutral_sizing`: Angelo Baggini, University of Bergamo (Leonardo Energy), *Neutral sizing in harmonic rich installations* (online, undated), slide on reduction factors for four-core and five-core cables (citing IEC 60364-5-52 Annex D, 2001 edition, same values). <https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938>
 - `schneider_eig_cable_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), General method for cable sizing* (online, undated), Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15). <https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing>
 - `schneider_eig_sc_withstand`: Schneider Electric, *Electrical Installation Guide (wiki), Verification of the withstand capabilities of cables under short-circuit conditions* (online, undated), Figure G52 (citing IEC 60364-4-43 Table 43A). <https://www.electrical-installation.org/enwiki/Verification_of_the_withstand_capabilities_of_cables_under_short-circuit_conditions>
 - `eupen_lv_2022`: Eupen Cable, *Technical Data for Low Voltage Power and Control cable 0,6/1 kV* (Ed. 05/2022), Correction factors and short-circuit data (cites IEC 60502-1, IEC 60364-5-52). <https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf>

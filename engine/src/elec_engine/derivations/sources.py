@@ -30,6 +30,21 @@ class FreeSource:
 
 _ALL: tuple[FreeSource, ...] = (
     FreeSource(
+        "schneider_eig_neutral_sizing",
+        "Schneider Electric",
+        "Electrical Installation Guide (wiki), Sizing the neutral conductor",
+        "Figure G67 (citing IEC 60364-5-52 Table E.52.1)",
+        "https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor",
+    ),
+    FreeSource(
+        "baggini_neutral_sizing",
+        "Angelo Baggini, University of Bergamo (Leonardo Energy)",
+        "Neutral sizing in harmonic rich installations",
+        "slide on reduction factors for four-core and five-core cables (citing "
+        "IEC 60364-5-52 Annex D, 2001 edition, same values)",
+        "https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938",
+    ),
+    FreeSource(
         "schneider_eig_cable_sizing",
         "Schneider Electric",
         "Electrical Installation Guide (wiki), General method for cable sizing",

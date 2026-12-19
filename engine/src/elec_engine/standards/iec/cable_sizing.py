@@ -24,8 +24,15 @@ conservative than the detailed tray tables (B.52.20, B.52.21), which are not
 cross-checked yet. A group of spaced single-core cables (method G) is refused
 for the same reason.
 
-Not covered yet: harmonic currents; voltage drop and short-circuit conditions
-are separate checks.
+Third-harmonic currents (four-core and five-core cables, three loaded
+conductors) follow IEC 60364-5-52 Annex E, factors from a cross-checked table:
+up to 33 % the size is chosen on the phase current with a factor of 1 or
+0.86; above 33 % on the neutral current IN = 3 · h · I, with 0.86 or 1. The
+neutral current is computed from In, not IB: a little larger, so safer. On a
+band boundary (15, 33, 45 %) both bands are checked and the larger section
+is kept.
+
+Voltage drop and short-circuit conditions are separate checks.
 """
 
 from __future__ import annotations
@@ -83,6 +90,7 @@ class Installation:
     circuits_in_group: int = 1
     grouping_arrangement: str | None = None  # row (air) or spacing column (buried)
     single_core_arrangement: str | None = None  # F, G: touching, trefoil, flat touching, ...
+    third_harmonic_percent: float | None = None  # share of the phase current, 4- or 5-core
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,6 +126,47 @@ def _check(inst: Installation) -> None:
                 )
     elif inst.single_core_arrangement is not None:
         raise InvalidInputError("A single-core arrangement applies to methods F and G only")
+    if inst.third_harmonic_percent is not None:
+        if inst.method in ("F", "G") or inst.loaded_conductors != 3:
+            raise InvalidInputError(
+                "Harmonic factors apply to four-core and five-core cables with three loaded "
+                "conductors"
+            )
+        if not 0 <= inst.third_harmonic_percent <= 100:
+            raise InvalidInputError("The third-harmonic share is between 0 and 100 %")
+
+
+HARMONIC_BANDS = (
+    (0.0, 15.0, "0-15 %", "phase current"),
+    (15.0, 33.0, "15-33 %", "phase current"),
+    (33.0, 45.0, "33-45 %", "neutral current"),
+    (45.0, 100.0, "> 45 %", "neutral current"),
+)
+
+
+def _harmonic_cases(
+    inst: Installation, required_a: float, rated_current_a: float, data_dir: Path | None
+) -> list[tuple[Traced[float], float]]:
+    """(factor, current to carry) for each Annex E band that ``inst`` falls in."""
+    h = inst.third_harmonic_percent
+    if h is None:
+        return []
+    table = load_table("iec_60364_5_52.harmonic_reduction", data_dir)
+    cases: list[tuple[Traced[float], float]] = []
+    for low, high, band, basis in HARMONIC_BANDS:
+        if not low <= h <= high:
+            continue
+        value = table.lookup(third_harmonic_band=band, size_selection_basis=basis)
+        current = required_a if basis == "phase current" else 3 * h / 100 * rated_current_a
+        factor = Traced(
+            value=value,
+            unit="1",
+            formula="k_harmonic",
+            sources=(table.content.source,),
+            inputs=(("band", band), ("basis", basis), ("current to carry", f"{current:.1f} A")),
+        )
+        cases.append((factor, max(current, required_a) if basis == "neutral current" else current))
+    return cases
 
 
 def _efg_key(inst: Installation) -> str:
@@ -226,6 +275,7 @@ def select_section(
     product = 1.0
     for factor in factors:
         product *= factor.value
+    harmonic = _harmonic_cases(inst, required, rated_current_a, data_dir)
     insulation = "pvc" if inst.insulation == "PVC" else "xlpe"
     if inst.method in FREE_AIR_METHODS:
         table = load_table(f"iec_60364_5_52.ampacity_{insulation}_methods_efg", data_dir)
@@ -250,6 +300,15 @@ def select_section(
         # that cannot be confirmed is never skipped when it might be the answer.
         base = table.lookup(**at)
         iz = base * product
+        if harmonic:
+            # Every band case must hold; the capacity reported is the governing one.
+            margins = [(base * product * k.value - current, k) for k, current in harmonic]
+            if min(m for m, _ in margins) < 0:
+                continue
+            governing = min(margins, key=lambda item: item[0])[1]
+            iz = base * product * governing.value
+            factors = correction_factors(inst, data_dir) + [governing]
+            required = next(c for k, c in harmonic if k is governing)
         if iz >= required:
             return SectionChoice(
                 cross_section_mm2=section,

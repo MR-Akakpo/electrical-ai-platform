@@ -113,6 +113,7 @@ class IecSectionIn(BaseModel):
     circuits_in_group: int = Field(default=1, ge=1)
     grouping_arrangement: str | None = None
     single_core_arrangement: str | None = None
+    third_harmonic_percent: float | None = None
     device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER
 
 

@@ -249,3 +249,18 @@ Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circui
 - **TT** : RA ≤ 50 V / IΔn, ou 25 V pour les installations temporaires, agricoles et
   horticoles. Sources : guide Schneider « TT system - Principle » ; ABB, guide technique des
   dispositifs différentiels (2015).
+
+## Harmoniques de rang 3 (annexe E, tableau E.52.1)
+
+- Tableau recoupé : guide Schneider, fig. G67, et A. Baggini (Université de Bergame,
+  Leonardo Energy). Les mêmes quatre bandes et facteurs : 1 et 0,86 sur le courant de phase,
+  0,86 et 1 sur le courant de neutre. Les 17 tableaux IEC requis sont désormais tous présents.
+- **Choix de section** : jusqu'à 33 %, sur le courant de phase ; au-delà, sur le courant de
+  neutre IN = 3 h I.
+  - IN est calculé avec In, plutôt qu'avec IB : un peu plus grand, donc plus sûr.
+  - Sur une limite de bande (15, 33, 45 %), les deux bandes sont vérifiées et la plus grande
+    section est retenue.
+- **Écart avec l'exemple du guide Schneider** (37 A, méthode C, PVC, cuivre) : les étapes sont
+  identiques (43 A, 51,6 A, 55,5 A). À 50 %, le guide lit 16 mm² sur sa propre figure de
+  capacités. Avec la valeur recoupée de 57 A pour 10 mm², 55,5 A tient en 10 mm². Le test le
+  documente.
