@@ -64,3 +64,28 @@ def test_large_sections_and_input_checks() -> None:
         tn_max_length(300, 300, 1000)
     with pytest.raises(InvalidInputError):
         tn_max_length(10, 10, 100, "silver")
+
+
+def test_it_second_fault_lengths_relative_to_tn() -> None:
+    from elec_engine.calculations.fault_protection import it_max_length, tn_max_length
+
+    tn = tn_max_length(16, 16, 1000).value
+    no_neutral = it_max_length(16, 16, 1000, distributed_neutral=False).value
+    with_neutral = it_max_length(16, 16, 1000, distributed_neutral=True).value
+    assert no_neutral == pytest.approx(tn * math.sqrt(3) / 2)  # 0.866, Hager's 0.86
+    assert with_neutral == pytest.approx(tn / 2)
+    # Reduced neutral (S1 = 25 mm² on 50 mm² phases, SPE 25): S1 = 25, m = Sph/SPE = 2
+    reduced = it_max_length(50, 25, 1000, distributed_neutral=True, neutral_section_mm2=25).value
+    assert reduced == pytest.approx(0.8 * 230 * 25 / (2 * 0.023 * 3 * 1000))
+    with pytest.raises(InvalidInputError):
+        it_max_length(16, 16, 1000, distributed_neutral=False, neutral_section_mm2=16)
+
+
+def test_tt_earth_resistance() -> None:
+    from elec_engine.calculations.fault_protection import tt_max_earth_resistance
+
+    assert tt_max_earth_resistance(0.3).value == pytest.approx(166.67, abs=0.01)
+    assert tt_max_earth_resistance(0.03).value == pytest.approx(1666.7, abs=0.1)
+    assert tt_max_earth_resistance(0.3, special_location=True).value == pytest.approx(
+        83.33, abs=0.01
+    )

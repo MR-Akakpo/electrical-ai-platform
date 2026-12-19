@@ -200,3 +200,16 @@ def test_power_factor_correction_and_balance() -> None:
     assert res["transformer_kva"] == 160  # 0.9 × |140 + 30j| × 1.2 = 154.7
     bad = {**body, "root": {**body["root"], "simultaneity_factor": 0}}
     assert client.post("/calculations/power-balance", json=bad).status_code == 422
+
+
+def test_it_and_tt() -> None:
+    base = {"phase_section_mm2": 16, "pe_section_mm2": 16, "curve": "C", "rated_current_a": 32}
+    tn = client.post("/calculations/tn-max-length", json=base).json()["value"]
+    it = client.post(
+        "/calculations/it-max-length", json={**base, "distributed_neutral": True}
+    ).json()["value"]
+    assert round(it / tn, 6) == 0.5
+    tt = client.post(
+        "/calculations/tt-max-earth-resistance", json={"rcd_rated_residual_current_a": 0.5}
+    )
+    assert tt.json()["value"] == 100

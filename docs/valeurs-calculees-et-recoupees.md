@@ -232,3 +232,20 @@ Ces calculs n'utilisent aucun tableau : ils découlent de la théorie des circui
   n'en suppose aucune.
 - **Limite de creux** : laissée au concepteur. Les guides gratuits ne s'accordent pas sur une
   valeur unique.
+
+## Schémas IT et TT
+
+- **IT, second défaut** (méthode conventionnelle) :
+  - neutre non distribué : Lmax = 0,8 √3 U0 Sph / (2 ρ k_R (1+m) Ia) ;
+  - neutre distribué : Lmax = 0,8 U0 S1 / (2 ρ k_R (1+m) Ia) ;
+  - dans les deux cas, m = Sph/SPE.
+  - Sources : guide Schneider « IT system - Implementation of protections » (fig. F39 et
+    F40 ; facteurs 0,86 et 0,50 sur les tableaux TN pour m = 1, retrouvés par le test) et
+    Cahier Technique 178, § 3.2.
+  - Les deux sources viennent du même éditeur. Les formules découlent aussi de la boucle de
+    défaut à travers deux circuits.
+  - Avec un neutre réduit, m = Sph/SPE (convention du guide) est plus prudent que la boucle
+    réelle. C'est la valeur retenue.
+- **TT** : RA ≤ 50 V / IΔn, ou 25 V pour les installations temporaires, agricoles et
+  horticoles. Sources : guide Schneider « TT system - Principle » ; ABB, guide technique des
+  dispositifs différentiels (2015).

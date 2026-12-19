@@ -6,9 +6,11 @@ from elec_engine.calculations.compensation import (
 )
 from elec_engine.calculations.fault_protection import (
     Curve,
+    it_max_length,
     tn_max_length,
     trip_current_iec_60898,
     trip_current_iec_60947,
+    tt_max_earth_resistance,
 )
 from elec_engine.calculations.power_balance import (
     Group,
@@ -354,4 +356,44 @@ def post_power_balance(body: PowerBalanceIn) -> PowerBalanceOut:
         apparent_kva=TracedOut.of(result.apparent_kva),
         power_factor=result.power_factor,
         transformer_kva=standard_transformer_rating(result.apparent_kva.value, body.reserve_factor),
+    )
+
+
+class ItMaxLengthIn(TnMaxLengthIn):
+    distributed_neutral: bool
+    neutral_section_mm2: float | None = Field(default=None, gt=0)
+
+
+@router.post("/it-max-length")
+def post_it_max_length(body: ItMaxLengthIn) -> TracedOut:
+    if body.curve is not None and body.rated_current_a is not None:
+        ia = trip_current_iec_60898(body.curve, body.rated_current_a)
+    elif body.magnetic_setting_a is not None:
+        ia = trip_current_iec_60947(body.magnetic_setting_a)
+    else:
+        raise InvalidInputError("Give a curve and rated current, or a magnetic setting")
+    if body.parallel_phase_conductors != 1:
+        raise InvalidInputError("Parallel conductors are not covered for IT systems")
+    return TracedOut.of(
+        it_max_length(
+            body.phase_section_mm2,
+            body.pe_section_mm2,
+            ia,
+            body.distributed_neutral,
+            body.neutral_section_mm2,
+            body.conductor_material,
+            body.u0_v,
+        )
+    )
+
+
+class TtEarthIn(BaseModel):
+    rcd_rated_residual_current_a: float = Field(gt=0)
+    special_location: bool = False
+
+
+@router.post("/tt-max-earth-resistance")
+def post_tt_earth(body: TtEarthIn) -> TracedOut:
+    return TracedOut.of(
+        tt_max_earth_resistance(body.rcd_rated_residual_current_a, body.special_location)
     )

@@ -112,3 +112,92 @@ def protected(length_m: float, max_length: Traced[float]) -> bool:
     if length_m < 0 or math.isnan(length_m):
         raise InvalidInputError("Length must be a positive number")
     return length_m <= max_length.value
+
+
+def it_max_length(
+    phase_section_mm2: float,
+    pe_section_mm2: float,
+    trip_current_a: float,
+    distributed_neutral: bool,
+    neutral_section_mm2: float | None = None,
+    conductor_material: str = "copper",
+    u0_v: float = 230.0,
+) -> Traced[float]:
+    """Maximum length (m) protected on a second fault in an IT system.
+
+    Conventional method, the two faults assumed on two circuits of the same
+    section and length, so each circuit takes half the loop:
+
+    * neutral not distributed: Lmax = 0.8 · √3 · U0 · Sph / (2 · ρ · k_R · (1 + m) · Ia);
+    * neutral distributed: Lmax = 0.8 · U0 · S1 / (2 · ρ · k_R · (1 + m) · Ia),
+      S1 the neutral section; m = Sph / SPE in both cases. With a reduced
+      neutral this is more conservative than the loop of the actual
+      conductors, and it is the guide's own convention.
+
+    Sources: Schneider Electric, Electrical Installation Guide, "IT system -
+    Implementation of protections" (Fig. F39 formulas; Fig. F40 factors on the
+    TN tables, 0.86 without and 0.50 with neutral for m = 1), and Schneider
+    Electric, Cahier Technique 178, section 3.2 (same formulas: factor 2 for
+    the two circuits, √3 · U0 without neutral). Both come from one publisher;
+    the formulas also follow from the fault loop through two circuits.
+    """
+    if neutral_section_mm2 is not None and not distributed_neutral:
+        raise InvalidInputError("A neutral section applies only when the neutral is distributed")
+    section = (
+        (neutral_section_mm2 or phase_section_mm2) if distributed_neutral else phase_section_mm2
+    )
+    if section > phase_section_mm2:
+        raise InvalidInputError("The neutral cannot be larger than the phase here")
+    tn = tn_max_length(phase_section_mm2, pe_section_mm2, trip_current_a, conductor_material, u0_v)
+    k_r = float(dict(tn.inputs)["k_R"])
+    rho = RHO[conductor_material]
+    m = phase_section_mm2 / pe_section_mm2
+    voltage = u0_v if distributed_neutral else math.sqrt(3) * u0_v
+    length = 0.8 * voltage * section / (2 * rho * k_r * (1 + m) * trip_current_a)
+    return Traced(
+        value=length,
+        unit="m",
+        formula=(
+            "Lmax = 0.8 · U0 · S1 / (2 · ρ · k_R · (1 + m) · Ia)"
+            if distributed_neutral
+            else "Lmax = 0.8 · √3 · U0 · Sph / (2 · ρ · k_R · (1 + m) · Ia)"
+        ),
+        inputs=(
+            ("U0", f"{u0_v} V"),
+            ("S", f"{section} mm²"),
+            ("SPE", f"{pe_section_mm2} mm²"),
+            ("m", f"{m:g}"),
+            ("ρ", f"{rho} Ω·mm²/m"),
+            ("k_R", f"{k_r:g}"),
+            ("Ia", f"{trip_current_a} A"),
+        ),
+    )
+
+
+TT_TOUCH_VOLTAGE_V = 50.0
+
+
+SPECIAL_LOCATION_TOUCH_VOLTAGE_V = 25.0
+
+
+def tt_max_earth_resistance(
+    rcd_rated_residual_current_a: float, special_location: bool = False
+) -> Traced[float]:
+    """Highest resistance of the exposed-parts earth electrode and protective
+    conductor in a TT system protected by an RCD: RA ≤ UL / IΔn, UL = 50 V,
+    or 25 V for temporary supplies and agricultural or horticultural premises.
+
+    Sources: Schneider Electric, Electrical Installation Guide, "TT system -
+    Principle" (IΔn ≤ 50 / RA, 25 V for those locations); ABB, RCD technical
+    guide (2015), "Protection with RCDs, TT system" (same condition and
+    exception).
+    """
+    if rcd_rated_residual_current_a <= 0:
+        raise InvalidInputError("IΔn must be positive")
+    limit = SPECIAL_LOCATION_TOUCH_VOLTAGE_V if special_location else TT_TOUCH_VOLTAGE_V
+    return Traced(
+        value=limit / rcd_rated_residual_current_a,
+        unit="Ω",
+        formula="RA ≤ UL / IΔn",
+        inputs=(("IΔn", f"{rcd_rated_residual_current_a} A"), ("UL", f"{limit:g} V")),
+    )
