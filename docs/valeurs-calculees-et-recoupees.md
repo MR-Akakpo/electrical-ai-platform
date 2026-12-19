@@ -295,3 +295,17 @@ vérifications du moteur sur un circuit :
 Elle produit un tableau en Markdown (français ou anglais) : valeur, exigence et verdict pour
 chaque ligne, puis la liste des sources. La note ne calcule rien de plus que les
 vérifications elles-mêmes.
+
+## Réseau radial : courts-circuits et chute de tension à chaque tableau
+
+`reports/network.py`, point d'API `/calculations/network`. À partir d'un transformateur et de
+liaisons tableau par tableau, le moteur donne pour chaque tableau :
+
+- I"k3 max et ip, câbles à 20 °C ;
+- I"k3 min (cmin, niveau minimal du réseau amont, câbles à la température de fin de défaut) ;
+- la chute de tension de chaque liaison, avec R à la température de service (70 °C PVC,
+  90 °C PR), et la chute cumulée depuis l'origine.
+
+Le réseau ne fait qu'enchaîner les calculs IEC 60909 et de chute de tension déjà validés. Le
+tableau principal du test retrouve l'exemple de l'IEC TR 60909-4 (21,24 kA). Un réseau maillé,
+un tableau alimenté deux fois ou une boucle sont refusés.

@@ -23,6 +23,8 @@ from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
 from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
+from elec_engine.reports.network import Link, analyse
+from elec_engine.reports.network import Source as NetworkSource
 from elec_engine.standards.iec.cable_sizing import Installation, ProtectiveDevice, select_section
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
@@ -497,3 +499,70 @@ def post_circuit_note(body: CircuitNoteIn) -> CircuitNoteOut:
         ],
         markdown=to_markdown(note, body.language),
     )
+
+
+class NetworkSourceIn(BaseModel):
+    feeder_voltage_v: float = Field(gt=0)
+    feeder_sc_max_a: float = Field(gt=0)
+    feeder_sc_min_a: float = Field(gt=0)
+    transformer_power_va: float = Field(gt=0)
+    transformer_lv_voltage_v: float = Field(gt=0)
+    transformer_ukr_percent: float = Field(gt=0)
+    transformer_losses_w: float = Field(ge=0)
+    nominal_voltage_v: float = Field(default=400, gt=0)
+    lv_tolerance_percent: int = 10
+
+
+class LinkIn(BaseModel):
+    board: str
+    parent: str | None = None
+    cable: CableIn
+    insulation: str
+    current_a: float = Field(ge=0)
+    power_factor: float = Field(gt=0, le=1)
+
+
+class NetworkIn(BaseModel):
+    source: NetworkSourceIn
+    links: list[LinkIn]
+    end_of_fault_temperature_c: float = Field(gt=20, le=400)
+
+
+class BoardOut(BaseModel):
+    board: str
+    path: list[str]
+    ik3_max_a: float
+    ip_a: float
+    ik3_min_a: float
+    link_drop_percent: float
+    drop_from_origin_percent: float
+
+
+@router.post("/network")
+def post_network(body: NetworkIn) -> list[BoardOut]:
+    links = tuple(
+        Link(
+            board=link.board,
+            parent=link.parent,
+            cable=Cable(**link.cable.model_dump()),
+            insulation=link.insulation,
+            current_a=link.current_a,
+            power_factor=link.power_factor,
+        )
+        for link in body.links
+    )
+    results = analyse(
+        NetworkSource(**body.source.model_dump()), links, body.end_of_fault_temperature_c
+    )
+    return [
+        BoardOut(
+            board=r.board,
+            path=list(r.path),
+            ik3_max_a=r.ik3_max_a,
+            ip_a=r.ip_a,
+            ik3_min_a=r.ik3_min_a,
+            link_drop_percent=r.link_drop_percent,
+            drop_from_origin_percent=r.drop_from_origin_percent,
+        )
+        for r in results.values()
+    ]

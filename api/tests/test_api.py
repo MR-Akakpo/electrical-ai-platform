@@ -256,3 +256,51 @@ def test_circuit_note() -> None:
     assert out["cross_section_mm2"] == 6
     assert out["compliant"] is False  # 80 m > Lmax 60 m
     assert "NON CONFORME" in out["markdown"]
+
+
+def test_network() -> None:
+    body = {
+        "source": {
+            "feeder_voltage_v": 20000,
+            "feeder_sc_max_a": 10000,
+            "feeder_sc_min_a": 8000,
+            "transformer_power_va": 630000,
+            "transformer_lv_voltage_v": 410,
+            "transformer_ukr_percent": 4,
+            "transformer_losses_w": 6500,
+            "lv_tolerance_percent": 6,
+        },
+        "links": [
+            {
+                "board": "TGBT",
+                "cable": {
+                    "resistance_ohm_per_km": 0.077,
+                    "reactance_ohm_per_km": 0.079,
+                    "length_m": 10,
+                    "parallel": 2,
+                },
+                "insulation": "XLPE",
+                "current_a": 800,
+                "power_factor": 0.9,
+            },
+            {
+                "board": "TD1",
+                "parent": "TGBT",
+                "cable": {
+                    "resistance_ohm_per_km": 0.387,
+                    "reactance_ohm_per_km": 0.08,
+                    "length_m": 60,
+                },
+                "insulation": "PVC",
+                "current_a": 100,
+                "power_factor": 0.85,
+            },
+        ],
+        "end_of_fault_temperature_c": 160,
+    }
+    out = client.post("/calculations/network", json=body).json()
+    boards = {b["board"]: b for b in out}
+    assert round(boards["TGBT"]["ik3_max_a"] / 1000, 2) == 21.24
+    assert boards["TD1"]["path"] == ["TGBT", "TD1"]
+    body["links"][1]["parent"] = "missing"
+    assert client.post("/calculations/network", json=body).status_code == 422
