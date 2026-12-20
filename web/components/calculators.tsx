@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
 import type { Locale, Messages } from "@/i18n/messages";
+import { Report } from "@/components/report";
 import { CATEGORIES, FIELDS, RESULTS, TOOLS, VALUES, pick, type Tool } from "@/i18n/tools";
 
 // --- OpenAPI (only what the forms need) -------------------------------------
@@ -251,6 +252,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
   const [path, setPath] = useState(TOOLS[0].path);
   const [values, setValues] = useState<Record<string, string | boolean>>({});
   const [result, setResult] = useState<unknown>(null);
+  const [sent, setSent] = useState<Record<string, unknown>>({});
   const [failure, setFailure] = useState<Failure | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -307,6 +309,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
         const detail = (data as { detail?: unknown }).detail;
         setFailure({ status: response.status, message: errorMessage(detail) });
       } else {
+        setSent(body);
         setResult(data);
       }
     } catch {
@@ -415,6 +418,15 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
               <h3>{t.calculators.result}</h3>
               <Result data={result} locale={locale} t={t} />
             </div>
+          )}
+          {result != null && (
+            <Report
+              title={pick(tool.name, locale) ?? tool.path}
+              inputs={sent}
+              result={result}
+              locale={locale}
+              t={t}
+            />
           )}
         </>
       )}
