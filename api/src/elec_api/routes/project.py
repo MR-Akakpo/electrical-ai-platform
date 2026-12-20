@@ -1,0 +1,243 @@
+"""Whole-project design: the single-line diagram proposed and checked from the
+boards and loads the engineer lists (``elec_engine.reports.project``)."""
+
+from typing import Literal
+
+from elec_engine.calculations.fault_protection import Curve
+from elec_engine.reports.network import Source as Supply
+from elec_engine.reports.project import Board, Earthing, Laying, Load, Project, design_project
+from fastapi import APIRouter
+from pydantic import BaseModel, Field
+
+from elec_api.routes.calculations import (
+    GROUPING_KEYS,
+    SUPPLY_KEYS,
+    USE_KEYS,
+    CheckOut,
+    IecInsulation,
+    IecMethod,
+    Material,
+    NetworkSourceIn,
+    SingleCoreArrangement,
+    SourceOut,
+)
+
+router = APIRouter(prefix="/projects", tags=["projects"])
+
+
+class ProjectLayingIn(BaseModel):
+    method: IecMethod
+    conductor_material: Material = "copper"
+    insulation: IecInsulation = "PVC"
+    ambient_temperature_c: float = 30
+    ground_temperature_c: float = 20
+    soil_thermal_resistivity_k_m_per_w: float = Field(default=2.5, gt=0)
+    circuits_in_group: int = Field(default=1, ge=1)
+    grouping_arrangement: str | None = Field(default=None, json_schema_extra=GROUPING_KEYS)
+    single_core_arrangement: SingleCoreArrangement | None = None
+    third_harmonic_percent: float | None = Field(default=None, ge=0, le=100)
+
+
+class ProjectBoardIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    parent: str | None = None
+    length_m: float = Field(ge=0, le=10_000)
+    laying: ProjectLayingIn
+    diversity_factor: float = Field(default=1.0, gt=0, le=1)
+    rated_current_a: float | None = Field(default=None, gt=0)
+    magnetic_setting_a: float | None = Field(default=None, gt=0)
+    curve: Curve = Curve.C
+    section_mm2: float | None = Field(default=None, gt=0)
+
+
+class ProjectLoadIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    board: str
+    power_w: float = Field(gt=0)
+    power_factor: float = Field(gt=0, le=1)
+    phases: Literal[1, 3]
+    length_m: float = Field(gt=0, le=10_000)
+    laying: ProjectLayingIn
+    use: str = Field(default="other uses", json_schema_extra=USE_KEYS)
+    utilisation_factor: float = Field(default=1.0, gt=0, le=1)
+    curve: Curve = Curve.C
+    rated_current_a: float | None = Field(default=None, gt=0)
+    section_mm2: float | None = Field(default=None, gt=0)
+    starting_current_ratio: float | None = Field(default=None, ge=1, le=20)
+    starting_power_factor: float | None = Field(default=None, gt=0, le=1)
+    starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
+
+
+class ProjectIn(BaseModel):
+    supply: NetworkSourceIn
+    boards: list[ProjectBoardIn] = Field(min_length=1, max_length=200)
+    loads: list[ProjectLoadIn] = Field(max_length=2_000)
+    installation_type: str = Field(
+        default="B: supplied from a private LV supply", json_schema_extra=SUPPLY_KEYS
+    )
+    earthing: Earthing = Earthing.TN
+    u0_v: float = Field(default=230, gt=0)
+    rcd_residual_current_a: float | None = Field(default=None, gt=0)
+    earth_resistance_ohm: float | None = Field(default=None, gt=0)
+    target_power_factor: float | None = Field(default=None, gt=0, le=1)
+
+
+class ProjectDeviceOut(BaseModel):
+    kind: str
+    rating_a: float
+    trip_current_a: float
+    curve: str | None
+    magnetic_setting_a: float | None
+    breaking_capacity_needed_a: float | None
+
+
+class ProjectSelectivityOut(BaseModel):
+    upstream: str
+    method: str
+    limit_a: float
+    total: bool
+
+
+class ProjectCorrectionOut(BaseModel):
+    key: str
+    params: dict[str, str]
+
+
+class ProjectElementOut(BaseModel):
+    name: str
+    kind: str
+    parent: str | None
+    compliant: bool
+    refused: str | None
+    ib_a: float | None
+    device: ProjectDeviceOut | None
+    section_mm2: float | None
+    pe_mm2: float | None
+    iz_a: float | None
+    length_m: float
+    drop_percent: float | None
+    drop_from_origin_percent: float | None
+    drop_limit_percent: float | None
+    max_length_m: float | None
+    starting_drop_percent: float | None
+    short_circuit_max_length_m: float | None
+    selectivity: ProjectSelectivityOut | None
+    ik3_max_a: float | None
+    ik3_min_a: float | None
+    checks: list[CheckOut]
+    corrections: list[ProjectCorrectionOut]
+    unchecked: list[str]
+
+
+class ProjectSummaryOut(BaseModel):
+    active_kw: float
+    reactive_kvar: float
+    apparent_kva: float
+    power_factor: float
+    transformer_loading_percent: float
+    transformer_rating_needed_kva: float | None
+    compensation_kvar: float | None
+    resonance_order: float | None
+
+
+class ProjectOut(BaseModel):
+    compliant: bool
+    summary: ProjectSummaryOut | None
+    elements: list[ProjectElementOut]
+    sources: list[SourceOut]
+
+
+def _laying(body: ProjectLayingIn) -> Laying:
+    return Laying(**body.model_dump())
+
+
+@router.post("/design")
+def post_design(body: ProjectIn) -> ProjectOut:
+    project = Project(
+        supply=Supply(**body.supply.model_dump()),
+        boards=tuple(
+            Board(**b.model_dump(exclude={"laying"}), laying=_laying(b.laying)) for b in body.boards
+        ),
+        loads=tuple(
+            Load(**ld.model_dump(exclude={"laying"}), laying=_laying(ld.laying))
+            for ld in body.loads
+        ),
+        installation_type=body.installation_type,
+        earthing=body.earthing,
+        u0_v=body.u0_v,
+        rcd_residual_current_a=body.rcd_residual_current_a,
+        earth_resistance_ohm=body.earth_resistance_ohm,
+        target_power_factor=body.target_power_factor,
+    )
+    result = design_project(project)
+    summary = result.summary
+    return ProjectOut(
+        compliant=result.compliant,
+        summary=None
+        if summary is None
+        else ProjectSummaryOut(
+            active_kw=summary.active_kw,
+            reactive_kvar=summary.reactive_kvar,
+            apparent_kva=summary.apparent_kva,
+            power_factor=summary.power_factor,
+            transformer_loading_percent=summary.transformer_loading_percent,
+            transformer_rating_needed_kva=summary.transformer_rating_needed_kva,
+            compensation_kvar=summary.compensation_kvar,
+            resonance_order=summary.resonance_order,
+        ),
+        elements=[
+            ProjectElementOut(
+                name=e.name,
+                kind=e.kind,
+                parent=e.parent,
+                compliant=e.compliant,
+                refused=e.refused,
+                ib_a=e.ib_a,
+                device=None
+                if e.device is None
+                else ProjectDeviceOut(
+                    kind=e.device.kind,
+                    rating_a=e.device.rating_a,
+                    trip_current_a=e.device.trip_current_a,
+                    curve=e.device.curve,
+                    magnetic_setting_a=e.device.magnetic_setting_a,
+                    breaking_capacity_needed_a=e.device.breaking_capacity_needed_a,
+                ),
+                section_mm2=e.section_mm2,
+                pe_mm2=e.pe_mm2,
+                iz_a=e.iz_a,
+                length_m=e.length_m,
+                drop_percent=e.drop_percent,
+                drop_from_origin_percent=e.drop_from_origin_percent,
+                drop_limit_percent=e.drop_limit_percent,
+                max_length_m=e.max_length_m,
+                starting_drop_percent=e.starting_drop_percent,
+                short_circuit_max_length_m=e.short_circuit_max_length_m,
+                selectivity=None
+                if e.selectivity is None
+                else ProjectSelectivityOut(
+                    upstream=e.selectivity.upstream,
+                    method=e.selectivity.method,
+                    limit_a=e.selectivity.limit_a,
+                    total=e.selectivity.total,
+                ),
+                ik3_max_a=e.ik3_max_a,
+                ik3_min_a=e.ik3_min_a,
+                checks=[
+                    CheckOut(
+                        key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant
+                    )
+                    for c in e.checks
+                ],
+                corrections=[
+                    ProjectCorrectionOut(key=c.key, params=dict(c.params)) for c in e.corrections
+                ],
+                unchecked=list(e.unchecked),
+            )
+            for e in result.elements
+        ],
+        sources=[
+            SourceOut(document=s.document, edition=s.edition, locator=s.locator, note=s.note)
+            for s in result.sources
+        ],
+    )

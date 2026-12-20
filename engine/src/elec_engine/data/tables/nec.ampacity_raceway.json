@@ -123,7 +123,7 @@
     590.0,
     625.0,
     650.0,
-    655.0
+    665.0
    ],
    [
     25.0,
@@ -291,6 +291,45 @@
     },
     "cells_compared": 168,
     "note": "As read from the online bulletin; 18 and 16 AWG (90 °C only) not compared."
+   },
+   {
+    "source": {
+     "id": "mikeholt_nec_2026_310_16",
+     "publisher": "Mike Holt Enterprises",
+     "title": "Commentary on Table 310.16, 2026 National Electrical Code (1st printing)",
+     "edition": "NEC 2026",
+     "locator": "Table 310.16, 16 AWG to 500 kcmil",
+     "url": "https://www.mikeholt.com/instructor2/img/product/pdf/1769017155.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 9,
+    "note": "Only the copper rows 2/0 to 4/0 are recorded: the text extraction of the other rows is not reliable enough to compare."
+   },
+   {
+    "source": {
+     "id": "mdp_electrical_310_16",
+     "publisher": "MDP Electrical",
+     "title": "Table 310.16 Ampacities of Insulated Conductors",
+     "edition": "online, undated",
+     "locator": "Table 310.16, up to 750 kcmil",
+     "url": "https://s3.amazonaws.com/mdpelectrical.com/tables/table310-16.html",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 9,
+    "note": "Only the copper rows 2/0 to 4/0 are recorded (no edition named)."
+   },
+   {
+    "source": {
+     "id": "inchcalculator_ampacity",
+     "publisher": "Inch Calculator",
+     "title": "Wire Ampacity Calculator (table from NEC Table 310.16)",
+     "edition": "online, undated",
+     "locator": "Table 310.16 reproduced under the calculator",
+     "url": "https://www.inchcalculator.com/wire-ampacity-calculator/",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 6,
+    "note": "Only the copper rows 1750 and 2000 kcmil are recorded; the page cites the most recent Table 310.16 without naming the edition."
    }
   ],
   "excluded_sources": [
@@ -343,12 +382,17 @@
      "temperature_rating": 75,
      "size": "2000"
     },
-    "value": 655.0,
+    "value": 665.0,
     "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-19",
-    "rule": "En cas de doute, la valeur la plus sûre (when in doubt, the safer value)",
-    "reason": "Omni Cable gives 665 A, Schneider 655 A, and no third free source for this edition covers 2000 kcmil. The lower ampacity, 655 A, is the safer one: a cable sized on it is never undersized if the true value is 665 A.",
-    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 665; schneider_nec_2017_ampacity: 655"
+    "decided_on": "2026-12-20",
+    "rule": "Erreur de transcription d'une source écartée (a source's transcription error set aside)",
+    "reason": "Omni Cable and Inch Calculator, independent of each other, both give 665 A, and both agree with Omni on the neighbouring 1750 kcmil row (545/650/735 A). Schneider's bulletin gives 655 A; the same bulletin is shown above to carry three transcription errors in this table, so its single deviating cell does not outweigh two agreeing sources. The previous ruling kept the lower value (655 A) for want of a third source; that doubt is now settled.",
+    "validation": {
+     "by": "M R AKAKPO",
+     "qualification": "Ingénieur en Génie Electrique",
+     "on": "2026-12-20"
+    },
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 665; schneider_nec_2017_ampacity: 655; inchcalculator_ampacity: 665"
    },
    {
     "at": {
@@ -358,10 +402,15 @@
     },
     "value": 195.0,
     "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-19",
+    "decided_on": "2026-12-20",
     "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-    "reason": "Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed.",
-    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 195; schneider_nec_2017_ampacity: 145"
+    "reason": "Four sources give 195 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 145 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription.",
+    "validation": {
+     "by": "M R AKAKPO",
+     "qualification": "Ingénieur en Génie Electrique",
+     "on": "2026-12-20"
+    },
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 195; schneider_nec_2017_ampacity: 145; mikeholt_nec_2026_310_16: 195; mdp_electrical_310_16: 195"
    },
    {
     "at": {
@@ -371,10 +420,15 @@
     },
     "value": 225.0,
     "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-19",
+    "decided_on": "2026-12-20",
     "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-    "reason": "Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed.",
-    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 225; schneider_nec_2017_ampacity: 165"
+    "reason": "Four sources give 225 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 165 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription.",
+    "validation": {
+     "by": "M R AKAKPO",
+     "qualification": "Ingénieur en Génie Electrique",
+     "on": "2026-12-20"
+    },
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 225; schneider_nec_2017_ampacity: 165; mikeholt_nec_2026_310_16: 225; mdp_electrical_310_16: 225"
    },
    {
     "at": {
@@ -384,10 +438,15 @@
     },
     "value": 260.0,
     "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-19",
+    "decided_on": "2026-12-20",
     "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-    "reason": "Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed.",
-    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 260; schneider_nec_2017_ampacity: 195"
+    "reason": "Four sources give 260 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 195 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription.",
+    "validation": {
+     "by": "M R AKAKPO",
+     "qualification": "Ingénieur en Génie Electrique",
+     "on": "2026-12-20"
+    },
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 260; schneider_nec_2017_ampacity: 195; mikeholt_nec_2026_310_16: 260; mdp_electrical_310_16: 260"
    }
   ]
  }

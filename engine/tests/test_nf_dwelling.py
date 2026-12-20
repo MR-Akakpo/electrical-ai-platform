@@ -49,3 +49,11 @@ def test_nf_voltage_drop_matches_iec_limits() -> None:
     assert result.drop.percent.value > 3
     assert not result.compliant
     assert result.limit.value == 3
+
+
+def test_unconfirmed_points_limit_does_not_block_section_and_breaker() -> None:
+    result = check_dwelling_circuit("lighting", 1.5, 20)
+    assert not result.compliant  # 20 A > 16 A
+    assert result.max_points is None
+    assert result.unchecked and "points" in result.unchecked[0]
+    assert check_dwelling_circuit("lighting", 1.5, 16).compliant

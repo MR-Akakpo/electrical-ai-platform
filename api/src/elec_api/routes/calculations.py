@@ -1,5 +1,5 @@
 import math
-from typing import Literal
+from typing import Any, Literal
 
 from elec_engine.calculations import SystemType, design_current, voltage_drop
 from elec_engine.calculations.arc_flash import lee_flash_boundary, lee_incident_energy
@@ -35,6 +35,7 @@ from elec_engine.calculations.power_balance import (
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core import Traced
 from elec_engine.core.errors import InvalidInputError
+from elec_engine.data.tables import load_table
 from elec_engine.reports.cable_schedule import cable_schedule
 from elec_engine.reports.cable_schedule import to_csv as schedule_csv
 from elec_engine.reports.circuit_note import Circuit, circuit_note, to_markdown
@@ -50,7 +51,8 @@ from elec_engine.standards.iec.protective_conductor import (
 )
 from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import check_voltage_drop
-from elec_engine.standards.nec.conductor_sizing import Material, size_conductor
+from elec_engine.standards.nec.conductor_sizing import Material as NecMaterial
+from elec_engine.standards.nec.conductor_sizing import size_conductor
 from elec_engine.standards.nf_c_15_100.dwelling import check_dwelling_circuit
 from elec_engine.standards.nf_c_15_100.voltage_drop import Supply as NfSupply
 from elec_engine.standards.nf_c_15_100.voltage_drop import Use as NfUse
@@ -59,6 +61,34 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/calculations", tags=["calculations"])
+
+
+Material = Literal["copper", "aluminium"]
+IecMethod = Literal["A1", "A2", "B1", "B2", "C", "D1", "D2", "E", "F", "G"]
+IecInsulation = Literal["PVC", "XLPE", "EPR"]
+SingleCoreArrangement = Literal[
+    "touching", "trefoil", "flat touching", "flat spaced horizontally", "flat spaced vertically"
+]
+
+
+def _table_keys(*axes: tuple[str, str]) -> dict[str, Any]:
+    """Documents the keys a table accepts as an enum in the OpenAPI schema, so a
+    client can offer them; the engine still validates the value itself."""
+    keys: list[str] = []
+    for table_id, axis_name in axes:
+        axis = next(a for a in load_table(table_id).content.axes if a.name == axis_name)
+        keys += [str(k) for k in axis.keys if str(k) not in keys]
+    return {"enum": keys}
+
+
+GROUPING_KEYS = _table_keys(
+    ("iec_60364_5_52.grouping_in_air", "arrangement"),
+    ("iec_60364_5_52.grouping_buried_direct", "spacing"),
+    ("iec_60364_5_52.grouping_buried_ducts", "spacing"),
+)
+SUPPLY_KEYS = _table_keys(("iec_60364_5_52.voltage_drop_limits", "installation_type"))
+USE_KEYS = _table_keys(("iec_60364_5_52.voltage_drop_limits", "use"))
+DWELLING_KEYS = _table_keys(("nf_c_15_100.dwelling_min_section", "circuit_type"))
 
 
 class SourceOut(BaseModel):
@@ -134,17 +164,17 @@ def post_voltage_drop(body: VoltageDropIn) -> VoltageDropOut:
 
 class IecSectionIn(BaseModel):
     rated_current_a: float = Field(gt=0)
-    method: str
-    conductor_material: str
-    insulation: str
-    loaded_conductors: int
+    method: IecMethod
+    conductor_material: Material
+    insulation: IecInsulation
+    loaded_conductors: int = Field(ge=2, le=3)
     ambient_temperature_c: float = 30
     ground_temperature_c: float = 20
     soil_thermal_resistivity_k_m_per_w: float = 2.5
     circuits_in_group: int = Field(default=1, ge=1)
-    grouping_arrangement: str | None = None
-    single_core_arrangement: str | None = None
-    third_harmonic_percent: float | None = None
+    grouping_arrangement: str | None = Field(default=None, json_schema_extra=GROUPING_KEYS)
+    single_core_arrangement: SingleCoreArrangement | None = None
+    third_harmonic_percent: float | None = Field(default=None, ge=0, le=100)
     device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER
 
 
@@ -173,11 +203,11 @@ class IecVoltageDropIn(BaseModel):
     length_m: float = Field(ge=0)
     nominal_voltage_v: float = Field(gt=0)
     system: SystemType
-    conductor_material: str
+    conductor_material: Material
     cross_section_mm2: float = Field(gt=0)
     power_factor: float = Field(gt=0, le=1)
-    installation_type: str
-    use: str
+    installation_type: str = Field(json_schema_extra=SUPPLY_KEYS)
+    use: str = Field(json_schema_extra=USE_KEYS)
 
 
 class IecVoltageDropOut(BaseModel):
@@ -244,7 +274,7 @@ def post_iec_short_circuit(body: IecShortCircuitIn) -> IecShortCircuitOut:
 class TnMaxLengthIn(BaseModel):
     phase_section_mm2: float = Field(gt=0)
     pe_section_mm2: float = Field(gt=0)
-    conductor_material: str = "copper"
+    conductor_material: Material = "copper"
     u0_v: float = Field(default=230, gt=0)
     parallel_phase_conductors: int = Field(default=1, ge=1)
     curve: Curve | None = None
@@ -481,8 +511,8 @@ class CircuitNoteIn(BaseModel):
     nominal_voltage_v: float = Field(gt=0)
     system: SystemType
     power_factor: float = Field(gt=0, le=1)
-    installation_type: str
-    use: str
+    installation_type: str = Field(json_schema_extra=SUPPLY_KEYS)
+    use: str = Field(json_schema_extra=USE_KEYS)
     upstream_drop_percent: float = Field(default=0, ge=0)
     let_through_energy_a2s: float | None = Field(default=None, gt=0)
     fault_current_a: float | None = Field(default=None, gt=0)
@@ -547,7 +577,7 @@ class LinkIn(BaseModel):
     board: str
     parent: str | None = None
     cable: CableIn
-    insulation: str
+    insulation: IecInsulation
     current_a: float = Field(ge=0)
     power_factor: float = Field(gt=0, le=1)
 
@@ -601,8 +631,8 @@ def post_network(body: NetworkIn) -> list[BoardOut]:
 class PeSectionIn(BaseModel):
     phase_section_mm2: float = Field(gt=0)
     let_through_energy_a2s: float | None = Field(default=None, gt=0)
-    conductor_material: str = "copper"
-    insulation: str = "PVC"
+    conductor_material: Material = "copper"
+    insulation: IecInsulation = "PVC"
 
 
 class PeSectionOut(BaseModel):
@@ -771,7 +801,7 @@ def post_arc_flash(body: ArcFlashIn) -> ArcFlashOut:
 
 
 class DwellingIn(BaseModel):
-    circuit_type: str
+    circuit_type: str = Field(json_schema_extra=DWELLING_KEYS)
     section_mm2: float = Field(gt=0)
     breaker_a: float = Field(gt=0)
     points: int | None = Field(default=None, ge=1)
@@ -783,6 +813,7 @@ class DwellingOut(BaseModel):
     min_section: TracedOut
     max_breaker: TracedOut
     max_points: TracedOut | None
+    unchecked: list[str]
 
 
 @router.post("/nf-c-15-100/dwelling-circuit")
@@ -794,6 +825,7 @@ def post_dwelling(body: DwellingIn) -> DwellingOut:
         min_section=TracedOut.of(check.min_section),
         max_breaker=TracedOut.of(check.max_breaker),
         max_points=TracedOut.of(check.max_points) if check.max_points else None,
+        unchecked=list(check.unchecked),
     )
 
 
@@ -814,7 +846,7 @@ def post_max_zs(body: MaxZsIn) -> TracedOut:
 
 
 class NecSizeIn(BaseModel):
-    material: Material
+    material: NecMaterial
     insulation_rating_c: int
     noncontinuous_a: float = Field(default=0.0, ge=0)
     continuous_a: float = Field(default=0.0, ge=0)
@@ -880,7 +912,7 @@ class NfVoltageDropIn(BaseModel):
     length_m: float = Field(ge=0)
     nominal_voltage_v: float = Field(gt=0)
     system: SystemType
-    conductor_material: str
+    conductor_material: Material
     cross_section_mm2: float = Field(gt=0)
     power_factor: float = Field(gt=0, le=1)
     supply: NfSupply = "public"

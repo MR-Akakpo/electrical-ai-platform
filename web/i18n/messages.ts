@@ -20,6 +20,40 @@ export type Messages = {
   principleTitle: string;
   principle: string;
   language: string;
+  report: {
+    title: string;
+    kicker: string;
+    project: string;
+    reference: string;
+    author: string;
+    date: string;
+    print: string;
+    inputs: string;
+    results: string;
+    quantity: string;
+    value: string;
+    refs: string;
+    sources: string;
+    disclaimer: string;
+  };
+  calculators: {
+    title: string;
+    intro: string;
+    choose: string;
+    optional: string;
+    run: string;
+    running: string;
+    result: string;
+    details: string;
+    formula: string;
+    sources: string;
+    yes: string;
+    no: string;
+    invalid: string;
+    refused: string;
+    missing: string;
+    failed: string;
+  };
   circuit: {
     title: string;
     intro: string;
@@ -92,6 +126,40 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "Aucune valeur n'est utilisée sans sa référence normative et une double vérification. Sans donnée vérifiée, le calcul refuse de conclure.",
     language: "Langue",
+    report: {
+      title: "Note de calcul",
+      kicker: "Note de calcul",
+      project: "Affaire",
+      reference: "Référence",
+      author: "Rédigé par",
+      date: "Date",
+      print: "Imprimer ou enregistrer en PDF",
+      inputs: "Données d'entrée",
+      results: "Résultats",
+      quantity: "Grandeur",
+      value: "Valeur",
+      refs: "Réf.",
+      sources: "Références",
+      disclaimer: "Calcul établi avec la Plateforme ouverte de calcul électrique. Les valeurs normatives sont calculées ou recoupées entre au moins deux sources gratuites indépendantes, et restent provisoires tant qu'elles n'ont pas été comparées au texte officiel de la norme. Le concepteur reste responsable de la vérification de l'installation.",
+    },
+    calculators: {
+      title: "Calculateurs",
+      intro: "Chaque calcul affiche sa formule, ses données et ses sources. Une donnée non confirmée par au moins deux sources est refusée, jamais estimée.",
+      choose: "Calcul",
+      optional: "facultatif",
+      run: "Calculer",
+      running: "Calcul…",
+      result: "Résultat",
+      details: "Formule, données et sources",
+      formula: "Formule :",
+      sources: "Sources",
+      yes: "Oui",
+      no: "Non",
+      invalid: "Données d'entrée invalides.",
+      refused: "Refusé : donnée non confirmée par deux sources.",
+      missing: "Donnée normative absente.",
+      failed: "Échec du calcul.",
+    },
     circuit: {
       title: "Note de calcul d'un circuit",
       intro:
@@ -168,6 +236,40 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "No value is used without its normative reference and a second check. Without verified data, a calculation refuses to conclude.",
     language: "Language",
+    report: {
+      title: "Calculation report",
+      kicker: "Calculation report",
+      project: "Project",
+      reference: "Reference",
+      author: "Prepared by",
+      date: "Date",
+      print: "Print or save as PDF",
+      inputs: "Inputs",
+      results: "Results",
+      quantity: "Quantity",
+      value: "Value",
+      refs: "Ref.",
+      sources: "References",
+      disclaimer: "Calculated with the Open Electrical Calculation Platform. Normative values are computed or cross-checked between at least two independent free sources and remain provisional until compared with the official text of the standard. The designer remains responsible for verifying the installation.",
+    },
+    calculators: {
+      title: "Calculators",
+      intro: "Every calculation shows its formula, inputs and sources. A value that two sources do not confirm is refused, never estimated.",
+      choose: "Calculation",
+      optional: "optional",
+      run: "Calculate",
+      running: "Calculating…",
+      result: "Result",
+      details: "Formula, inputs and sources",
+      formula: "Formula:",
+      sources: "Sources",
+      yes: "Yes",
+      no: "No",
+      invalid: "Invalid input.",
+      refused: "Refused: value not confirmed by two sources.",
+      missing: "Normative data missing.",
+      failed: "Calculation failed.",
+    },
     circuit: {
       title: "Circuit calculation note",
       intro:
@@ -245,6 +347,40 @@ export const messages: Record<Locale, Messages> = {
     principle:
       "Ningún valor se usa sin su referencia normativa y una doble verificación. Sin datos verificados, el cálculo se niega a concluir.",
     language: "Idioma",
+    report: {
+      title: "Memoria de cálculo",
+      kicker: "Memoria de cálculo",
+      project: "Proyecto",
+      reference: "Referencia",
+      author: "Elaborado por",
+      date: "Fecha",
+      print: "Imprimir o guardar en PDF",
+      inputs: "Datos de entrada",
+      results: "Resultados",
+      quantity: "Magnitud",
+      value: "Valor",
+      refs: "Ref.",
+      sources: "Referencias",
+      disclaimer: "Cálculo realizado con la Plataforma abierta de cálculo eléctrico. Los valores normativos se calculan o contrastan entre al menos dos fuentes gratuitas independientes y siguen siendo provisionales hasta compararlos con el texto oficial de la norma. El proyectista sigue siendo responsable de verificar la instalación.",
+    },
+    calculators: {
+      title: "Calculadoras",
+      intro: "Cada cálculo muestra su fórmula, sus datos y sus fuentes. Un valor no confirmado por dos fuentes se rechaza, nunca se estima.",
+      choose: "Cálculo",
+      optional: "opcional",
+      run: "Calcular",
+      running: "Calculando…",
+      result: "Resultado",
+      details: "Fórmula, datos y fuentes",
+      formula: "Fórmula:",
+      sources: "Fuentes",
+      yes: "Sí",
+      no: "No",
+      invalid: "Datos de entrada no válidos.",
+      refused: "Rechazado: valor no confirmado por dos fuentes.",
+      missing: "Falta un dato normativo.",
+      failed: "El cálculo falló.",
+    },
     circuit: {
       title: "Nota de cálculo de un circuito",
       intro:

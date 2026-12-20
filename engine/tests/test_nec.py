@@ -17,7 +17,7 @@ from elec_engine.standards.nec.conductor_sizing import (
 def test_table_ruled_cells_and_monotony() -> None:
     table = load_table("nec.ampacity_raceway")
     assert table.lookup(conductor_material="copper", temperature_rating=90, size="4/0") == 260
-    assert table.lookup(conductor_material="copper", temperature_rating=75, size="2000") == 655
+    assert table.lookup(conductor_material="copper", temperature_rating=75, size="2000") == 665
     assert table.flag(conductor_material="aluminum", temperature_rating=60, size="14")
     for material in ("copper", "aluminum"):
         for size in ("12", "1/0", "500"):

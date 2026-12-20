@@ -13,6 +13,7 @@ STANDARD = "iec"
 IEC_60364_5_52 = "IEC 60364-5-52"
 IEC_60364_4_43 = "IEC 60364-4-43"
 IEC_60909_0 = "IEC 60909-0"
+IEC_60228 = "IEC 60228"
 
 METHOD_A_TO_D = AxisSpec(
     "installation_method",
@@ -210,5 +211,14 @@ TABLES: tuple[TableSpec, ...] = (
         document=IEC_60364_5_52,
         locator="Annex G, clause G.2 (ρ1 = 1.25 × ρ at 20 °C)",
         axes=(MATERIAL,),
+    ),
+    TableSpec(
+        table_id="iec_60228.conductor_resistance",
+        standard=STANDARD,
+        title="Maximum DC resistance of class 2 conductors at 20 °C",
+        unit="Ω/km",
+        document=IEC_60228,
+        locator="Table 2 (class 2 stranded conductors, plain copper and aluminium)",
+        axes=(MATERIAL, SECTION),
     ),
 )

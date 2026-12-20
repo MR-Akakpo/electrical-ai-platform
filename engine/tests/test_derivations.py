@@ -110,7 +110,8 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
     assert (
         pvc.lookup(installation_method="A1", conductor_material="copper", cross_section=1.5) == 13.5
     )
-    # Ruled: Eupen and Schneider agree, Prysmian lists no 16 mm² aluminium cable.
+    # Eupen and Schneider agree; Prysmian lists no 16 mm² aluminium cable, so it does
+    # not cover that row (no ruling needed).
     assert (
         pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16) == 53
     )
@@ -126,6 +127,31 @@ def test_grouping_and_soil_factors() -> None:
     air = load_table("iec_60364_5_52.grouping_in_air")
     ladder = "5. single layer on ladder support or cleats (methods E, F)"
     assert air.lookup(arrangement=ladder, number_of_circuits=4) == 0.80
-    # Ruled from the table's note: no further reduction beyond nine circuits.
+    # The sources' own note: no further reduction beyond nine circuits (no ruling needed).
     assert air.lookup(arrangement=ladder, number_of_circuits=12) == 0.78
     assert direct.lookup(number_of_circuits=16, spacing="0.5 m") == 0.68
+
+
+def test_note_and_coverage_cells_need_no_ruling() -> None:
+    air = load_table("iec_60364_5_52.grouping_in_air")
+    assert air.derivation is not None
+    assert not air.derivation.rulings
+
+
+def test_delegated_rulings_await_validation() -> None:
+    record = {
+        "at": {"x": 1},
+        "value": 1,
+        "decided_by": "someone, on delegation",
+        "decided_on": "d",
+        "rule": "r",
+        "reason": "r",
+    }
+    assert build.validation_text(record) == "human validation pending"
+    build._check_validation(
+        {**record, "validation": {"by": "A", "qualification": "Eng.", "on": "d"}}
+    )
+    with pytest.raises(ValueError, match="validation lacks"):
+        build._check_validation({**record, "validation": {"by": "A"}})
+    validated = {**record, "validation": {"by": "A", "qualification": "Eng.", "on": "d"}}
+    assert build.validation_text(validated).startswith("validated by A")

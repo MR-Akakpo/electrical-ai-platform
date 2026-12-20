@@ -1,0 +1,419 @@
+/** Project model of the single-line editor: what the engineer enters, how it is
+ * stored, sent to the API, pasted from a spreadsheet and exported. */
+
+export type Laying = {
+  method: string;
+  conductor_material: "copper" | "aluminium";
+  insulation: "PVC" | "XLPE" | "EPR";
+  ambient_temperature_c: number;
+  circuits_in_group: number;
+  grouping_arrangement: string | null;
+  third_harmonic_percent?: number | null;
+};
+
+export type BoardItem = {
+  id: string;
+  kind: "board";
+  name: string;
+  parent: string | null; // board id, null: fed from the transformer
+  length_m: number;
+  laying: Laying;
+  diversity_factor: number;
+  curve: "B" | "C" | "D";
+  rated_current_a: number | null;
+  magnetic_setting_a: number | null;
+  section_mm2: number | null;
+};
+
+export type LoadItem = {
+  id: string;
+  kind: "load";
+  name: string;
+  board: string; // board id
+  power_kw: number;
+  power_factor: number;
+  phases: 1 | 3;
+  length_m: number;
+  use: string;
+  laying: Laying;
+  utilisation_factor: number;
+  curve: "B" | "C" | "D";
+  rated_current_a: number | null;
+  section_mm2: number | null;
+  starting_current_ratio?: number | null;
+  starting_power_factor?: number | null;
+  starting_drop_limit_percent?: number | null;
+};
+
+export type Item = BoardItem | LoadItem;
+
+export type Supply = {
+  kva: number;
+  ukr: number;
+  losses_w: number;
+  mv_kv: number;
+  mv_sc_max_ka: number;
+  mv_sc_min_ka: number;
+  lv_v: number;
+  earthing: "TN" | "TT" | "IT";
+  installation_type: string;
+  rcd_ma: number | null;
+  ra_ohm: number | null;
+  target_pf?: number | null;
+};
+
+export type ProjectState = { version: 1; supply: Supply; items: Item[] };
+
+export type Check = { key: string; value: string; requirement: string; compliant: boolean };
+export type Device = {
+  kind: string;
+  rating_a: number;
+  trip_current_a: number;
+  curve: string | null;
+  magnetic_setting_a: number | null;
+  breaking_capacity_needed_a: number | null;
+};
+export type ElementResult = {
+  name: string;
+  kind: "board" | "load";
+  parent: string | null;
+  compliant: boolean;
+  refused: string | null;
+  ib_a: number | null;
+  device: Device | null;
+  section_mm2: number | null;
+  pe_mm2: number | null;
+  iz_a: number | null;
+  length_m: number;
+  drop_percent: number | null;
+  drop_from_origin_percent: number | null;
+  drop_limit_percent: number | null;
+  max_length_m: number | null;
+  starting_drop_percent: number | null;
+  short_circuit_max_length_m: number | null;
+  selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
+  ik3_max_a: number | null;
+  ik3_min_a: number | null;
+  checks: Check[];
+  corrections: { key: string; params: Record<string, string> }[];
+  unchecked: string[];
+};
+export type Source = { document: string; edition: string; locator: string; note?: string | null };
+export type Summary = {
+  active_kw: number;
+  reactive_kvar: number;
+  apparent_kva: number;
+  power_factor: number;
+  transformer_loading_percent: number;
+  transformer_rating_needed_kva: number | null;
+  compensation_kvar: number | null;
+  resonance_order: number | null;
+};
+export type ProjectResult = { compliant: boolean; summary: Summary | null; elements: ElementResult[]; sources: Source[] };
+
+/** The governing maximum length: short circuit or, in TN, fault protection. */
+export function governingLength(e: ElementResult | undefined): number | null {
+  const values = [e?.max_length_m, e?.short_circuit_max_length_m].filter((v): v is number => typeof v === "number");
+  return values.length ? Math.min(...values) : null;
+}
+
+export const METHODS = ["A1", "A2", "B1", "B2", "C", "D1", "D2", "E", "F", "G"];
+export const PRIVATE_SUPPLY = "B: supplied from a private LV supply";
+export const STORAGE_KEY = "project-v1";
+
+let counter = 0;
+export function newId(prefix: string): string {
+  counter += 1;
+  return `${prefix}-${Date.now().toString(36)}-${counter}`;
+}
+
+export function laying(method: string, insulation: Laying["insulation"] = "PVC"): Laying {
+  return {
+    method,
+    conductor_material: "copper",
+    insulation,
+    ambient_temperature_c: 30,
+    circuits_in_group: 1,
+    grouping_arrangement: null,
+  };
+}
+
+export function board(name: string, parent: string | null, length: number, lay: Laying, ks = 1): BoardItem {
+  return {
+    id: newId("b"),
+    kind: "board",
+    name,
+    parent,
+    length_m: length,
+    laying: lay,
+    diversity_factor: ks,
+    curve: "C",
+    rated_current_a: null,
+    magnetic_setting_a: null,
+    section_mm2: null,
+  };
+}
+
+export function load(
+  name: string,
+  boardId: string,
+  kw: number,
+  pf: number,
+  phases: 1 | 3,
+  length: number,
+  lay: Laying,
+  use = "other uses",
+): LoadItem {
+  return {
+    id: newId("l"),
+    kind: "load",
+    name,
+    board: boardId,
+    power_kw: kw,
+    power_factor: pf,
+    phases,
+    length_m: length,
+    use,
+    laying: lay,
+    utilisation_factor: 1,
+    curve: "C",
+    rated_current_a: null,
+    section_mm2: null,
+  };
+}
+
+export const DEFAULT_SUPPLY: Supply = {
+  kva: 630,
+  ukr: 4,
+  losses_w: 6500,
+  mv_kv: 20,
+  mv_sc_max_ka: 14.4,
+  mv_sc_min_ka: 11.5,
+  lv_v: 410,
+  earthing: "TN",
+  installation_type: PRIVATE_SUPPLY,
+  rcd_ma: null,
+  ra_ohm: null,
+};
+
+export function exampleProject(): ProjectState {
+  const tgbt = board("TGBT", null, 10, laying("E", "XLPE"));
+  const offices = board("TD Bureaux", tgbt.id, 40, laying("C"), 0.8);
+  const workshop = board("TD Atelier", tgbt.id, 60, laying("E", "XLPE"), 0.8);
+  return {
+    version: 1,
+    supply: { ...DEFAULT_SUPPLY },
+    items: [
+      tgbt,
+      offices,
+      workshop,
+      load("Éclairage bureaux", offices.id, 2, 0.9, 1, 30, laying("B1"), "lighting"),
+      load("Prises bureaux", offices.id, 3.5, 0.9, 1, 25, laying("B1")),
+      load("Climatisation", offices.id, 7, 0.85, 3, 35, laying("C")),
+      load("Tour d'usinage", workshop.id, 15, 0.85, 3, 40, laying("C")),
+      load("Compresseur", workshop.id, 22, 0.85, 3, 30, laying("C")),
+      load("Pompe de relevage", tgbt.id, 30, 0.85, 3, 250, laying("C")),
+    ],
+  };
+}
+
+export function blankProject(): ProjectState {
+  const tgbt = board("TGBT", null, 10, laying("E", "XLPE"));
+  return {
+    version: 1,
+    supply: { ...DEFAULT_SUPPLY },
+    items: [tgbt, load("Départ 1", tgbt.id, 3, 0.9, 1, 20, laying("B1"))],
+  };
+}
+
+/** Typical loads: starting values the engineer adapts, never normative data. */
+export const TYPICAL_LOADS: { key: string; kw: number; pf: number; phases: 1 | 3; use: string; method: string }[] = [
+  { key: "lighting", kw: 1, pf: 0.9, phases: 1, use: "lighting", method: "B1" },
+  { key: "sockets", kw: 3.5, pf: 0.9, phases: 1, use: "other uses", method: "B1" },
+  { key: "water_heater", kw: 3, pf: 1, phases: 1, use: "other uses", method: "B1" },
+  { key: "cooking", kw: 6, pf: 1, phases: 1, use: "other uses", method: "B1" },
+  { key: "air_conditioning", kw: 7, pf: 0.85, phases: 3, use: "other uses", method: "C" },
+  { key: "motor", kw: 15, pf: 0.85, phases: 3, use: "other uses", method: "C" },
+  { key: "ev_7kw", kw: 7.4, pf: 1, phases: 1, use: "other uses", method: "C" },
+  { key: "ev_22kw", kw: 22, pf: 1, phases: 3, use: "other uses", method: "C" },
+];
+
+export function boards(state: ProjectState): BoardItem[] {
+  return state.items.filter((i): i is BoardItem => i.kind === "board");
+}
+
+export function loads(state: ProjectState): LoadItem[] {
+  return state.items.filter((i): i is LoadItem => i.kind === "load");
+}
+
+export function childrenOf(state: ProjectState, boardId: string | null): Item[] {
+  return state.items.filter((i) => (i.kind === "board" ? i.parent === boardId : boardId !== null && i.board === boardId));
+}
+
+export function descendants(state: ProjectState, boardId: string): Set<string> {
+  const found = new Set<string>();
+  const visit = (id: string) => {
+    for (const child of childrenOf(state, id)) {
+      found.add(child.id);
+      if (child.kind === "board") visit(child.id);
+    }
+  };
+  visit(boardId);
+  return found;
+}
+
+export function duplicateName(state: ProjectState): string | null {
+  const seen = new Set<string>();
+  for (const item of state.items) {
+    const key = item.name.trim();
+    if (seen.has(key)) return key;
+    seen.add(key);
+  }
+  return null;
+}
+
+export function uniqueName(state: ProjectState, base: string): string {
+  const names = new Set(state.items.map((i) => i.name));
+  if (!names.has(base)) return base;
+  for (let n = 2; ; n += 1) {
+    const candidate = `${base} (${n})`;
+    if (!names.has(candidate)) return candidate;
+  }
+}
+
+function layingPayload(l: Laying, threePhase: boolean) {
+  return {
+    ...l,
+    grouping_arrangement: l.circuits_in_group > 1 ? l.grouping_arrangement : null,
+    third_harmonic_percent: threePhase && !["F", "G"].includes(l.method) ? (l.third_harmonic_percent ?? null) : null,
+  };
+}
+
+export function payload(state: ProjectState) {
+  const s = state.supply;
+  const nameOf = new Map(state.items.map((i) => [i.id, i.name.trim()]));
+  return {
+    supply: {
+      feeder_voltage_v: s.mv_kv * 1000,
+      feeder_sc_max_a: s.mv_sc_max_ka * 1000,
+      feeder_sc_min_a: s.mv_sc_min_ka * 1000,
+      transformer_power_va: s.kva * 1000,
+      transformer_lv_voltage_v: s.lv_v,
+      transformer_ukr_percent: s.ukr,
+      transformer_losses_w: s.losses_w,
+    },
+    boards: boards(state).map((b) => ({
+      name: b.name.trim(),
+      parent: b.parent ? nameOf.get(b.parent) : null,
+      length_m: b.length_m,
+      laying: layingPayload(b.laying, true),
+      diversity_factor: b.diversity_factor,
+      curve: b.curve,
+      rated_current_a: b.rated_current_a,
+      magnetic_setting_a: b.magnetic_setting_a,
+      section_mm2: b.section_mm2,
+    })),
+    loads: loads(state).map((l) => ({
+      name: l.name.trim(),
+      board: nameOf.get(l.board),
+      power_w: l.power_kw * 1000,
+      power_factor: l.power_factor,
+      phases: l.phases,
+      length_m: l.length_m,
+      use: l.use,
+      laying: layingPayload(l.laying, l.phases === 3),
+      utilisation_factor: l.utilisation_factor,
+      curve: l.curve,
+      rated_current_a: l.rated_current_a,
+      section_mm2: l.section_mm2,
+      starting_current_ratio: l.starting_current_ratio ?? null,
+      starting_power_factor: l.starting_current_ratio ? (l.starting_power_factor ?? null) : null,
+      starting_drop_limit_percent: l.starting_current_ratio ? (l.starting_drop_limit_percent ?? null) : null,
+    })),
+    installation_type: s.installation_type,
+    earthing: s.earthing,
+    rcd_residual_current_a: s.earthing === "TT" && s.rcd_ma ? s.rcd_ma / 1000 : null,
+    earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
+    target_power_factor: s.target_pf ?? null,
+  };
+}
+
+export function isProjectState(value: unknown): value is ProjectState {
+  if (!value || typeof value !== "object") return false;
+  const v = value as Partial<ProjectState>;
+  return v.version === 1 && !!v.supply && Array.isArray(v.items) && v.items.every((i) => i && (i.kind === "board" || i.kind === "load"));
+}
+
+function parseNumber(text: string): number {
+  return Number(text.trim().replace(/\s/g, "").replace(",", "."));
+}
+
+/**
+ * Loads pasted from a spreadsheet, one per line, columns separated by tabs or
+ * semicolons: tag, board, power (kW), power factor, phases (1 or 3), length (m),
+ * then optionally "lighting" (or "éclairage") and the installation method.
+ * Unknown boards are created, fed from the first main board, with a length
+ * left at 0 m for the engineer to fill. Returns the new state and the lines
+ * that could not be read.
+ */
+export function pasteLoads(state: ProjectState, text: string): { state: ProjectState; rejected: number[] } {
+  const items = [...state.items];
+  const rejected: number[] = [];
+  const main = items.find((i): i is BoardItem => i.kind === "board" && i.parent === null);
+  if (!main) return { state, rejected: [] };
+  text.split(/\r?\n/).forEach((line, index) => {
+    if (!line.trim()) return;
+    const cells = line.split(/\t|;/).map((c) => c.trim());
+    const [name, boardName, kw, pf, phases, length, use, method] = cells;
+    const values = [kw, pf, phases, length].map((c) => parseNumber(c ?? ""));
+    const [power, factor, ph, len] = values;
+    if (!name || !boardName || values.some((v) => !Number.isFinite(v)) || power <= 0 || factor <= 0 || factor > 1 || (ph !== 1 && ph !== 3) || len <= 0) {
+      if (index > 0 || Number.isFinite(power)) rejected.push(index + 1);
+      return;
+    }
+    let target = items.find((i): i is BoardItem => i.kind === "board" && i.name === boardName);
+    if (!target) {
+      target = board(boardName, main.id, 0, laying("C"));
+      items.push(target);
+    }
+    const isLighting = /^(lighting|éclairage|eclairage|alumbrado)$/i.test(use ?? "");
+    const chosen = method && METHODS.includes(method.toUpperCase()) ? method.toUpperCase() : ph === 1 ? "B1" : "C";
+    const names = new Set(items.map((i) => i.name));
+    let unique = name;
+    for (let n = 2; names.has(unique); n += 1) unique = `${name} (${n})`;
+    items.push(load(unique, target.id, power, factor, ph as 1 | 3, len, laying(chosen), isLighting ? "lighting" : "other uses"));
+  });
+  return { state: { ...state, items }, rejected };
+}
+
+/** Cable schedule as CSV for a spreadsheet (semicolons and decimal commas in French). */
+export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: string, header: string[]): string {
+  const decimal = locale === "en" ? "." : ",";
+  const sep = locale === "en" ? "," : ";";
+  const num = (v: number | null | undefined, digits = 1) => (v === null || v === undefined ? "" : v.toFixed(digits).replace(".", decimal));
+  const byName = new Map(result.elements.map((e) => [e.name, e]));
+  const rows = state.items.map((item) => {
+    const e = byName.get(item.name.trim());
+    const d = e?.device;
+    return [
+      item.name,
+      e?.parent ?? "",
+      num(e?.ib_a),
+      d ? (d.kind === "mcb" ? `${d.curve}${d.rating_a}` : `Ir ${d.rating_a}`) : "",
+      num(d?.breaking_capacity_needed_a ? d.breaking_capacity_needed_a / 1000 : null),
+      item.laying.method,
+      item.laying.conductor_material === "copper" ? "Cu" : "Al",
+      item.laying.insulation,
+      num(e?.section_mm2, 1),
+      num(e?.pe_mm2, 1),
+      num(e?.iz_a),
+      num(item.length_m, 0),
+      num(e?.drop_percent, 2),
+      num(e?.drop_from_origin_percent, 2),
+      num(governingLength(e), 0),
+      e ? (e.refused ? "refused" : e.compliant ? "OK" : "NOK") : "",
+    ];
+  });
+  const quote = (cell: string) => (cell.includes(sep) || /["\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell);
+  return "\ufeff" + [header, ...rows].map((r) => r.map(quote).join(sep)).join("\r\n");
+}

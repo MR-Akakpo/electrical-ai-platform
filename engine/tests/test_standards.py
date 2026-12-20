@@ -23,7 +23,7 @@ def test_status_is_computed_from_available_tables() -> None:
     iec = coverage(get_standard("iec"))
     assert iec.status is DataStatus.PARTIAL
     assert iec.verified == ()
-    assert len(iec.provisional) == 17
+    assert len(iec.provisional) == 18
     nf = coverage(get_standard("nf_c_15_100"))
     assert nf.status is DataStatus.PARTIAL
     assert len(nf.provisional) == 3
@@ -35,7 +35,7 @@ def test_status_is_computed_from_available_tables() -> None:
 
 def test_iec_core_lists_its_tables_with_locators_to_confirm() -> None:
     tables = get_standard("iec").required_tables
-    assert len(tables) == 17
+    assert len(tables) == 18
     assert not any(spec.locator_confirmed for spec in tables)
     assert all(spec.standard == "iec" for spec in tables)
 

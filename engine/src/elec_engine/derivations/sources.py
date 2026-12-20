@@ -79,6 +79,36 @@ _ALL: tuple[FreeSource, ...] = (
         edition="2005 (NEC 2005)",
     ),
     FreeSource(
+        "mikeholt_nec_2026_310_16",
+        "Mike Holt Enterprises",
+        "Commentary on Table 310.16, 2026 National Electrical Code (1st printing)",
+        "Table 310.16, 16 AWG to 500 kcmil",
+        "https://www.mikeholt.com/instructor2/img/product/pdf/1769017155.pdf",
+        edition="NEC 2026",
+    ),
+    FreeSource(
+        "mdp_electrical_310_16",
+        "MDP Electrical",
+        "Table 310.16 Ampacities of Insulated Conductors",
+        "Table 310.16, up to 750 kcmil",
+        "https://s3.amazonaws.com/mdpelectrical.com/tables/table310-16.html",
+    ),
+    FreeSource(
+        "inchcalculator_ampacity",
+        "Inch Calculator",
+        "Wire Ampacity Calculator (table from NEC Table 310.16)",
+        "Table 310.16 reproduced under the calculator",
+        "https://www.inchcalculator.com/wire-ampacity-calculator/",
+    ),
+    FreeSource(
+        "siemens_simaris_burying",
+        "Siemens",
+        "Cable sizing with SIMARIS design for cable burying (technical paper 12)",
+        "Tab. A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20",
+        "https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/"
+        "12-cable-sizing-with-simaris-design-for-cable-burying.pdf",
+    ),
+    FreeSource(
         "border_states_nec_1996",
         "Border States",
         "Allowable Ampacities of Insulated Conductors",
@@ -296,6 +326,20 @@ _ALL += (
         "Maximum value of voltage drop, IEC 60364-5-52",
         "Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20)",
         "https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52",
+    ),
+    FreeSource(
+        "mycableengineering_iec60228",
+        "myCableEngineering",
+        "IEC 60228 DC resistance",
+        "Table of maximum DC resistance at 20 °C, class 2 conductors (plain copper, aluminium)",
+        "https://mycableengineering.com/knowledge-base/iec-60228-dc-resistance",
+    ),
+    FreeSource(
+        "bayka_conductor_resistance",
+        "Bayka (Bayerische Kabelwerke)",
+        "Conductor resistance",
+        "Table: conductor resistance at 20 °C to VDE 0295 / IEC 60228, classes 1 and 2",
+        "https://www.bayka.de/en/service/technical-information/conductor-resistance",
     ),
 )
 

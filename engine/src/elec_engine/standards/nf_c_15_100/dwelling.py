@@ -23,6 +23,7 @@ class DwellingCheck:
     max_points: Traced[float] | None  # None when the circuit has no such limit
     compliant: bool
     failures: tuple[str, ...]
+    unchecked: tuple[str, ...] = ()  # limits not confirmed by two sources, not checked
 
 
 def _traced(table_id: str, circuit_type: str, data_dir: Path | None) -> Traced[float]:
@@ -52,7 +53,12 @@ def check_dwelling_circuit(
     points_table = load_table("nf_c_15_100.dwelling_max_points", data_dir)
     flag = points_table.flag(circuit_type=circuit_type)
     limit: Traced[float] | None = None
-    if flag is None or flag.reason != "not_tabulated":
+    unchecked: list[str] = []
+    if flag is not None and flag.reason != "not_tabulated" and points is None:
+        # The limit is not confirmed: without a number of points there is nothing to
+        # check, so section and breaker are still checked and the gap is reported.
+        unchecked.append(f"number of points ({flag.reason}: not confirmed by two sources)")
+    elif flag is None or flag.reason != "not_tabulated":
         limit = _traced("nf_c_15_100.dwelling_max_points", circuit_type, data_dir)
     failures: list[str] = []
     if section_mm2 < section.value:
@@ -63,4 +69,4 @@ def check_dwelling_circuit(
         failures.append(f"{points} points > {limit.value:g}")
     if limit is not None and points is None:
         raise InvalidInputError(f"Give the number of points: this circuit allows {limit.value:g}")
-    return DwellingCheck(section, breaker, limit, not failures, tuple(failures))
+    return DwellingCheck(section, breaker, limit, not failures, tuple(failures), tuple(unchecked))

@@ -24,6 +24,7 @@ def _write(folder: Path, content: dict[str, Any]) -> None:
 def test_loads_a_verified_table_and_looks_up_exact_keys(tmp_path: Path) -> None:
     _write(tmp_path, _verified())
     table = load_table(K_VALUES, tmp_path)
+    assert table.verification is not None
     assert table.verification.checked_by == "Bob"
     assert table.lookup(insulation="XLPE", conductor_material="copper", section_band="all") == 3.0
 

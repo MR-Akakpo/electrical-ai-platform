@@ -1,0 +1,318 @@
+import math
+from dataclasses import replace
+
+import pytest
+
+from elec_engine.calculations.fault_protection import Curve
+from elec_engine.core.errors import InvalidInputError
+from elec_engine.reports.network import Source
+from elec_engine.reports.project import (
+    Board,
+    Earthing,
+    Laying,
+    Load,
+    Project,
+    design_project,
+)
+from elec_engine.standards.iec.cable_sizing import select_section
+from elec_engine.standards.iec.short_circuit import lv_three_phase_max
+
+SUPPLY = Source(20_000, 14_434, 11_547, 630_000, 410, 4, 6_500)
+E = Laying("E", insulation="XLPE")
+C = Laying("C")
+B1 = Laying("B1")
+BOARDS = (Board("TGBT", None, 10, E), Board("TD1", "TGBT", 40, C, diversity_factor=0.8))
+LOADS = (
+    Load("Lighting", "TD1", 2_000, 0.9, 1, 30, B1, use="lighting"),
+    Load("Sockets", "TD1", 3_500, 0.9, 1, 25, B1),
+    Load("Motor", "TD1", 15_000, 0.85, 3, 60, C),
+    Load("Pump", "TGBT", 30_000, 0.85, 3, 250, C),
+)
+
+
+def project(**changes: object) -> Project:
+    base = {"supply": SUPPLY, "boards": BOARDS, "loads": LOADS}
+    base.update(changes)
+    return Project(**base)  # type: ignore[arg-type]
+
+
+def test_proposed_diagram_is_complete_and_compliant() -> None:
+    result = design_project(project())
+    assert result.compliant
+    assert [e.name for e in result.elements] == [
+        "TGBT",
+        "TD1",
+        "Lighting",
+        "Sockets",
+        "Motor",
+        "Pump",
+    ]
+    lighting = result.element("Lighting")
+    assert lighting.ib_a == pytest.approx(2_000 / (230 * 0.9))
+    assert lighting.device is not None and lighting.device.rating_a == 10
+    assert lighting.device.trip_current_a == 100  # curve C, 10 In
+    td1 = result.element("TD1")
+    loads = sum(result.element(n).ib_a or 0 for n in ("Lighting", "Sockets", "Motor"))
+    assert td1.ib_a == pytest.approx(0.8 * loads)
+    assert td1.device is not None and td1.device.rating_a == 50
+
+
+def test_adjustable_breaker_above_125_a() -> None:
+    workshop = Load("Workshop", "TGBT", 90_000, 0.8, 3, 80, E)
+    tgbt = design_project(project(loads=(*LOADS, workshop))).element("TGBT")
+    assert tgbt.device is not None
+    assert tgbt.device.kind == "adjustable"
+    assert tgbt.device.rating_a == math.ceil(tgbt.ib_a or 0)
+    assert tgbt.device.trip_current_a == pytest.approx(1.2 * 10 * tgbt.device.rating_a)
+
+
+def test_breaking_capacity_is_the_fault_level_of_the_board_feeding_the_device() -> None:
+    result = design_project(project())
+    origin, _ = lv_three_phase_max(20_000, 14_434, 630_000, 410, 4, 6_500, 400)
+    tgbt, td1 = result.element("TGBT"), result.element("TD1")
+    assert tgbt.device is not None and td1.device is not None
+    assert tgbt.device.breaking_capacity_needed_a == pytest.approx(origin.ik3.value)
+    assert td1.device.breaking_capacity_needed_a == pytest.approx(tgbt.ik3_max_a)
+    assert tgbt.ik3_max_a is not None and td1.ik3_max_a is not None
+    assert td1.ik3_max_a < tgbt.ik3_max_a < origin.ik3.value
+    assert td1.ik3_min_a is not None and td1.ik3_min_a < td1.ik3_max_a
+
+
+def test_iz_is_the_capacity_of_the_chosen_section() -> None:
+    motor = design_project(project()).element("Motor")
+    assert motor.section_mm2 is not None
+    choice = select_section(32, C.installation(3), minimum_section_mm2=motor.section_mm2)
+    assert motor.iz_a == pytest.approx(choice.capacity.value)
+
+
+def test_long_circuit_raised_for_fault_protection_in_tn() -> None:
+    pump = design_project(project()).element("Pump")
+    keys = {c.key for c in pump.corrections}
+    assert keys <= {"section_raised_fault_protection", "section_raised_short_circuit"}
+    assert keys
+    assert pump.max_length_m is not None and pump.length_m <= pump.max_length_m
+    assert pump.short_circuit_max_length_m is not None
+    assert pump.length_m <= pump.short_circuit_max_length_m
+
+
+def test_section_raised_for_voltage_drop() -> None:
+    long_lighting = Load("Lighting", "TD1", 2_000, 0.9, 1, 80, B1, use="lighting")
+    result = design_project(
+        project(
+            loads=(long_lighting,),
+            earthing=Earthing.TT,
+            rcd_residual_current_a=0.03,
+            earth_resistance_ohm=30,
+        )
+    )
+    lighting = result.element("Lighting")
+    assert "section_raised_voltage_drop" in [c.key for c in lighting.corrections]
+    assert lighting.drop_from_origin_percent is not None
+    assert lighting.drop_from_origin_percent <= 6
+    assert result.compliant
+    assert any(c.key == "tt_earth_resistance" for c in lighting.checks)
+
+
+def test_tt_without_earth_data_is_unchecked_not_guessed() -> None:
+    result = design_project(project(earthing=Earthing.TT))
+    assert all(any(u.startswith("TT") for u in e.unchecked) for e in result.elements)
+
+
+def test_imposed_rating_and_section_are_kept() -> None:
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, rated_current_a=40, section_mm2=16)
+    result = design_project(project(loads=(motor,)))
+    element = result.element("Motor")
+    assert element.device is not None and element.device.rating_a == 40
+    assert element.section_mm2 == 16
+
+
+def test_imposed_section_too_small_is_refused_with_its_downstream() -> None:
+    td1 = Board("TD1", "TGBT", 40, C, diversity_factor=0.8, section_mm2=1.5)
+    result = design_project(project(boards=(BOARDS[0], td1)))
+    assert result.element("TD1").refused is not None
+    assert "upstream" in (result.element("Motor").refused or "")
+    assert result.element("Pump").refused is None
+    assert not result.compliant
+
+
+def test_curve_b_trips_at_5_in() -> None:
+    load = Load("Lighting", "TD1", 2_000, 0.9, 1, 30, B1, use="lighting", curve=Curve.B)
+    element = design_project(project(loads=(load,))).element("Lighting")
+    assert element.device is not None and element.device.trip_current_a == 50
+
+
+@pytest.mark.parametrize(
+    "boards",
+    [
+        (Board("A", "B", 10, C), Board("B", "A", 10, C)),
+        (Board("A", "missing", 10, C),),
+        (Board("A", None, 10, C), Board("A", None, 10, C)),
+    ],
+)
+def test_structure_errors(boards: tuple[Board, ...]) -> None:
+    load = Load("L", "A", 1_000, 0.9, 1, 10, B1)
+    with pytest.raises(InvalidInputError):
+        design_project(project(boards=boards, loads=(load,)))
+
+
+def test_board_without_load_is_refused() -> None:
+    with pytest.raises(InvalidInputError):
+        design_project(project(boards=(Board("A", None, 10, C),), loads=()))
+
+
+def test_voltage_drop_raises_the_cable_that_saves_most_per_copper() -> None:
+    # A long lighting circuit behind a feeder: raising the shared 40 m feeder
+    # one step costs less copper than raising the 120 m final circuit twice.
+    loads = (
+        Load("Lighting", "TD1", 2_000, 0.9, 1, 120, B1, use="lighting"),
+        Load("Sockets", "TD1", 3_500, 0.9, 1, 25, B1),
+        Load("AC", "TD1", 7_000, 0.85, 3, 35, C),
+    )
+    result = design_project(project(loads=loads))
+    td1 = result.element("TD1")
+    lighting = result.element("Lighting")
+    assert [c.key for c in td1.corrections] == ["section_raised_voltage_drop"]
+    assert lighting.drop_from_origin_percent is not None
+    assert lighting.drop_from_origin_percent <= 6
+    assert result.compliant
+
+
+def test_short_circuit_length_is_checked_in_every_earthing_system() -> None:
+    result = design_project(
+        project(earthing=Earthing.TT, rcd_residual_current_a=0.03, earth_resistance_ohm=30)
+    )
+    pump = result.element("Pump")
+    assert any(c.key == "sc_length" and c.compliant for c in pump.checks)
+    assert pump.max_length_m is None  # the TN check does not apply in TT
+    assert "section_raised_short_circuit" in [c.key for c in pump.corrections]
+
+
+def test_selectivity_is_reported_against_the_board_feeder() -> None:
+    result = design_project(project())
+    lighting = result.element("Lighting")
+    assert lighting.selectivity is not None
+    assert lighting.selectivity.upstream == "TD1"
+    # C10 under C50: current-based, limited to the upstream lowest threshold 5 × 50 A
+    assert lighting.selectivity.method == "current"
+    assert lighting.selectivity.limit_a == 250
+    assert result.element("TGBT").selectivity is None
+
+
+def test_third_harmonics_size_on_the_neutral_current() -> None:
+    plain = design_project(project()).element("Motor")
+    loaded = Laying("C", third_harmonic_percent=50)
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, loaded)
+    harmonic = design_project(project(loads=(motor,))).element("Motor")
+    assert harmonic.iz_a is not None and plain.iz_a is not None
+    assert harmonic.section_mm2 is not None and plain.section_mm2 is not None
+    assert harmonic.section_mm2 >= plain.section_mm2
+    # above 45 %, the neutral current 3 · 50 % · In governs (Annex E)
+    assert harmonic.iz_a >= 1.5 * 32 - 1e-6
+
+
+def test_harmonics_on_a_single_phase_load_are_refused() -> None:
+    lighting = Load("Lighting", "TD1", 2_000, 0.9, 1, 30, Laying("B1", third_harmonic_percent=20))
+    result = design_project(project(loads=(lighting,)))
+    assert result.element("Lighting").refused is not None
+
+
+def test_motor_starting_drop_needs_the_engineer_data() -> None:
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, curve=Curve.D, starting_current_ratio=6)
+    element = design_project(project(loads=(motor,))).element("Motor")
+    assert element.starting_drop_percent is None
+    assert "motor starting: cos φ at start needed" in element.unchecked
+
+
+def test_motor_starting_drop_by_superposition() -> None:
+    base = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, curve=Curve.D)
+    running = design_project(project(loads=(base,))).element("Motor")
+    motor = replace(
+        base,
+        starting_current_ratio=6,
+        starting_power_factor=0.35,
+        starting_drop_limit_percent=10,
+    )
+    element = design_project(project(loads=(motor,))).element("Motor")
+    assert element.starting_drop_percent is not None
+    assert running.drop_from_origin_percent is not None
+    # far above the running drop, and the check is reported against the limit
+    assert element.starting_drop_percent > 2 * running.drop_from_origin_percent
+    check = next(c for c in element.checks if c.key == "starting_drop")
+    assert check.compliant
+    assert element.starting_drop_percent <= 10
+    tight = design_project(project(loads=(replace(motor, starting_drop_limit_percent=6),))).element(
+        "Motor"
+    )
+    assert tight.starting_drop_percent is not None and tight.starting_drop_percent <= 6
+    raised = [
+        c.key
+        for name in ("Motor", "TD1", "TGBT")
+        for c in design_project(project(loads=(replace(motor, starting_drop_limit_percent=6),)))
+        .element(name)
+        .corrections
+    ]
+    assert "section_raised_starting_drop" in raised
+
+
+def test_motor_starting_drop_matches_the_hand_calculation() -> None:
+    from elec_engine.calculations.design_current import SystemType
+    from elec_engine.standards.iec.voltage_drop import check_voltage_drop
+
+    motor = Load(
+        "Motor",
+        "TGBT",
+        15_000,
+        0.85,
+        3,
+        60,
+        C,
+        curve=Curve.D,
+        starting_current_ratio=6,
+        starting_power_factor=0.35,
+    )
+    boards = (Board("TGBT", None, 0, E),)
+    element = design_project(project(boards=boards, loads=(motor,))).element("Motor")
+    assert element.section_mm2 is not None and element.ib_a is not None
+    expected = check_voltage_drop(
+        6 * element.ib_a,
+        60,
+        400,
+        SystemType.THREE_PHASE,
+        "copper",
+        element.section_mm2,
+        0.35,
+        "B: supplied from a private LV supply",
+        "other uses",
+    ).drop.percent.value
+    assert element.starting_drop_percent == pytest.approx(expected)
+
+
+def test_summary_adds_active_and_reactive_power_separately() -> None:
+    result = design_project(project(target_power_factor=0.95))
+    s = result.summary
+    assert s is not None
+    td1_p = 0.8 * (2_000 + 3_500 + 15_000)
+    td1_q = 0.8 * (
+        2_000 * math.tan(math.acos(0.9))
+        + 3_500 * math.tan(math.acos(0.9))
+        + 15_000 * math.tan(math.acos(0.85))
+    )
+    p = (td1_p + 30_000) / 1000
+    q = (td1_q + 30_000 * math.tan(math.acos(0.85))) / 1000
+    assert s.active_kw == pytest.approx(p)
+    assert s.reactive_kvar == pytest.approx(q)
+    assert s.power_factor == pytest.approx(p / math.hypot(p, q))
+    assert s.transformer_loading_percent == pytest.approx(100 * math.hypot(p, q) / 630)
+    assert s.transformer_rating_needed_kva == 63
+    assert s.compensation_kvar == pytest.approx(
+        p * (math.tan(math.acos(s.power_factor)) - math.tan(math.acos(0.95)))
+    )
+    assert s.resonance_order is not None and s.resonance_order > 20
+
+
+def test_overloaded_transformer_is_not_compliant() -> None:
+    small = Source(20_000, 14_434, 11_547, 50_000, 410, 4, 1_100)
+    result = design_project(project(supply=small))
+    assert result.summary is not None
+    assert result.summary.transformer_loading_percent > 100
+    assert not result.compliant

@@ -9,6 +9,7 @@ import pytest
 from elec_engine.calculations.fault_protection import (
     Curve,
     protected,
+    short_circuit_max_length,
     tn_max_length,
     trip_current_iec_60898,
     trip_current_iec_60947,
@@ -89,3 +90,22 @@ def test_tt_earth_resistance() -> None:
     assert tt_max_earth_resistance(0.3, special_location=True).value == pytest.approx(
         83.33, abs=0.01
     )
+
+
+def test_short_circuit_max_length_uses_the_safer_resistivity() -> None:
+    # C16 on 2.5 mm² copper, neutral distributed: 0.8·230·2.5 / (1.5·0.018·2·160)
+    traced = short_circuit_max_length(2.5, 160)
+    assert traced.value == pytest.approx(0.8 * 230 * 2.5 / (0.027 * 2 * 160))
+    # shorter than the Schneider convention (ρ = 0.023) for the same circuit
+    assert traced.value < 0.8 * 230 * 2.5 / (0.023 * 2 * 160)
+
+
+def test_short_circuit_max_length_reduced_neutral_and_large_sections() -> None:
+    full = short_circuit_max_length(150, 2_000)
+    reduced = short_circuit_max_length(150, 2_000, neutral_section_mm2=70)
+    assert reduced.value < full.value
+    assert dict(full.inputs)["k_R"] == "1.15"
+    with pytest.raises(InvalidInputError):
+        short_circuit_max_length(300, 2_000)
+    with pytest.raises(InvalidInputError):
+        short_circuit_max_length(16, 160, neutral_section_mm2=25)

@@ -75,7 +75,7 @@ Les tableaux `ampacity_pvc_3_loaded` et `ampacity_xlpe_3_loaded` sont remplis pa
 
 | Tableau | Sources | Cases gardées | Signalées |
 | --- | --- | --- | --- |
-| PVC, 3 chargés | Prysmian ASEAN (tableaux 3.1 à 3.7), Eupen (§ 4.2.3), Schneider EIG (figure G20) | 182 | 7 contestées (aluminium 16 mm² : Prysmian laisse la case vide), 35 non tabulées |
+| PVC, 3 chargés | Prysmian ASEAN (tableaux 3.1 à 3.7), Eupen (§ 4.2.3), Schneider EIG (figure G20) | 187 | 2 non confirmées (aluminium 16 mm², A1 et A2 : Schneider seul), 35 non tabulées |
 | PVC, 2 chargés | Prysmian ASEAN (colonnes monophasées), Eupen (§ 4.2.2) | 130 | 52 non confirmées (A1 et A2), 5 contestées, 37 non tabulées |
 | XLPE, 2 chargés | Prysmian ASEAN, Eupen | 130 | Idem |
 | XLPE, 3 chargés | Prysmian ASEAN, Eupen | 130 | 52 non confirmées (A1 et A2 : une seule source gratuite), 5 contestées, 37 non tabulées |
@@ -89,9 +89,9 @@ Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diff�
 | Tableau | Sources | Cases gardées | Signalées |
 | --- | --- | --- | --- |
 | Résistivité thermique du sol (B.52.16) | Eupen, Prysmian ASEAN, Schneider EIG (figure G14) | 14 | aucune |
-| Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN, Schneider EIG (figure G18) | 54 | 1 contestée : 16 circuits à 0,5 m, Schneider imprime 0,38 contre 0,68 chez les deux autres (coquille probable, hors suite) |
+| Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN, Schneider EIG (figure G18) | 54 | 1 arbitrée : 16 circuits à 0,5 m, Schneider imprime 0,38 contre 0,68 chez les trois autres (Siemens compris) |
 | Groupement sous conduits enterrés (B.52.19) | Eupen, Prysmian ASEAN | 88 | 64 non confirmées (10, 11, 13 à 15 et 17 à 19 circuits : Prysmian ne les donne pas) |
-| Groupement à l'air (B.52.17) | Prysmian ASEAN, Schneider EIG (figure G16), Eupen (lignes 1 et 2) | 48 | 12 contestées : lignes 2 à 5 au-delà de 9 circuits, laissées vides par Schneider et Eupen (« pas de réduction supplémentaire au-delà de neuf circuits »), remplies par Prysmian avec la valeur à 9 circuits |
+| Groupement à l'air (B.52.17) | Prysmian ASEAN, Schneider EIG (figure G16), Eupen (lignes 1 et 2) | 60 | Toutes confirmées : au-delà de 9 circuits, lignes 2 à 5, la note de Schneider et d'Eupen donne la valeur à 9 circuits, que Prysmian imprime |
 
 La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. La figure G16 du même guide, qui reproduit le B.52.17, est utilisée. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.
 
@@ -136,15 +136,22 @@ conducteurs chargés, F unipolaire jointif (2 chargés), en trèfle ou en nappe 
   prudent que les tableaux détaillés B.52.20 et B.52.21, pas encore recoupés. Un groupement
   de câbles espacés (G) est refusé pour la même raison.
 
-## Arbitrages techniques du 18/12/2026 (délégués par le propriétaire du projet)
+## Arbitrages délégués, révisés le 20/12/2026
 
-MOUHAMED a délégué ces choix (« utilise ton expertise la plus avancée pour faire des choix fiables »). Chaque arbitrage est enregistré dans la table avec son auteur, sa règle et sa raison.
+MOUHAMED avait délégué ces choix (« utilise ton expertise la plus avancée pour faire des choix fiables »), puis demandé de tout trancher par tous les moyens justifiables avant validation. La révision a réduit les 22 arbitrages délégués à 5 :
+
+- **17 cases ne demandent plus d'arbitrage**, parce que les sources concordent une fois correctement lues :
+  - Groupement à l'air, lignes 2 à 5, à 12, 16 et 20 circuits (12 cases) : Schneider et Eupen ne laissent pas ces cases vides par manque de donnée. Leur propre note donne la valeur, celle de 9 circuits (« pas de réduction supplémentaire au-delà de neuf circuits »). Prysmian l'imprime, et le support Schneider la confirme jusqu'à 20 circuits pour les échelles à câbles. Les cases sont donc relevées avec la valeur dictée par la note, et le consensus suffit.
+  - Courant admissible PVC 3 chargés, aluminium 16 mm², méthodes B1 à D2 (5 cases) : Prysmian n'a aucun câble aluminium de 16 mm². Ce catalogue ne couvre donc pas cette ligne, et elle n'est plus relevée comme une case vide. Eupen et Schneider concordent.
+- **5 arbitrages restent**, chacun avec 3 ou 4 sources concordantes contre une source dont l'erreur est démontrée :
 
 | Cases | Valeur retenue | Raison |
 | --- | --- | --- |
-| Groupement enterré, 16 circuits à 0,5 m | 0,68 | Eupen et Prysmian donnent 0,68. Le 0,38 de Schneider casse sa propre colonne, qui décroît de 0,71 (12 circuits) à 0,66 (20 circuits) : c'est une coquille, pas un désaccord. |
-| Groupement à l'air, lignes 2 à 5, à 12, 16 et 20 circuits (12 cases) | La valeur à 9 circuits (0,70, 0,61, 0,72, 0,78) | La norme laisse ces cases vides avec la note « pas de facteur de réduction supplémentaire au-delà de neuf circuits ». Le facteur à appliquer est donc celui de 9 circuits, que Prysmian imprime et sur lequel les trois sources concordent. |
-| Courant admissible PVC 3 chargés, aluminium 16 mm², méthodes B1 à D2 (5 cases) | 53, 48, 59, 50, 53 A | Eupen et Schneider donnent la même valeur. Prysmian n'a aucun câble aluminium de 16 mm² (ses lignes commencent à 25 mm²) : sa case vide ne dit rien de la valeur. |
+| Groupement enterré, 16 circuits à 0,5 m | 0,68 | Eupen, Prysmian et Siemens (document SIMARIS, tableau A.6) donnent 0,68. Le 0,38 de Schneider casse sa propre colonne (0,71 à 12 circuits, 0,66 à 20) et reprend la valeur de la colonne voisine « un diamètre » : c'est une erreur de recopie. |
+| NEC, cuivre 90 °C en 2/0, 3/0 et 4/0 | 195, 225, 260 A | Omni Cable, le commentaire de Mike Holt sur le NEC 2026, MDP Electrical et l'édition 1996 concordent. Schneider imprime exactement sa propre colonne 60 °C (145, 165, 195 A), une colonne décalée à la recopie, physiquement impossible puisque inférieure à la colonne 75 °C. |
+| NEC, cuivre 75 °C en 2000 kcmil | 665 A (au lieu de 655 A) | Omni Cable et Inch Calculator, indépendants, donnent 665 A et concordent sur la ligne voisine (1750 kcmil). Le seul écart vient du bulletin Schneider, dont trois erreurs de recopie sont démontrées dans le même tableau. Le doute qui justifiait la valeur basse est levé. |
+
+**Validation humaine.** Les 5 arbitrages délégués ont été validés le 20/12/2026 par M R AKAKPO, Ingénieur en Génie Electrique. Chaque arbitrage délégué peut recevoir un champ `validation` (nom, qualité, date), que seule la personne qui valide remplit. Le rapport de recoupement indique « validation humaine en attente » tant qu'il est vide. Les 11 arbitrages décidés directement par MOUHAMED (valeur la plus sûre) sont signalés comme tels.
 
 **Cases laissées refusées :**
 - **Aluminium 16 mm², méthodes A1 et A2 en PVC :** une seule source.
@@ -439,12 +446,11 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   Recoupé entre Omni Cable et le bulletin Schneider « Conductor Ampacity Based on the 2017
   NEC ». 161 cellules sont confirmées par les deux sources ; l'aluminium 14 AWG n'est pas
   tabulé.
-- **Quatre arbitrages documentés** :
-  - cuivre 90 °C en 2/0, 3/0 et 4/0 : 195, 225 et 260 A. Le bulletin Schneider, tel qu'il est
-    publié, donne 145, 165 et 195 A, valeurs inférieures à sa propre colonne 75 °C, ce qui est
-    physiquement impossible. Omni Cable et l'édition 1996 donnent 195, 225 et 260 A ;
-  - cuivre 75 °C en 2000 kcmil : 655 A (Schneider) plutôt que 665 A (Omni Cable). C'est la
-    valeur la plus sûre.
+- **Quatre arbitrages documentés** (révisés le 20/12/2026, voir « Arbitrages délégués ») :
+  - cuivre 90 °C en 2/0, 3/0 et 4/0 : 195, 225 et 260 A, donnés par quatre sources. Le
+    bulletin Schneider imprime sa propre colonne 60 °C, ce qui est physiquement impossible ;
+  - cuivre 75 °C en 2000 kcmil : 665 A, donnés par deux sources indépendantes. Le 655 A de
+    Schneider vient d'un bulletin dont les erreurs de recopie sont démontrées.
 - **Édition écartée** : la reproduction de l'édition 1996 (Border States) diffère sur plusieurs
   lignes. Elle n'est pas comparée, elle sert seulement à confirmer les trois valeurs ci-dessus.
 - **Choix du conducteur** (`standards/nec/conductor_sizing.py`) :
@@ -503,3 +509,59 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   - Durée assignée : 1 h au moins.
 - **Points d'API** : `/calculations/emergency-lighting/route` (EN 1838 ou NFPA 101, calcul le
   long de l'axe) et `/calculations/emergency-lighting/fr-erp-ambiance`.
+
+## Projet complet : schéma unifilaire (`reports/project.py`)
+
+Le calcul de projet enchaîne les vérifications déjà décrites. Il n'ajoute que
+les données suivantes, chacune sourcée :
+
+| Donnée | Valeur retenue | Sources | Statut |
+|---|---|---|---|
+| Résistance des âmes à 20 °C (IEC 60228, classe 2) | tableau par section, cuivre 1,5 à 630 mm², aluminium 10 à 630 mm² | myCableEngineering ; Bayka (VDE 0295 / IEC 60228) | 34 cases recoupées ; aluminium 1,5 à 6 mm² non confirmé, donc refusé |
+| Calibres préférentiels des disjoncteurs IEC 60898-1 | 6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A | Wikipedia (citant IEC 60898-1) ; gammes Siemens 5SL (6 à 63 A) et 5SP (80 à 125 A) | l'ingénieur peut imposer tout autre calibre |
+| Longueur maximale protégée contre les courts-circuits | Lmax = 0,8 · U0 · Sph / (1,5 · ρ20 · k_R · (1 + m) · Ia), neutre supposé distribué | ABB, Electrical installation handbook, chap. 2.4 ; Schneider, « Calculation of minimum levels of short-circuit current » | voir ci-dessous |
+
+**Arbitrage sur la résistivité du court-circuit minimal.** Les deux sources
+appliquent la même méthode (80 % de la tension à l'origine, boucle aller-retour,
+seuil magnétique tolérance comprise). Elles diffèrent sur l'échauffement du
+conducteur : ABB prend 1,5 · ρ20 (0,027 Ω·mm²/m pour le cuivre), Schneider
+0,023. Conformément à la règle « en cas de doute, retenir la valeur la plus
+sûre », la valeur d'ABB est retenue : elle donne des longueurs plus courtes.
+Pour l'aluminium, ρ20 = 0,0288 (ρ1 / 1,25 du tableau recoupé de l'annexe G),
+la plus élevée des valeurs trouvées.
+
+**Choix des sections.** La section part du courant admissible. Elle monte
+ensuite si la longueur dépasse la longueur protégée contre les courts-circuits
+ou, en TN, la longueur protégée pour les personnes. Elle monte aussi si la chute
+de tension depuis l'origine dépasse la limite. Pour la chute de tension, le
+moteur relève d'abord le câble du chemin qui économise le plus de chute par
+volume de cuivre ajouté : un câble d'alimentation partagé passe avant un long
+départ quand il coûte moins cher. Chaque relèvement est noté comme correction.
+
+**Démarrage des moteurs.** La chute de tension au démarrage est calculée
+depuis l'origine. Le câble du moteur porte Id au cos φ de démarrage. Chaque
+câble amont porte son courant normal plus Id : le courant de marche du moteur
+n'est pas déduit, ce qui est plus sûr. Les chutes s'additionnent par
+superposition, car la formule est linéaire en courant. Id / In, cos φ au
+démarrage et la chute admissible sont des données de l'ingénieur (catalogue
+du moteur, exigence de la machine entraînée). Aucune valeur par défaut n'est
+supposée, car aucune limite normative n'a été trouvée recoupée sur deux
+sources : le guide Schneider cite cos φ = 0,35 et Id = 5 In dans un exemple,
+sans fixer de limite. Sans ces données, le contrôle est signalé « non
+vérifié ».
+
+**Bilan à l'origine.** P et Q sont additionnées séparément, avec ku pour
+chaque récepteur et ks pour chaque tableau ; S = √(P² + Q²). La plateforme
+donne la charge du transformateur (non conforme au-delà de 100 %) et le plus
+petit transformateur de la série R10 qui porte S. Si un cos φ visé est donné,
+elle calcule la batterie Qc = P · (tan φ1 − tan φ2) et son rang de résonance
+avec le réseau, h0 = √(Scc / Qc), Scc pris au TGBT. Ces formules viennent de
+la théorie des circuits et du chapitre L du guide Schneider.
+
+**Sélectivité.** Elle est indiquée pour chaque protection par rapport à celle
+qui alimente son tableau, à partir des seuls réglages. C'est une information,
+pas un critère de conformité : les tables des constructeurs peuvent l'étendre.
+
+**Non vérifié.** La contrainte thermique en court-circuit demande l'I²t du
+dispositif, donnée constructeur. Elle est signalée « non vérifiée » et n'est
+jamais estimée.

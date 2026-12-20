@@ -312,6 +312,28 @@ def _factor_definition(
     )
 
 
+IEC_60228_SECTIONS: tuple[Key, ...] = (
+    1.5,
+    2.5,
+    4,
+    6,
+    10,
+    16,
+    25,
+    35,
+    50,
+    70,
+    95,
+    120,
+    150,
+    185,
+    240,
+    300,
+    400,
+    500,
+    630,
+)
+
 DEFINITIONS: tuple[Definition, ...] = (
     _temperature_definition("iec_60364_5_52.ambient_air_correction", "ambient_temperature", 30.0),
     _temperature_definition(
@@ -514,6 +536,25 @@ DEFINITIONS: tuple[Definition, ...] = (
         decimals=4,
         sources=("prysmian_asean_lv_electrical", "cabledatasheet_voltage_drop"),
     ),
+    Definition(
+        table_id="iec_60228.conductor_resistance",
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free publications reproducing IEC 60228 Table 2 (class 2)",
+        formula="none: maximum values set by the standard, not computed here",
+        decimals=4,
+        axes=(
+            ("conductor_material", ("copper", "aluminium")),
+            ("cross_section", IEC_60228_SECTIONS),
+        ),
+        inputs=(
+            Input(
+                "edition",
+                "IEC 60228:2004 as reproduced by the sources; not compared with the official text",
+                ("mycableengineering_iec60228", "bayka_conductor_resistance"),
+            ),
+        ),
+        compute=None,
+    ),
 )
 
 
@@ -538,6 +579,7 @@ def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
         for field in ("at", "value", "decided_by", "decided_on", "rule", "reason"):
             if not ruling.get(field) and ruling.get(field) != 0:
                 raise ValueError(f"ruling {ruling.get('at')} lacks {field!r}")
+        _check_validation(ruling)
     counts = {"kept": 0, "ruled": 0, "disputed": 0, "unconfirmed": 0, "not_tabulated": 0}
 
     def cell(at: dict[str, Key]) -> float | None:
@@ -679,6 +721,35 @@ def _grid(
     return [_grid(rest, {**at, name: key}, cell) for key in keys]
 
 
+VALIDATION_FIELDS = ("by", "qualification", "on")
+
+
+def _check_validation(ruling: dict[str, Any]) -> None:
+    """A ruling made on delegation awaits a qualified person's validation:
+    ``validation = {by, qualification, on}``, filled by that person only."""
+    validation = ruling.get("validation")
+    if validation is None:
+        return
+    missing = [f for f in VALIDATION_FIELDS if not validation.get(f)]
+    if missing:
+        raise ValueError(f"ruling {ruling['at']}: validation lacks {missing}")
+
+
+def _sentence(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def validation_text(ruling: dict[str, Any]) -> str:
+    validation = ruling.get("validation")
+    if validation:
+        return (
+            f"validated by {validation['by']} ({validation['qualification']}) on {validation['on']}"
+        )
+    if "delegation" in str(ruling["decided_by"]):
+        return "human validation pending"
+    return "decided by the project owner"
+
+
 def _covers(observation: dict[str, Any], at: dict[str, Key]) -> bool:
     return any(c["at"] == at for c in observation["cells"])
 
@@ -736,7 +807,7 @@ def render_report(summaries: list[dict[str, Any]]) -> str:
             lines.append(
                 f"- **ruled {ruling['value']:g}** ({where}) by {ruling['decided_by']} on "
                 f"{ruling['decided_on']}, rule: {ruling['rule']}. {ruling['reason']} "
-                f"Settled: {ruling['settled']}"
+                f"Settled: {ruling['settled']}. **{_sentence(validation_text(ruling))}.**"
             )
     lines += render_validations(run_validations())
     lines += ["", "## Sources", ""]

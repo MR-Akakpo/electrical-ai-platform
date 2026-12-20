@@ -1,0 +1,954 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+
+import type { Locale } from "@/i18n/messages";
+import { fill, projectText, type ProjectText } from "@/i18n/project";
+import { VALUES, pick } from "@/i18n/tools";
+
+import { Diagram, deviceLabel } from "./project-diagram";
+import { OriginSummary } from "./project-summary";
+import {
+  METHODS,
+  STORAGE_KEY,
+  TYPICAL_LOADS,
+  blankProject,
+  board,
+  boards,
+  childrenOf,
+  descendants,
+  duplicateName,
+  exampleProject,
+  isProjectState,
+  laying,
+  load,
+  newId,
+  pasteLoads,
+  payload,
+  scheduleCsv,
+  uniqueName,
+  type BoardItem,
+  type ElementResult,
+  type Item,
+  type Laying,
+  type LoadItem,
+  type ProjectResult,
+  type ProjectState,
+  type Supply,
+} from "./project-model";
+import { HEADER_KEY, ProjectReport, readHeader, type Header } from "./project-report";
+import { messages } from "@/i18n/messages";
+
+type Enums = { grouping: string[]; uses: string[]; supplies: string[] };
+const NO_ENUMS: Enums = { grouping: [], uses: ["other uses", "lighting"], supplies: [] };
+
+function subscribeNothing() {
+  return () => {};
+}
+
+function readSaved(): ProjectState {
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
+    if (isProjectState(saved)) return saved;
+  } catch {
+    /* a damaged save falls back to the example */
+  }
+  return exampleProject();
+}
+
+function enumOf(schema: unknown): string[] {
+  const s = schema as { enum?: string[] } | undefined;
+  return s?.enum ?? [];
+}
+
+function fmt(value: number | null | undefined, locale: Locale, digits = 1): string {
+  if (value === null || value === undefined) return "–";
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+}
+
+/** Engine check texts use a decimal point: shown with the locale's separator. */
+function decimals(textValue: string, locale: Locale): string {
+  return locale === "en" ? textValue : textValue.replace(/(\d)\.(\d)/g, "$1,$2");
+}
+
+function label(value: string, locale: Locale): string {
+  return pick(VALUES[value], locale) ?? value;
+}
+
+export function ProjectEditor({ apiUrl, locale }: { apiUrl: string; locale: Locale }) {
+  // The saved project lives in this browser: render it only once mounted.
+  const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  const text = projectText[locale];
+  return (
+    <section className="project" aria-labelledby="project-title">
+      <h2 id="project-title">{text.title}</h2>
+      <p className="no-print">{text.intro}</p>
+      {mounted ? <Editor apiUrl={apiUrl} locale={locale} text={text} /> : <p>{text.computing}</p>}
+    </section>
+  );
+}
+
+function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text: ProjectText }) {
+  const [state, setState] = useState<ProjectState>(readSaved);
+  const [selected, setSelected] = useState<string | null>(() => state.items[0]?.id ?? null);
+  const [result, setResult] = useState<ProjectResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [enums, setEnums] = useState<Enums>(NO_ENUMS);
+  const [pasting, setPasting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [header, setHeader] = useState<Header>(readHeader);
+
+  const duplicate = duplicateName(state);
+
+  useEffect(() => {
+    fetch(`${apiUrl}/openapi.json`)
+      .then((r) => r.json())
+      .then((spec: { components: { schemas: Record<string, { properties: Record<string, unknown> }> } }) => {
+        const s = spec.components.schemas;
+        setEnums({
+          grouping: enumOf(s.ProjectLayingIn?.properties.grouping_arrangement),
+          uses: enumOf(s.ProjectLoadIn?.properties.use),
+          supplies: enumOf(s.ProjectIn?.properties.installation_type),
+        });
+      })
+      .catch(() => undefined);
+  }, [apiUrl]);
+
+  // Save and recalculate after every change (debounced).
+  useEffect(() => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (duplicate) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setBusy(true);
+      try {
+        const response = await fetch(`${apiUrl}/projects/design`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload(state)),
+          signal: controller.signal,
+        });
+        const data: unknown = await response.json();
+        if (!response.ok) {
+          const detail = (data as { detail?: unknown }).detail;
+          setError(
+            typeof detail === "string"
+              ? detail
+              : Array.isArray(detail)
+                ? detail.map((d: { loc?: unknown[]; msg?: string }) => `${(d.loc ?? []).slice(1).join(" › ")} : ${d.msg ?? ""}`).join(" · ")
+                : String(response.status),
+          );
+        } else {
+          setResult(data as ProjectResult);
+          setError(null);
+        }
+      } catch (e) {
+        if ((e as Error).name !== "AbortError") setError(String(e));
+      } finally {
+        if (!controller.signal.aborted) setBusy(false);
+      }
+    }, 350);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [state, apiUrl, duplicate]);
+
+  const results = useMemo(() => new Map((result?.elements ?? []).map((e) => [e.name, e])), [result]);
+  const item = state.items.find((i) => i.id === selected) ?? null;
+  const stale = Boolean(error || duplicate);
+
+  const counts = useMemo(() => {
+    const elements = result?.elements ?? [];
+    return {
+      total: elements.length,
+      ok: elements.filter((e) => e.compliant).length,
+      ko: elements.filter((e) => !e.compliant).length,
+      fixes: elements.reduce((n, e) => n + e.corrections.filter((c) => c.key.startsWith("section_raised")).length, 0),
+    };
+  }, [result]);
+
+  function update(id: string, change: (item: Item) => Item) {
+    setState((s) => ({ ...s, items: s.items.map((i) => (i.id === id ? change(i) : i)) }));
+  }
+
+  function updateSupply(change: Partial<Supply>) {
+    setState((s) => ({ ...s, supply: { ...s.supply, ...change } }));
+  }
+
+  function add(kind: "board" | "load", parent: BoardItem) {
+    const name = uniqueName(state, kind === "board" ? "TD" : text.load);
+    const created = kind === "board" ? board(name, parent.id, 20, laying("C")) : load(name, parent.id, 3, 0.9, 1, 20, laying("B1"));
+    setState((s) => ({ ...s, items: [...s.items, created] }));
+    setSelected(created.id);
+  }
+
+  function duplicateItem(source: LoadItem) {
+    const copy: LoadItem = { ...source, id: newId("l"), name: uniqueName(state, source.name), laying: { ...source.laying } };
+    setState((s) => {
+      const index = s.items.findIndex((i) => i.id === source.id);
+      const items = [...s.items];
+      items.splice(index + 1, 0, copy);
+      return { ...s, items };
+    });
+    setSelected(copy.id);
+  }
+
+  function remove(target: Item) {
+    setState((s) => ({ ...s, items: s.items.filter((i) => i.id !== target.id) }));
+    setSelected(target.kind === "load" ? target.board : target.parent);
+  }
+
+  function replaceProject(next: ProjectState) {
+    setState(next);
+    setSelected(next.items[0]?.id ?? null);
+    setResult(null);
+  }
+
+  function exportJson() {
+    download(`${projectFileName()}.json`, JSON.stringify(state, null, 2), "application/json");
+  }
+
+  function exportCsv() {
+    if (!result) return;
+    download(`${projectFileName()}-carnet-de-cables.csv`, scheduleCsv(state, result, locale, text.scheduleHeader), "text/csv;charset=utf-8");
+  }
+
+  function importJson(file: File) {
+    file
+      .text()
+      .then((content) => {
+        const parsed: unknown = JSON.parse(content);
+        if (!isProjectState(parsed)) throw new Error("invalid");
+        replaceProject(parsed);
+        setNotice(null);
+      })
+      .catch(() => setNotice(text.importFailed));
+  }
+
+  function printReport() {
+    document.body.dataset.print = "project";
+    window.print();
+    delete document.body.dataset.print;
+  }
+
+  const firstFault = result?.elements.find((e) => !e.compliant);
+  const goToFault = () => {
+    const target = firstFault && state.items.find((i) => i.name.trim() === firstFault.name);
+    if (target) setSelected(target.id);
+  };
+
+  return (
+    <>
+      <div className="project-toolbar no-print">
+        <button type="button" onClick={() => replaceProject(exampleProject())}>
+          {text.example}
+        </button>
+        <button type="button" onClick={() => replaceProject(blankProject())}>
+          {text.blank}
+        </button>
+        <button type="button" onClick={() => setPasting((p) => !p)} aria-expanded={pasting}>
+          {text.paste}
+        </button>
+        <button type="button" onClick={exportJson}>
+          {text.exportJson}
+        </button>
+        <button type="button" onClick={() => fileInput.current?.click()}>
+          {text.importJson}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) importJson(file);
+            e.target.value = "";
+          }}
+        />
+        <button type="button" onClick={exportCsv} disabled={!result || stale}>
+          {text.exportCsv}
+        </button>
+        <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
+          {text.print}
+        </button>
+      </div>
+      <p className="project-saved no-print">{text.saved}</p>
+
+      {pasting && (
+        <PastePanel
+          text={text}
+          onCancel={() => setPasting(false)}
+          onApply={(content) => {
+            const { state: next, rejected } = pasteLoads(state, content);
+            setState(next);
+            setPasting(false);
+            setNotice(rejected.length ? fill(text.pasteRejected, { lines: rejected.join(", ") }) : null);
+          }}
+        />
+      )}
+      {notice && (
+        <p className="error no-print" role="alert">
+          {notice}
+        </p>
+      )}
+
+      <div className="project-status no-print" aria-live="polite">
+        {busy && <span className="pill">{text.computing}</span>}
+        {duplicate && <span className="pill pill-error">{fill(text.duplicateName, { name: duplicate })}</span>}
+        {error && !duplicate && <span className="pill pill-error">{text.stale}</span>}
+        {result && !stale && (
+          <>
+            <span className={`pill ${counts.ko ? "pill-error" : "pill-ok"}`}>
+              {counts.ko ? fill(text.summary, counts) : text.allCompliant}
+            </span>
+            {firstFault && (
+              <button type="button" className="link" onClick={goToFault}>
+                {text.showFaults}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      {error && !duplicate && (
+        <p className="error no-print" role="alert">
+          {error}
+        </p>
+      )}
+
+      {result?.summary && !stale && <OriginSummary summary={result.summary} locale={locale} text={text} />}
+
+      <div className="project-layout no-print">
+        <div className={`diagram-frame${stale ? " stale" : ""}`}>
+          <Diagram state={state} results={results} selected={selected} onSelect={setSelected} locale={locale} text={text} />
+        </div>
+        <aside className="project-panel">
+          <HeaderForm
+            header={header}
+            locale={locale}
+            text={text}
+            onChange={(next) => {
+              setHeader(next);
+              window.localStorage.setItem(HEADER_KEY, JSON.stringify(next));
+            }}
+          />
+          <SupplyForm supply={state.supply} onChange={updateSupply} enums={enums} locale={locale} text={text} />
+          {item ? (
+            <ItemPanel
+              key={item.id}
+              item={item}
+              state={state}
+              result={results.get(item.name.trim())}
+              stale={stale}
+              enums={enums}
+              locale={locale}
+              text={text}
+              onChange={(change) => update(item.id, change)}
+              onAdd={add}
+              onDuplicate={duplicateItem}
+              onRemove={remove}
+            />
+          ) : (
+            <p className="muted">{text.selectHint}</p>
+          )}
+        </aside>
+      </div>
+
+      {result && !stale && <ProjectReport header={header} state={state} result={result} results={results} locale={locale} text={text} />}
+    </>
+  );
+}
+
+function HeaderForm({
+  header,
+  onChange,
+  locale,
+  text,
+}: {
+  header: Header;
+  onChange: (header: Header) => void;
+  locale: Locale;
+  text: ProjectText;
+}) {
+  const labels = messages[locale].report;
+  return (
+    <details className="panel-block">
+      <summary>
+        {text.cartouche}
+        {header.project ? ` : ${header.project}` : ""}
+      </summary>
+      <div className="fields">
+        {(["project", "reference", "author"] as const).map((key) => (
+          <Field key={key} label={labels[key]}>
+            <input value={header[key]} maxLength={120} onChange={(e) => onChange({ ...header, [key]: e.target.value })} />
+          </Field>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function projectFileName(): string {
+  try {
+    const header = JSON.parse(window.localStorage.getItem("report-header") ?? "{}") as { project?: string };
+    const name = (header.project ?? "").trim().replace(/[^\p{L}\p{N}_-]+/gu, "-");
+    return name || "projet";
+  } catch {
+    return "projet";
+  }
+}
+
+function download(name: string, content: string, type: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (content: string) => void; onCancel: () => void }) {
+  const [content, setContent] = useState("");
+  return (
+    <div className="paste-panel no-print">
+      <label htmlFor="paste-area">{text.pasteHelp}</label>
+      <textarea
+        id="paste-area"
+        rows={6}
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder={"Éclairage hall\tTD Bureaux\t1,2\t0,9\t1\t25\téclairage\nPompe\tTGBT\t11\t0,85\t3\t60"}
+      />
+      <div className="row">
+        <button type="button" className="primary" onClick={() => onApply(content)} disabled={!content.trim()}>
+          {text.pasteApply}
+        </button>
+        <button type="button" onClick={onCancel}>
+          {text.cancel}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ form fields
+
+function Field({ label: name, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="field">
+      <span>{name}</span>
+      {children}
+    </label>
+  );
+}
+
+function NumberInput({
+  value,
+  onChange,
+  min,
+  max,
+  step = "any",
+  optional = false,
+  placeholder,
+}: {
+  value: number | null;
+  onChange: (value: number | null) => void;
+  min?: number;
+  max?: number;
+  step?: string;
+  optional?: boolean;
+  placeholder?: string;
+}) {
+  // Keeps what is typed (e.g. "0," on the way to "0,85") while sending numbers;
+  // shows a decimal comma except in English.
+  const show = (v: number | null) =>
+    v === null ? "" : document.documentElement.lang === "en" ? String(v) : String(v).replace(".", ",");
+  const [draft, setDraft] = useState(() => show(value));
+  const [last, setLast] = useState(value);
+  if (value !== last) {
+    setLast(value);
+    setDraft(show(value));
+  }
+  return (
+    <input
+      inputMode="decimal"
+      value={draft}
+      placeholder={placeholder}
+      onChange={(e) => {
+        const raw = e.target.value;
+        setDraft(raw);
+        if (!raw.trim() && optional) {
+          setLast(null);
+          onChange(null);
+          return;
+        }
+        const n = Number(raw.replace(",", "."));
+        if (Number.isFinite(n) && (min === undefined || n >= min) && (max === undefined || n <= max)) {
+          setLast(n);
+          onChange(n);
+        }
+      }}
+      data-step={step}
+      aria-invalid={draft.trim() !== "" && !Number.isFinite(Number(draft.replace(",", ".")))}
+    />
+  );
+}
+
+function Select<T extends string | number>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <select
+      value={String(value)}
+      onChange={(e) => {
+        const found = options.find((o) => String(o.value) === e.target.value);
+        if (found) onChange(found.value);
+      }}
+    >
+      {options.map((o) => (
+        <option key={String(o.value)} value={String(o.value)}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function SupplyForm({
+  supply,
+  onChange,
+  enums,
+  locale,
+  text,
+}: {
+  supply: Supply;
+  onChange: (change: Partial<Supply>) => void;
+  enums: Enums;
+  locale: Locale;
+  text: ProjectText;
+}) {
+  return (
+    <details className="panel-block">
+      <summary>
+        {text.supply} : {fmt(supply.kva, locale, 0)} kVA · {supply.earthing}
+      </summary>
+      <div className="fields">
+        <Field label={text.transformerKva}>
+          <NumberInput value={supply.kva} min={1} onChange={(v) => v && onChange({ kva: v })} />
+        </Field>
+        <Field label={text.ukr}>
+          <NumberInput value={supply.ukr} min={0.5} max={20} onChange={(v) => v && onChange({ ukr: v })} />
+        </Field>
+        <Field label={text.losses}>
+          <NumberInput value={supply.losses_w} min={0} onChange={(v) => v !== null && onChange({ losses_w: v })} />
+        </Field>
+        <Field label={text.mvVoltage}>
+          <NumberInput value={supply.mv_kv} min={1} max={230} onChange={(v) => v && onChange({ mv_kv: v })} />
+        </Field>
+        <Field label={text.mvScMax}>
+          <NumberInput value={supply.mv_sc_max_ka} min={0.1} onChange={(v) => v && onChange({ mv_sc_max_ka: v })} />
+        </Field>
+        <Field label={text.mvScMin}>
+          <NumberInput value={supply.mv_sc_min_ka} min={0.1} onChange={(v) => v && onChange({ mv_sc_min_ka: v })} />
+        </Field>
+        <Field label={text.lvVoltage}>
+          <NumberInput value={supply.lv_v} min={100} max={1000} onChange={(v) => v && onChange({ lv_v: v })} />
+        </Field>
+        <Field label={text.earthing}>
+          <Select
+            value={supply.earthing}
+            options={(["TN", "TT", "IT"] as const).map((v) => ({ value: v, label: v }))}
+            onChange={(v) => onChange({ earthing: v })}
+          />
+        </Field>
+        {enums.supplies.length > 0 && (
+          <Field label={text.installationType}>
+            <Select
+              value={supply.installation_type}
+              options={enums.supplies.map((v) => ({ value: v, label: label(v, locale) }))}
+              onChange={(v) => onChange({ installation_type: v })}
+            />
+          </Field>
+        )}
+        <Field label={text.targetPf}>
+          <NumberInput value={supply.target_pf ?? null} min={0.5} max={1} optional onChange={(v) => onChange({ target_pf: v })} />
+        </Field>
+        {supply.earthing === "TT" && (
+          <>
+            <Field label={text.rcd}>
+              <NumberInput value={supply.rcd_ma} min={1} optional onChange={(v) => onChange({ rcd_ma: v })} />
+            </Field>
+            <Field label={text.earthResistance}>
+              <NumberInput value={supply.ra_ohm} min={0.01} optional onChange={(v) => onChange({ ra_ohm: v })} />
+            </Field>
+          </>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function LayingFields({
+  value,
+  onChange,
+  enums,
+  locale,
+  text,
+  threePhase,
+}: {
+  threePhase: boolean;
+  value: Laying;
+  onChange: (value: Laying) => void;
+  enums: Enums;
+  locale: Locale;
+  text: ProjectText;
+}) {
+  const set = (change: Partial<Laying>) => onChange({ ...value, ...change });
+  return (
+    <>
+      <Field label={text.method}>
+        <Select value={value.method} options={METHODS.map((m) => ({ value: m, label: m }))} onChange={(m) => set({ method: m })} />
+      </Field>
+      <Field label={text.material}>
+        <Select
+          value={value.conductor_material}
+          options={(["copper", "aluminium"] as const).map((m) => ({ value: m, label: label(m, locale) }))}
+          onChange={(m) => set({ conductor_material: m })}
+        />
+      </Field>
+      <Field label={text.insulation}>
+        <Select
+          value={value.insulation}
+          options={(["PVC", "XLPE", "EPR"] as const).map((m) => ({ value: m, label: m }))}
+          onChange={(m) => set({ insulation: m })}
+        />
+      </Field>
+      <Field label={text.ambient}>
+        <NumberInput value={value.ambient_temperature_c} min={-40} max={90} onChange={(v) => v !== null && set({ ambient_temperature_c: v })} />
+      </Field>
+      <Field label={text.circuits}>
+        <NumberInput
+          value={value.circuits_in_group}
+          min={1}
+          max={50}
+          onChange={(v) => v && set({ circuits_in_group: Math.round(v), grouping_arrangement: value.grouping_arrangement ?? enums.grouping[0] ?? null })}
+        />
+      </Field>
+      {threePhase && !["F", "G"].includes(value.method) && (
+        <Field label={text.harmonics}>
+          <NumberInput
+            value={value.third_harmonic_percent ?? null}
+            min={0}
+            max={100}
+            optional
+            placeholder="0"
+            onChange={(v) => set({ third_harmonic_percent: v })}
+          />
+        </Field>
+      )}
+      {value.circuits_in_group > 1 && enums.grouping.length > 0 && (
+        <Field label={text.arrangement}>
+          <Select
+            value={value.grouping_arrangement ?? enums.grouping[0]}
+            options={enums.grouping.map((g) => ({ value: g, label: label(g, locale) }))}
+            onChange={(g) => set({ grouping_arrangement: g })}
+          />
+        </Field>
+      )}
+    </>
+  );
+}
+
+function ItemPanel({
+  item,
+  state,
+  result,
+  stale,
+  enums,
+  locale,
+  text,
+  onChange,
+  onAdd,
+  onDuplicate,
+  onRemove,
+}: {
+  item: Item;
+  state: ProjectState;
+  result: ElementResult | undefined;
+  stale: boolean;
+  enums: Enums;
+  locale: Locale;
+  text: ProjectText;
+  onChange: (change: (item: Item) => Item) => void;
+  onAdd: (kind: "board" | "load", parent: BoardItem) => void;
+  onDuplicate: (item: LoadItem) => void;
+  onRemove: (item: Item) => void;
+}) {
+  const set = (change: Partial<BoardItem> | Partial<LoadItem>) => onChange((i) => ({ ...i, ...change }) as Item);
+  const hasChildren = item.kind === "board" && childrenOf(state, item.id).length > 0;
+  const excluded = item.kind === "board" ? descendants(state, item.id) : new Set<string>();
+  const parentOptions = boards(state).filter((b) => b.id !== item.id && !excluded.has(b.id));
+
+  return (
+    <div className="panel-block">
+      <div className="panel-title">
+        <span className="kind">{item.kind === "board" ? text.board : text.load}</span>
+        <ResultBadge result={result} stale={stale} text={text} />
+      </div>
+      <div className="fields">
+        <Field label={text.name}>
+          <input value={item.name} maxLength={80} onChange={(e) => set({ name: e.target.value })} />
+        </Field>
+        {item.kind === "board" ? (
+          <Field label={text.parent}>
+            <Select
+              value={item.parent ?? ""}
+              options={[{ value: "", label: text.fromTransformer }, ...parentOptions.map((b) => ({ value: b.id, label: b.name }))]}
+              onChange={(v) => set({ parent: v || null })}
+            />
+          </Field>
+        ) : (
+          <Field label={text.parent}>
+            <Select value={item.board} options={parentOptions.map((b) => ({ value: b.id, label: b.name }))} onChange={(v) => set({ board: v })} />
+          </Field>
+        )}
+        {item.kind === "load" && (
+          <>
+            <Field label={text.typical}>
+              <select
+                value=""
+                title={text.typicalHint}
+                onChange={(e) => {
+                  const preset = TYPICAL_LOADS.find((t) => t.key === e.target.value);
+                  if (preset)
+                    set({
+                      power_kw: preset.kw,
+                      power_factor: preset.pf,
+                      phases: preset.phases,
+                      use: preset.use,
+                      laying: { ...item.laying, method: preset.method },
+                    });
+                }}
+              >
+                <option value="">…</option>
+                {TYPICAL_LOADS.map((t) => (
+                  <option key={t.key} value={t.key}>
+                    {text.typicalNames[t.key]}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label={text.powerKw}>
+              <NumberInput value={item.power_kw} min={0.001} onChange={(v) => v && set({ power_kw: v })} />
+            </Field>
+            <Field label={text.powerFactor}>
+              <NumberInput value={item.power_factor} min={0.05} max={1} onChange={(v) => v && set({ power_factor: v })} />
+            </Field>
+            <Field label={text.phases}>
+              <Select
+                value={item.phases}
+                options={[
+                  { value: 1 as const, label: text.single },
+                  { value: 3 as const, label: text.three },
+                ]}
+                onChange={(v) => set({ phases: v })}
+              />
+            </Field>
+            <Field label={text.use}>
+              <Select value={item.use} options={enums.uses.map((u) => ({ value: u, label: label(u, locale) }))} onChange={(v) => set({ use: v })} />
+            </Field>
+          </>
+        )}
+        <Field label={text.length}>
+          <NumberInput value={item.length_m} min={item.kind === "load" ? 0.1 : 0} max={10000} onChange={(v) => v !== null && set({ length_m: v })} />
+        </Field>
+        {item.kind === "board" && (
+          <Field label={text.ks}>
+            <NumberInput value={item.diversity_factor} min={0.05} max={1} onChange={(v) => v && set({ diversity_factor: v })} />
+          </Field>
+        )}
+        <Field label={text.curve}>
+          <Select value={item.curve} options={(["B", "C", "D"] as const).map((c) => ({ value: c, label: c }))} onChange={(v) => set({ curve: v })} />
+        </Field>
+      </div>
+
+      <details className="advanced">
+        <summary>{text.advanced}</summary>
+        <div className="fields">
+          <LayingFields
+            value={item.laying}
+            onChange={(l) => set({ laying: l })}
+            enums={enums}
+            locale={locale}
+            text={text}
+            threePhase={item.kind === "board" || item.phases === 3}
+          />
+          {item.kind === "load" && (
+            <Field label={text.ku}>
+              <NumberInput value={item.utilisation_factor} min={0.05} max={1} onChange={(v) => v && set({ utilisation_factor: v })} />
+            </Field>
+          )}
+          {item.kind === "load" && (
+            <>
+              <p className="fields-heading">{text.motorStart}</p>
+              <Field label={text.startRatio}>
+                <NumberInput value={item.starting_current_ratio ?? null} min={1} max={20} optional onChange={(v) => set({ starting_current_ratio: v })} />
+              </Field>
+              {item.starting_current_ratio ? (
+                <>
+                  <Field label={text.startPf}>
+                    <NumberInput value={item.starting_power_factor ?? null} min={0.05} max={1} optional onChange={(v) => set({ starting_power_factor: v })} />
+                  </Field>
+                  <Field label={text.startLimit}>
+                    <NumberInput value={item.starting_drop_limit_percent ?? null} min={0.5} max={50} optional onChange={(v) => set({ starting_drop_limit_percent: v })} />
+                  </Field>
+                </>
+              ) : null}
+            </>
+          )}
+          <Field label={text.imposedRating}>
+            <NumberInput value={item.rated_current_a} min={0.5} optional placeholder={text.automatic} onChange={(v) => set({ rated_current_a: v })} />
+          </Field>
+          {item.kind === "board" && (
+            <Field label={text.imposedMagnetic}>
+              <NumberInput value={item.magnetic_setting_a} min={1} optional placeholder={text.automatic} onChange={(v) => set({ magnetic_setting_a: v })} />
+            </Field>
+          )}
+          <Field label={text.imposedSection}>
+            <NumberInput value={item.section_mm2} min={1.5} optional placeholder={text.automatic} onChange={(v) => set({ section_mm2: v })} />
+          </Field>
+        </div>
+      </details>
+
+      <div className="row">
+        {item.kind === "board" ? (
+          <>
+            <button type="button" onClick={() => onAdd("load", item)}>
+              {text.addLoad}
+            </button>
+            <button type="button" onClick={() => onAdd("board", item)}>
+              {text.addBoard}
+            </button>
+          </>
+        ) : (
+          <button type="button" onClick={() => onDuplicate(item)}>
+            {text.duplicate}
+          </button>
+        )}
+        <button
+          type="button"
+          className="danger"
+          onClick={() => onRemove(item)}
+          disabled={hasChildren || (item.kind === "board" && item.parent === null && boards(state).filter((b) => b.parent === null).length === 1)}
+          title={hasChildren ? text.removeBlocked : undefined}
+        >
+          {text.remove}
+        </button>
+      </div>
+
+      {result && !stale && <ResultDetails result={result} locale={locale} text={text} />}
+    </div>
+  );
+}
+
+function ResultBadge({ result, stale, text }: { result: ElementResult | undefined; stale: boolean; text: ProjectText }) {
+  if (!result || stale) return null;
+  if (result.refused) return <span className="badge badge-warn">{text.refused}</span>;
+  return <span className={`badge ${result.compliant ? "badge-ok" : "badge-ko"}`}>{result.compliant ? text.ok : text.ko}</span>;
+}
+
+function ResultDetails({ result, locale, text }: { result: ElementResult; locale: Locale; text: ProjectText }) {
+  if (result.refused) {
+    return (
+      <p className="error" role="status">
+        {text.refused} : {result.refused}
+      </p>
+    );
+  }
+  const d = result.device;
+  const rows: [string, string][] = [
+    [text.ib, `${fmt(result.ib_a, locale)} A`],
+    [
+      text.device,
+      d
+        ? `${d.kind === "mcb" ? text.mcb : text.adjustable} ${deviceLabel(result, locale)}${d.magnetic_setting_a ? ` · Im ${fmt(d.magnetic_setting_a, locale, 0)} A` : ""}`
+        : "–",
+    ],
+    [text.breaking, d?.breaking_capacity_needed_a ? `≥ ${fmt(d.breaking_capacity_needed_a / 1000, locale)} kA` : "–"],
+    [text.section, `${fmt(result.section_mm2, locale)} mm² · ${text.pe} ${fmt(result.pe_mm2, locale)} mm²`],
+    [text.iz, `${fmt(result.iz_a, locale)} A`],
+    [text.drop, `${fmt(result.drop_percent, locale, 2)} %`],
+    [
+      text.dropTotal,
+      `${fmt(result.drop_from_origin_percent, locale, 2)} %${result.drop_limit_percent ? ` (≤ ${fmt(result.drop_limit_percent, locale)} %)` : ""}`,
+    ],
+  ];
+  if (result.starting_drop_percent !== null) rows.push([text.startDrop, `${fmt(result.starting_drop_percent, locale, 2)} %`]);
+  if (result.short_circuit_max_length_m !== null)
+    rows.push([text.scLmax, `${fmt(result.short_circuit_max_length_m, locale, 0)} m`]);
+  if (result.max_length_m !== null) rows.push([text.lmax, `${fmt(result.max_length_m, locale, 0)} m`]);
+  const sel = result.selectivity;
+  if (sel)
+    rows.push([
+      `${text.selectivity} (${sel.upstream})`,
+      sel.total
+        ? text.selectivityText.total
+        : sel.limit_a > 0
+          ? fill(text.selectivityText.partial, {
+              limit: sel.limit_a < 1000 ? `${fmt(sel.limit_a, locale, 0)} A` : `${fmt(sel.limit_a / 1000, locale, 1)} kA`,
+            })
+          : text.selectivityText.none,
+    ]);
+  if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
+  if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
+  return (
+    <div className="result-details">
+      <h4>{text.results}</h4>
+      <dl>
+        {rows.map(([k, v]) => (
+          <div key={k} className="result-row">
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <h4>{text.checks}</h4>
+      <ul className="checks">
+        {result.checks.map((c) => (
+          <li key={c.key} className={c.compliant ? "status-ok" : "status-fail"}>
+            <span aria-hidden="true">{c.compliant ? "✓" : "✗"}</span> {text.checkNames[c.key] ?? c.key} : {decimals(`${c.value} ${c.requirement}`, locale)}
+          </li>
+        ))}
+      </ul>
+      {result.corrections.length > 0 && (
+        <>
+          <h4>{text.corrections}</h4>
+          <ul>
+            {result.corrections.map((c, i) => (
+              <li key={i}>{fill(text.correctionText[c.key] ?? c.key, c.params, locale)}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {result.unchecked.length > 0 && (
+        <>
+          <h4>{text.unchecked}</h4>
+          <ul className="muted">
+            {result.unchecked.map((u) => (
+              <li key={u}>{text.uncheckedText[u] ?? u}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
