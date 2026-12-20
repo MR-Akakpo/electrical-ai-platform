@@ -58,6 +58,9 @@ unifilaire dimensionné et le recalcule à chaque modification :
 - section par courant admissible, puis relevée si la chute de tension depuis
   l'origine ou la longueur maximale protégée (TN) l'exige, en choisissant le
   câble qui économise le plus de chute par cuivre ajouté ;
+- au-delà de 240 mm² par câble, câbles en parallèle (jusqu'à 8), comptés
+  comme circuits groupés, avec chute de tension, Icc et longueurs maximales
+  recalculés ; le nombre de câbles peut aussi être imposé ;
 - PE, Icc maximal et minimal à chaque tableau (IEC 60909-0, résistances
   IEC 60228 recoupées) ;
 - badge vert ou rouge par départ, corrections appliquées et points non

@@ -3,7 +3,7 @@
 import type { Locale } from "@/i18n/messages";
 import type { ProjectText } from "@/i18n/project";
 
-import { childrenOf, type ElementResult, type Item, type ProjectState } from "./project-model";
+import { childrenOf, times, type ElementResult, type Item, type ProjectState } from "./project-model";
 
 const COLUMN = 150;
 const LEVEL = 180;
@@ -122,7 +122,7 @@ export function Diagram({
         const section = result?.section_mm2;
         const lines = [
           deviceLabel(result, locale),
-          section ? `${fmt(section, locale)} mm² · ${fmt(item.length_m, locale, 0)} m` : `${fmt(item.length_m, locale, 0)} m`,
+          section ? `${times(result?.parallel, fmt(section, locale))} mm² · ${fmt(item.length_m, locale, 0)} m` : `${fmt(item.length_m, locale, 0)} m`,
           result?.drop_from_origin_percent !== null && result?.drop_from_origin_percent !== undefined
             ? `ΔU ${fmt(result.drop_from_origin_percent, locale, 2)} %`
             : "",

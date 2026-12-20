@@ -73,6 +73,7 @@ from elec_engine.standards.iec.cable_sizing import (
     FREE_AIR_METHODS,
     SECTIONS,
     Installation,
+    SectionChoice,
     select_section,
 )
 from elec_engine.standards.iec.protective_conductor import simplified_pe_section
@@ -115,6 +116,10 @@ DEFAULT_MAGNETIC_MULTIPLE = 10.0  # adjustable breakers: Im = 10 · Ir unless im
 RESISTANCE_TABLE = "iec_60228.conductor_resistance"
 MAX_STEPS = 200
 TN_METHOD_MAX_SECTION = 240.0
+# Automatic sizing: at most 240 mm² per cable (the protection length checks
+# are not given above), then cables in parallel, up to eight.
+MAX_AUTO_SECTION = TN_METHOD_MAX_SECTION
+MAX_PARALLEL = 8
 
 
 class Earthing(StrEnum):
@@ -165,6 +170,7 @@ class Board:
     magnetic_setting_a: float | None = None  # imposed Im (adjustable breakers)
     curve: Curve = Curve.C
     section_mm2: float | None = None  # imposed section
+    parallel_cables: int | None = None  # imposed number of cables in parallel
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,6 +187,7 @@ class Load:
     curve: Curve = Curve.C
     rated_current_a: float | None = None
     section_mm2: float | None = None
+    parallel_cables: int | None = None
     # Motors: the engineer's data (manufacturer's Id/In and cos φ at start,
     # and the acceptable drop for the driven machine). No default is assumed.
     starting_current_ratio: float | None = None  # Id / In
@@ -235,8 +242,9 @@ class Element:
     parent: str | None
     ib_a: float | None = None
     device: Device | None = None
-    section_mm2: float | None = None
-    pe_mm2: float | None = None
+    section_mm2: float | None = None  # per cable
+    parallel: int = 1  # cables in parallel
+    pe_mm2: float | None = None  # per cable
     iz_a: float | None = None
     length_m: float = 0.0
     drop_percent: float | None = None
@@ -313,7 +321,9 @@ class _Cable:
     q_var: float = 0.0
     device: Device | None = None
     imposed_section: float | None = None
+    imposed_parallel: int | None = None
     section: float = 0.0
+    parallel: int = 1
     iz: float = 0.0
     drop: float = 0.0
     limit: float | None = None
@@ -331,6 +341,10 @@ def _sections(laying: Laying) -> tuple[float, ...]:
 
 def _fmt(value: float) -> str:
     return f"{value:g}"
+
+
+def _label(parallel: int, section: float) -> str:
+    return f"{parallel} × {_fmt(section)}" if parallel > 1 else _fmt(section)
 
 
 def _device(
@@ -439,6 +453,7 @@ class _Design:
                 load.power_factor,
                 load.use,
                 imposed_section=load.section_mm2,
+                imposed_parallel=load.parallel_cables,
             )
             cable.ib = design_current(
                 load.power_w * load.utilisation_factor, voltage, system, load.power_factor
@@ -470,6 +485,7 @@ class _Design:
                 "other uses",
                 ib=ks * current,
                 imposed_section=board.section_mm2,
+                imposed_parallel=board.parallel_cables,
             )
             cable.p_w = ks * active
             cable.q_var = ks * reactive
@@ -498,15 +514,64 @@ class _Design:
 
     # -- sections, drops and fault protection
 
-    def size(self, cable: _Cable, minimum: float) -> None:
+    def installation(self, cable: _Cable, parallel: int) -> Installation:
+        """Laying of one of ``parallel`` cables: the others count as circuits
+        of the same group (IEC 60364-5-52, 523.7), whose arrangement must be
+        given: no arrangement is assumed."""
+        laying = cable.laying
+        if parallel > 1:
+            if laying.grouping_arrangement is None:
+                raise InvalidInputError(
+                    f"{parallel} cables in parallel for {cable.name!r} form a group: "
+                    "give the grouping arrangement"
+                )
+            laying = replace(laying, circuits_in_group=laying.circuits_in_group + parallel - 1)
+        return laying.installation(cable.loaded)
+
+    def size(self, cable: _Cable, minimum: float, parallel: int | None = None) -> None:
+        """Smallest section ≥ ``minimum`` with Iz ≥ In.
+
+        With ``parallel`` (or an imposed number) the number of cables is
+        fixed; otherwise the fewest cables in parallel are taken, each at
+        most 240 mm² (the largest section the protection length checks are
+        given for). A single larger cable is kept only when no parallel
+        arrangement fits, and its protection is then reported unchecked.
+        """
         assert cable.device is not None
-        choice = select_section(
-            cable.device.rating_a,
-            cable.laying.installation(cable.loaded),
-            minimum_section_mm2=minimum,
-        )
+        fixed = parallel or cable.imposed_parallel
+        if fixed is not None and not 1 <= fixed <= MAX_PARALLEL:
+            raise InvalidInputError(f"Cables in parallel: 1 to {MAX_PARALLEL}")
+        counts = [fixed] if fixed else list(range(1, MAX_PARALLEL + 1))
+        free = cable.imposed_section is not None or minimum > MAX_AUTO_SECTION
+        oversize: tuple[int, SectionChoice] | None = None
+        error: ElecEngineError | None = None
+        for n in counts:
+            try:
+                choice = select_section(
+                    cable.device.rating_a / n,
+                    self.installation(cable, n),
+                    minimum_section_mm2=minimum,
+                )
+            except ElecEngineError as exc:
+                error = exc
+                if n > 1 and cable.laying.grouping_arrangement is None:
+                    break  # parallel cables need the group arrangement: none assumed
+                continue
+            if choice.cross_section_mm2 > MAX_AUTO_SECTION and not free:
+                oversize = oversize or (n, choice)
+                continue
+            self._apply(cable, n, choice)
+            return
+        if oversize is not None:
+            self._apply(cable, *oversize)
+            return
+        assert error is not None
+        raise error
+
+    def _apply(self, cable: _Cable, parallel: int, choice: SectionChoice) -> None:
+        cable.parallel = parallel
         cable.section = choice.cross_section_mm2
-        cable.iz = choice.capacity.value
+        cable.iz = parallel * choice.capacity.value
         cable.traces = [choice.capacity, *choice.factors]
         self.evaluate(cable)
 
@@ -516,7 +581,7 @@ class _Design:
             cable.drop = 0.0
         else:
             vd = check_voltage_drop(
-                cable.ib,
+                cable.ib / cable.parallel,
                 cable.length_m,
                 cable.voltage_v,
                 cable.system,
@@ -541,19 +606,22 @@ class _Design:
             if note not in cable.unchecked:
                 cable.unchecked.append(note)
             return
+        # n identical cables in parallel: phase and neutral both n times
+        # larger, so the far-end short-circuit length is n times longer.
         sc = short_circuit_max_length(
             cable.section, cable.device.trip_current_a, cable.laying.conductor_material, p.u0_v
         )
-        cable.sc_lmax = sc.value
+        cable.sc_lmax = cable.parallel * sc.value
         self.sources.extend(sc.sources)
         if p.earthing is Earthing.TN:
-            pe = simplified_pe_section(cable.section)
+            pe = simplified_pe_section(cable.section)  # one PE in each cable
             lmax = tn_max_length(
                 cable.section,
-                pe.value,
+                cable.parallel * pe.value,
                 cable.device.trip_current_a,
                 cable.laying.conductor_material,
                 p.u0_v,
+                parallel_phase_conductors=cable.parallel,
             )
             cable.lmax = lmax.value
             self.sources.extend(pe.sources + lmax.sources)
@@ -566,22 +634,38 @@ class _Design:
             return "section_raised_fault_protection"
         return None
 
-    def next_section(self, cable: _Cable) -> float | None:
-        larger = [s for s in _sections(cable.laying) if s > cable.section]
-        return larger[0] if larger else None
+    def next_size(self, cable: _Cable) -> tuple[int, float] | None:
+        """Next larger arrangement: the next section of the same number of
+        cables (up to 240 mm²), then one more cable in parallel with the
+        smallest section that adds copper."""
+        sections = _sections(cable.laying)
+        n, current = cable.parallel, cable.section
+        cap = math.inf if current > MAX_AUTO_SECTION else MAX_AUTO_SECTION
+        larger = [s for s in sections if current < s <= cap]
+        if larger:
+            return n, larger[0]
+        if (
+            cable.imposed_parallel is not None
+            or n >= MAX_PARALLEL
+            or cable.laying.grouping_arrangement is None
+            or current > MAX_AUTO_SECTION
+        ):
+            return None
+        more = [s for s in sections if (n + 1) * s > n * current]
+        return (n + 1, more[0]) if more else None
 
     def raise_section(self, cable: _Cable, reason: str) -> bool:
-        target = self.next_section(cable)
+        target = self.next_size(cable)
         if target is None:
             return False
-        before = _fmt(cable.section)
-        self.size(cable, target)
+        before = _label(cable.parallel, cable.section)
+        self.size(cable, target[1], target[0])
         previous = next((c for c in cable.corrections if c.key == reason), None)
         if previous is not None:  # one correction per reason: first to last section
             before = dict(previous.params)["from"]
             cable.corrections.remove(previous)
         cable.corrections.append(
-            Correction(reason, (("from", before), ("to", _fmt(cable.section))))
+            Correction(reason, (("from", before), ("to", _label(cable.parallel, cable.section))))
         )
         return True
 
@@ -611,7 +695,7 @@ class _Design:
                 pieces.append((cable.ib, cable.power_factor))
             for current, pf in pieces:
                 vd = check_voltage_drop(
-                    current,
+                    current / cable.parallel,
                     cable.length_m,
                     cable.voltage_v if cable is not motor else motor.voltage_v,
                     cable.system,
@@ -629,16 +713,19 @@ class _Design:
         for name in self._order_top_down():
             cable = self.cables[name]
             try:
-                self.size(cable, 0.0)
-                if cable.imposed_section is not None:
+                if cable.imposed_section is None:
+                    self.size(cable, 0.0)
+                else:
+                    n = cable.imposed_parallel or 1
+                    self.size(cable, 0.0, n)
                     if cable.imposed_section < cable.section:
                         cable.refused = (
-                            f"imposed section {_fmt(cable.imposed_section)} mm² is below "
-                            f"the {_fmt(cable.section)} mm² needed for Iz ≥ "
+                            f"imposed section {_label(n, cable.imposed_section)} mm² is below "
+                            f"the {_label(n, cable.section)} mm² needed for Iz ≥ "
                             f"{_fmt(cable.device.rating_a if cable.device else 0)} A"
                         )
                     else:
-                        self.size(cable, cable.imposed_section)
+                        self.size(cable, cable.imposed_section, n)
             except ElecEngineError as error:
                 cable.refused = str(error)
         # Protection (short circuit at the far end, then persons in TN) on each
@@ -689,11 +776,13 @@ class _Design:
         several loads is raised before a long final circuit when that costs
         less. The drop is taken as resistive (∝ 1/S) for this ordering only;
         the result is always recalculated exactly."""
-        target = self.next_section(cable)
+        target = self.next_size(cable)
         if target is None:
             return -1.0
-        saved = cable.drop * (1 - cable.section / target)
-        added = (target - cable.section) * cable.length_m * cable.loaded
+        before = cable.parallel * cable.section
+        after = target[0] * target[1]
+        saved = cable.drop * (1 - before / after)
+        added = (after - before) * cable.length_m * cable.loaded
         return saved / added
 
     def _try_raise(self, cable: _Cable, reason: str) -> bool:
@@ -720,7 +809,7 @@ class _Design:
         r20 = self.resistance.lookup(
             conductor_material=cable.laying.conductor_material, cross_section=cable.section
         )
-        return Cable(r20, DEFAULT_REACTANCE_MOHM_PER_M, cable.length_m)
+        return Cable(r20, DEFAULT_REACTANCE_MOHM_PER_M, cable.length_m, cable.parallel)
 
     def short_circuits(self) -> dict[str | None, tuple[float, float]]:
         s = self.project.supply
@@ -870,13 +959,17 @@ class _Design:
             ),
             Check(
                 "section",
-                f"S = {_fmt(cable.section)} mm², Iz = {cable.iz:.1f} A",
+                f"S = {_label(cable.parallel, cable.section)} mm², Iz = {cable.iz:.1f} A",
                 f"Iz ≥ In = {_fmt(device.rating_a)} A",
                 cable.iz >= device.rating_a - 1e-9,
                 tuple(cable.traces[:1]),
             ),
         ]
         unchecked = list(cable.unchecked)
+        if cable.parallel > 1:
+            unchecked.append(
+                "parallel cables: same length, section and routing (equal current sharing)"
+            )
         total = self.total_drop(cable.name)
         limit = cable.limit
         if cable.kind == "load":
@@ -961,6 +1054,7 @@ class _Design:
             **base,  # type: ignore[arg-type]
             device=device,
             section_mm2=cable.section,
+            parallel=cable.parallel,
             pe_mm2=simplified_pe_section(cable.section).value,
             iz_a=cable.iz,
             drop_percent=cable.drop,

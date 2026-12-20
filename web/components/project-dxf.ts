@@ -181,7 +181,7 @@ export function diagramDxf(
     dxf.line(layer, p.x, parentY + 34, p.x, p.y);
     const labels = [
       deviceLabel(result, locale),
-      result?.section_mm2 ? `${fmt(result.section_mm2, locale)} mm2 - ${fmt(item.length_m, locale, 0)} m` : `${fmt(item.length_m, locale, 0)} m`,
+      result?.section_mm2 ? `${result.parallel > 1 ? `${result.parallel}x` : ""}${fmt(result.section_mm2, locale)} mm2 - ${fmt(item.length_m, locale, 0)} m` : `${fmt(item.length_m, locale, 0)} m`,
       result?.drop_from_origin_percent !== null && result?.drop_from_origin_percent !== undefined
         ? `dU ${fmt(result.drop_from_origin_percent, locale, 2)} %`
         : "",

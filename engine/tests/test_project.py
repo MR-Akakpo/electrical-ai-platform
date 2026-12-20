@@ -3,7 +3,12 @@ from dataclasses import replace
 
 import pytest
 
-from elec_engine.calculations.fault_protection import Curve
+from elec_engine.calculations.design_current import SystemType
+from elec_engine.calculations.fault_protection import (
+    Curve,
+    short_circuit_max_length,
+    tn_max_length,
+)
 from elec_engine.core.errors import InvalidInputError
 from elec_engine.reports.network import Source
 from elec_engine.reports.project import (
@@ -15,7 +20,9 @@ from elec_engine.reports.project import (
     design_project,
 )
 from elec_engine.standards.iec.cable_sizing import select_section
+from elec_engine.standards.iec.protective_conductor import simplified_pe_section
 from elec_engine.standards.iec.short_circuit import lv_three_phase_max
+from elec_engine.standards.iec.voltage_drop import check_voltage_drop
 
 SUPPLY = Source(20_000, 14_434, 11_547, 630_000, 410, 4, 6_500)
 E = Laying("E", insulation="XLPE")
@@ -59,7 +66,7 @@ def test_proposed_diagram_is_complete_and_compliant() -> None:
 
 def test_adjustable_breaker_above_125_a() -> None:
     workshop = Load("Workshop", "TGBT", 90_000, 0.8, 3, 80, E)
-    tgbt = design_project(project(loads=(*LOADS, workshop))).element("TGBT")
+    tgbt = design_project(project(boards=LARGE, loads=(*LOADS, workshop))).element("TGBT")
     assert tgbt.device is not None
     assert tgbt.device.kind == "adjustable"
     assert tgbt.device.rating_a == math.ceil(tgbt.ib_a or 0)
@@ -316,3 +323,75 @@ def test_overloaded_transformer_is_not_compliant() -> None:
     assert result.summary is not None
     assert result.summary.transformer_loading_percent > 100
     assert not result.compliant
+
+
+LADDER = Laying(
+    "E",
+    insulation="XLPE",
+    grouping_arrangement="5. single layer on ladder support or cleats (methods E, F)",
+)
+BIG = Load("Compressor", "TGBT", 400_000, 0.85, 3, 60, LADDER)
+LARGE = (replace(BOARDS[0], laying=LADDER), BOARDS[1])
+
+
+def test_large_circuit_goes_to_cables_in_parallel_counted_as_a_group() -> None:
+    result = design_project(project(boards=LARGE, loads=(*LOADS, BIG)))
+    big = result.element("Compressor")
+    assert big.device is not None and big.section_mm2 is not None
+    assert big.parallel == 2
+    assert big.section_mm2 <= 240
+    one = select_section(
+        big.device.rating_a / 2, replace(LADDER, circuits_in_group=2).installation(3)
+    )
+    assert big.section_mm2 == one.cross_section_mm2
+    assert big.iz_a == pytest.approx(2 * one.capacity.value)
+    sc = short_circuit_max_length(big.section_mm2, big.device.trip_current_a, "copper", 230)
+    assert big.short_circuit_max_length_m == pytest.approx(2 * sc.value)
+    pe = simplified_pe_section(big.section_mm2).value
+    tn = tn_max_length(
+        big.section_mm2, 2 * pe, big.device.trip_current_a, parallel_phase_conductors=2
+    )
+    assert big.max_length_m == pytest.approx(tn.value)
+    drop = check_voltage_drop(
+        (big.ib_a or 0) / 2,
+        60,
+        400,
+        SystemType.THREE_PHASE,
+        "copper",
+        big.section_mm2,
+        0.85,
+        "B: supplied from a private LV supply",
+        "other uses",
+    )
+    assert big.drop_percent == pytest.approx(drop.drop.percent.value)
+    assert any("parallel cables" in note for note in big.unchecked)
+
+
+def test_without_an_arrangement_no_parallel_is_assumed() -> None:
+    single = replace(LADDER, grouping_arrangement=None)
+    alone = replace(BIG, power_w=330_000, laying=single)
+    big = design_project(project(boards=LARGE, loads=(*LOADS, alone))).element("Compressor")
+    assert big.parallel == 1
+    assert big.section_mm2 is not None and big.section_mm2 > 240
+    assert "conventional method not given above 240 mm²" in big.unchecked
+    too_big = replace(BIG, laying=single)
+    refused = design_project(project(boards=LARGE, loads=(*LOADS, too_big)))
+    reason = refused.element("Compressor").refused
+    assert reason is not None and "2 cables in parallel" in reason
+
+
+def test_imposed_cables_in_parallel() -> None:
+    kept = replace(BIG, parallel_cables=3, section_mm2=185)
+    big = design_project(project(boards=LARGE, loads=(*LOADS, kept))).element("Compressor")
+    assert (big.parallel, big.section_mm2) == (3, 185)
+    small = replace(BIG, parallel_cables=2, section_mm2=95)
+    refused = design_project(project(boards=LARGE, loads=(*LOADS, small))).element("Compressor")
+    assert refused.refused is not None and "2 × 95 mm²" in refused.refused
+
+
+def test_raising_a_long_circuit_can_add_a_cable_in_parallel() -> None:
+    far = replace(BIG, length_m=400)
+    big = design_project(project(boards=LARGE, loads=(*LOADS, far))).element("Compressor")
+    assert big.parallel > 2
+    assert big.compliant
+    assert any(" × " in dict(c.params)["to"] for c in big.corrections)
