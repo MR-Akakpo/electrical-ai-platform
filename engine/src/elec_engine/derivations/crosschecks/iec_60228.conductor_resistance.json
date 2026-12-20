@@ -1,0 +1,497 @@
+{
+ "table_id": "iec_60228.conductor_resistance",
+ "observations": [
+  {
+   "source": "mycableengineering_iec60228",
+   "decimals": 4,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 12.1
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 7.41
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 4.61
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 3.08
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 1.83
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 3.08
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 1.91
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 0.727
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 0.524
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 0.868
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 0.387
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 0.641
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 0.268
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 0.443
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 0.193
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 0.32
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 0.153
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 0.253
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 0.124
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 0.206
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 0.0991
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 0.164
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 0.0754
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 0.125
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 0.0601
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 0.1
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 0.047
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 0.0778
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 0.0366
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 0.0605
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 0.0283
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 0.0469
+    }
+   ],
+   "note": "Values in mΩ/m (= Ω/km); class 2, plain copper; no aluminium below 10 mm²."
+  },
+  {
+   "source": "bayka_conductor_resistance",
+   "decimals": 4,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 12.1
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 7.41
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 4.61
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 3.08
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 1.83
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 3.08
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 1.15
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 1.91
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 0.727
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 0.524
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 0.868
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 0.387
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 0.641
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 0.268
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 0.443
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 0.193
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 0.32
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 0.153
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 0.253
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 0.124
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 0.206
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 0.0991
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 0.164
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 0.0754
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 0.125
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 0.0601
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 0.1
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 0.047
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 0.0778
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 0.0366
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 0.0605
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 0.0283
+    },
+    {
+     "at": {
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 0.0469
+    }
+   ],
+   "note": "Values in Ω/km, classes 1 and 2 combined; no aluminium below 10 mm²."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

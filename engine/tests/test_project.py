@@ -1,0 +1,156 @@
+import math
+
+import pytest
+
+from elec_engine.calculations.fault_protection import Curve
+from elec_engine.core.errors import InvalidInputError
+from elec_engine.reports.network import Source
+from elec_engine.reports.project import (
+    Board,
+    Earthing,
+    Laying,
+    Load,
+    Project,
+    design_project,
+)
+from elec_engine.standards.iec.cable_sizing import select_section
+from elec_engine.standards.iec.short_circuit import lv_three_phase_max
+
+SUPPLY = Source(20_000, 14_434, 11_547, 630_000, 410, 4, 6_500)
+E = Laying("E", insulation="XLPE")
+C = Laying("C")
+B1 = Laying("B1")
+BOARDS = (Board("TGBT", None, 10, E), Board("TD1", "TGBT", 40, C, diversity_factor=0.8))
+LOADS = (
+    Load("Lighting", "TD1", 2_000, 0.9, 1, 30, B1, use="lighting"),
+    Load("Sockets", "TD1", 3_500, 0.9, 1, 25, B1),
+    Load("Motor", "TD1", 15_000, 0.85, 3, 60, C),
+    Load("Pump", "TGBT", 30_000, 0.85, 3, 250, C),
+)
+
+
+def project(**changes: object) -> Project:
+    base = {"supply": SUPPLY, "boards": BOARDS, "loads": LOADS}
+    base.update(changes)
+    return Project(**base)  # type: ignore[arg-type]
+
+
+def test_proposed_diagram_is_complete_and_compliant() -> None:
+    result = design_project(project())
+    assert result.compliant
+    assert [e.name for e in result.elements] == [
+        "TGBT",
+        "TD1",
+        "Lighting",
+        "Sockets",
+        "Motor",
+        "Pump",
+    ]
+    lighting = result.element("Lighting")
+    assert lighting.ib_a == pytest.approx(2_000 / (230 * 0.9))
+    assert lighting.device is not None and lighting.device.rating_a == 10
+    assert lighting.device.trip_current_a == 100  # curve C, 10 In
+    td1 = result.element("TD1")
+    loads = sum(result.element(n).ib_a or 0 for n in ("Lighting", "Sockets", "Motor"))
+    assert td1.ib_a == pytest.approx(0.8 * loads)
+    assert td1.device is not None and td1.device.rating_a == 50
+
+
+def test_adjustable_breaker_above_125_a() -> None:
+    workshop = Load("Workshop", "TGBT", 90_000, 0.8, 3, 80, E)
+    tgbt = design_project(project(loads=(*LOADS, workshop))).element("TGBT")
+    assert tgbt.device is not None
+    assert tgbt.device.kind == "adjustable"
+    assert tgbt.device.rating_a == math.ceil(tgbt.ib_a or 0)
+    assert tgbt.device.trip_current_a == pytest.approx(1.2 * 10 * tgbt.device.rating_a)
+
+
+def test_breaking_capacity_is_the_fault_level_of_the_board_feeding_the_device() -> None:
+    result = design_project(project())
+    origin, _ = lv_three_phase_max(20_000, 14_434, 630_000, 410, 4, 6_500, 400)
+    tgbt, td1 = result.element("TGBT"), result.element("TD1")
+    assert tgbt.device is not None and td1.device is not None
+    assert tgbt.device.breaking_capacity_needed_a == pytest.approx(origin.ik3.value)
+    assert td1.device.breaking_capacity_needed_a == pytest.approx(tgbt.ik3_max_a)
+    assert tgbt.ik3_max_a is not None and td1.ik3_max_a is not None
+    assert td1.ik3_max_a < tgbt.ik3_max_a < origin.ik3.value
+    assert td1.ik3_min_a is not None and td1.ik3_min_a < td1.ik3_max_a
+
+
+def test_iz_is_the_capacity_of_the_chosen_section() -> None:
+    motor = design_project(project()).element("Motor")
+    assert motor.section_mm2 is not None
+    choice = select_section(32, C.installation(3), minimum_section_mm2=motor.section_mm2)
+    assert motor.iz_a == pytest.approx(choice.capacity.value)
+
+
+def test_long_circuit_raised_for_fault_protection_in_tn() -> None:
+    pump = design_project(project()).element("Pump")
+    keys = [c.key for c in pump.corrections]
+    assert keys == ["section_raised_fault_protection"]
+    assert pump.max_length_m is not None and pump.length_m <= pump.max_length_m
+
+
+def test_section_raised_for_voltage_drop() -> None:
+    long_lighting = Load("Lighting", "TD1", 2_000, 0.9, 1, 80, B1, use="lighting")
+    result = design_project(
+        project(
+            loads=(long_lighting,),
+            earthing=Earthing.TT,
+            rcd_residual_current_a=0.03,
+            earth_resistance_ohm=30,
+        )
+    )
+    lighting = result.element("Lighting")
+    assert "section_raised_voltage_drop" in [c.key for c in lighting.corrections]
+    assert lighting.drop_from_origin_percent is not None
+    assert lighting.drop_from_origin_percent <= 6
+    assert result.compliant
+    assert any(c.key == "tt_earth_resistance" for c in lighting.checks)
+
+
+def test_tt_without_earth_data_is_unchecked_not_guessed() -> None:
+    result = design_project(project(earthing=Earthing.TT))
+    assert all(any(u.startswith("TT") for u in e.unchecked) for e in result.elements)
+
+
+def test_imposed_rating_and_section_are_kept() -> None:
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, rated_current_a=40, section_mm2=16)
+    result = design_project(project(loads=(motor,)))
+    element = result.element("Motor")
+    assert element.device is not None and element.device.rating_a == 40
+    assert element.section_mm2 == 16
+
+
+def test_imposed_section_too_small_is_refused_with_its_downstream() -> None:
+    td1 = Board("TD1", "TGBT", 40, C, diversity_factor=0.8, section_mm2=1.5)
+    result = design_project(project(boards=(BOARDS[0], td1)))
+    assert result.element("TD1").refused is not None
+    assert "upstream" in (result.element("Motor").refused or "")
+    assert result.element("Pump").refused is None
+    assert not result.compliant
+
+
+def test_curve_b_trips_at_5_in() -> None:
+    load = Load("Lighting", "TD1", 2_000, 0.9, 1, 30, B1, use="lighting", curve=Curve.B)
+    element = design_project(project(loads=(load,))).element("Lighting")
+    assert element.device is not None and element.device.trip_current_a == 50
+
+
+@pytest.mark.parametrize(
+    "boards",
+    [
+        (Board("A", "B", 10, C), Board("B", "A", 10, C)),
+        (Board("A", "missing", 10, C),),
+        (Board("A", None, 10, C), Board("A", None, 10, C)),
+    ],
+)
+def test_structure_errors(boards: tuple[Board, ...]) -> None:
+    load = Load("L", "A", 1_000, 0.9, 1, 10, B1)
+    with pytest.raises(InvalidInputError):
+        design_project(project(boards=boards, loads=(load,)))
+
+
+def test_board_without_load_is_refused() -> None:
+    with pytest.raises(InvalidInputError):
+        design_project(project(boards=(Board("A", None, 10, C),), loads=()))

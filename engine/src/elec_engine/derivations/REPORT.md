@@ -29,6 +29,7 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.grouping_buried_ducts` | 88 | 0 | 0 | 64 | 0 |
 | `iec_60364_5_52.voltage_drop_limits` | 4 | 0 | 0 | 0 | 0 |
 | `iec_60364_5_52.voltage_drop_resistivity` | 2 | 0 | 0 | 0 | 0 |
+| `iec_60228.conductor_resistance` | 34 | 0 | 0 | 4 | 0 |
 
 ## `iec_60364_5_52.ambient_air_correction`
 
@@ -350,6 +351,13 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)
 - **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
 
+## `iec_60228.conductor_resistance`
+
+- **unconfirmed** (conductor_material = aluminium, cross_section = 1.5): consensus; only 0 source(s) give this cell (none)
+- **unconfirmed** (conductor_material = aluminium, cross_section = 2.5): consensus; only 0 source(s) give this cell (none)
+- **unconfirmed** (conductor_material = aluminium, cross_section = 4): consensus; only 0 source(s) give this cell (none)
+- **unconfirmed** (conductor_material = aluminium, cross_section = 6): consensus; only 0 source(s) give this cell (none)
+
 ## Model validations (IEC 60287)
 
 ### `validation_iec60287_trefoil_buried_alfanar`: PASS
@@ -529,3 +537,5 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `prysmian_asean_lv_electrical`: Prysmian Group (ASEAN), *Electrical Information for Low Voltage Cables* (file dated 2024-12-18), Tables 2.5 to 2.7 (factors), 3.1 to 3.7 (methods A1 to D2, pp. 20-26) and 3.9 to 3.11 (methods E, F, G, pp. 28-33), non-armoured cables. <https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf>
 - `schneider_eig_voltage_drop`: Schneider Electric, *Electrical Installation Guide (wiki), Maximum voltage drop limit* (online, undated), Figure G27 (citing IEC 60364-5-52 Table G.52.1). <https://www.electrical-installation.org/enwiki/Maximum_voltage_drop_limit>
 - `cabledatasheet_voltage_drop`: cabledatasheet.com, *Maximum value of voltage drop, IEC 60364-5-52* (online, undated), Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20). <https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52>
+- `mycableengineering_iec60228`: myCableEngineering, *IEC 60228 DC resistance* (online, undated), Table of maximum DC resistance at 20 °C, class 2 conductors (plain copper, aluminium). <https://mycableengineering.com/knowledge-base/iec-60228-dc-resistance>
+- `bayka_conductor_resistance`: Bayka (Bayerische Kabelwerke), *Conductor resistance* (online, undated), Table: conductor resistance at 20 °C to VDE 0295 / IEC 60228, classes 1 and 2. <https://www.bayka.de/en/service/technical-information/conductor-resistance>

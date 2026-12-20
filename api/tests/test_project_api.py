@@ -1,0 +1,69 @@
+from fastapi.testclient import TestClient
+
+from elec_api.main import create_app
+
+client = TestClient(create_app())
+
+SUPPLY = {
+    "feeder_voltage_v": 20_000,
+    "feeder_sc_max_a": 14_434,
+    "feeder_sc_min_a": 11_547,
+    "transformer_power_va": 630_000,
+    "transformer_lv_voltage_v": 410,
+    "transformer_ukr_percent": 4,
+    "transformer_losses_w": 6_500,
+}
+BODY = {
+    "supply": SUPPLY,
+    "boards": [
+        {"name": "TGBT", "length_m": 10, "laying": {"method": "E", "insulation": "XLPE"}},
+        {"name": "TD1", "parent": "TGBT", "length_m": 40, "laying": {"method": "C"}},
+    ],
+    "loads": [
+        {
+            "name": "Lighting",
+            "board": "TD1",
+            "power_w": 2_000,
+            "power_factor": 0.9,
+            "phases": 1,
+            "length_m": 30,
+            "laying": {"method": "B1"},
+            "use": "lighting",
+        },
+        {
+            "name": "Pump",
+            "board": "TGBT",
+            "power_w": 30_000,
+            "power_factor": 0.85,
+            "phases": 3,
+            "length_m": 250,
+            "laying": {"method": "C"},
+        },
+    ],
+}
+
+
+def test_project_design_returns_the_sized_diagram() -> None:
+    response = client.post("/projects/design", json=BODY)
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["compliant"] is True
+    names = [e["name"] for e in data["elements"]]
+    assert names == ["TGBT", "TD1", "Lighting", "Pump"]
+    pump = data["elements"][3]
+    assert pump["device"]["rating_a"] == 63
+    assert pump["corrections"][0]["key"] == "section_raised_fault_protection"
+    assert pump["max_length_m"] >= 250
+    tgbt = data["elements"][0]
+    assert tgbt["ik3_max_a"] > data["elements"][1]["ik3_max_a"] > 0
+    assert any("IEC 60228" in s["document"] or "60228" in s["locator"] for s in data["sources"])
+
+
+def test_project_structure_error_is_422() -> None:
+    body = {**BODY, "loads": [{**BODY["loads"][0], "board": "missing"}]}  # type: ignore[dict-item]
+    assert client.post("/projects/design", json=body).status_code == 422
+
+
+def test_project_schema_documents_table_keys() -> None:
+    schema = client.get("/openapi.json").json()["components"]["schemas"]
+    assert "lighting" in schema["ProjectLoadIn"]["properties"]["use"]["enum"]

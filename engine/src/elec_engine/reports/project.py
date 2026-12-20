@@ -1,0 +1,753 @@
+"""Whole-project design: from the loads the engineer lists, a sized and checked
+single-line diagram.
+
+The engineer gives the boards (each fed by a cable from its parent board or
+from the transformer) and the loads (power, power factor, phases, board,
+length, laying). The engine proposes, for every cable:
+
+1. the design current IB (loads: P · ku; boards: ks · sum of what they feed);
+2. the protective device: a circuit-breaker of the next preferred rating
+   In ≥ IB (IEC 60898-1, up to 125 A), or above 125 A an adjustable
+   circuit-breaker (IEC 60947-2) set at Ir ≥ IB;
+3. the section by current-carrying capacity (Iz ≥ In or Ir), with every
+   correction factor (IEC 60364-5-52);
+4. the voltage drop from the origin (Annex G); when a load exceeds the limit,
+   the cable with the largest drop on its path is raised one section, and so
+   on until the load complies or no tabulated section remains;
+5. protection against indirect contact: in TN, L ≤ Lmax (conventional
+   method), raising the section when needed; in TT, RA ≤ UL / IΔn;
+6. the PE section (simplified method) and, at every board, I"k3 max (breaking
+   capacity needed by the devices of that board) and I"k3 min (IEC 60909-0),
+   with conductor resistances from IEC 60228.
+
+Every change the engine makes to its first proposal is recorded as a
+correction, and every check it cannot make is listed as unchecked: nothing is
+guessed. The engineer can then impose a rating or a section, and the whole
+diagram is recalculated.
+
+Arithmetic sums of currents and apparent powers are used upstream (phase
+angles ignored), which overstates feeder currents slightly: the safer side.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
+from enum import StrEnum
+
+from elec_engine.calculations.design_current import SystemType, design_current
+from elec_engine.calculations.fault_protection import (
+    CURVE_MULTIPLE,
+    Curve,
+    tn_max_length,
+    trip_current_iec_60947,
+    tt_max_earth_resistance,
+)
+from elec_engine.core.citation import Source, Traced
+from elec_engine.core.errors import ElecEngineError, InvalidInputError
+from elec_engine.data.tables import load_table
+from elec_engine.reports.circuit_note import Check
+from elec_engine.reports.network import OPERATING_TEMPERATURE_C
+from elec_engine.reports.network import Source as Supply
+from elec_engine.standards.iec.cable_sizing import (
+    EFG_SECTIONS,
+    FREE_AIR_METHODS,
+    SECTIONS,
+    Installation,
+    select_section,
+)
+from elec_engine.standards.iec.protective_conductor import simplified_pe_section
+from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max, lv_three_phase_min
+from elec_engine.standards.iec.voltage_drop import DEFAULT_REACTANCE_MOHM_PER_M, check_voltage_drop
+
+# Preferred rated currents of IEC 60898-1 circuit-breakers. 6 to 63 A: the
+# Wikipedia list (citing IEC 60898-1) and the Siemens 5SL range agree; 80 to
+# 125 A: the same list, with the Siemens 5SP range "80 to 125 A" and 5SP3
+# "16 A to 100 A". The engineer can impose any other rating.
+PREFERRED_RATINGS_A: tuple[float, ...] = (
+    6,
+    10,
+    13,
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    63,
+    80,
+    100,
+    125,
+)
+RATING_SOURCES = (
+    Source(
+        "Wikipedia, Circuit breaker",
+        "online, accessed 2026-12-20",
+        "Common trip characteristics: preferred rated currents (citing IEC 60898-1)",
+    ),
+    Source(
+        "Siemens, Miniature circuit breakers overview, Quick select",
+        "2017-03-24",
+        "5SL and 5SY ranges (6 to 63 A); MCB primer (2016): 5SP 80 to 125 A",
+    ),
+)
+MCB_LIMIT_A = 125.0
+DEFAULT_MAGNETIC_MULTIPLE = 10.0  # adjustable breakers: Im = 10 · Ir unless imposed
+RESISTANCE_TABLE = "iec_60228.conductor_resistance"
+MAX_STEPS = 200
+TN_METHOD_MAX_SECTION = 240.0
+
+
+class Earthing(StrEnum):
+    TN = "TN"
+    TT = "TT"
+    IT = "IT"
+
+
+@dataclass(frozen=True, slots=True)
+class Laying:
+    """How one cable is installed (IEC 60364-5-52 reference method and factors)."""
+
+    method: str
+    conductor_material: str = "copper"
+    insulation: str = "PVC"
+    ambient_temperature_c: float = 30
+    ground_temperature_c: float = 20
+    soil_thermal_resistivity_k_m_per_w: float = 2.5
+    circuits_in_group: int = 1
+    grouping_arrangement: str | None = None
+    single_core_arrangement: str | None = None
+
+    def installation(self, loaded_conductors: int) -> Installation:
+        return Installation(
+            method=self.method,
+            conductor_material=self.conductor_material,
+            insulation=self.insulation,
+            loaded_conductors=loaded_conductors,
+            ambient_temperature_c=self.ambient_temperature_c,
+            ground_temperature_c=self.ground_temperature_c,
+            soil_thermal_resistivity_k_m_per_w=self.soil_thermal_resistivity_k_m_per_w,
+            circuits_in_group=self.circuits_in_group,
+            grouping_arrangement=self.grouping_arrangement,
+            single_core_arrangement=self.single_core_arrangement,
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class Board:
+    name: str
+    parent: str | None  # None: fed from the transformer
+    length_m: float  # feeder cable from the parent
+    laying: Laying
+    diversity_factor: float = 1.0  # ks
+    rated_current_a: float | None = None  # imposed In or Ir
+    magnetic_setting_a: float | None = None  # imposed Im (adjustable breakers)
+    curve: Curve = Curve.C
+    section_mm2: float | None = None  # imposed section
+
+
+@dataclass(frozen=True, slots=True)
+class Load:
+    name: str
+    board: str
+    power_w: float
+    power_factor: float
+    phases: int  # 1 or 3
+    length_m: float
+    laying: Laying
+    use: str = "other uses"  # or "lighting" (Table G.52.1)
+    utilisation_factor: float = 1.0  # ku
+    curve: Curve = Curve.C
+    rated_current_a: float | None = None
+    section_mm2: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Project:
+    supply: Supply
+    boards: tuple[Board, ...]
+    loads: tuple[Load, ...]
+    installation_type: str = "B: supplied from a private LV supply"
+    earthing: Earthing = Earthing.TN
+    u0_v: float = 230.0
+    rcd_residual_current_a: float | None = None  # TT
+    earth_resistance_ohm: float | None = None  # TT, RA
+
+
+@dataclass(frozen=True, slots=True)
+class Device:
+    kind: str  # "mcb" (IEC 60898-1) or "adjustable" (IEC 60947-2)
+    rating_a: float  # In, or Ir
+    trip_current_a: float  # Ia, instantaneous tripping
+    curve: str | None = None
+    magnetic_setting_a: float | None = None
+    breaking_capacity_needed_a: float | None = None  # I"k3 max where it is installed
+
+
+@dataclass(frozen=True, slots=True)
+class Correction:
+    key: str  # section_raised_voltage_drop, section_raised_fault_protection, ...
+    params: tuple[tuple[str, str], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Element:
+    name: str
+    kind: str  # "board" or "load"
+    parent: str | None
+    ib_a: float | None = None
+    device: Device | None = None
+    section_mm2: float | None = None
+    pe_mm2: float | None = None
+    iz_a: float | None = None
+    length_m: float = 0.0
+    drop_percent: float | None = None
+    drop_from_origin_percent: float | None = None
+    drop_limit_percent: float | None = None
+    max_length_m: float | None = None
+    ik3_max_a: float | None = None
+    ik3_min_a: float | None = None
+    checks: tuple[Check, ...] = ()
+    corrections: tuple[Correction, ...] = ()
+    unchecked: tuple[str, ...] = ()
+    refused: str | None = None
+    compliant: bool = field(init=False)
+
+    def __post_init__(self) -> None:
+        ok = self.refused is None and all(c.compliant for c in self.checks)
+        object.__setattr__(self, "compliant", ok)
+
+
+@dataclass(frozen=True, slots=True)
+class ProjectResult:
+    elements: tuple[Element, ...]
+    sources: tuple[Source, ...]
+    compliant: bool = field(init=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "compliant", all(e.compliant for e in self.elements))
+
+    def element(self, name: str) -> Element:
+        return next(e for e in self.elements if e.name == name)
+
+
+# --------------------------------------------------------------------- internals
+
+
+@dataclass(slots=True)
+class _Cable:
+    """Mutable state of one cable during the design loop."""
+
+    name: str
+    kind: str
+    parent: str | None
+    length_m: float
+    laying: Laying
+    loaded: int
+    system: SystemType
+    voltage_v: float
+    power_factor: float
+    use: str
+    ib: float = 0.0
+    device: Device | None = None
+    imposed_section: float | None = None
+    section: float = 0.0
+    iz: float = 0.0
+    drop: float = 0.0
+    limit: float | None = None
+    lmax: float | None = None
+    corrections: list[Correction] = field(default_factory=list)
+    unchecked: list[str] = field(default_factory=list)
+    refused: str | None = None
+    traces: list[Traced[float]] = field(default_factory=list)
+
+
+def _sections(laying: Laying) -> tuple[float, ...]:
+    return EFG_SECTIONS if laying.method in FREE_AIR_METHODS else SECTIONS
+
+
+def _fmt(value: float) -> str:
+    return f"{value:g}"
+
+
+def _device(
+    ib: float,
+    imposed: float | None,
+    curve: Curve,
+    magnetic: float | None,
+) -> Device:
+    if imposed is not None:
+        if imposed <= 0:
+            raise InvalidInputError("An imposed rating must be positive")
+        rating = imposed
+    elif ib <= MCB_LIMIT_A:
+        rating = next(r for r in PREFERRED_RATINGS_A if r >= ib)
+    else:
+        rating = float(math.ceil(ib))
+    if rating <= MCB_LIMIT_A and magnetic is None:
+        return Device("mcb", rating, CURVE_MULTIPLE[curve] * rating, curve=curve.value)
+    im = magnetic if magnetic is not None else DEFAULT_MAGNETIC_MULTIPLE * rating
+    return Device("adjustable", rating, trip_current_iec_60947(im), magnetic_setting_a=im)
+
+
+class _Design:
+    def __init__(self, project: Project) -> None:
+        self.project = project
+        self.boards = {b.name: b for b in project.boards}
+        self.cables: dict[str, _Cable] = {}
+        self.children: dict[str | None, list[str]] = {}
+        self.resistance = load_table(RESISTANCE_TABLE)
+
+    # -- structure
+
+    def build(self) -> None:
+        p = self.project
+        if len(self.boards) != len(p.boards):
+            raise InvalidInputError("Two boards have the same name")
+        names = set(self.boards)
+        for load in p.loads:
+            if load.name in names:
+                raise InvalidInputError(f"Name {load.name!r} is used twice")
+            names.add(load.name)
+        if not p.boards:
+            raise InvalidInputError("The project needs at least one board")
+        for board in p.boards:
+            if board.parent is not None and board.parent not in self.boards:
+                raise InvalidInputError(f"Board {board.name!r}: unknown parent {board.parent!r}")
+            if board.length_m < 0 or not 0 < board.diversity_factor <= 1:
+                raise InvalidInputError(f"Board {board.name!r}: length ≥ 0, 0 < ks ≤ 1")
+            self._path_to_root(board.name)
+            self.children.setdefault(board.parent, []).append(board.name)
+        for load in p.loads:
+            if load.board not in self.boards:
+                raise InvalidInputError(f"Load {load.name!r}: unknown board {load.board!r}")
+            if load.phases not in (1, 3):
+                raise InvalidInputError(f"Load {load.name!r}: 1 or 3 phases")
+            if load.length_m <= 0 or not 0 < load.utilisation_factor <= 1:
+                raise InvalidInputError(f"Load {load.name!r}: length > 0, 0 < ku ≤ 1")
+            self.children.setdefault(load.board, []).append(load.name)
+
+    def _path_to_root(self, board: str) -> list[str]:
+        path: list[str] = []
+        current: str | None = board
+        while current is not None:
+            if current in path:
+                raise InvalidInputError(f"Loop through board {current!r}")
+            path.append(current)
+            current = self.boards[current].parent
+        return path
+
+    def path(self, name: str) -> list[_Cable]:
+        """Cables from the transformer to ``name``, origin first."""
+        cable = self.cables[name]
+        chain = [cable]
+        parent = cable.parent
+        while parent is not None:
+            chain.append(self.cables[parent])
+            parent = self.cables[parent].parent
+        return list(reversed(chain))
+
+    # -- currents and devices
+
+    def currents(self) -> None:
+        p = self.project
+        un = p.supply.nominal_voltage_v
+        for load in p.loads:
+            single = load.phases == 1
+            system = SystemType.SINGLE_PHASE if single else SystemType.THREE_PHASE
+            voltage = p.u0_v if single else un
+            cable = _Cable(
+                load.name,
+                "load",
+                load.board,
+                load.length_m,
+                load.laying,
+                2 if single else 3,
+                system,
+                voltage,
+                load.power_factor,
+                load.use,
+                imposed_section=load.section_mm2,
+            )
+            cable.ib = design_current(
+                load.power_w * load.utilisation_factor, voltage, system, load.power_factor
+            ).value
+            self.cables[load.name] = cable
+        for name in self._boards_bottom_up():
+            board = self.boards[name]
+            active = apparent = current = 0.0
+            for child in self.children.get(name, []):
+                c = self.cables[child]
+                current += c.ib
+                s = c.ib * c.voltage_v * (math.sqrt(3) if c.system is SystemType.THREE_PHASE else 1)
+                apparent += s
+                active += s * c.power_factor
+            if current == 0:
+                raise InvalidInputError(f"Board {name!r} feeds nothing")
+            ks = board.diversity_factor
+            self.cables[name] = _Cable(
+                name,
+                "board",
+                board.parent,
+                board.length_m,
+                board.laying,
+                3,
+                SystemType.THREE_PHASE,
+                un,
+                min(1.0, active / apparent),
+                "other uses",
+                ib=ks * current,
+                imposed_section=board.section_mm2,
+            )
+
+    def _boards_bottom_up(self) -> list[str]:
+        order: list[str] = []
+
+        def visit(name: str) -> None:
+            for child in self.children.get(name, []):
+                if child in self.boards:
+                    visit(child)
+            order.append(name)
+
+        for root in self.children.get(None, []):
+            visit(root)
+        return order
+
+    def devices(self) -> None:
+        for load in self.project.loads:
+            c = self.cables[load.name]
+            c.device = _device(c.ib, load.rated_current_a, load.curve, None)
+        for board in self.project.boards:
+            c = self.cables[board.name]
+            c.device = _device(c.ib, board.rated_current_a, board.curve, board.magnetic_setting_a)
+
+    # -- sections, drops and fault protection
+
+    def size(self, cable: _Cable, minimum: float) -> None:
+        assert cable.device is not None
+        choice = select_section(
+            cable.device.rating_a,
+            cable.laying.installation(cable.loaded),
+            minimum_section_mm2=minimum,
+        )
+        cable.section = choice.cross_section_mm2
+        cable.iz = choice.capacity.value
+        cable.traces = [choice.capacity, *choice.factors]
+        self.evaluate(cable)
+
+    def evaluate(self, cable: _Cable) -> None:
+        p = self.project
+        if cable.length_m == 0:
+            cable.drop = 0.0
+        else:
+            vd = check_voltage_drop(
+                cable.ib,
+                cable.length_m,
+                cable.voltage_v,
+                cable.system,
+                cable.laying.conductor_material,
+                cable.section,
+                cable.power_factor,
+                p.installation_type,
+                cable.use,
+            )
+            cable.drop = vd.drop.percent.value
+            cable.limit = vd.limit.value
+        if cable.kind == "load" and cable.limit is None:
+            raise InvalidInputError(f"Load {cable.name!r} has no length")
+        cable.lmax = None
+        if p.earthing is Earthing.TN and cable.length_m > 0:
+            assert cable.device is not None
+            if cable.section > TN_METHOD_MAX_SECTION:
+                note = "TN: conventional method not given above 240 mm²"
+                if note not in cable.unchecked:
+                    cable.unchecked.append(note)
+                return
+            pe = simplified_pe_section(cable.section).value
+            cable.lmax = tn_max_length(
+                cable.section,
+                pe,
+                cable.device.trip_current_a,
+                cable.laying.conductor_material,
+                p.u0_v,
+            ).value
+
+    def next_section(self, cable: _Cable) -> float | None:
+        larger = [s for s in _sections(cable.laying) if s > cable.section]
+        return larger[0] if larger else None
+
+    def raise_section(self, cable: _Cable, reason: str) -> bool:
+        target = self.next_section(cable)
+        if target is None:
+            return False
+        before = _fmt(cable.section)
+        self.size(cable, target)
+        previous = next((c for c in cable.corrections if c.key == reason), None)
+        if previous is not None:  # one correction per reason: first to last section
+            before = dict(previous.params)["from"]
+            cable.corrections.remove(previous)
+        cable.corrections.append(
+            Correction(reason, (("from", before), ("to", _fmt(cable.section))))
+        )
+        return True
+
+    def total_drop(self, name: str) -> float:
+        return math.fsum(c.drop for c in self.path(name))
+
+    def design(self) -> None:
+        # First proposal: sections by current-carrying capacity (or imposed).
+        for name in self._order_top_down():
+            cable = self.cables[name]
+            try:
+                self.size(cable, 0.0)
+                if cable.imposed_section is not None:
+                    if cable.imposed_section < cable.section:
+                        cable.refused = (
+                            f"imposed section {_fmt(cable.imposed_section)} mm² is below "
+                            f"the {_fmt(cable.section)} mm² needed for Iz ≥ "
+                            f"{_fmt(cable.device.rating_a if cable.device else 0)} A"
+                        )
+                    else:
+                        self.size(cable, cable.imposed_section)
+            except ElecEngineError as error:
+                cable.refused = str(error)
+        # Protection of persons on each cable, then voltage drop along each path.
+        for cable in self.cables.values():
+            while (
+                cable.refused is None
+                and cable.imposed_section is None
+                and cable.lmax is not None
+                and cable.length_m > cable.lmax
+                and self._try_raise(cable, "section_raised_fault_protection")
+            ):
+                pass
+        for _ in range(MAX_STEPS):
+            moved = False
+            for load in self.project.loads:
+                path = self.path(load.name)
+                if any(c.refused for c in path):
+                    continue
+                limit = self.cables[load.name].limit
+                assert limit is not None
+                if self.total_drop(load.name) <= limit + 1e-9:
+                    continue
+                candidates = sorted(
+                    (c for c in path if c.imposed_section is None and c.length_m > 0),
+                    key=lambda c: c.drop,
+                    reverse=True,
+                )
+                for candidate in candidates:
+                    if self._try_raise(candidate, "section_raised_voltage_drop"):
+                        moved = True
+                        break
+            if not moved:
+                break
+
+    def _try_raise(self, cable: _Cable, reason: str) -> bool:
+        try:
+            return self.raise_section(cable, reason)
+        except ElecEngineError:
+            return False
+
+    def _order_top_down(self) -> list[str]:
+        order: list[str] = []
+
+        def visit(name: str) -> None:
+            order.append(name)
+            for child in self.children.get(name, []):
+                visit(child)
+
+        for root in self.children.get(None, []):
+            visit(root)
+        return order
+
+    # -- short circuit
+
+    def cable_model(self, cable: _Cable) -> Cable:
+        r20 = self.resistance.lookup(
+            conductor_material=cable.laying.conductor_material, cross_section=cable.section
+        )
+        return Cable(r20, DEFAULT_REACTANCE_MOHM_PER_M, cable.length_m)
+
+    def short_circuits(self) -> dict[str | None, tuple[float, float]]:
+        s = self.project.supply
+        args = (
+            s.feeder_voltage_v,
+            s.feeder_sc_max_a,
+            s.transformer_power_va,
+            s.transformer_lv_voltage_v,
+            s.transformer_ukr_percent,
+            s.transformer_losses_w,
+            s.nominal_voltage_v,
+        )
+        results: dict[str | None, tuple[float, float]] = {}
+        origin, _ = lv_three_phase_max(*args, lv_tolerance_percent=s.lv_tolerance_percent)
+        results[None] = (origin.ik3.value, math.nan)
+        for name in self.boards:
+            path = self.path(name)
+            if any(c.refused for c in path):
+                continue
+            cables = tuple(self.cable_model(c) for c in path)
+            maximum, _ = lv_three_phase_max(
+                *args, cables=cables, lv_tolerance_percent=s.lv_tolerance_percent
+            )
+            hottest = max(OPERATING_TEMPERATURE_C[c.laying.insulation] for c in path)
+            minimum, _ = lv_three_phase_min(
+                s.feeder_voltage_v,
+                s.feeder_sc_min_a,
+                s.transformer_power_va,
+                s.transformer_lv_voltage_v,
+                s.transformer_ukr_percent,
+                s.transformer_losses_w,
+                s.nominal_voltage_v,
+                cables=cables,
+                end_temperature_c=hottest,
+                lv_tolerance_percent=s.lv_tolerance_percent,
+            )
+            results[name] = (maximum.ik3.value, minimum.ik3.value)
+        return results
+
+    # -- result
+
+    def result(self) -> ProjectResult:
+        try:
+            sc = self.short_circuits()
+        except ElecEngineError as error:
+            sc = {}
+            sc_error: str | None = str(error)
+        else:
+            sc_error = None
+        elements: list[Element] = []
+        for name in self._order_top_down():
+            elements.append(self._element(self.cables[name], sc, sc_error))
+        sources: list[Source] = list(RATING_SOURCES)
+        for cable in self.cables.values():
+            for trace in cable.traces:
+                sources.extend(trace.sources)
+        sources.append(self.resistance.content.source)
+        unique = tuple(dict.fromkeys(sources))
+        return ProjectResult(tuple(elements), unique)
+
+    def _element(
+        self,
+        cable: _Cable,
+        sc: dict[str | None, tuple[float, float]],
+        sc_error: str | None,
+    ) -> Element:
+        p = self.project
+        base = {
+            "name": cable.name,
+            "kind": cable.kind,
+            "parent": cable.parent,
+            "ib_a": cable.ib,
+            "length_m": cable.length_m,
+        }
+        upstream = [c for c in self.path(cable.name)[:-1] if c.refused]
+        if cable.refused or upstream:
+            reason = cable.refused or f"upstream cable {upstream[0].name!r} refused"
+            return Element(**base, refused=reason)  # type: ignore[arg-type]
+        assert cable.device is not None
+        breaking = sc.get(cable.parent, (math.nan, math.nan))[0] if not sc_error else math.nan
+        device = replace(
+            cable.device,
+            breaking_capacity_needed_a=None if math.isnan(breaking) else breaking,
+        )
+        checks = [
+            Check(
+                "ib_le_in",
+                f"IB = {cable.ib:.1f} A",
+                f"≤ In = {_fmt(device.rating_a)} A",
+                cable.ib <= device.rating_a + 1e-9,
+            ),
+            Check(
+                "section",
+                f"S = {_fmt(cable.section)} mm², Iz = {cable.iz:.1f} A",
+                f"Iz ≥ In = {_fmt(device.rating_a)} A",
+                cable.iz >= device.rating_a - 1e-9,
+                tuple(cable.traces[:1]),
+            ),
+        ]
+        unchecked = list(cable.unchecked)
+        total = self.total_drop(cable.name)
+        limit = cable.limit
+        if cable.kind == "load":
+            assert limit is not None
+            checks.append(
+                Check(
+                    "voltage_drop",
+                    f"ΔU = {total:.2f} %",
+                    f"≤ {_fmt(limit)} %",
+                    total <= limit + 1e-9,
+                )
+            )
+        corrections = list(cable.corrections)
+        if p.earthing is Earthing.TN:
+            if cable.lmax is not None:
+                ok = cable.length_m <= cable.lmax
+                checks.append(
+                    Check(
+                        "tn_length",
+                        f"L = {_fmt(cable.length_m)} m",
+                        f"≤ Lmax = {cable.lmax:.0f} m",
+                        ok,
+                    )
+                )
+                if not ok:
+                    corrections.append(Correction("fault_protection_unresolved"))
+        elif p.earthing is Earthing.TT:
+            if p.rcd_residual_current_a is None or p.earth_resistance_ohm is None:
+                unchecked.append("TT: RA and IΔn needed")
+            else:
+                ra_max = tt_max_earth_resistance(p.rcd_residual_current_a).value
+                checks.append(
+                    Check(
+                        "tt_earth_resistance",
+                        f"RA = {_fmt(p.earth_resistance_ohm)} Ω",
+                        f"≤ {ra_max:.0f} Ω",
+                        p.earth_resistance_ohm <= ra_max,
+                    )
+                )
+        else:
+            unchecked.append("IT: second-fault check needs the network data")
+        if cable.kind == "load" and limit is not None and total > limit + 1e-9:
+            corrections.append(Correction("voltage_drop_unresolved"))
+        unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
+        ik = sc.get(cable.name) if cable.kind == "board" else None
+        if sc_error:
+            unchecked.append(f"short-circuit currents: {sc_error}")
+        return Element(
+            **base,  # type: ignore[arg-type]
+            device=device,
+            section_mm2=cable.section,
+            pe_mm2=simplified_pe_section(cable.section).value,
+            iz_a=cable.iz,
+            drop_percent=cable.drop,
+            drop_from_origin_percent=total,
+            drop_limit_percent=limit if cable.kind == "load" else None,
+            max_length_m=cable.lmax,
+            ik3_max_a=ik[0] if ik else None,
+            ik3_min_a=ik[1] if ik else None,
+            checks=tuple(checks),
+            corrections=tuple(corrections),
+            unchecked=tuple(unchecked),
+        )
+
+
+def design_project(project: Project) -> ProjectResult:
+    """Propose and check the whole single-line diagram."""
+    design = _Design(project)
+    design.build()
+    design.currents()
+    design.devices()
+    design.design()
+    return design.result()
+
+
+def summary(elements: Sequence[Element]) -> dict[str, int]:
+    return {
+        "elements": len(elements),
+        "compliant": sum(e.compliant for e in elements),
+        "refused": sum(e.refused is not None for e in elements),
+        "corrections": sum(len(e.corrections) for e in elements),
+    }

@@ -312,6 +312,28 @@ def _factor_definition(
     )
 
 
+IEC_60228_SECTIONS: tuple[Key, ...] = (
+    1.5,
+    2.5,
+    4,
+    6,
+    10,
+    16,
+    25,
+    35,
+    50,
+    70,
+    95,
+    120,
+    150,
+    185,
+    240,
+    300,
+    400,
+    500,
+    630,
+)
+
 DEFINITIONS: tuple[Definition, ...] = (
     _temperature_definition("iec_60364_5_52.ambient_air_correction", "ambient_temperature", 30.0),
     _temperature_definition(
@@ -513,6 +535,25 @@ DEFINITIONS: tuple[Definition, ...] = (
         (("conductor_material", ("copper", "aluminium")),),
         decimals=4,
         sources=("prysmian_asean_lv_electrical", "cabledatasheet_voltage_drop"),
+    ),
+    Definition(
+        table_id="iec_60228.conductor_resistance",
+        kind=Provenance.CROSS_CHECKED_CONSENSUS,
+        method="consensus of free publications reproducing IEC 60228 Table 2 (class 2)",
+        formula="none: maximum values set by the standard, not computed here",
+        decimals=4,
+        axes=(
+            ("conductor_material", ("copper", "aluminium")),
+            ("cross_section", IEC_60228_SECTIONS),
+        ),
+        inputs=(
+            Input(
+                "edition",
+                "IEC 60228:2004 as reproduced by the sources; not compared with the official text",
+                ("mycableengineering_iec60228", "bayka_conductor_resistance"),
+            ),
+        ),
+        compute=None,
     ),
 )
 

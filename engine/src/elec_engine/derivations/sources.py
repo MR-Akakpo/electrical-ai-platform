@@ -327,6 +327,20 @@ _ALL += (
         "Table G.52.1, notes and formula (ρ1 = 1.25 × ρ20)",
         "https://cabledatasheet.com/faq-about-cable/maximum-value-of-voltage-drop-iec-60364-5-52",
     ),
+    FreeSource(
+        "mycableengineering_iec60228",
+        "myCableEngineering",
+        "IEC 60228 DC resistance",
+        "Table of maximum DC resistance at 20 °C, class 2 conductors (plain copper, aluminium)",
+        "https://mycableengineering.com/knowledge-base/iec-60228-dc-resistance",
+    ),
+    FreeSource(
+        "bayka_conductor_resistance",
+        "Bayka (Bayerische Kabelwerke)",
+        "Conductor resistance",
+        "Table: conductor resistance at 20 °C to VDE 0295 / IEC 60228, classes 1 and 2",
+        "https://www.bayka.de/en/service/technical-information/conductor-resistance",
+    ),
 )
 
 SOURCES: dict[str, FreeSource] = {source.id: source for source in _ALL}

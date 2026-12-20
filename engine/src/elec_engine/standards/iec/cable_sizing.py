@@ -260,8 +260,14 @@ def select_section(
     inst: Installation,
     device: ProtectiveDevice = ProtectiveDevice.CIRCUIT_BREAKER,
     data_dir: Path | None = None,
+    minimum_section_mm2: float = 0.0,
 ) -> SectionChoice:
-    """Smallest tabulated section with Iz ≥ In (circuit-breaker) or Iz ≥ 1.6 In / 1.45 (gG)."""
+    """Smallest tabulated section with Iz ≥ In (circuit-breaker) or Iz ≥ 1.6 In / 1.45 (gG).
+
+    ``minimum_section_mm2`` skips smaller sections, for a section raised for
+    another reason (voltage drop, fault protection): Iz is then the chosen
+    section's own capacity.
+    """
     if rated_current_a <= 0:
         raise InvalidInputError("Rated current must be positive")
     required = rated_current_a
@@ -288,6 +294,8 @@ def select_section(
         sections = SECTIONS
         position = {"installation_method": inst.method}
     for section in sections:
+        if section < minimum_section_mm2:
+            continue
         at: dict[str, str | float] = {
             **position,
             "conductor_material": inst.conductor_material,
