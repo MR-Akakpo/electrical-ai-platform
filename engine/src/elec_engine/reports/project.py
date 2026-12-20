@@ -12,8 +12,9 @@ length, laying). The engine proposes, for every cable:
 3. the section by current-carrying capacity (Iz ≥ In or Ir), with every
    correction factor (IEC 60364-5-52);
 4. the voltage drop from the origin (Annex G); when a load exceeds the limit,
-   the cable with the largest drop on its path is raised one section, and so
-   on until the load complies or no tabulated section remains;
+   the cable of its path that saves the most drop per added copper is raised
+   one section (a shared feeder or the final circuit), and so on until the
+   load complies or no tabulated section remains;
 5. protection against indirect contact: in TN, L ≤ Lmax (conventional
    method), raising the section when needed; in TT, RA ≤ UL / IΔn;
 6. the PE section (simplified method) and, at every board, I"k3 max (breaking
@@ -298,6 +299,7 @@ class _Design:
         self.cables: dict[str, _Cable] = {}
         self.children: dict[str | None, list[str]] = {}
         self.resistance = load_table(RESISTANCE_TABLE)
+        self.sources: list[Source] = list(RATING_SOURCES)
 
     # -- structure
 
@@ -454,6 +456,7 @@ class _Design:
             )
             cable.drop = vd.drop.percent.value
             cable.limit = vd.limit.value
+            self.sources.extend(vd.drop.volts.sources)
         if cable.kind == "load" and cable.limit is None:
             raise InvalidInputError(f"Load {cable.name!r} has no length")
         cable.lmax = None
@@ -464,14 +467,16 @@ class _Design:
                 if note not in cable.unchecked:
                     cable.unchecked.append(note)
                 return
-            pe = simplified_pe_section(cable.section).value
-            cable.lmax = tn_max_length(
+            pe = simplified_pe_section(cable.section)
+            lmax = tn_max_length(
                 cable.section,
-                pe,
+                pe.value,
                 cable.device.trip_current_a,
                 cable.laying.conductor_material,
                 p.u0_v,
-            ).value
+            )
+            cable.lmax = lmax.value
+            self.sources.extend(pe.sources + lmax.sources)
 
     def next_section(self, cable: _Cable) -> float | None:
         larger = [s for s in _sections(cable.laying) if s > cable.section]
@@ -534,7 +539,7 @@ class _Design:
                     continue
                 candidates = sorted(
                     (c for c in path if c.imposed_section is None and c.length_m > 0),
-                    key=lambda c: c.drop,
+                    key=self._drop_gain_per_copper,
                     reverse=True,
                 )
                 for candidate in candidates:
@@ -543,6 +548,19 @@ class _Design:
                         break
             if not moved:
                 break
+
+    def _drop_gain_per_copper(self, cable: _Cable) -> float:
+        """Order in which cables are raised for the voltage drop: the largest
+        drop saved per added volume of copper first, so a feeder shared by
+        several loads is raised before a long final circuit when that costs
+        less. The drop is taken as resistive (∝ 1/S) for this ordering only;
+        the result is always recalculated exactly."""
+        target = self.next_section(cable)
+        if target is None:
+            return -1.0
+        saved = cable.drop * (1 - cable.section / target)
+        added = (target - cable.section) * cable.length_m * cable.loaded
+        return saved / added
 
     def _try_raise(self, cable: _Cable, reason: str) -> bool:
         try:
@@ -582,7 +600,9 @@ class _Design:
             s.nominal_voltage_v,
         )
         results: dict[str | None, tuple[float, float]] = {}
-        origin, _ = lv_three_phase_max(*args, lv_tolerance_percent=s.lv_tolerance_percent)
+        origin, factors = lv_three_phase_max(*args, lv_tolerance_percent=s.lv_tolerance_percent)
+        self.sources.extend(src for factor in factors for src in factor.sources)
+        self.sources.append(self.resistance.content.source)
         results[None] = (origin.ik3.value, math.nan)
         for name in self.boards:
             path = self.path(name)
@@ -621,11 +641,10 @@ class _Design:
         elements: list[Element] = []
         for name in self._order_top_down():
             elements.append(self._element(self.cables[name], sc, sc_error))
-        sources: list[Source] = list(RATING_SOURCES)
+        sources = list(self.sources)
         for cable in self.cables.values():
             for trace in cable.traces:
                 sources.extend(trace.sources)
-        sources.append(self.resistance.content.source)
         unique = tuple(dict.fromkeys(sources))
         return ProjectResult(tuple(elements), unique)
 

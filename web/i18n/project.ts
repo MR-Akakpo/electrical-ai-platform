@@ -1,0 +1,543 @@
+import type { Locale } from "@/i18n/messages";
+
+export type ProjectText = {
+  title: string;
+  intro: string;
+  example: string;
+  blank: string;
+  exportJson: string;
+  importJson: string;
+  importFailed: string;
+  print: string;
+  computing: string;
+  stale: string;
+  summary: string;
+  allCompliant: string;
+  showFaults: string;
+  supply: string;
+  transformer: string;
+  transformerKva: string;
+  ukr: string;
+  losses: string;
+  mvVoltage: string;
+  mvScMax: string;
+  mvScMin: string;
+  lvVoltage: string;
+  earthing: string;
+  installationType: string;
+  rcd: string;
+  earthResistance: string;
+  board: string;
+  load: string;
+  addLoad: string;
+  addBoard: string;
+  remove: string;
+  removeBlocked: string;
+  name: string;
+  parent: string;
+  fromTransformer: string;
+  powerKw: string;
+  powerFactor: string;
+  phases: string;
+  single: string;
+  three: string;
+  length: string;
+  use: string;
+  method: string;
+  material: string;
+  insulation: string;
+  ambient: string;
+  circuits: string;
+  arrangement: string;
+  ku: string;
+  ks: string;
+  curve: string;
+  imposedRating: string;
+  imposedSection: string;
+  imposedMagnetic: string;
+  automatic: string;
+  advanced: string;
+  duplicateName: string;
+  selectHint: string;
+  results: string;
+  ib: string;
+  device: string;
+  mcb: string;
+  adjustable: string;
+  breaking: string;
+  section: string;
+  pe: string;
+  iz: string;
+  drop: string;
+  dropTotal: string;
+  lmax: string;
+  ik3max: string;
+  ik3min: string;
+  checks: string;
+  corrections: string;
+  unchecked: string;
+  refused: string;
+  ok: string;
+  ko: string;
+  checkNames: Record<string, string>;
+  correctionText: Record<string, string>;
+  uncheckedText: Record<string, string>;
+  reportTitle: string;
+  reportDiagram: string;
+  reportSchedule: string;
+  reportNotes: string;
+  reportSources: string;
+  reportDisclaimer: string;
+  verdict: string;
+  element: string;
+  duplicate: string;
+  paste: string;
+  pasteHelp: string;
+  pasteApply: string;
+  pasteRejected: string;
+  cancel: string;
+  exportCsv: string;
+  typical: string;
+  typicalHint: string;
+  typicalNames: Record<string, string>;
+  scheduleHeader: string[];
+  lengthToFill: string;
+  saved: string;
+  cartouche: string;
+};
+
+const fr: ProjectText = {
+  title: "Projet : schéma unifilaire calculé en direct",
+  intro:
+    "Saisissez vos tableaux et vos récepteurs : la plateforme propose le schéma dimensionné (protections, sections, chutes de tension, courants de court-circuit, protection des personnes) et le recalcule à chaque modification. Cliquez sur un élément du schéma pour le modifier.",
+  example: "Exemple",
+  blank: "Nouveau projet",
+  exportJson: "Enregistrer (fichier)",
+  importJson: "Ouvrir un fichier",
+  importFailed: "Ce fichier n'est pas un projet valide.",
+  print: "Note de calcul du projet (PDF)",
+  computing: "Calcul…",
+  stale: "Résultats non à jour : corrigez l'erreur ci-dessous.",
+  summary: "{total} départs · {ok} conformes · {ko} à revoir · {fixes} corrections appliquées",
+  allCompliant: "Tout le schéma est conforme.",
+  showFaults: "Voir le premier écart",
+  supply: "Alimentation",
+  transformer: "Transformateur",
+  transformerKva: "Puissance (kVA)",
+  ukr: "Tension de court-circuit ucc (%)",
+  losses: "Pertes cuivre (W)",
+  mvVoltage: "Tension HTA (kV)",
+  mvScMax: "Icc HTA maximal (kA)",
+  mvScMin: "Icc HTA minimal (kA)",
+  lvVoltage: "Tension BT à vide (V)",
+  earthing: "Schéma des liaisons à la terre",
+  installationType: "Type d'alimentation (chute de tension)",
+  rcd: "Sensibilité du DDR IΔn (mA)",
+  earthResistance: "Résistance de la prise de terre RA (Ω)",
+  board: "Tableau",
+  load: "Départ",
+  addLoad: "+ Départ",
+  addBoard: "+ Sous-tableau",
+  remove: "Supprimer",
+  removeBlocked: "Supprimez d'abord ce que ce tableau alimente.",
+  name: "Repère",
+  parent: "Alimenté par",
+  fromTransformer: "Transformateur",
+  powerKw: "Puissance (kW)",
+  powerFactor: "cos φ",
+  phases: "Alimentation",
+  single: "Monophasé",
+  three: "Triphasé",
+  length: "Longueur (m)",
+  use: "Usage",
+  method: "Mode de pose",
+  material: "Âme",
+  insulation: "Isolant",
+  ambient: "Température ambiante (°C)",
+  circuits: "Circuits groupés",
+  arrangement: "Disposition du groupement",
+  ku: "Facteur d'utilisation ku",
+  ks: "Facteur de simultanéité ks",
+  curve: "Courbe",
+  imposedRating: "Calibre imposé (A)",
+  imposedSection: "Section imposée (mm²)",
+  imposedMagnetic: "Réglage magnétique Im imposé (A)",
+  automatic: "automatique",
+  advanced: "Réglages avancés",
+  duplicateName: "Deux éléments portent le repère « {name} ».",
+  selectHint: "Cliquez sur un tableau ou un départ du schéma.",
+  results: "Résultats",
+  ib: "Courant d'emploi IB",
+  device: "Protection",
+  mcb: "Disjoncteur",
+  adjustable: "Disjoncteur réglable",
+  breaking: "Pouvoir de coupure requis",
+  section: "Section",
+  pe: "PE",
+  iz: "Courant admissible Iz",
+  drop: "Chute de tension du câble",
+  dropTotal: "Chute de tension depuis l'origine",
+  lmax: "Longueur maximale protégée (TN)",
+  ik3max: "Icc triphasé maximal",
+  ik3min: "Icc triphasé minimal",
+  checks: "Vérifications",
+  corrections: "Corrections appliquées",
+  unchecked: "Non vérifié (données manquantes)",
+  refused: "Calcul refusé",
+  ok: "conforme",
+  ko: "non conforme",
+  checkNames: {
+    ib_le_in: "IB ≤ In",
+    section: "Courant admissible",
+    voltage_drop: "Chute de tension",
+    tn_length: "Protection des personnes (TN)",
+    tt_earth_resistance: "Prise de terre (TT)",
+  },
+  correctionText: {
+    section_raised_voltage_drop: "Section portée de {from} à {to} mm² pour la chute de tension.",
+    section_raised_fault_protection:
+      "Section portée de {from} à {to} mm² pour la protection des personnes.",
+    voltage_drop_unresolved:
+      "Chute de tension trop forte même à la plus grande section : raccourcir, câbles en parallèle ou alimenter plus près.",
+    fault_protection_unresolved:
+      "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
+  },
+  uncheckedText: {
+    "thermal withstand: I²t of the device (manufacturer data)":
+      "Contrainte thermique : I²t du dispositif (donnée constructeur)",
+    "TT: RA and IΔn needed": "TT : RA et IΔn à renseigner",
+    "IT: second-fault check needs the network data": "IT : contrôle au second défaut à faire",
+    "TN: conventional method not given above 240 mm²":
+      "TN : méthode conventionnelle non applicable au-delà de 240 mm²",
+  },
+  reportTitle: "Note de calcul de l'installation",
+  reportDiagram: "Schéma unifilaire",
+  reportSchedule: "Carnet de câbles et protections",
+  reportNotes: "Corrections et points à vérifier",
+  reportSources: "Sources",
+  reportDisclaimer:
+    "Valeurs calculées ou recoupées sur au moins deux sources libres, en attente de comparaison avec les normes officielles. Le concepteur reste responsable de la vérification du projet et du choix du matériel.",
+  verdict: "Verdict",
+  element: "Repère",
+  duplicate: "Dupliquer",
+  paste: "Coller un bilan depuis Excel",
+  pasteHelp:
+    "Une ligne par départ, colonnes copiées depuis Excel : repère, tableau, puissance (kW), cos φ, phases (1 ou 3), longueur (m), puis facultatifs : « éclairage » et le mode de pose. Les tableaux inconnus sont créés.",
+  pasteApply: "Ajouter les départs",
+  pasteRejected: "Lignes non lues : {lines}.",
+  cancel: "Annuler",
+  exportCsv: "Carnet de câbles (Excel)",
+  typical: "Récepteur type",
+  typicalHint: "Valeurs de départ à adapter au matériel réel.",
+  typicalNames: {
+    lighting: "Éclairage",
+    sockets: "Prises de courant",
+    water_heater: "Chauffe-eau",
+    cooking: "Cuisson",
+    air_conditioning: "Climatisation",
+    motor: "Moteur triphasé",
+    ev_7kw: "Borne de recharge 7,4 kW",
+    ev_22kw: "Borne de recharge 22 kW",
+  },
+  scheduleHeader: [
+    "Repère", "Alimenté par", "IB (A)", "Protection", "PdC requis (kA)", "Pose", "Âme", "Isolant",
+    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU câble (%)", "ΔU origine (%)", "Lmax (m)", "Verdict",
+  ],
+  lengthToFill: "longueur à renseigner",
+  saved: "Enregistré automatiquement dans ce navigateur.",
+  cartouche: "Cartouche de la note",
+};
+
+const en: ProjectText = {
+  ...fr,
+  title: "Project: single-line diagram calculated live",
+  intro:
+    "Enter your boards and loads: the platform proposes the sized diagram (protective devices, cross-sections, voltage drops, short-circuit currents, fault protection) and recalculates it at every change. Click an element of the diagram to edit it.",
+  example: "Example",
+  blank: "New project",
+  exportJson: "Save (file)",
+  importJson: "Open a file",
+  importFailed: "This file is not a valid project.",
+  print: "Project calculation note (PDF)",
+  computing: "Calculating…",
+  stale: "Results out of date: fix the error below.",
+  summary: "{total} circuits · {ok} compliant · {ko} to review · {fixes} corrections applied",
+  allCompliant: "The whole diagram is compliant.",
+  showFaults: "Show the first issue",
+  supply: "Supply",
+  transformer: "Transformer",
+  transformerKva: "Rating (kVA)",
+  ukr: "Short-circuit voltage ukr (%)",
+  losses: "Load losses (W)",
+  mvVoltage: "MV voltage (kV)",
+  mvScMax: "MV fault level, max (kA)",
+  mvScMin: "MV fault level, min (kA)",
+  lvVoltage: "LV no-load voltage (V)",
+  earthing: "Earthing system",
+  installationType: "Supply type (voltage drop)",
+  rcd: "RCD sensitivity IΔn (mA)",
+  earthResistance: "Earth electrode resistance RA (Ω)",
+  board: "Board",
+  load: "Circuit",
+  addLoad: "+ Circuit",
+  addBoard: "+ Sub-board",
+  remove: "Delete",
+  removeBlocked: "First delete what this board feeds.",
+  name: "Tag",
+  parent: "Fed from",
+  fromTransformer: "Transformer",
+  powerKw: "Power (kW)",
+  powerFactor: "Power factor",
+  phases: "Supply",
+  single: "Single-phase",
+  three: "Three-phase",
+  length: "Length (m)",
+  use: "Use",
+  method: "Installation method",
+  material: "Conductor",
+  insulation: "Insulation",
+  ambient: "Ambient temperature (°C)",
+  circuits: "Grouped circuits",
+  arrangement: "Grouping arrangement",
+  ku: "Utilisation factor ku",
+  ks: "Diversity factor ks",
+  curve: "Curve",
+  imposedRating: "Imposed rating (A)",
+  imposedSection: "Imposed cross-section (mm²)",
+  imposedMagnetic: "Imposed magnetic setting Im (A)",
+  automatic: "automatic",
+  advanced: "Advanced settings",
+  duplicateName: "Two elements share the tag “{name}”.",
+  selectHint: "Click a board or a circuit in the diagram.",
+  results: "Results",
+  ib: "Design current IB",
+  device: "Protective device",
+  mcb: "Circuit-breaker",
+  adjustable: "Adjustable circuit-breaker",
+  breaking: "Breaking capacity needed",
+  section: "Cross-section",
+  iz: "Current-carrying capacity Iz",
+  drop: "Voltage drop of the cable",
+  dropTotal: "Voltage drop from the origin",
+  lmax: "Maximum protected length (TN)",
+  ik3max: "Maximum three-phase fault current",
+  ik3min: "Minimum three-phase fault current",
+  checks: "Checks",
+  corrections: "Corrections applied",
+  unchecked: "Not checked (missing data)",
+  refused: "Calculation refused",
+  ok: "compliant",
+  ko: "not compliant",
+  checkNames: {
+    ib_le_in: "IB ≤ In",
+    section: "Current-carrying capacity",
+    voltage_drop: "Voltage drop",
+    tn_length: "Fault protection (TN)",
+    tt_earth_resistance: "Earth electrode (TT)",
+  },
+  correctionText: {
+    section_raised_voltage_drop: "Cross-section raised from {from} to {to} mm² for the voltage drop.",
+    section_raised_fault_protection: "Cross-section raised from {from} to {to} mm² for fault protection.",
+    voltage_drop_unresolved:
+      "Voltage drop too high even at the largest section: shorten, use parallel cables or supply from closer.",
+    fault_protection_unresolved:
+      "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
+  },
+  uncheckedText: {
+    "thermal withstand: I²t of the device (manufacturer data)":
+      "Thermal withstand: I²t of the device (manufacturer data)",
+    "TT: RA and IΔn needed": "TT: enter RA and IΔn",
+    "IT: second-fault check needs the network data": "IT: second-fault check to be done",
+    "TN: conventional method not given above 240 mm²":
+      "TN: conventional method not given above 240 mm²",
+  },
+  reportTitle: "Installation calculation note",
+  reportDiagram: "Single-line diagram",
+  reportSchedule: "Cable and protection schedule",
+  reportNotes: "Corrections and items to check",
+  reportSources: "Sources",
+  reportDisclaimer:
+    "Values computed or cross-checked against at least two free sources, pending comparison with the official standards. The designer remains responsible for checking the project and choosing the equipment.",
+  verdict: "Verdict",
+  element: "Tag",
+  duplicate: "Duplicate",
+  paste: "Paste a load list from Excel",
+  pasteHelp:
+    "One line per circuit, columns copied from Excel: tag, board, power (kW), power factor, phases (1 or 3), length (m), then optionally “lighting” and the installation method. Unknown boards are created.",
+  pasteApply: "Add the circuits",
+  pasteRejected: "Lines not read: {lines}.",
+  cancel: "Cancel",
+  exportCsv: "Cable schedule (Excel)",
+  typical: "Typical load",
+  typicalHint: "Starting values, to adapt to the actual equipment.",
+  typicalNames: {
+    lighting: "Lighting",
+    sockets: "Socket outlets",
+    water_heater: "Water heater",
+    cooking: "Cooking",
+    air_conditioning: "Air conditioning",
+    motor: "Three-phase motor",
+    ev_7kw: "EV charger 7.4 kW",
+    ev_22kw: "EV charger 22 kW",
+  },
+  scheduleHeader: [
+    "Tag", "Fed from", "IB (A)", "Device", "Breaking capacity (kA)", "Method", "Conductor", "Insulation",
+    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "Cable drop (%)", "Drop from origin (%)", "Lmax (m)", "Verdict",
+  ],
+  lengthToFill: "length to fill in",
+  saved: "Saved automatically in this browser.",
+  cartouche: "Title block",
+};
+
+const es: ProjectText = {
+  ...en,
+  title: "Proyecto: esquema unifilar calculado en directo",
+  intro:
+    "Introduzca sus cuadros y receptores: la plataforma propone el esquema dimensionado (protecciones, secciones, caídas de tensión, corrientes de cortocircuito, protección de las personas) y lo recalcula en cada cambio. Haga clic en un elemento del esquema para modificarlo.",
+  example: "Ejemplo",
+  blank: "Proyecto nuevo",
+  exportJson: "Guardar (archivo)",
+  importJson: "Abrir un archivo",
+  importFailed: "Este archivo no es un proyecto válido.",
+  print: "Nota de cálculo del proyecto (PDF)",
+  computing: "Calculando…",
+  stale: "Resultados no actualizados: corrija el error de abajo.",
+  summary: "{total} salidas · {ok} conformes · {ko} por revisar · {fixes} correcciones aplicadas",
+  allCompliant: "Todo el esquema es conforme.",
+  showFaults: "Ver el primer incumplimiento",
+  supply: "Alimentación",
+  transformer: "Transformador",
+  transformerKva: "Potencia (kVA)",
+  ukr: "Tensión de cortocircuito ucc (%)",
+  losses: "Pérdidas en carga (W)",
+  mvVoltage: "Tensión MT (kV)",
+  mvScMax: "Icc MT máxima (kA)",
+  mvScMin: "Icc MT mínima (kA)",
+  lvVoltage: "Tensión BT en vacío (V)",
+  earthing: "Esquema de conexión a tierra",
+  installationType: "Tipo de alimentación (caída de tensión)",
+  rcd: "Sensibilidad del diferencial IΔn (mA)",
+  earthResistance: "Resistencia de la toma de tierra RA (Ω)",
+  board: "Cuadro",
+  load: "Salida",
+  addLoad: "+ Salida",
+  addBoard: "+ Subcuadro",
+  remove: "Eliminar",
+  removeBlocked: "Elimine primero lo que alimenta este cuadro.",
+  name: "Referencia",
+  parent: "Alimentado desde",
+  fromTransformer: "Transformador",
+  powerKw: "Potencia (kW)",
+  powerFactor: "cos φ",
+  phases: "Alimentación",
+  single: "Monofásico",
+  three: "Trifásico",
+  length: "Longitud (m)",
+  use: "Uso",
+  method: "Método de instalación",
+  material: "Conductor",
+  insulation: "Aislamiento",
+  ambient: "Temperatura ambiente (°C)",
+  circuits: "Circuitos agrupados",
+  arrangement: "Disposición del agrupamiento",
+  ku: "Factor de utilización ku",
+  ks: "Factor de simultaneidad ks",
+  curve: "Curva",
+  imposedRating: "Calibre impuesto (A)",
+  imposedSection: "Sección impuesta (mm²)",
+  imposedMagnetic: "Ajuste magnético Im impuesto (A)",
+  automatic: "automático",
+  advanced: "Ajustes avanzados",
+  duplicateName: "Dos elementos tienen la referencia «{name}».",
+  selectHint: "Haga clic en un cuadro o una salida del esquema.",
+  results: "Resultados",
+  ib: "Corriente de empleo IB",
+  device: "Protección",
+  mcb: "Interruptor automático",
+  adjustable: "Interruptor automático regulable",
+  breaking: "Poder de corte requerido",
+  section: "Sección",
+  iz: "Intensidad admisible Iz",
+  drop: "Caída de tensión del cable",
+  dropTotal: "Caída de tensión desde el origen",
+  lmax: "Longitud máxima protegida (TN)",
+  ik3max: "Icc trifásica máxima",
+  ik3min: "Icc trifásica mínima",
+  checks: "Verificaciones",
+  corrections: "Correcciones aplicadas",
+  unchecked: "No verificado (faltan datos)",
+  refused: "Cálculo rechazado",
+  ok: "conforme",
+  ko: "no conforme",
+  checkNames: {
+    ib_le_in: "IB ≤ In",
+    section: "Intensidad admisible",
+    voltage_drop: "Caída de tensión",
+    tn_length: "Protección de las personas (TN)",
+    tt_earth_resistance: "Toma de tierra (TT)",
+  },
+  correctionText: {
+    section_raised_voltage_drop: "Sección aumentada de {from} a {to} mm² por la caída de tensión.",
+    section_raised_fault_protection:
+      "Sección aumentada de {from} a {to} mm² por la protección de las personas.",
+    voltage_drop_unresolved:
+      "Caída de tensión excesiva incluso con la mayor sección: acortar, cables en paralelo o alimentar desde más cerca.",
+    fault_protection_unresolved:
+      "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
+  },
+  uncheckedText: {
+    "thermal withstand: I²t of the device (manufacturer data)":
+      "Esfuerzo térmico: I²t del dispositivo (dato del fabricante)",
+    "TT: RA and IΔn needed": "TT: indicar RA e IΔn",
+    "IT: second-fault check needs the network data": "IT: verificación del segundo defecto pendiente",
+    "TN: conventional method not given above 240 mm²":
+      "TN: método convencional no aplicable por encima de 240 mm²",
+  },
+  reportTitle: "Nota de cálculo de la instalación",
+  reportDiagram: "Esquema unifilar",
+  reportSchedule: "Lista de cables y protecciones",
+  reportNotes: "Correcciones y puntos por verificar",
+  reportSources: "Fuentes",
+  reportDisclaimer:
+    "Valores calculados o contrastados con al menos dos fuentes libres, pendientes de comparación con las normas oficiales. El proyectista sigue siendo responsable de verificar el proyecto y elegir el material.",
+  verdict: "Veredicto",
+  element: "Referencia",
+  duplicate: "Duplicar",
+  paste: "Pegar un balance desde Excel",
+  pasteHelp:
+    "Una línea por salida, columnas copiadas desde Excel: referencia, cuadro, potencia (kW), cos φ, fases (1 o 3), longitud (m) y, opcionales, «alumbrado» y el método de instalación. Los cuadros desconocidos se crean.",
+  pasteApply: "Añadir las salidas",
+  pasteRejected: "Líneas no leídas: {lines}.",
+  cancel: "Cancelar",
+  exportCsv: "Lista de cables (Excel)",
+  typical: "Receptor tipo",
+  typicalHint: "Valores de partida, a adaptar al material real.",
+  typicalNames: {
+    lighting: "Alumbrado",
+    sockets: "Tomas de corriente",
+    water_heater: "Calentador de agua",
+    cooking: "Cocina",
+    air_conditioning: "Climatización",
+    motor: "Motor trifásico",
+    ev_7kw: "Punto de recarga 7,4 kW",
+    ev_22kw: "Punto de recarga 22 kW",
+  },
+  scheduleHeader: [
+    "Referencia", "Alimentado desde", "IB (A)", "Protección", "Poder de corte (kA)", "Instalación", "Conductor", "Aislamiento",
+    "Sección (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU cable (%)", "ΔU origen (%)", "Lmax (m)", "Veredicto",
+  ],
+  lengthToFill: "longitud por indicar",
+  saved: "Guardado automáticamente en este navegador.",
+  cartouche: "Cajetín de la nota",
+};
+
+export const projectText: Record<Locale, ProjectText> = { fr, en, es };
+
+export function fill(template: string, values: Record<string, string | number>, locale?: Locale): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => {
+    const value = values[key];
+    if (value === undefined) return `{${key}}`;
+    const n = typeof value === "number" ? value : Number(value);
+    return locale && value !== "" && Number.isFinite(n) ? new Intl.NumberFormat(locale).format(n) : String(value);
+  });
+}

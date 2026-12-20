@@ -154,3 +154,20 @@ def test_structure_errors(boards: tuple[Board, ...]) -> None:
 def test_board_without_load_is_refused() -> None:
     with pytest.raises(InvalidInputError):
         design_project(project(boards=(Board("A", None, 10, C),), loads=()))
+
+
+def test_voltage_drop_raises_the_cable_that_saves_most_per_copper() -> None:
+    # A long lighting circuit behind a feeder: raising the shared 40 m feeder
+    # one step costs less copper than raising the 120 m final circuit twice.
+    loads = (
+        Load("Lighting", "TD1", 2_000, 0.9, 1, 120, B1, use="lighting"),
+        Load("Sockets", "TD1", 3_500, 0.9, 1, 25, B1),
+        Load("AC", "TD1", 7_000, 0.85, 3, 35, C),
+    )
+    result = design_project(project(loads=loads))
+    td1 = result.element("TD1")
+    lighting = result.element("Lighting")
+    assert [c.key for c in td1.corrections] == ["section_raised_voltage_drop"]
+    assert lighting.drop_from_origin_percent is not None
+    assert lighting.drop_from_origin_percent <= 6
+    assert result.compliant

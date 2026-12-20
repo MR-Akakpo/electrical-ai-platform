@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { Calculators } from "@/components/calculators";
 import { CircuitNote } from "@/components/circuit-note";
+import { ProjectEditor } from "@/components/project-editor";
 import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
 
 type Standard = {
@@ -81,6 +82,8 @@ export function Home() {
           </select>
         </label>
       </header>
+
+      <ProjectEditor apiUrl={API_URL} locale={locale} />
 
       <section>
         <h2>{t.standardsTitle}</h2>

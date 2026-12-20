@@ -47,6 +47,27 @@ cd web && npm ci && npm run dev               # Interface sur :3000
 
 Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && npm run build`.
 
+## Projet : schéma unifilaire calculé en direct
+
+L'écran principal. L'ingénieur saisit ses tableaux et ses récepteurs (ou colle
+son bilan de puissance depuis Excel) ; la plateforme propose le schéma
+unifilaire dimensionné et le recalcule à chaque modification :
+
+- protection de chaque départ (calibres préférentiels IEC 60898-1, disjoncteur
+  réglable IEC 60947-2 au-delà de 125 A) et pouvoir de coupure requis ;
+- section par courant admissible, puis relevée si la chute de tension depuis
+  l'origine ou la longueur maximale protégée (TN) l'exige, en choisissant le
+  câble qui économise le plus de chute par cuivre ajouté ;
+- PE, Icc maximal et minimal à chaque tableau (IEC 60909-0, résistances
+  IEC 60228 recoupées) ;
+- badge vert ou rouge par départ, corrections appliquées et points non
+  vérifiés listés, jamais devinés ;
+- calibre ou section imposés par l'ingénieur, duplication de départs,
+  récepteurs types, sauvegarde automatique, fichier projet, carnet de câbles
+  pour Excel et note de calcul PDF du projet complet.
+
+API : `POST /projects/design`.
+
 ## Tables normatives sous droits
 
 Les normes sont payantes, et leurs tables ne peuvent pas être publiées ici. Si vous détenez une norme, saisissez ses tables avec l'outil `elec-tables`, en suivant le guide [docs/saisie-des-tables.md](docs/saisie-des-tables.md) (double saisie par deux personnes, comparaison automatique). Les fichiers restent dans `local-data/`, ou dans le dossier indiqué par `ELEC_ENGINE_DATA_DIR`. Ce dossier est ignoré par Git.
