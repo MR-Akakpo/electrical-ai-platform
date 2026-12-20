@@ -5,7 +5,7 @@ import { fill, type ProjectText } from "@/i18n/project";
 
 import { Diagram, deviceLabel } from "./project-diagram";
 import { OriginSummary } from "./project-summary";
-import { governingLength, times, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
+import { billOfQuantities, governingLength, times, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
 export type Header = { project: string; reference: string; author: string };
 export const HEADER_KEY = "report-header";
@@ -49,6 +49,7 @@ export function ProjectReport({
   ]);
   const unchecked = [...new Set(result.elements.flatMap((e) => e.unchecked))];
   const head = text.scheduleHeader;
+  const quantities = billOfQuantities(state, result);
 
   return (
     <article className="project-report" aria-hidden="true">
@@ -119,6 +120,38 @@ export function ProjectReport({
           ))}
         </tbody>
       </table>
+
+      {quantities.length > 0 && (
+        <>
+          <h3>{text.reportQuantities}</h3>
+          <table className="schedule">
+            <thead>
+              <tr>
+                {text.quantitiesHeader.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {quantities.map((q) => (
+                <tr key={[q.material, q.insulation, q.phases, q.section_mm2, q.pe_mm2].join("|")}>
+                  <td>{q.material === "copper" ? "Cu" : "Al"}</td>
+                  <td>{q.insulation}</td>
+                  <td>{q.phases === 1 ? text.single : text.three}</td>
+                  <td className="num">{fmt(q.section_mm2, locale)}</td>
+                  <td className="num">{fmt(q.pe_mm2, locale)}</td>
+                  <td className="num">{q.circuits}</td>
+                  <td className="num">{q.cables}</td>
+                  <td className="num">{fmt(q.length_m, locale, 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="muted">{text.quantitiesNote}</p>
+        </>
+      )}
 
       {(notes.length > 0 || unchecked.length > 0) && (
         <>

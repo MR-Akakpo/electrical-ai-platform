@@ -67,7 +67,7 @@ unifilaire dimensionné et le recalcule à chaque modification :
   vérifiés listés, jamais devinés ;
 - calibre ou section imposés par l'ingénieur, duplication de départs,
   récepteurs types, sauvegarde automatique, fichier projet, carnet de câbles
-  pour Excel et note de calcul PDF du projet complet.
+  et métré des câbles (longueurs totales par type) pour Excel et note de calcul PDF du projet complet.
 
 API : `POST /projects/design`.
 

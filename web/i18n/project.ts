@@ -101,6 +101,10 @@ export type ProjectText = {
   pasteRejected: string;
   cancel: string;
   exportCsv: string;
+  exportQuantities: string;
+  quantitiesHeader: string[];
+  reportQuantities: string;
+  quantitiesNote: string;
   typical: string;
   typicalHint: string;
   typicalNames: Record<string, string>;
@@ -269,6 +273,10 @@ const fr: ProjectText = {
   pasteRejected: "Lignes non lues : {lines}.",
   cancel: "Annuler",
   exportCsv: "Carnet de câbles (Excel)",
+  exportQuantities: "Métré des câbles (Excel)",
+  quantitiesHeader: ["Âme", "Isolant", "Alimentation", "Section (mm²)", "PE (mm²)", "Départs", "Câbles", "Longueur totale (m)"],
+  reportQuantities: "Métré des câbles",
+  quantitiesNote: "Longueurs de tracé saisies, câbles en parallèle comptés, sans surlongueur de raccordement ni chute.",
   typical: "Récepteur type",
   typicalHint: "Valeurs de départ à adapter au matériel réel.",
   typicalNames: {
@@ -461,6 +469,10 @@ const en: ProjectText = {
   pasteRejected: "Lines not read: {lines}.",
   cancel: "Cancel",
   exportCsv: "Cable schedule (Excel)",
+  exportQuantities: "Cable quantities (Excel)",
+  quantitiesHeader: ["Conductor", "Insulation", "Supply", "Cross-section (mm²)", "PE (mm²)", "Circuits", "Cables", "Total length (m)"],
+  reportQuantities: "Cable quantities",
+  quantitiesNote: "Route lengths as entered, parallel cables counted, with no allowance for terminations or waste.",
   typical: "Typical load",
   typicalHint: "Starting values, to adapt to the actual equipment.",
   typicalNames: {
@@ -654,6 +666,10 @@ const es: ProjectText = {
   pasteRejected: "Líneas no leídas: {lines}.",
   cancel: "Cancelar",
   exportCsv: "Lista de cables (Excel)",
+  exportQuantities: "Medición de cables (Excel)",
+  quantitiesHeader: ["Conductor", "Aislamiento", "Alimentación", "Sección (mm²)", "PE (mm²)", "Circuitos", "Cables", "Longitud total (m)"],
+  reportQuantities: "Medición de cables",
+  quantitiesNote: "Longitudes de recorrido introducidas, cables en paralelo contados, sin margen para conexiones ni recortes.",
   typical: "Receptor tipo",
   typicalHint: "Valores de partida, a adaptar al material real.",
   typicalNames: {
