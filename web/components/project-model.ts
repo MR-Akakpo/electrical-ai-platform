@@ -59,6 +59,7 @@ export type Supply = {
   installation_type: string;
   rcd_ma: number | null;
   ra_ohm: number | null;
+  target_pf?: number | null;
 };
 
 export type ProjectState = { version: 1; supply: Supply; items: Item[] };
@@ -98,7 +99,17 @@ export type ElementResult = {
   unchecked: string[];
 };
 export type Source = { document: string; edition: string; locator: string; note?: string | null };
-export type ProjectResult = { compliant: boolean; elements: ElementResult[]; sources: Source[] };
+export type Summary = {
+  active_kw: number;
+  reactive_kvar: number;
+  apparent_kva: number;
+  power_factor: number;
+  transformer_loading_percent: number;
+  transformer_rating_needed_kva: number | null;
+  compensation_kvar: number | null;
+  resonance_order: number | null;
+};
+export type ProjectResult = { compliant: boolean; summary: Summary | null; elements: ElementResult[]; sources: Source[] };
 
 /** The governing maximum length: short circuit or, in TN, fault protection. */
 export function governingLength(e: ElementResult | undefined): number | null {
@@ -323,6 +334,7 @@ export function payload(state: ProjectState) {
     earthing: s.earthing,
     rcd_residual_current_a: s.earthing === "TT" && s.rcd_ma ? s.rcd_ma / 1000 : null,
     earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
+    target_power_factor: s.target_pf ?? null,
   };
 }
 

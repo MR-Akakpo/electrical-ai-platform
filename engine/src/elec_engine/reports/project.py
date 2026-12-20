@@ -26,7 +26,11 @@ length, laying). The engine proposes, for every cable:
    the origin while starting, against the limit the engineer sets for the
    driven machine (no normative value is cross-checked, so none is assumed),
    raising sections as for the running drop;
-8. the selectivity of every device against the feeder device of its board,
+8. at the origin: P, Q and S (ku and ks applied, P and Q added
+   separately), the transformer loading and the smallest R10 rating that
+   carries S, and, for a target power factor, the compensation bank and its
+   resonance order with the supply;
+9. the selectivity of every device against the feeder device of its board,
    from settings alone (reported, not a compliance criterion: a tested limit
    from the manufacturers' tables can only extend it).
 
@@ -46,6 +50,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from enum import StrEnum
 
+from elec_engine.calculations.compensation import required_reactive_power, resonance_order
 from elec_engine.calculations.design_current import SystemType, design_current
 from elec_engine.calculations.fault_protection import (
     CURVE_MULTIPLE,
@@ -55,6 +60,7 @@ from elec_engine.calculations.fault_protection import (
     trip_current_iec_60947,
     tt_max_earth_resistance,
 )
+from elec_engine.calculations.power_balance import standard_transformer_rating
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core.citation import Source, Traced
 from elec_engine.core.errors import ElecEngineError, InvalidInputError
@@ -192,6 +198,7 @@ class Project:
     u0_v: float = 230.0
     rcd_residual_current_a: float | None = None  # TT
     earth_resistance_ohm: float | None = None  # TT, RA
+    target_power_factor: float | None = None  # for the compensation bank
 
 
 @dataclass(frozen=True, slots=True)
@@ -253,13 +260,32 @@ class Element:
 
 
 @dataclass(frozen=True, slots=True)
+class Summary:
+    """Power at the origin (ku and ks applied, P and Q added separately) and
+    what follows for the transformer and power factor correction."""
+
+    active_kw: float
+    reactive_kvar: float
+    apparent_kva: float
+    power_factor: float
+    transformer_loading_percent: float
+    transformer_rating_needed_kva: float | None  # smallest R10 rating ≥ S
+    compensation_kvar: float | None  # to reach the target power factor
+    resonance_order: float | None  # bank against the supply, h0 = √(Ssc / Qc)
+
+
+@dataclass(frozen=True, slots=True)
 class ProjectResult:
     elements: tuple[Element, ...]
     sources: tuple[Source, ...]
+    summary: Summary | None = None
     compliant: bool = field(init=False)
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "compliant", all(e.compliant for e in self.elements))
+        ok = all(e.compliant for e in self.elements)
+        if self.summary is not None:
+            ok = ok and self.summary.transformer_loading_percent <= 100 + 1e-9
+        object.__setattr__(self, "compliant", ok)
 
     def element(self, name: str) -> Element:
         return next(e for e in self.elements if e.name == name)
@@ -283,6 +309,8 @@ class _Cable:
     power_factor: float
     use: str
     ib: float = 0.0
+    p_w: float = 0.0
+    q_var: float = 0.0
     device: Device | None = None
     imposed_section: float | None = None
     section: float = 0.0
@@ -348,6 +376,8 @@ class _Design:
             names.add(load.name)
         if not p.boards:
             raise InvalidInputError("The project needs at least one board")
+        if p.target_power_factor is not None and not 0 < p.target_power_factor <= 1:
+            raise InvalidInputError("The target power factor is in ]0, 1]")
         for board in p.boards:
             if board.parent is not None and board.parent not in self.boards:
                 raise InvalidInputError(f"Board {board.name!r}: unknown parent {board.parent!r}")
@@ -413,20 +443,21 @@ class _Design:
             cable.ib = design_current(
                 load.power_w * load.utilisation_factor, voltage, system, load.power_factor
             ).value
+            cable.p_w = load.power_w * load.utilisation_factor
+            cable.q_var = cable.p_w * math.tan(math.acos(load.power_factor))
             self.cables[load.name] = cable
         for name in self._boards_bottom_up():
             board = self.boards[name]
-            active = apparent = current = 0.0
+            active = reactive = current = 0.0
             for child in self.children.get(name, []):
                 c = self.cables[child]
                 current += c.ib
-                s = c.ib * c.voltage_v * (math.sqrt(3) if c.system is SystemType.THREE_PHASE else 1)
-                apparent += s
-                active += s * c.power_factor
+                active += c.p_w
+                reactive += c.q_var
             if current == 0:
                 raise InvalidInputError(f"Board {name!r} feeds nothing")
             ks = board.diversity_factor
-            self.cables[name] = _Cable(
+            cable = _Cable(
                 name,
                 "board",
                 board.parent,
@@ -435,11 +466,14 @@ class _Design:
                 3,
                 SystemType.THREE_PHASE,
                 un,
-                min(1.0, active / apparent),
+                active / math.hypot(active, reactive),
                 "other uses",
                 ib=ks * current,
                 imposed_section=board.section_mm2,
             )
+            cable.p_w = ks * active
+            cable.q_var = ks * reactive
+            self.cables[name] = cable
 
     def _boards_bottom_up(self) -> list[str]:
         order: list[str] = []
@@ -745,8 +779,38 @@ class _Design:
         for cable in self.cables.values():
             for trace in cable.traces:
                 sources.extend(trace.sources)
+        summary = self._summary(sc)
         unique = tuple(dict.fromkeys(sources))
-        return ProjectResult(tuple(elements), unique)
+        return ProjectResult(tuple(elements), unique, summary)
+
+    def _summary(self, sc: dict[str | None, tuple[float, float]]) -> Summary:
+        p = self.project
+        roots = [self.cables[n] for n in self.children.get(None, [])]
+        active = math.fsum(c.p_w for c in roots) / 1000
+        reactive = math.fsum(c.q_var for c in roots) / 1000
+        apparent = math.hypot(active, reactive)
+        rated = p.supply.transformer_power_va / 1000
+        try:
+            needed: float | None = standard_transformer_rating(apparent)
+        except ElecEngineError:
+            needed = None
+        bank = resonance = None
+        pf = active / apparent
+        if p.target_power_factor is not None and p.target_power_factor > pf:
+            bank = required_reactive_power(active, pf, p.target_power_factor).value
+            if None in sc:
+                ssc = math.sqrt(3) * p.supply.nominal_voltage_v * sc[None][0] / 1000
+                resonance = resonance_order(ssc, bank).value
+        return Summary(
+            active_kw=active,
+            reactive_kvar=reactive,
+            apparent_kva=apparent,
+            power_factor=pf,
+            transformer_loading_percent=100 * apparent / rated,
+            transformer_rating_needed_kva=needed,
+            compensation_kvar=bank,
+            resonance_order=resonance,
+        )
 
     def _breaker(self, device: Device) -> Breaker:
         if device.kind == "mcb":

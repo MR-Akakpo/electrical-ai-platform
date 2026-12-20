@@ -106,6 +106,10 @@ export type ProjectText = {
   cartouche: string;
   scLmax: string;
   harmonics: string;
+  targetPf: string;
+  origin: string;
+  originItems: Record<string, string>;
+  transformerOverload: string;
   motorStart: string;
   startRatio: string;
   startPf: string;
@@ -268,6 +272,19 @@ const fr: ProjectText = {
   cartouche: "Cartouche de la note",
   scLmax: "Longueur maximale protégée contre les courts-circuits",
   harmonics: "Taux d'harmonique 3 (%)",
+  targetPf: "cos φ visé (compensation)",
+  origin: "Bilan à l'origine",
+  originItems: {
+    p: "P",
+    q: "Q",
+    s: "S",
+    pf: "cos φ",
+    loading: "Charge du transformateur",
+    needed: "Transformateur suffisant",
+    bank: "Batterie de condensateurs",
+    h0: "Rang de résonance",
+  },
+  transformerOverload: "Le transformateur est surchargé : prendre au moins {kva} kVA.",
   motorStart: "Démarrage moteur (données constructeur)",
   startRatio: "Id / In",
   startPf: "cos φ au démarrage",
@@ -433,6 +450,19 @@ const en: ProjectText = {
   cartouche: "Title block",
   scLmax: "Maximum length protected against short circuits",
   harmonics: "Third-harmonic content (%)",
+  targetPf: "Target power factor (correction)",
+  origin: "Balance at the origin",
+  originItems: {
+    p: "P",
+    q: "Q",
+    s: "S",
+    pf: "Power factor",
+    loading: "Transformer loading",
+    needed: "Sufficient transformer",
+    bank: "Capacitor bank",
+    h0: "Resonance order",
+  },
+  transformerOverload: "The transformer is overloaded: use at least {kva} kVA.",
   motorStart: "Motor starting (manufacturer data)",
   startRatio: "Id / In",
   startPf: "Power factor at start",
@@ -599,6 +629,19 @@ const es: ProjectText = {
   cartouche: "Cajetín de la nota",
   scLmax: "Longitud máxima protegida contra cortocircuitos",
   harmonics: "Tasa de tercer armónico (%)",
+  targetPf: "cos φ objetivo (compensación)",
+  origin: "Balance en el origen",
+  originItems: {
+    p: "P",
+    q: "Q",
+    s: "S",
+    pf: "cos φ",
+    loading: "Carga del transformador",
+    needed: "Transformador suficiente",
+    bank: "Batería de condensadores",
+    h0: "Orden de resonancia",
+  },
+  transformerOverload: "El transformador está sobrecargado: usar al menos {kva} kVA.",
   motorStart: "Arranque del motor (datos del fabricante)",
   startRatio: "Id / In",
   startPf: "cos φ en el arranque",

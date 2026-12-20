@@ -58,6 +58,8 @@ def test_project_design_returns_the_sized_diagram() -> None:
     assert pump["selectivity"]["upstream"] == "TGBT"
     tgbt = data["elements"][0]
     assert tgbt["ik3_max_a"] > data["elements"][1]["ik3_max_a"] > 0
+    assert 0 < data["summary"]["power_factor"] <= 1
+    assert data["summary"]["transformer_loading_percent"] < 100
     assert any("IEC 60228" in s["document"] or "60228" in s["locator"] for s in data["sources"])
 
 

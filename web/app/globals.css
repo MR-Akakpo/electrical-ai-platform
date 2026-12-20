@@ -868,3 +868,49 @@ dd {
   font-weight: 600;
   color: var(--fg);
 }
+
+.origin-summary {
+  margin: 8px 0 16px;
+}
+
+.origin-summary h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.origin-summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.origin-summary .tile {
+  padding: 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 110px;
+}
+
+.origin-summary .tile-ko {
+  border-color: var(--error);
+}
+
+.origin-summary dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.origin-summary dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-report .origin-summary .tile {
+  background: #fff;
+  border-color: #c9ced8;
+  padding: 3px 8px;
+  min-width: 0;
+}

@@ -550,6 +550,14 @@ sources : le guide Schneider cite cos φ = 0,35 et Id = 5 In dans un exemple,
 sans fixer de limite. Sans ces données, le contrôle est signalé « non
 vérifié ».
 
+**Bilan à l'origine.** P et Q sont additionnées séparément, avec ku pour
+chaque récepteur et ks pour chaque tableau ; S = √(P² + Q²). La plateforme
+donne la charge du transformateur (non conforme au-delà de 100 %) et le plus
+petit transformateur de la série R10 qui porte S. Si un cos φ visé est donné,
+elle calcule la batterie Qc = P · (tan φ1 − tan φ2) et son rang de résonance
+avec le réseau, h0 = √(Scc / Qc), Scc pris au TGBT. Ces formules viennent de
+la théorie des circuits et du chapitre L du guide Schneider.
+
 **Sélectivité.** Elle est indiquée pour chaque protection par rapport à celle
 qui alimente son tableau, à partir des seuls réglages. C'est une information,
 pas un critère de conformité : les tables des constructeurs peuvent l'étendre.

@@ -7,6 +7,7 @@ import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, pick } from "@/i18n/tools";
 
 import { Diagram, deviceLabel } from "./project-diagram";
+import { OriginSummary } from "./project-summary";
 import {
   METHODS,
   STORAGE_KEY,
@@ -318,6 +319,8 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         </p>
       )}
 
+      {result?.summary && !stale && <OriginSummary summary={result.summary} locale={locale} text={text} />}
+
       <div className="project-layout no-print">
         <div className={`diagram-frame${stale ? " stale" : ""}`}>
           <Diagram state={state} results={results} selected={selected} onSelect={setSelected} locale={locale} text={text} />
@@ -576,6 +579,9 @@ function SupplyForm({
             />
           </Field>
         )}
+        <Field label={text.targetPf}>
+          <NumberInput value={supply.target_pf ?? null} min={0.5} max={1} optional onChange={(v) => onChange({ target_pf: v })} />
+        </Field>
         {supply.earthing === "TT" && (
           <>
             <Field label={text.rcd}>

@@ -4,6 +4,7 @@ import { messages, type Locale } from "@/i18n/messages";
 import { fill, type ProjectText } from "@/i18n/project";
 
 import { Diagram, deviceLabel } from "./project-diagram";
+import { OriginSummary } from "./project-summary";
 import { governingLength, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
 export type Header = { project: string; reference: string; author: string };
@@ -81,6 +82,8 @@ export function ProjectReport({
           {result.compliant ? text.allCompliant : `${result.elements.filter((e) => !e.compliant).length} × ${text.ko}`}
         </strong>
       </p>
+
+      {result.summary && <OriginSummary summary={result.summary} locale={locale} text={text} />}
 
       <h3>{text.reportDiagram}</h3>
       <Diagram state={state} results={results} selected={null} locale={locale} text={text} printable />

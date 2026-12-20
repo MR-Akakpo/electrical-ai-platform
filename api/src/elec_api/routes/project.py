@@ -79,6 +79,7 @@ class ProjectIn(BaseModel):
     u0_v: float = Field(default=230, gt=0)
     rcd_residual_current_a: float | None = Field(default=None, gt=0)
     earth_resistance_ohm: float | None = Field(default=None, gt=0)
+    target_power_factor: float | None = Field(default=None, gt=0, le=1)
 
 
 class ProjectDeviceOut(BaseModel):
@@ -128,8 +129,20 @@ class ProjectElementOut(BaseModel):
     unchecked: list[str]
 
 
+class ProjectSummaryOut(BaseModel):
+    active_kw: float
+    reactive_kvar: float
+    apparent_kva: float
+    power_factor: float
+    transformer_loading_percent: float
+    transformer_rating_needed_kva: float | None
+    compensation_kvar: float | None
+    resonance_order: float | None
+
+
 class ProjectOut(BaseModel):
     compliant: bool
+    summary: ProjectSummaryOut | None
     elements: list[ProjectElementOut]
     sources: list[SourceOut]
 
@@ -154,10 +167,24 @@ def post_design(body: ProjectIn) -> ProjectOut:
         u0_v=body.u0_v,
         rcd_residual_current_a=body.rcd_residual_current_a,
         earth_resistance_ohm=body.earth_resistance_ohm,
+        target_power_factor=body.target_power_factor,
     )
     result = design_project(project)
+    summary = result.summary
     return ProjectOut(
         compliant=result.compliant,
+        summary=None
+        if summary is None
+        else ProjectSummaryOut(
+            active_kw=summary.active_kw,
+            reactive_kvar=summary.reactive_kvar,
+            apparent_kva=summary.apparent_kva,
+            power_factor=summary.power_factor,
+            transformer_loading_percent=summary.transformer_loading_percent,
+            transformer_rating_needed_kva=summary.transformer_rating_needed_kva,
+            compensation_kvar=summary.compensation_kvar,
+            resonance_order=summary.resonance_order,
+        ),
         elements=[
             ProjectElementOut(
                 name=e.name,

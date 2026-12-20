@@ -285,3 +285,34 @@ def test_motor_starting_drop_matches_the_hand_calculation() -> None:
         "other uses",
     ).drop.percent.value
     assert element.starting_drop_percent == pytest.approx(expected)
+
+
+def test_summary_adds_active_and_reactive_power_separately() -> None:
+    result = design_project(project(target_power_factor=0.95))
+    s = result.summary
+    assert s is not None
+    td1_p = 0.8 * (2_000 + 3_500 + 15_000)
+    td1_q = 0.8 * (
+        2_000 * math.tan(math.acos(0.9))
+        + 3_500 * math.tan(math.acos(0.9))
+        + 15_000 * math.tan(math.acos(0.85))
+    )
+    p = (td1_p + 30_000) / 1000
+    q = (td1_q + 30_000 * math.tan(math.acos(0.85))) / 1000
+    assert s.active_kw == pytest.approx(p)
+    assert s.reactive_kvar == pytest.approx(q)
+    assert s.power_factor == pytest.approx(p / math.hypot(p, q))
+    assert s.transformer_loading_percent == pytest.approx(100 * math.hypot(p, q) / 630)
+    assert s.transformer_rating_needed_kva == 63
+    assert s.compensation_kvar == pytest.approx(
+        p * (math.tan(math.acos(s.power_factor)) - math.tan(math.acos(0.95)))
+    )
+    assert s.resonance_order is not None and s.resonance_order > 20
+
+
+def test_overloaded_transformer_is_not_compliant() -> None:
+    small = Source(20_000, 14_434, 11_547, 50_000, 410, 4, 1_100)
+    result = design_project(project(supply=small))
+    assert result.summary is not None
+    assert result.summary.transformer_loading_percent > 100
+    assert not result.compliant
