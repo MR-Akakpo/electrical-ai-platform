@@ -2,7 +2,6 @@
 **/.next
 **/__pycache__
 **/.venv
-legacy
 .git
 local-data
 .env

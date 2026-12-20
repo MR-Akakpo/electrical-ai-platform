@@ -4,7 +4,9 @@
 
 Plateforme open source de calcul pour les bureaux d'études électriques, les concepteurs et les étudiants. Elle repose sur un cœur IEC commun, auquel se branchent des normes nationales. Chaque résultat affiche sa formule et sa référence normative.
 
-> **État : Phase 1.** Quatre tables du cœur IEC sont calculées et recoupées. Elles restent provisoires tant qu'elles n'ont pas été comparées à la norme officielle. Aucune table officielle n'est encore saisie. Tant qu'une donnée n'est pas vérifiée, le moteur refuse de conclure. L'ancien code, jugé non fiable, est archivé dans [`legacy/`](legacy/README.md) et n'est jamais appelé.
+> **État.** Le cœur IEC a ses 17 tables, calculées ou recoupées entre au moins deux sources gratuites indépendantes. Les modules NF C 15-100 (3 tables) et NEC (3 tables) sont partiels, et le module BS 7671 réutilise le cœur IEC. Ces tables restent provisoires tant qu'elles n'ont pas été comparées à la norme officielle. Tant qu'une donnée n'est pas confirmée, le moteur refuse de conclure.
+>
+> **Calculs disponibles** : section des câbles (méthodes A1 à G, harmoniques), chute de tension, courts-circuits (IEC 60909), tenue thermique, conducteur de protection, longueurs maximales TN et IT, résistance de terre en TT, sélectivité, compensation, bilan de puissance, moteurs, photovoltaïque, piquet de terre, répartition de charge (Newton-Raphson), arc électrique (méthode de Lee), réseau radial, note de calcul et carnet de câbles. Côté normes nationales : circuits de logement et chute de tension (NF C 15-100), Zs et chute de tension (BS 7671), intensités admissibles et choix du conducteur (NEC), éclairage de sécurité (EN 1838, NFPA 101, ERP français).
 
 ## Principes
 
@@ -22,7 +24,6 @@ Plateforme open source de calcul pour les bureaux d'études électriques, les co
 | `api/` | API HTTP (FastAPI) |
 | `web/` | Interface web (Next.js), en français, anglais et espagnol |
 | `docs/` | Architecture et documentation |
-| `legacy/` | Ancien code archivé, non fiable et jamais exécuté |
 
 ## Démarrer
 
@@ -52,7 +53,7 @@ Les normes sont payantes, et leurs tables ne peuvent pas être publiées ici. Si
 
 ## Valeurs calculées et recoupées
 
-Sans accès aux normes payantes, certaines tables sont **calculées à partir de la physique publiée et recoupées avec au moins deux sources gratuites indépendantes** (guides Schneider Electric, catalogues de fabricants, littérature ouverte). Elles portent le statut « en attente de comparaison avec la norme officielle ». Toute case sur laquelle les sources divergent est laissée vide et signalée, jamais choisie. Voir [docs/valeurs-calculees-et-recoupees.md](docs/valeurs-calculees-et-recoupees.md).
+Sans accès aux normes payantes, certaines tables sont **calculées à partir de la physique publiée et recoupées avec au moins deux sources gratuites indépendantes** (guides Schneider Electric, catalogues de fabricants, littérature ouverte). Elles portent le statut « en attente de comparaison avec la norme officielle ». Toute case sur laquelle les sources divergent est signalée et refusée par le moteur, sauf arbitrage documenté (valeur physiquement impossible écartée, ou valeur la plus sûre retenue), avec son auteur, sa date et sa raison. Voir [docs/valeurs-calculees-et-recoupees.md](docs/valeurs-calculees-et-recoupees.md).
 
 ## Contribuer
 
@@ -64,7 +65,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md), en particulier pour ajouter la norme de
 
 Open-source calculation platform for electrical design offices, designers and students. It has a common IEC core with national standards plugged on top, and every result shows its formula and normative reference.
 
-**Status: Phase 0, foundation.** No normative table has been entered yet. Without verified data the engine refuses to conclude. The previous code is archived in `legacy/` and never called.
+**Status.** The IEC core has its 17 tables, computed from physics or cross-checked between at least two independent free sources; the NF C 15-100 and NEC modules are partial, and BS 7671 builds on the IEC core. All tables stay provisional until compared with the official standards, and the engine refuses to conclude on any value that is not confirmed. Calculations cover cable sizing, voltage drop, IEC 60909 short circuits, fault protection, selectivity, power factor correction, load flow, arc flash (Lee), PV strings, emergency lighting and calculation reports. The previous code was removed: it was not reliable.
 
 Quick start: `cp .env.example .env && docker compose up --build`, then open http://localhost:3000. See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/architecture.md](docs/architecture.md).
 

@@ -7,7 +7,7 @@ Merci de votre aide. Ce projet calcule des installations électriques réelles :
 1. **Aucune valeur sans source.** Chaque table cite le document, l'édition et le tableau ou l'article exacts.
 2. **Deux personnes.** La personne qui saisit une table n'est pas celle qui la contrôle. Les deux noms figurent dans le fichier (`verification.entered_by`, `verification.checked_by`), et le moteur refuse une table qui ne respecte pas cette règle.
 3. **Pas de copie de documents sous droits.** Les tables des normes payantes ne vont pas dans le dépôt public : elles restent dans `local-data/`. Seules des données librement redistribuables peuvent aller dans `engine/src/elec_engine/data/tables/`.
-4. **Pas de valeur reprise de `legacy/`.** L'ancien code n'est pas une source.
+4. **Pas de valeur reprise de l'ancien code.** Il a été retiré du dépôt parce qu'il n'était pas fiable ; il n'est pas une source.
 
 ## Règles pour les calculs
 
@@ -39,4 +39,4 @@ Les traductions sont dans `web/i18n/messages.ts`. Pour ajouter une langue, ajout
 
 ---
 
-**English summary:** every normative value must cite its exact source and be checked by a second person. Copyrighted tables stay in `local-data/`, outside the repository. Nothing is taken from `legacy/`. Calculations return traced values, are validated against published worked examples, and fail closed when data is missing. To add your country's standard, register a `StandardModule` under `engine/src/elec_engine/standards/`, with tests.
+**English summary:** every normative value must cite its exact source and be checked by a second person. Copyrighted tables stay in `local-data/`, outside the repository. Nothing is taken from the removed previous code. Calculations return traced values, are validated against published worked examples, and fail closed when data is missing. To add your country's standard, register a `StandardModule` under `engine/src/elec_engine/standards/`, with tests.
