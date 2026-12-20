@@ -7,7 +7,9 @@ import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, pick } from "@/i18n/tools";
 
 import { Diagram, deviceLabel } from "./project-diagram";
+import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
+import { useHistory } from "./use-history";
 import {
   METHODS,
   STORAGE_KEY,
@@ -89,7 +91,7 @@ export function ProjectEditor({ apiUrl, locale }: { apiUrl: string; locale: Loca
 }
 
 function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text: ProjectText }) {
-  const [state, setState] = useState<ProjectState>(readSaved);
+  const { state, set: setState, undo, redo, canUndo, canRedo } = useHistory<ProjectState>(readSaved);
   const [selected, setSelected] = useState<string | null>(() => state.items[0]?.id ?? null);
   const [result, setResult] = useState<ProjectResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -115,6 +117,25 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       })
       .catch(() => undefined);
   }, [apiUrl]);
+
+  // Undo and redo from the keyboard, outside text fields (which keep their own).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        e.preventDefault();
+        redo();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
 
   // Save and recalculate after every change (debounced).
   useEffect(() => {
@@ -171,11 +192,11 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   }, [result]);
 
   function update(id: string, change: (item: Item) => Item) {
-    setState((s) => ({ ...s, items: s.items.map((i) => (i.id === id ? change(i) : i)) }));
+    setState((s) => ({ ...s, items: s.items.map((i) => (i.id === id ? change(i) : i)) }), `item:${id}`);
   }
 
   function updateSupply(change: Partial<Supply>) {
-    setState((s) => ({ ...s, supply: { ...s.supply, ...change } }));
+    setState((s) => ({ ...s, supply: { ...s.supply, ...change } }), "supply");
   }
 
   function add(kind: "board" | "load", parent: BoardItem) {
@@ -216,6 +237,10 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     download(`${projectFileName()}-carnet-de-cables.csv`, scheduleCsv(state, result, locale, text.scheduleHeader), "text/csv;charset=utf-8");
   }
 
+  function exportDxf() {
+    download(`${projectFileName()}-schema-unifilaire.dxf`, diagramDxf(state, results, header, locale, text), "application/dxf");
+  }
+
   function importJson(file: File) {
     file
       .text()
@@ -243,6 +268,12 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   return (
     <>
       <div className="project-toolbar no-print">
+        <button type="button" onClick={undo} disabled={!canUndo} title="Ctrl+Z" aria-keyshortcuts="Control+Z">
+          {text.undo}
+        </button>
+        <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
+          {text.redo}
+        </button>
         <button type="button" onClick={() => replaceProject(exampleProject())}>
           {text.example}
         </button>
@@ -271,6 +302,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         />
         <button type="button" onClick={exportCsv} disabled={!result || stale}>
           {text.exportCsv}
+        </button>
+        <button type="button" onClick={exportDxf} disabled={!result || stale}>
+          {text.exportDxf}
         </button>
         <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
           {text.print}

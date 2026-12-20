@@ -106,6 +106,10 @@ export type ProjectText = {
   cartouche: string;
   scLmax: string;
   harmonics: string;
+  exportDxf: string;
+  dxfLegend: string;
+  undo: string;
+  redo: string;
   targetPf: string;
   origin: string;
   originItems: Record<string, string>;
@@ -272,6 +276,10 @@ const fr: ProjectText = {
   cartouche: "Cartouche de la note",
   scLmax: "Longueur maximale protégée contre les courts-circuits",
   harmonics: "Taux d'harmonique 3 (%)",
+  exportDxf: "Schéma (DXF AutoCAD)",
+  dxfLegend: "Vert : conforme - Rouge : à revoir - Orange : calcul refusé",
+  undo: "↶ Annuler",
+  redo: "↷ Rétablir",
   targetPf: "cos φ visé (compensation)",
   origin: "Bilan à l'origine",
   originItems: {
@@ -450,6 +458,10 @@ const en: ProjectText = {
   cartouche: "Title block",
   scLmax: "Maximum length protected against short circuits",
   harmonics: "Third-harmonic content (%)",
+  exportDxf: "Diagram (AutoCAD DXF)",
+  dxfLegend: "Green: compliant - Red: to review - Orange: calculation refused",
+  undo: "↶ Undo",
+  redo: "↷ Redo",
   targetPf: "Target power factor (correction)",
   origin: "Balance at the origin",
   originItems: {
@@ -629,6 +641,10 @@ const es: ProjectText = {
   cartouche: "Cajetín de la nota",
   scLmax: "Longitud máxima protegida contra cortocircuitos",
   harmonics: "Tasa de tercer armónico (%)",
+  exportDxf: "Esquema (DXF AutoCAD)",
+  dxfLegend: "Verde: conforme - Rojo: por revisar - Naranja: cálculo rechazado",
+  undo: "↶ Deshacer",
+  redo: "↷ Rehacer",
   targetPf: "cos φ objetivo (compensación)",
   origin: "Balance en el origen",
   originItems: {
