@@ -202,6 +202,11 @@
     "decided_on": "2026-12-20",
     "rule": "Coquille manifeste écartée (obvious misprint set aside)",
     "reason": "Three sources give 0.68: Eupen, Prysmian and Siemens (SIMARIS technical paper, Tab. A.6). Schneider's 0.38 breaks its own column, which must decrease steadily with the number of circuits (0.71 at 12, 0.66 at 20), and it equals the 'one cable diameter' value of the same row (0.38): a value copied from the neighbouring column, not a disagreement.",
+    "validation": {
+     "by": "M R AKAKPO",
+     "qualification": "Ingénieur en Génie Electrique",
+     "on": "2026-12-20"
+    },
     "settled": "disputed: consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38; siemens_simaris_burying: 0.68"
    }
   ]

@@ -694,6 +694,10 @@ def _check_validation(ruling: dict[str, Any]) -> None:
         raise ValueError(f"ruling {ruling['at']}: validation lacks {missing}")
 
 
+def _sentence(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
 def validation_text(ruling: dict[str, Any]) -> str:
     validation = ruling.get("validation")
     if validation:
@@ -762,7 +766,7 @@ def render_report(summaries: list[dict[str, Any]]) -> str:
             lines.append(
                 f"- **ruled {ruling['value']:g}** ({where}) by {ruling['decided_by']} on "
                 f"{ruling['decided_on']}, rule: {ruling['rule']}. {ruling['reason']} "
-                f"Settled: {ruling['settled']}. **{validation_text(ruling).capitalize()}.**"
+                f"Settled: {ruling['settled']}. **{_sentence(validation_text(ruling))}.**"
             )
     lines += render_validations(run_validations())
     lines += ["", "## Sources", ""]

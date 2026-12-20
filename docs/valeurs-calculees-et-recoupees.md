@@ -151,7 +151,7 @@ MOUHAMED avait délégué ces choix (« utilise ton expertise la plus avancée p
 | NEC, cuivre 90 °C en 2/0, 3/0 et 4/0 | 195, 225, 260 A | Omni Cable, le commentaire de Mike Holt sur le NEC 2026, MDP Electrical et l'édition 1996 concordent. Schneider imprime exactement sa propre colonne 60 °C (145, 165, 195 A), une colonne décalée à la recopie, physiquement impossible puisque inférieure à la colonne 75 °C. |
 | NEC, cuivre 75 °C en 2000 kcmil | 665 A (au lieu de 655 A) | Omni Cable et Inch Calculator, indépendants, donnent 665 A et concordent sur la ligne voisine (1750 kcmil). Le seul écart vient du bulletin Schneider, dont trois erreurs de recopie sont démontrées dans le même tableau. Le doute qui justifiait la valeur basse est levé. |
 
-**Validation humaine.** Chaque arbitrage délégué peut recevoir un champ `validation` (nom, qualité, date), que seule la personne qui valide remplit. Le rapport de recoupement indique « validation humaine en attente » tant qu'il est vide. Les 11 arbitrages décidés directement par MOUHAMED (valeur la plus sûre) sont signalés comme tels.
+**Validation humaine.** Les 5 arbitrages délégués ont été validés le 20/12/2026 par M R AKAKPO, Ingénieur en Génie Electrique. Chaque arbitrage délégué peut recevoir un champ `validation` (nom, qualité, date), que seule la personne qui valide remplit. Le rapport de recoupement indique « validation humaine en attente » tant qu'il est vide. Les 11 arbitrages décidés directement par MOUHAMED (valeur la plus sûre) sont signalés comme tels.
 
 **Cases laissées refusées :**
 - **Aluminium 16 mm², méthodes A1 et A2 en PVC :** une seule source.
