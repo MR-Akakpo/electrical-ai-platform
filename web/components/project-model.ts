@@ -40,6 +40,9 @@ export type LoadItem = {
   curve: "B" | "C" | "D";
   rated_current_a: number | null;
   section_mm2: number | null;
+  starting_current_ratio?: number | null;
+  starting_power_factor?: number | null;
+  starting_drop_limit_percent?: number | null;
 };
 
 export type Item = BoardItem | LoadItem;
@@ -85,6 +88,7 @@ export type ElementResult = {
   drop_from_origin_percent: number | null;
   drop_limit_percent: number | null;
   max_length_m: number | null;
+  starting_drop_percent: number | null;
   short_circuit_max_length_m: number | null;
   selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
@@ -311,6 +315,9 @@ export function payload(state: ProjectState) {
       curve: l.curve,
       rated_current_a: l.rated_current_a,
       section_mm2: l.section_mm2,
+      starting_current_ratio: l.starting_current_ratio ?? null,
+      starting_power_factor: l.starting_current_ratio ? (l.starting_power_factor ?? null) : null,
+      starting_drop_limit_percent: l.starting_current_ratio ? (l.starting_drop_limit_percent ?? null) : null,
     })),
     installation_type: s.installation_type,
     earthing: s.earthing,

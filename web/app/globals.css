@@ -860,3 +860,11 @@ dd {
 .project-report tr {
   break-inside: avoid;
 }
+
+.fields-heading {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg);
+}

@@ -791,6 +791,24 @@ function ItemPanel({
               <NumberInput value={item.utilisation_factor} min={0.05} max={1} onChange={(v) => v && set({ utilisation_factor: v })} />
             </Field>
           )}
+          {item.kind === "load" && (
+            <>
+              <p className="fields-heading">{text.motorStart}</p>
+              <Field label={text.startRatio}>
+                <NumberInput value={item.starting_current_ratio ?? null} min={1} max={20} optional onChange={(v) => set({ starting_current_ratio: v })} />
+              </Field>
+              {item.starting_current_ratio ? (
+                <>
+                  <Field label={text.startPf}>
+                    <NumberInput value={item.starting_power_factor ?? null} min={0.05} max={1} optional onChange={(v) => set({ starting_power_factor: v })} />
+                  </Field>
+                  <Field label={text.startLimit}>
+                    <NumberInput value={item.starting_drop_limit_percent ?? null} min={0.5} max={50} optional onChange={(v) => set({ starting_drop_limit_percent: v })} />
+                  </Field>
+                </>
+              ) : null}
+            </>
+          )}
           <Field label={text.imposedRating}>
             <NumberInput value={item.rated_current_a} min={0.5} optional placeholder={text.automatic} onChange={(v) => set({ rated_current_a: v })} />
           </Field>
@@ -868,6 +886,7 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
       `${fmt(result.drop_from_origin_percent, locale, 2)} %${result.drop_limit_percent ? ` (≤ ${fmt(result.drop_limit_percent, locale)} %)` : ""}`,
     ],
   ];
+  if (result.starting_drop_percent !== null) rows.push([text.startDrop, `${fmt(result.starting_drop_percent, locale, 2)} %`]);
   if (result.short_circuit_max_length_m !== null)
     rows.push([text.scLmax, `${fmt(result.short_circuit_max_length_m, locale, 0)} m`]);
   if (result.max_length_m !== null) rows.push([text.lmax, `${fmt(result.max_length_m, locale, 0)} m`]);

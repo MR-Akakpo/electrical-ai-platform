@@ -69,3 +69,17 @@ def test_project_structure_error_is_422() -> None:
 def test_project_schema_documents_table_keys() -> None:
     schema = client.get("/openapi.json").json()["components"]["schemas"]
     assert "lighting" in schema["ProjectLoadIn"]["properties"]["use"]["enum"]
+
+
+def test_motor_starting_drop_is_returned() -> None:
+    motor = {
+        **BODY["loads"][1],  # type: ignore[index]
+        "starting_current_ratio": 6,
+        "starting_power_factor": 0.35,
+        "starting_drop_limit_percent": 15,
+    }
+    body = {**BODY, "loads": [BODY["loads"][0], motor]}  # type: ignore[index]
+    data = client.post("/projects/design", json=body).json()
+    pump = data["elements"][-1]
+    assert pump["starting_drop_percent"] > pump["drop_from_origin_percent"]
+    assert any(c["key"] == "starting_drop" for c in pump["checks"])

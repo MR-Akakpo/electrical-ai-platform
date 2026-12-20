@@ -63,6 +63,9 @@ class ProjectLoadIn(BaseModel):
     curve: Curve = Curve.C
     rated_current_a: float | None = Field(default=None, gt=0)
     section_mm2: float | None = Field(default=None, gt=0)
+    starting_current_ratio: float | None = Field(default=None, ge=1, le=20)
+    starting_power_factor: float | None = Field(default=None, gt=0, le=1)
+    starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
 
 
 class ProjectIn(BaseModel):
@@ -115,6 +118,7 @@ class ProjectElementOut(BaseModel):
     drop_from_origin_percent: float | None
     drop_limit_percent: float | None
     max_length_m: float | None
+    starting_drop_percent: float | None
     short_circuit_max_length_m: float | None
     selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
@@ -180,6 +184,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 drop_from_origin_percent=e.drop_from_origin_percent,
                 drop_limit_percent=e.drop_limit_percent,
                 max_length_m=e.max_length_m,
+                starting_drop_percent=e.starting_drop_percent,
                 short_circuit_max_length_m=e.short_circuit_max_length_m,
                 selectivity=None
                 if e.selectivity is None

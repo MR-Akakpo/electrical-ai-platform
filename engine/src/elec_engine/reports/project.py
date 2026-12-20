@@ -22,7 +22,11 @@ length, laying). The engine proposes, for every cable:
 6. the PE section (simplified method) and, at every board, I"k3 max (breaking
    capacity needed by the devices of that board) and I"k3 min (IEC 60909-0),
    with conductor resistances from IEC 60228;
-7. the selectivity of every device against the feeder device of its board,
+7. for motors given their Id / In and cos φ at start, the voltage drop from
+   the origin while starting, against the limit the engineer sets for the
+   driven machine (no normative value is cross-checked, so none is assumed),
+   raising sections as for the running drop;
+8. the selectivity of every device against the feeder device of its board,
    from settings alone (reported, not a compliance criterion: a tested limit
    from the manufacturers' tables can only extend it).
 
@@ -171,6 +175,11 @@ class Load:
     curve: Curve = Curve.C
     rated_current_a: float | None = None
     section_mm2: float | None = None
+    # Motors: the engineer's data (manufacturer's Id/In and cos φ at start,
+    # and the acceptable drop for the driven machine). No default is assumed.
+    starting_current_ratio: float | None = None  # Id / In
+    starting_power_factor: float | None = None
+    starting_drop_limit_percent: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,6 +236,7 @@ class Element:
     drop_from_origin_percent: float | None = None
     drop_limit_percent: float | None = None
     max_length_m: float | None = None
+    starting_drop_percent: float | None = None
     short_circuit_max_length_m: float | None = None
     selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
@@ -319,6 +329,7 @@ class _Design:
     def __init__(self, project: Project) -> None:
         self.project = project
         self.boards = {b.name: b for b in project.boards}
+        self.loads = {ld.name: ld for ld in project.loads}
         self.cables: dict[str, _Cable] = {}
         self.children: dict[str | None, list[str]] = {}
         self.resistance = load_table(RESISTANCE_TABLE)
@@ -351,6 +362,10 @@ class _Design:
                 raise InvalidInputError(f"Load {load.name!r}: 1 or 3 phases")
             if load.length_m <= 0 or not 0 < load.utilisation_factor <= 1:
                 raise InvalidInputError(f"Load {load.name!r}: length > 0, 0 < ku ≤ 1")
+            if load.starting_current_ratio is not None and load.starting_current_ratio < 1:
+                raise InvalidInputError(f"Load {load.name!r}: Id / In is at least 1")
+            if load.starting_power_factor is not None and not 0 < load.starting_power_factor <= 1:
+                raise InvalidInputError(f"Load {load.name!r}: cos φ at start in ]0, 1]")
             self.children.setdefault(load.board, []).append(load.name)
 
     def _path_to_root(self, board: str) -> list[str]:
@@ -539,6 +554,42 @@ class _Design:
     def total_drop(self, name: str) -> float:
         return math.fsum(c.drop for c in self.path(name))
 
+    def starting_drop(self, load: Load) -> float | None:
+        """Drop from the origin while the motor starts.
+
+        The motor cable carries Id at the starting power factor; every
+        upstream cable carries its normal current plus Id (the motor's
+        running current is not deducted: the safer side). The drops add by
+        superposition, the formula being linear in each current.
+        """
+        if load.starting_current_ratio is None or load.starting_power_factor is None:
+            return None
+        p = self.project
+        motor = self.cables[load.name]
+        rated = design_current(load.power_w, motor.voltage_v, motor.system, load.power_factor).value
+        starting = load.starting_current_ratio * rated
+        total = 0.0
+        for cable in self.path(load.name):
+            if cable.length_m == 0:
+                continue
+            pieces = [(starting, load.starting_power_factor)]
+            if cable is not motor:
+                pieces.append((cable.ib, cable.power_factor))
+            for current, pf in pieces:
+                vd = check_voltage_drop(
+                    current,
+                    cable.length_m,
+                    cable.voltage_v if cable is not motor else motor.voltage_v,
+                    cable.system,
+                    cable.laying.conductor_material,
+                    cable.section,
+                    pf,
+                    p.installation_type,
+                    cable.use,
+                )
+                total += vd.drop.percent.value
+        return total
+
     def design(self) -> None:
         # First proposal: sections by current-carrying capacity (or imposed).
         for name in self._order_top_down():
@@ -571,7 +622,11 @@ class _Design:
                     continue
                 limit = self.cables[load.name].limit
                 assert limit is not None
-                if self.total_drop(load.name) <= limit + 1e-9:
+                if self.total_drop(load.name) > limit + 1e-9:
+                    reason = "section_raised_voltage_drop"
+                elif self._starting_exceeded(load):
+                    reason = "section_raised_starting_drop"
+                else:
                     continue
                 candidates = sorted(
                     (c for c in path if c.imposed_section is None and c.length_m > 0),
@@ -579,11 +634,20 @@ class _Design:
                     reverse=True,
                 )
                 for candidate in candidates:
-                    if self._try_raise(candidate, "section_raised_voltage_drop"):
+                    if self._try_raise(candidate, reason):
                         moved = True
                         break
             if not moved:
                 break
+
+    def _starting_exceeded(self, load: Load) -> bool:
+        if load.starting_drop_limit_percent is None:
+            return False
+        try:
+            starting = self.starting_drop(load)
+        except ElecEngineError:
+            return False
+        return starting is not None and starting > load.starting_drop_limit_percent + 1e-9
 
     def _drop_gain_per_copper(self, cable: _Cable) -> float:
         """Order in which cables are raised for the voltage drop: the largest
@@ -762,6 +826,26 @@ class _Design:
                 )
             )
         corrections = list(cable.corrections)
+        starting: float | None = None
+        load = self.loads.get(cable.name)
+        if load is not None and load.starting_current_ratio is not None:
+            starting = self.starting_drop(load)
+            if starting is None:
+                unchecked.append("motor starting: cos φ at start needed")
+            elif load.starting_drop_limit_percent is None:
+                unchecked.append("motor starting: acceptable drop to set")
+            else:
+                ok = starting <= load.starting_drop_limit_percent + 1e-9
+                checks.append(
+                    Check(
+                        "starting_drop",
+                        f"ΔU start = {starting:.2f} %",
+                        f"≤ {_fmt(load.starting_drop_limit_percent)} %",
+                        ok,
+                    )
+                )
+                if not ok:
+                    corrections.append(Correction("starting_drop_unresolved"))
         if cable.sc_lmax is not None:
             ok = cable.length_m <= cable.sc_lmax
             checks.append(
@@ -819,6 +903,7 @@ class _Design:
             drop_from_origin_percent=total,
             drop_limit_percent=limit if cable.kind == "load" else None,
             max_length_m=cable.lmax,
+            starting_drop_percent=starting,
             short_circuit_max_length_m=cable.sc_lmax,
             selectivity=selectivity,
             ik3_max_a=ik[0] if ik else None,

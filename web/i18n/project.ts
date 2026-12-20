@@ -106,6 +106,11 @@ export type ProjectText = {
   cartouche: string;
   scLmax: string;
   harmonics: string;
+  motorStart: string;
+  startRatio: string;
+  startPf: string;
+  startLimit: string;
+  startDrop: string;
   selectivity: string;
   selectivityText: Record<string, string>;
 };
@@ -197,8 +202,12 @@ const fr: ProjectText = {
     tn_length: "Protection des personnes (TN)",
     tt_earth_resistance: "Prise de terre (TT)",
     sc_length: "Court-circuit en bout de ligne",
+    starting_drop: "Chute de tension au démarrage",
   },
   correctionText: {
+    section_raised_starting_drop: "Section portée de {from} à {to} mm² pour la chute de tension au démarrage.",
+    starting_drop_unresolved:
+      "Chute au démarrage trop forte : démarreur progressif, étoile-triangle, variateur, ou section supérieure imposée.",
     section_raised_short_circuit:
       "Section portée de {from} à {to} mm² pour que le court-circuit minimal fasse déclencher la protection.",
     short_circuit_unresolved:
@@ -215,6 +224,8 @@ const fr: ProjectText = {
     "thermal withstand: I²t of the device (manufacturer data)":
       "Contrainte thermique : I²t du dispositif (donnée constructeur)",
     "TT: RA and IΔn needed": "TT : RA et IΔn à renseigner",
+    "motor starting: cos φ at start needed": "Démarrage : cos φ au démarrage à renseigner",
+    "motor starting: acceptable drop to set": "Démarrage : chute admissible à fixer (exigence de la machine)",
     "IT: second-fault check needs the network data": "IT : contrôle au second défaut à faire",
     "conventional method not given above 240 mm²":
       "Longueurs maximales : méthode conventionnelle non applicable au-delà de 240 mm²",
@@ -257,6 +268,11 @@ const fr: ProjectText = {
   cartouche: "Cartouche de la note",
   scLmax: "Longueur maximale protégée contre les courts-circuits",
   harmonics: "Taux d'harmonique 3 (%)",
+  motorStart: "Démarrage moteur (données constructeur)",
+  startRatio: "Id / In",
+  startPf: "cos φ au démarrage",
+  startLimit: "ΔU admissible au démarrage (%)",
+  startDrop: "Chute de tension au démarrage",
   selectivity: "Sélectivité avec l'amont",
   selectivityText: {
     total: "totale (réglages)",
@@ -352,8 +368,12 @@ const en: ProjectText = {
     tn_length: "Fault protection (TN)",
     tt_earth_resistance: "Earth electrode (TT)",
     sc_length: "Short circuit at the far end",
+    starting_drop: "Voltage drop at start",
   },
   correctionText: {
+    section_raised_starting_drop: "Cross-section raised from {from} to {to} mm² for the voltage drop at start.",
+    starting_drop_unresolved:
+      "Drop at start too high: soft starter, star-delta, drive, or impose a larger section.",
     section_raised_short_circuit:
       "Cross-section raised from {from} to {to} mm² so that the minimum short-circuit current trips the device.",
     short_circuit_unresolved:
@@ -369,6 +389,8 @@ const en: ProjectText = {
     "thermal withstand: I²t of the device (manufacturer data)":
       "Thermal withstand: I²t of the device (manufacturer data)",
     "TT: RA and IΔn needed": "TT: enter RA and IΔn",
+    "motor starting: cos φ at start needed": "Starting: enter the power factor at start",
+    "motor starting: acceptable drop to set": "Starting: set the acceptable drop (machine requirement)",
     "IT: second-fault check needs the network data": "IT: second-fault check to be done",
     "conventional method not given above 240 mm²":
       "Maximum lengths: conventional method not given above 240 mm²",
@@ -411,6 +433,11 @@ const en: ProjectText = {
   cartouche: "Title block",
   scLmax: "Maximum length protected against short circuits",
   harmonics: "Third-harmonic content (%)",
+  motorStart: "Motor starting (manufacturer data)",
+  startRatio: "Id / In",
+  startPf: "Power factor at start",
+  startLimit: "Acceptable drop at start (%)",
+  startDrop: "Voltage drop at start",
   selectivity: "Selectivity with the upstream device",
   selectivityText: {
     total: "total (settings)",
@@ -506,8 +533,12 @@ const es: ProjectText = {
     tn_length: "Protección de las personas (TN)",
     tt_earth_resistance: "Toma de tierra (TT)",
     sc_length: "Cortocircuito al final de la línea",
+    starting_drop: "Caída de tensión en el arranque",
   },
   correctionText: {
+    section_raised_starting_drop: "Sección aumentada de {from} a {to} mm² por la caída de tensión en el arranque.",
+    starting_drop_unresolved:
+      "Caída en el arranque excesiva: arrancador suave, estrella-triángulo, variador o sección mayor impuesta.",
     section_raised_short_circuit:
       "Sección aumentada de {from} a {to} mm² para que el cortocircuito mínimo haga disparar la protección.",
     short_circuit_unresolved:
@@ -524,6 +555,8 @@ const es: ProjectText = {
     "thermal withstand: I²t of the device (manufacturer data)":
       "Esfuerzo térmico: I²t del dispositivo (dato del fabricante)",
     "TT: RA and IΔn needed": "TT: indicar RA e IΔn",
+    "motor starting: cos φ at start needed": "Arranque: indicar el cos φ en el arranque",
+    "motor starting: acceptable drop to set": "Arranque: fijar la caída admisible (exigencia de la máquina)",
     "IT: second-fault check needs the network data": "IT: verificación del segundo defecto pendiente",
     "conventional method not given above 240 mm²":
       "Longitudes máximas: método convencional no aplicable por encima de 240 mm²",
@@ -566,6 +599,11 @@ const es: ProjectText = {
   cartouche: "Cajetín de la nota",
   scLmax: "Longitud máxima protegida contra cortocircuitos",
   harmonics: "Tasa de tercer armónico (%)",
+  motorStart: "Arranque del motor (datos del fabricante)",
+  startRatio: "Id / In",
+  startPf: "cos φ en el arranque",
+  startLimit: "ΔU admisible en el arranque (%)",
+  startDrop: "Caída de tensión en el arranque",
   selectivity: "Selectividad con aguas arriba",
   selectivityText: {
     total: "total (ajustes)",

@@ -538,6 +538,18 @@ moteur relève d'abord le câble du chemin qui économise le plus de chute par
 volume de cuivre ajouté : un câble d'alimentation partagé passe avant un long
 départ quand il coûte moins cher. Chaque relèvement est noté comme correction.
 
+**Démarrage des moteurs.** La chute de tension au démarrage est calculée
+depuis l'origine. Le câble du moteur porte Id au cos φ de démarrage. Chaque
+câble amont porte son courant normal plus Id : le courant de marche du moteur
+n'est pas déduit, ce qui est plus sûr. Les chutes s'additionnent par
+superposition, car la formule est linéaire en courant. Id / In, cos φ au
+démarrage et la chute admissible sont des données de l'ingénieur (catalogue
+du moteur, exigence de la machine entraînée). Aucune valeur par défaut n'est
+supposée, car aucune limite normative n'a été trouvée recoupée sur deux
+sources : le guide Schneider cite cos φ = 0,35 et Id = 5 In dans un exemple,
+sans fixer de limite. Sans ces données, le contrôle est signalé « non
+vérifié ».
+
 **Sélectivité.** Elle est indiquée pour chaque protection par rapport à celle
 qui alimente son tableau, à partir des seuls réglages. C'est une information,
 pas un critère de conformité : les tables des constructeurs peuvent l'étendre.

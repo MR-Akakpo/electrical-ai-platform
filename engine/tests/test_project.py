@@ -1,4 +1,5 @@
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -213,3 +214,74 @@ def test_harmonics_on_a_single_phase_load_are_refused() -> None:
     lighting = Load("Lighting", "TD1", 2_000, 0.9, 1, 30, Laying("B1", third_harmonic_percent=20))
     result = design_project(project(loads=(lighting,)))
     assert result.element("Lighting").refused is not None
+
+
+def test_motor_starting_drop_needs_the_engineer_data() -> None:
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, curve=Curve.D, starting_current_ratio=6)
+    element = design_project(project(loads=(motor,))).element("Motor")
+    assert element.starting_drop_percent is None
+    assert "motor starting: cos φ at start needed" in element.unchecked
+
+
+def test_motor_starting_drop_by_superposition() -> None:
+    base = Load("Motor", "TD1", 15_000, 0.85, 3, 60, C, curve=Curve.D)
+    running = design_project(project(loads=(base,))).element("Motor")
+    motor = replace(
+        base,
+        starting_current_ratio=6,
+        starting_power_factor=0.35,
+        starting_drop_limit_percent=10,
+    )
+    element = design_project(project(loads=(motor,))).element("Motor")
+    assert element.starting_drop_percent is not None
+    assert running.drop_from_origin_percent is not None
+    # far above the running drop, and the check is reported against the limit
+    assert element.starting_drop_percent > 2 * running.drop_from_origin_percent
+    check = next(c for c in element.checks if c.key == "starting_drop")
+    assert check.compliant
+    assert element.starting_drop_percent <= 10
+    tight = design_project(project(loads=(replace(motor, starting_drop_limit_percent=6),))).element(
+        "Motor"
+    )
+    assert tight.starting_drop_percent is not None and tight.starting_drop_percent <= 6
+    raised = [
+        c.key
+        for name in ("Motor", "TD1", "TGBT")
+        for c in design_project(project(loads=(replace(motor, starting_drop_limit_percent=6),)))
+        .element(name)
+        .corrections
+    ]
+    assert "section_raised_starting_drop" in raised
+
+
+def test_motor_starting_drop_matches_the_hand_calculation() -> None:
+    from elec_engine.calculations.design_current import SystemType
+    from elec_engine.standards.iec.voltage_drop import check_voltage_drop
+
+    motor = Load(
+        "Motor",
+        "TGBT",
+        15_000,
+        0.85,
+        3,
+        60,
+        C,
+        curve=Curve.D,
+        starting_current_ratio=6,
+        starting_power_factor=0.35,
+    )
+    boards = (Board("TGBT", None, 0, E),)
+    element = design_project(project(boards=boards, loads=(motor,))).element("Motor")
+    assert element.section_mm2 is not None and element.ib_a is not None
+    expected = check_voltage_drop(
+        6 * element.ib_a,
+        60,
+        400,
+        SystemType.THREE_PHASE,
+        "copper",
+        element.section_mm2,
+        0.35,
+        "B: supplied from a private LV supply",
+        "other uses",
+    ).drop.percent.value
+    assert element.starting_drop_percent == pytest.approx(expected)
