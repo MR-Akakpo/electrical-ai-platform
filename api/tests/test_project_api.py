@@ -52,8 +52,10 @@ def test_project_design_returns_the_sized_diagram() -> None:
     assert names == ["TGBT", "TD1", "Lighting", "Pump"]
     pump = data["elements"][3]
     assert pump["device"]["rating_a"] == 63
-    assert pump["corrections"][0]["key"] == "section_raised_fault_protection"
+    assert pump["corrections"][0]["key"].startswith("section_raised_")
     assert pump["max_length_m"] >= 250
+    assert pump["short_circuit_max_length_m"] >= 250
+    assert pump["selectivity"]["upstream"] == "TGBT"
     tgbt = data["elements"][0]
     assert tgbt["ik3_max_a"] > data["elements"][1]["ik3_max_a"] > 0
     assert any("IEC 60228" in s["document"] or "60228" in s["locator"] for s in data["sources"])

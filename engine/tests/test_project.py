@@ -86,9 +86,12 @@ def test_iz_is_the_capacity_of_the_chosen_section() -> None:
 
 def test_long_circuit_raised_for_fault_protection_in_tn() -> None:
     pump = design_project(project()).element("Pump")
-    keys = [c.key for c in pump.corrections]
-    assert keys == ["section_raised_fault_protection"]
+    keys = {c.key for c in pump.corrections}
+    assert keys <= {"section_raised_fault_protection", "section_raised_short_circuit"}
+    assert keys
     assert pump.max_length_m is not None and pump.length_m <= pump.max_length_m
+    assert pump.short_circuit_max_length_m is not None
+    assert pump.length_m <= pump.short_circuit_max_length_m
 
 
 def test_section_raised_for_voltage_drop() -> None:
@@ -171,3 +174,24 @@ def test_voltage_drop_raises_the_cable_that_saves_most_per_copper() -> None:
     assert lighting.drop_from_origin_percent is not None
     assert lighting.drop_from_origin_percent <= 6
     assert result.compliant
+
+
+def test_short_circuit_length_is_checked_in_every_earthing_system() -> None:
+    result = design_project(
+        project(earthing=Earthing.TT, rcd_residual_current_a=0.03, earth_resistance_ohm=30)
+    )
+    pump = result.element("Pump")
+    assert any(c.key == "sc_length" and c.compliant for c in pump.checks)
+    assert pump.max_length_m is None  # the TN check does not apply in TT
+    assert "section_raised_short_circuit" in [c.key for c in pump.corrections]
+
+
+def test_selectivity_is_reported_against_the_board_feeder() -> None:
+    result = design_project(project())
+    lighting = result.element("Lighting")
+    assert lighting.selectivity is not None
+    assert lighting.selectivity.upstream == "TD1"
+    # C10 under C50: current-based, limited to the upstream lowest threshold 5 × 50 A
+    assert lighting.selectivity.method == "current"
+    assert lighting.selectivity.limit_a == 250
+    assert result.element("TGBT").selectivity is None

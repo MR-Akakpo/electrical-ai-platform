@@ -104,6 +104,9 @@ export type ProjectText = {
   lengthToFill: string;
   saved: string;
   cartouche: string;
+  scLmax: string;
+  selectivity: string;
+  selectivityText: Record<string, string>;
 };
 
 const fr: ProjectText = {
@@ -192,8 +195,13 @@ const fr: ProjectText = {
     voltage_drop: "Chute de tension",
     tn_length: "Protection des personnes (TN)",
     tt_earth_resistance: "Prise de terre (TT)",
+    sc_length: "Court-circuit en bout de ligne",
   },
   correctionText: {
+    section_raised_short_circuit:
+      "Section portée de {from} à {to} mm² pour que le court-circuit minimal fasse déclencher la protection.",
+    short_circuit_unresolved:
+      "Longueur supérieure à la longueur protégée contre les courts-circuits : réduire le seuil magnétique, la longueur ou augmenter la section.",
     section_raised_voltage_drop: "Section portée de {from} à {to} mm² pour la chute de tension.",
     section_raised_fault_protection:
       "Section portée de {from} à {to} mm² pour la protection des personnes.",
@@ -207,8 +215,8 @@ const fr: ProjectText = {
       "Contrainte thermique : I²t du dispositif (donnée constructeur)",
     "TT: RA and IΔn needed": "TT : RA et IΔn à renseigner",
     "IT: second-fault check needs the network data": "IT : contrôle au second défaut à faire",
-    "TN: conventional method not given above 240 mm²":
-      "TN : méthode conventionnelle non applicable au-delà de 240 mm²",
+    "conventional method not given above 240 mm²":
+      "Longueurs maximales : méthode conventionnelle non applicable au-delà de 240 mm²",
   },
   reportTitle: "Note de calcul de l'installation",
   reportDiagram: "Schéma unifilaire",
@@ -246,6 +254,13 @@ const fr: ProjectText = {
   lengthToFill: "longueur à renseigner",
   saved: "Enregistré automatiquement dans ce navigateur.",
   cartouche: "Cartouche de la note",
+  scLmax: "Longueur maximale protégée contre les courts-circuits",
+  selectivity: "Sélectivité avec l'amont",
+  selectivityText: {
+    total: "totale (réglages)",
+    partial: "partielle jusqu'à {limit} (réglages seuls ; les tables constructeur peuvent l'étendre)",
+    none: "non assurée par les réglages (rapport des Ir < 1,6)",
+  },
 };
 
 const en: ProjectText = {
@@ -334,8 +349,13 @@ const en: ProjectText = {
     voltage_drop: "Voltage drop",
     tn_length: "Fault protection (TN)",
     tt_earth_resistance: "Earth electrode (TT)",
+    sc_length: "Short circuit at the far end",
   },
   correctionText: {
+    section_raised_short_circuit:
+      "Cross-section raised from {from} to {to} mm² so that the minimum short-circuit current trips the device.",
+    short_circuit_unresolved:
+      "Length above the length protected against short circuits: lower the magnetic setting, shorten or raise the section.",
     section_raised_voltage_drop: "Cross-section raised from {from} to {to} mm² for the voltage drop.",
     section_raised_fault_protection: "Cross-section raised from {from} to {to} mm² for fault protection.",
     voltage_drop_unresolved:
@@ -348,8 +368,8 @@ const en: ProjectText = {
       "Thermal withstand: I²t of the device (manufacturer data)",
     "TT: RA and IΔn needed": "TT: enter RA and IΔn",
     "IT: second-fault check needs the network data": "IT: second-fault check to be done",
-    "TN: conventional method not given above 240 mm²":
-      "TN: conventional method not given above 240 mm²",
+    "conventional method not given above 240 mm²":
+      "Maximum lengths: conventional method not given above 240 mm²",
   },
   reportTitle: "Installation calculation note",
   reportDiagram: "Single-line diagram",
@@ -387,6 +407,13 @@ const en: ProjectText = {
   lengthToFill: "length to fill in",
   saved: "Saved automatically in this browser.",
   cartouche: "Title block",
+  scLmax: "Maximum length protected against short circuits",
+  selectivity: "Selectivity with the upstream device",
+  selectivityText: {
+    total: "total (settings)",
+    partial: "partial up to {limit} (settings only; manufacturer tables may extend it)",
+    none: "not ensured by the settings (Ir ratio < 1.6)",
+  },
 };
 
 const es: ProjectText = {
@@ -475,8 +502,13 @@ const es: ProjectText = {
     voltage_drop: "Caída de tensión",
     tn_length: "Protección de las personas (TN)",
     tt_earth_resistance: "Toma de tierra (TT)",
+    sc_length: "Cortocircuito al final de la línea",
   },
   correctionText: {
+    section_raised_short_circuit:
+      "Sección aumentada de {from} a {to} mm² para que el cortocircuito mínimo haga disparar la protección.",
+    short_circuit_unresolved:
+      "Longitud superior a la protegida contra cortocircuitos: bajar el ajuste magnético, acortar o aumentar la sección.",
     section_raised_voltage_drop: "Sección aumentada de {from} a {to} mm² por la caída de tensión.",
     section_raised_fault_protection:
       "Sección aumentada de {from} a {to} mm² por la protección de las personas.",
@@ -490,8 +522,8 @@ const es: ProjectText = {
       "Esfuerzo térmico: I²t del dispositivo (dato del fabricante)",
     "TT: RA and IΔn needed": "TT: indicar RA e IΔn",
     "IT: second-fault check needs the network data": "IT: verificación del segundo defecto pendiente",
-    "TN: conventional method not given above 240 mm²":
-      "TN: método convencional no aplicable por encima de 240 mm²",
+    "conventional method not given above 240 mm²":
+      "Longitudes máximas: método convencional no aplicable por encima de 240 mm²",
   },
   reportTitle: "Nota de cálculo de la instalación",
   reportDiagram: "Esquema unifilar",
@@ -529,6 +561,13 @@ const es: ProjectText = {
   lengthToFill: "longitud por indicar",
   saved: "Guardado automáticamente en este navegador.",
   cartouche: "Cajetín de la nota",
+  scLmax: "Longitud máxima protegida contra cortocircuitos",
+  selectivity: "Selectividad con aguas arriba",
+  selectivityText: {
+    total: "total (ajustes)",
+    partial: "parcial hasta {limit} (solo ajustes; las tablas del fabricante pueden ampliarla)",
+    none: "no asegurada por los ajustes (relación de Ir < 1,6)",
+  },
 };
 
 export const projectText: Record<Locale, ProjectText> = { fr, en, es };

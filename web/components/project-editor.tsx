@@ -847,7 +847,21 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
       `${fmt(result.drop_from_origin_percent, locale, 2)} %${result.drop_limit_percent ? ` (≤ ${fmt(result.drop_limit_percent, locale)} %)` : ""}`,
     ],
   ];
+  if (result.short_circuit_max_length_m !== null)
+    rows.push([text.scLmax, `${fmt(result.short_circuit_max_length_m, locale, 0)} m`]);
   if (result.max_length_m !== null) rows.push([text.lmax, `${fmt(result.max_length_m, locale, 0)} m`]);
+  const sel = result.selectivity;
+  if (sel)
+    rows.push([
+      `${text.selectivity} (${sel.upstream})`,
+      sel.total
+        ? text.selectivityText.total
+        : sel.limit_a > 0
+          ? fill(text.selectivityText.partial, {
+              limit: sel.limit_a < 1000 ? `${fmt(sel.limit_a, locale, 0)} A` : `${fmt(sel.limit_a / 1000, locale, 1)} kA`,
+            })
+          : text.selectivityText.none,
+    ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   return (

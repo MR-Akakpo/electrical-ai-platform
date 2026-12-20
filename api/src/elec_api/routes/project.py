@@ -86,6 +86,13 @@ class ProjectDeviceOut(BaseModel):
     breaking_capacity_needed_a: float | None
 
 
+class ProjectSelectivityOut(BaseModel):
+    upstream: str
+    method: str
+    limit_a: float
+    total: bool
+
+
 class ProjectCorrectionOut(BaseModel):
     key: str
     params: dict[str, str]
@@ -107,6 +114,8 @@ class ProjectElementOut(BaseModel):
     drop_from_origin_percent: float | None
     drop_limit_percent: float | None
     max_length_m: float | None
+    short_circuit_max_length_m: float | None
+    selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
     ik3_min_a: float | None
     checks: list[CheckOut]
@@ -170,6 +179,15 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 drop_from_origin_percent=e.drop_from_origin_percent,
                 drop_limit_percent=e.drop_limit_percent,
                 max_length_m=e.max_length_m,
+                short_circuit_max_length_m=e.short_circuit_max_length_m,
+                selectivity=None
+                if e.selectivity is None
+                else ProjectSelectivityOut(
+                    upstream=e.selectivity.upstream,
+                    method=e.selectivity.method,
+                    limit_a=e.selectivity.limit_a,
+                    total=e.selectivity.total,
+                ),
                 ik3_max_a=e.ik3_max_a,
                 ik3_min_a=e.ik3_min_a,
                 checks=[

@@ -84,6 +84,8 @@ export type ElementResult = {
   drop_from_origin_percent: number | null;
   drop_limit_percent: number | null;
   max_length_m: number | null;
+  short_circuit_max_length_m: number | null;
+  selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
   ik3_min_a: number | null;
   checks: Check[];
@@ -92,6 +94,12 @@ export type ElementResult = {
 };
 export type Source = { document: string; edition: string; locator: string; note?: string | null };
 export type ProjectResult = { compliant: boolean; elements: ElementResult[]; sources: Source[] };
+
+/** The governing maximum length: short circuit or, in TN, fault protection. */
+export function governingLength(e: ElementResult | undefined): number | null {
+  const values = [e?.max_length_m, e?.short_circuit_max_length_m].filter((v): v is number => typeof v === "number");
+  return values.length ? Math.min(...values) : null;
+}
 
 export const METHODS = ["A1", "A2", "B1", "B2", "C", "D1", "D2", "E", "F", "G"];
 export const PRIVATE_SUPPLY = "B: supplied from a private LV supply";
@@ -381,7 +389,7 @@ export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: 
       num(item.length_m, 0),
       num(e?.drop_percent, 2),
       num(e?.drop_from_origin_percent, 2),
-      num(e?.max_length_m, 0),
+      num(governingLength(e), 0),
       e ? (e.refused ? "refused" : e.compliant ? "OK" : "NOK") : "",
     ];
   });

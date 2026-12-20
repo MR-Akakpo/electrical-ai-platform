@@ -15,11 +15,16 @@ length, laying). The engine proposes, for every cable:
    the cable of its path that saves the most drop per added copper is raised
    one section (a shared feeder or the final circuit), and so on until the
    load complies or no tabulated section remains;
-5. protection against indirect contact: in TN, L ≤ Lmax (conventional
-   method), raising the section when needed; in TT, RA ≤ UL / IΔn;
+5. protection at the far end of every cable, raising the section when needed:
+   against short circuits (the minimum fault current trips the instantaneous
+   release, L ≤ Lmax, any earthing system) and, in TN, against indirect
+   contact (conventional method); in TT, RA ≤ UL / IΔn;
 6. the PE section (simplified method) and, at every board, I"k3 max (breaking
    capacity needed by the devices of that board) and I"k3 min (IEC 60909-0),
-   with conductor resistances from IEC 60228.
+   with conductor resistances from IEC 60228;
+7. the selectivity of every device against the feeder device of its board,
+   from settings alone (reported, not a compliance criterion: a tested limit
+   from the manufacturers' tables can only extend it).
 
 Every change the engine makes to its first proposal is recorded as a
 correction, and every check it cannot make is listed as unchecked: nothing is
@@ -41,10 +46,12 @@ from elec_engine.calculations.design_current import SystemType, design_current
 from elec_engine.calculations.fault_protection import (
     CURVE_MULTIPLE,
     Curve,
+    short_circuit_max_length,
     tn_max_length,
     trip_current_iec_60947,
     tt_max_earth_resistance,
 )
+from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.core.citation import Source, Traced
 from elec_engine.core.errors import ElecEngineError, InvalidInputError
 from elec_engine.data.tables import load_table
@@ -187,6 +194,17 @@ class Device:
 
 
 @dataclass(frozen=True, slots=True)
+class SelectivityResult:
+    """Selectivity of a device against the feeder device of its board, from
+    settings alone (Cahier Technique 201, ABB QT1, Legrand)."""
+
+    upstream: str
+    method: str  # "current", "time", "overload only", "none"
+    limit_a: float
+    total: bool  # the maximum fault current at the board is below the limit
+
+
+@dataclass(frozen=True, slots=True)
 class Correction:
     key: str  # section_raised_voltage_drop, section_raised_fault_protection, ...
     params: tuple[tuple[str, str], ...] = ()
@@ -207,6 +225,8 @@ class Element:
     drop_from_origin_percent: float | None = None
     drop_limit_percent: float | None = None
     max_length_m: float | None = None
+    short_circuit_max_length_m: float | None = None
+    selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
     ik3_min_a: float | None = None
     checks: tuple[Check, ...] = ()
@@ -258,6 +278,7 @@ class _Cable:
     drop: float = 0.0
     limit: float | None = None
     lmax: float | None = None
+    sc_lmax: float | None = None
     corrections: list[Correction] = field(default_factory=list)
     unchecked: list[str] = field(default_factory=list)
     refused: str | None = None
@@ -460,13 +481,21 @@ class _Design:
         if cable.kind == "load" and cable.limit is None:
             raise InvalidInputError(f"Load {cable.name!r} has no length")
         cable.lmax = None
-        if p.earthing is Earthing.TN and cable.length_m > 0:
-            assert cable.device is not None
-            if cable.section > TN_METHOD_MAX_SECTION:
-                note = "TN: conventional method not given above 240 mm²"
-                if note not in cable.unchecked:
-                    cable.unchecked.append(note)
-                return
+        cable.sc_lmax = None
+        if cable.length_m == 0:
+            return
+        assert cable.device is not None
+        if cable.section > TN_METHOD_MAX_SECTION:
+            note = "conventional method not given above 240 mm²"
+            if note not in cable.unchecked:
+                cable.unchecked.append(note)
+            return
+        sc = short_circuit_max_length(
+            cable.section, cable.device.trip_current_a, cable.laying.conductor_material, p.u0_v
+        )
+        cable.sc_lmax = sc.value
+        self.sources.extend(sc.sources)
+        if p.earthing is Earthing.TN:
             pe = simplified_pe_section(cable.section)
             lmax = tn_max_length(
                 cable.section,
@@ -477,6 +506,14 @@ class _Design:
             )
             cable.lmax = lmax.value
             self.sources.extend(pe.sources + lmax.sources)
+
+    def protection_shortfall(self, cable: _Cable) -> str | None:
+        """Reason to raise the section for protection, if the length exceeds a limit."""
+        if cable.sc_lmax is not None and cable.length_m > cable.sc_lmax:
+            return "section_raised_short_circuit"
+        if cable.lmax is not None and cable.length_m > cable.lmax:
+            return "section_raised_fault_protection"
+        return None
 
     def next_section(self, cable: _Cable) -> float | None:
         larger = [s for s in _sections(cable.laying) if s > cable.section]
@@ -517,16 +554,13 @@ class _Design:
                         self.size(cable, cable.imposed_section)
             except ElecEngineError as error:
                 cable.refused = str(error)
-        # Protection of persons on each cable, then voltage drop along each path.
+        # Protection (short circuit at the far end, then persons in TN) on each
+        # cable, then voltage drop along each path.
         for cable in self.cables.values():
-            while (
-                cable.refused is None
-                and cable.imposed_section is None
-                and cable.lmax is not None
-                and cable.length_m > cable.lmax
-                and self._try_raise(cable, "section_raised_fault_protection")
-            ):
-                pass
+            while cable.refused is None and cable.imposed_section is None:
+                reason = self.protection_shortfall(cable)
+                if reason is None or not self._try_raise(cable, reason):
+                    break
         for _ in range(MAX_STEPS):
             moved = False
             for load in self.project.loads:
@@ -648,6 +682,31 @@ class _Design:
         unique = tuple(dict.fromkeys(sources))
         return ProjectResult(tuple(elements), unique)
 
+    def _breaker(self, device: Device) -> Breaker:
+        if device.kind == "mcb":
+            return Breaker(device.rating_a, BreakerStandard.IEC_60898_1, curve=device.curve)
+        return Breaker(device.rating_a, instantaneous_a=device.magnetic_setting_a)
+
+    def _selectivity(
+        self,
+        cable: _Cable,
+        device: Device,
+        sc: dict[str | None, tuple[float, float]],
+    ) -> SelectivityResult | None:
+        if cable.parent is None or cable.parent not in sc:
+            return None
+        upstream = self.cables[cable.parent].device
+        if upstream is None:
+            return None
+        try:
+            result = check_selectivity(
+                self._breaker(upstream), self._breaker(device), sc[cable.parent][0]
+            )
+        except ElecEngineError:
+            return None
+        self.sources.extend(result.limit.sources)
+        return SelectivityResult(cable.parent, result.method, result.limit.value, result.total)
+
     def _element(
         self,
         cable: _Cable,
@@ -701,6 +760,18 @@ class _Design:
                 )
             )
         corrections = list(cable.corrections)
+        if cable.sc_lmax is not None:
+            ok = cable.length_m <= cable.sc_lmax
+            checks.append(
+                Check(
+                    "sc_length",
+                    f"L = {_fmt(cable.length_m)} m",
+                    f"≤ Lmax = {cable.sc_lmax:.0f} m",
+                    ok,
+                )
+            )
+            if not ok:
+                corrections.append(Correction("short_circuit_unresolved"))
         if p.earthing is Earthing.TN:
             if cable.lmax is not None:
                 ok = cable.length_m <= cable.lmax
@@ -733,6 +804,7 @@ class _Design:
             corrections.append(Correction("voltage_drop_unresolved"))
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
         ik = sc.get(cable.name) if cable.kind == "board" else None
+        selectivity = self._selectivity(cable, device, sc)
         if sc_error:
             unchecked.append(f"short-circuit currents: {sc_error}")
         return Element(
@@ -745,6 +817,8 @@ class _Design:
             drop_from_origin_percent=total,
             drop_limit_percent=limit if cable.kind == "load" else None,
             max_length_m=cable.lmax,
+            short_circuit_max_length_m=cable.sc_lmax,
+            selectivity=selectivity,
             ik3_max_a=ik[0] if ik else None,
             ik3_min_a=ik[1] if ik else None,
             checks=tuple(checks),

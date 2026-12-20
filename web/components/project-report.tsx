@@ -4,7 +4,7 @@ import { messages, type Locale } from "@/i18n/messages";
 import { fill, type ProjectText } from "@/i18n/project";
 
 import { Diagram, deviceLabel } from "./project-diagram";
-import type { ElementResult, ProjectResult, ProjectState } from "./project-model";
+import { governingLength, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
 export type Header = { project: string; reference: string; author: string };
 export const HEADER_KEY = "report-header";
@@ -110,7 +110,7 @@ export function ProjectReport({
               <td className="num">{fmt(e.length_m, locale, 0)}</td>
               <td className="num">{fmt(e.drop_percent, locale, 2)}</td>
               <td className="num">{fmt(e.drop_from_origin_percent, locale, 2)}</td>
-              <td className="num">{fmt(e.max_length_m, locale, 0)}</td>
+              <td className="num">{fmt(governingLength(e), locale, 0)}</td>
               <td className={e.compliant ? "status-ok" : "status-fail"}>{e.refused ? text.refused : e.compliant ? text.ok : text.ko}</td>
             </tr>
           ))}

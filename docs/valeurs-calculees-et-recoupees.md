@@ -509,3 +509,39 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   - Durée assignée : 1 h au moins.
 - **Points d'API** : `/calculations/emergency-lighting/route` (EN 1838 ou NFPA 101, calcul le
   long de l'axe) et `/calculations/emergency-lighting/fr-erp-ambiance`.
+
+## Projet complet : schéma unifilaire (`reports/project.py`)
+
+Le calcul de projet enchaîne les vérifications déjà décrites. Il n'ajoute que
+les données suivantes, chacune sourcée :
+
+| Donnée | Valeur retenue | Sources | Statut |
+|---|---|---|---|
+| Résistance des âmes à 20 °C (IEC 60228, classe 2) | tableau par section, cuivre 1,5 à 630 mm², aluminium 10 à 630 mm² | myCableEngineering ; Bayka (VDE 0295 / IEC 60228) | 34 cases recoupées ; aluminium 1,5 à 6 mm² non confirmé, donc refusé |
+| Calibres préférentiels des disjoncteurs IEC 60898-1 | 6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125 A | Wikipedia (citant IEC 60898-1) ; gammes Siemens 5SL (6 à 63 A) et 5SP (80 à 125 A) | l'ingénieur peut imposer tout autre calibre |
+| Longueur maximale protégée contre les courts-circuits | Lmax = 0,8 · U0 · Sph / (1,5 · ρ20 · k_R · (1 + m) · Ia), neutre supposé distribué | ABB, Electrical installation handbook, chap. 2.4 ; Schneider, « Calculation of minimum levels of short-circuit current » | voir ci-dessous |
+
+**Arbitrage sur la résistivité du court-circuit minimal.** Les deux sources
+appliquent la même méthode (80 % de la tension à l'origine, boucle aller-retour,
+seuil magnétique tolérance comprise). Elles diffèrent sur l'échauffement du
+conducteur : ABB prend 1,5 · ρ20 (0,027 Ω·mm²/m pour le cuivre), Schneider
+0,023. Conformément à la règle « en cas de doute, retenir la valeur la plus
+sûre », la valeur d'ABB est retenue : elle donne des longueurs plus courtes.
+Pour l'aluminium, ρ20 = 0,0288 (ρ1 / 1,25 du tableau recoupé de l'annexe G),
+la plus élevée des valeurs trouvées.
+
+**Choix des sections.** La section part du courant admissible. Elle monte
+ensuite si la longueur dépasse la longueur protégée contre les courts-circuits
+ou, en TN, la longueur protégée pour les personnes. Elle monte aussi si la chute
+de tension depuis l'origine dépasse la limite. Pour la chute de tension, le
+moteur relève d'abord le câble du chemin qui économise le plus de chute par
+volume de cuivre ajouté : un câble d'alimentation partagé passe avant un long
+départ quand il coûte moins cher. Chaque relèvement est noté comme correction.
+
+**Sélectivité.** Elle est indiquée pour chaque protection par rapport à celle
+qui alimente son tableau, à partir des seuls réglages. C'est une information,
+pas un critère de conformité : les tables des constructeurs peuvent l'étendre.
+
+**Non vérifié.** La contrainte thermique en court-circuit demande l'I²t du
+dispositif, donnée constructeur. Elle est signalée « non vérifiée » et n'est
+jamais estimée.
