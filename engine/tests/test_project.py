@@ -395,3 +395,50 @@ def test_raising_a_long_circuit_can_add_a_cable_in_parallel() -> None:
     assert big.parallel > 2
     assert big.compliant
     assert any(" × " in dict(c.params)["to"] for c in big.corrections)
+
+
+def test_lower_magnetic_setting_is_offered_instead_of_copper() -> None:
+    far = replace(BIG, length_m=150)
+    big = design_project(project(boards=LARGE, loads=(*LOADS, far))).element("Compressor")
+    assert (big.parallel, big.section_mm2) == (3, 185)  # raised for protection
+    alternative = next(c for c in big.corrections if c.key == "alternative_magnetic_setting")
+    params = dict(alternative.params)
+    assert params["section"] == "2 × 150"
+    ia = 1.2 * int(params["im"])
+    sc = short_circuit_max_length(150, ia, "copper", 230).value * 2
+    pe = simplified_pe_section(150).value
+    tn = tn_max_length(150, 2 * pe, ia, parallel_phase_conductors=2).value
+    assert min(sc, tn) >= 150
+    assert min(sc, tn) * ia / (ia + 1.2) < 150  # the largest whole setting
+    assert big.ib_a is not None and int(params["im"]) > big.ib_a
+
+
+def test_lower_curve_is_offered_but_never_for_a_motor_start() -> None:
+    motor = design_project(project()).element("Motor")
+    assert motor.device is not None and motor.device.curve == "C"
+    alternative = next(c for c in motor.corrections if c.key == "alternative_curve")
+    assert dict(alternative.params) == {"section": "4", "curve": "B"}
+    ia = 5 * motor.device.rating_a
+    assert short_circuit_max_length(4, ia, "copper", 230).value >= 60
+    assert tn_max_length(4, 4, ia).value >= 60
+    started = replace(LOADS[2], starting_current_ratio=6)
+    loads = (*LOADS[:2], started, LOADS[3])
+    motor = design_project(project(loads=loads)).element("Motor")
+    assert all(not c.key.startswith("alternative_") for c in motor.corrections)
+
+
+def test_no_alternative_when_the_smaller_section_breaks_the_voltage_drop() -> None:
+    far = replace(BIG, length_m=400)
+    big = design_project(project(boards=LARGE, loads=(*LOADS, far))).element("Compressor")
+    assert all(not c.key.startswith("alternative_") for c in big.corrections)
+
+
+def test_no_lower_curve_on_a_board_feeder() -> None:
+    boards = (Board("TGBT", None, 10, E), Board("TD", "TGBT", 60, E, diversity_factor=0.8))
+    loads = (
+        Load("Lathe", "TD", 15_000, 0.85, 3, 40, C),
+        Load("Compressor", "TD", 22_000, 0.85, 3, 30, C),
+    )
+    td = design_project(project(boards=boards, loads=loads)).element("TD")
+    keys = [c.key for c in td.corrections]
+    assert keys == ["section_raised_short_circuit"]  # copper, not curve B upstream

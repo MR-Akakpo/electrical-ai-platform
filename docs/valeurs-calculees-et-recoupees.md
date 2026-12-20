@@ -590,3 +590,25 @@ identiques en parallèle (n ≤ 8) :
   section qui ajoute du cuivre ;
 - point toujours listé « non vérifié » : même longueur, même section et même
   cheminement des câbles, condition du partage égal du courant.
+
+### Variante sans cuivre : réglage de la protection
+
+Quand une section est relevée pour la protection (court-circuit minimal ou
+protection des personnes en TN), la plateforme indique aussi le réglage qui
+aurait permis de garder la section dimensionnée sur Iz. Les deux longueurs
+maximales sont inversement proportionnelles au courant de déclenchement Ia
+(méthode conventionnelle), d'où Ia ≤ Ia · Lmax(S0) / L :
+
+- disjoncteur réglable : Im ≤ Ia / 1,2 (seuil arrondi à l'ampère inférieur),
+  proposé seulement s'il reste au-dessus de Ir et, pour un départ de tableau,
+  au-dessus du déclenchement de chaque appareil alimenté ;
+- disjoncteur modulaire : courbe plus basse (D → C → B), seulement sur un
+  circuit terminal qui n'est pas un moteur dont le courant de démarrage est
+  donné ;
+- jamais si la chute de tension d'un récepteur alimenté par ce câble
+  dépasserait sa limite avec S0, si un récepteur en aval a une chute au
+  démarrage à tenir, ou si le seuil magnétique est imposé.
+
+La variante est listée à part (« Variantes possibles »), n'est pas appliquée,
+et rappelle de vérifier la plage de réglage, la sélectivité et les pointes de
+courant.

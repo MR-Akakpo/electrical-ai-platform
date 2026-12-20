@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import type { Locale } from "@/i18n/messages";
 import { fill, projectText, type ProjectText } from "@/i18n/project";
@@ -993,15 +993,21 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
           </li>
         ))}
       </ul>
-      {result.corrections.length > 0 && (
-        <>
-          <h4>{text.corrections}</h4>
-          <ul>
-            {result.corrections.map((c, i) => (
-              <li key={i}>{fill(text.correctionText[c.key] ?? c.key, c.params, locale)}</li>
-            ))}
-          </ul>
-        </>
+      {[
+        [text.corrections, result.corrections.filter((c) => !c.key.startsWith("alternative_"))] as const,
+        [text.alternatives, result.corrections.filter((c) => c.key.startsWith("alternative_"))] as const,
+      ].map(
+        ([heading, list]) =>
+          list.length > 0 && (
+            <Fragment key={heading}>
+              <h4>{heading}</h4>
+              <ul>
+                {list.map((c, i) => (
+                  <li key={i}>{fill(text.correctionText[c.key] ?? c.key, c.params, locale)}</li>
+                ))}
+              </ul>
+            </Fragment>
+          ),
       )}
       {result.unchecked.length > 0 && (
         <>
