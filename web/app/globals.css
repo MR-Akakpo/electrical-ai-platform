@@ -207,3 +207,115 @@ dd {
   color: var(--error);
   font-weight: 600;
 }
+
+.calculators {
+  margin-top: 24px;
+}
+
+.tool-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 420px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tool-picker select,
+.tool-form input,
+.tool-form select {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  min-width: 0;
+}
+
+.tool-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px 16px;
+  align-items: end;
+  margin: 16px 0;
+}
+
+.tool-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tool-form label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-form button {
+  font: inherit;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.tool-form button:disabled {
+  opacity: 0.6;
+}
+
+.result {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.result-group h4 {
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.result-row,
+.traced-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.result-row span:first-child,
+.traced-label {
+  color: var(--muted);
+}
+
+.traced-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.traced details {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+
+.traced code {
+  overflow-wrap: anywhere;
+}
+
+.status-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.status-fail {
+  color: var(--error);
+  font-weight: 600;
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import { Calculators } from "@/components/calculators";
 import { CircuitNote } from "@/components/circuit-note";
 import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
 
@@ -128,6 +129,7 @@ export function Home() {
         </div>
       </section>
 
+      <Calculators apiUrl={API_URL} locale={locale} t={t} />
       <CircuitNote apiUrl={API_URL} locale={locale} t={t} />
 
       <section className="principle">

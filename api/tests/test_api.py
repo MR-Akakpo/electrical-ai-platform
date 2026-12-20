@@ -458,3 +458,24 @@ def test_fr_erp_ambiance() -> None:
     data = client.post("/calculations/emergency-lighting/fr-erp-ambiance", json=body).json()
     assert data["compliant"] is False
     assert data["required_flux"]["value"] == 1000
+
+
+def test_openapi_lists_accepted_values() -> None:
+    schemas = client.get("/openapi.json").json()["components"]["schemas"]
+    section = schemas["IecSectionIn"]["properties"]
+    assert section["method"]["enum"][0] == "A1"
+    grouping = section["grouping_arrangement"]
+    assert any("tray" in key for key in grouping["enum"])
+    dwelling = schemas["DwellingIn"]["properties"]["circuit_type"]["enum"]
+    assert "lighting" in dwelling
+
+
+def test_unknown_material_is_rejected_at_the_edge() -> None:
+    body = {
+        "rated_current_a": 40,
+        "method": "C",
+        "conductor_material": "gold",
+        "insulation": "PVC",
+        "loaded_conductors": 3,
+    }
+    assert client.post("/calculations/iec/cable-section", json=body).status_code == 422
