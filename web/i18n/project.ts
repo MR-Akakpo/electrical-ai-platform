@@ -49,11 +49,14 @@ export type ProjectText = {
   ambient: string;
   circuits: string;
   arrangement: string;
+  arrangementParallel: string;
+  arrangementNone: string;
   ku: string;
   ks: string;
   curve: string;
   imposedRating: string;
   imposedSection: string;
+  imposedParallel: string;
   imposedMagnetic: string;
   automatic: string;
   advanced: string;
@@ -173,11 +176,14 @@ const fr: ProjectText = {
   ambient: "Température ambiante (°C)",
   circuits: "Circuits groupés",
   arrangement: "Disposition du groupement",
+  arrangementParallel: "Pose si câbles en parallèle",
+  arrangementNone: "Non précisée (pas de câbles en parallèle)",
   ku: "Facteur d'utilisation ku",
   ks: "Facteur de simultanéité ks",
   curve: "Courbe",
   imposedRating: "Calibre imposé (A)",
   imposedSection: "Section imposée (mm²)",
+  imposedParallel: "Câbles en parallèle imposés",
   imposedMagnetic: "Réglage magnétique Im imposé (A)",
   automatic: "automatique",
   advanced: "Réglages avancés",
@@ -237,6 +243,8 @@ const fr: ProjectText = {
     "IT: second-fault check needs the network data": "IT : contrôle au second défaut à faire",
     "conventional method not given above 240 mm²":
       "Longueurs maximales : méthode conventionnelle non applicable au-delà de 240 mm²",
+    "parallel cables: same length, section and routing (equal current sharing)":
+      "Câbles en parallèle : même longueur, même section, même cheminement (partage égal du courant)",
   },
   reportTitle: "Note de calcul de l'installation",
   reportDiagram: "Schéma unifilaire",
@@ -357,11 +365,14 @@ const en: ProjectText = {
   ambient: "Ambient temperature (°C)",
   circuits: "Grouped circuits",
   arrangement: "Grouping arrangement",
+  arrangementParallel: "Arrangement if cables run in parallel",
+  arrangementNone: "Not given (no cables in parallel)",
   ku: "Utilisation factor ku",
   ks: "Diversity factor ks",
   curve: "Curve",
   imposedRating: "Imposed rating (A)",
   imposedSection: "Imposed cross-section (mm²)",
+  imposedParallel: "Imposed cables in parallel",
   imposedMagnetic: "Imposed magnetic setting Im (A)",
   automatic: "automatic",
   advanced: "Advanced settings",
@@ -419,6 +430,8 @@ const en: ProjectText = {
     "IT: second-fault check needs the network data": "IT: second-fault check to be done",
     "conventional method not given above 240 mm²":
       "Maximum lengths: conventional method not given above 240 mm²",
+    "parallel cables: same length, section and routing (equal current sharing)":
+      "Cables in parallel: same length, cross-section and routing (equal current sharing)",
   },
   reportTitle: "Installation calculation note",
   reportDiagram: "Single-line diagram",
@@ -539,11 +552,14 @@ const es: ProjectText = {
   ambient: "Temperatura ambiente (°C)",
   circuits: "Circuitos agrupados",
   arrangement: "Disposición del agrupamiento",
+  arrangementParallel: "Disposición si hay cables en paralelo",
+  arrangementNone: "No indicada (sin cables en paralelo)",
   ku: "Factor de utilización ku",
   ks: "Factor de simultaneidad ks",
   curve: "Curva",
   imposedRating: "Calibre impuesto (A)",
   imposedSection: "Sección impuesta (mm²)",
+  imposedParallel: "Cables en paralelo impuestos",
   imposedMagnetic: "Ajuste magnético Im impuesto (A)",
   automatic: "automático",
   advanced: "Ajustes avanzados",
@@ -602,6 +618,8 @@ const es: ProjectText = {
     "IT: second-fault check needs the network data": "IT: verificación del segundo defecto pendiente",
     "conventional method not given above 240 mm²":
       "Longitudes máximas: método convencional no aplicable por encima de 240 mm²",
+    "parallel cables: same length, section and routing (equal current sharing)":
+      "Cables en paralelo: misma longitud, sección y recorrido (reparto igual de la corriente)",
   },
   reportTitle: "Nota de cálculo de la instalación",
   reportDiagram: "Esquema unifilar",

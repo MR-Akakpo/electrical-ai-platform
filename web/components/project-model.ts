@@ -23,6 +23,7 @@ export type BoardItem = {
   rated_current_a: number | null;
   magnetic_setting_a: number | null;
   section_mm2: number | null;
+  parallel_cables?: number | null;
 };
 
 export type LoadItem = {
@@ -40,6 +41,7 @@ export type LoadItem = {
   curve: "B" | "C" | "D";
   rated_current_a: number | null;
   section_mm2: number | null;
+  parallel_cables?: number | null;
   starting_current_ratio?: number | null;
   starting_power_factor?: number | null;
   starting_drop_limit_percent?: number | null;
@@ -81,8 +83,9 @@ export type ElementResult = {
   refused: string | null;
   ib_a: number | null;
   device: Device | null;
-  section_mm2: number | null;
-  pe_mm2: number | null;
+  section_mm2: number | null; // per cable
+  parallel: number; // cables in parallel
+  pe_mm2: number | null; // per cable
   iz_a: number | null;
   length_m: number;
   drop_percent: number | null;
@@ -284,7 +287,7 @@ export function uniqueName(state: ProjectState, base: string): string {
 function layingPayload(l: Laying, threePhase: boolean) {
   return {
     ...l,
-    grouping_arrangement: l.circuits_in_group > 1 ? l.grouping_arrangement : null,
+    grouping_arrangement: l.grouping_arrangement,
     third_harmonic_percent: threePhase && !["F", "G"].includes(l.method) ? (l.third_harmonic_percent ?? null) : null,
   };
 }
@@ -312,6 +315,7 @@ export function payload(state: ProjectState) {
       rated_current_a: b.rated_current_a,
       magnetic_setting_a: b.magnetic_setting_a,
       section_mm2: b.section_mm2,
+      parallel_cables: b.parallel_cables ?? null,
     })),
     loads: loads(state).map((l) => ({
       name: l.name.trim(),
@@ -326,6 +330,7 @@ export function payload(state: ProjectState) {
       curve: l.curve,
       rated_current_a: l.rated_current_a,
       section_mm2: l.section_mm2,
+      parallel_cables: l.parallel_cables ?? null,
       starting_current_ratio: l.starting_current_ratio ?? null,
       starting_power_factor: l.starting_current_ratio ? (l.starting_power_factor ?? null) : null,
       starting_drop_limit_percent: l.starting_current_ratio ? (l.starting_drop_limit_percent ?? null) : null,
@@ -386,6 +391,11 @@ export function pasteLoads(state: ProjectState, text: string): { state: ProjectS
   return { state: { ...state, items }, rejected };
 }
 
+/** "2 × 240" for cables in parallel, the section alone otherwise. */
+export function times(parallel: number | undefined, value: string): string {
+  return parallel && parallel > 1 ? `${parallel} × ${value}` : value;
+}
+
 /** Cable schedule as CSV for a spreadsheet (semicolons and decimal commas in French). */
 export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: string, header: string[]): string {
   const decimal = locale === "en" ? "." : ",";
@@ -404,8 +414,8 @@ export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: 
       item.laying.method,
       item.laying.conductor_material === "copper" ? "Cu" : "Al",
       item.laying.insulation,
-      num(e?.section_mm2, 1),
-      num(e?.pe_mm2, 1),
+      e && e.parallel > 1 ? `${e.parallel} x ${num(e.section_mm2, 1)}` : num(e?.section_mm2, 1),
+      e && e.parallel > 1 ? `${e.parallel} x ${num(e.pe_mm2, 1)}` : num(e?.pe_mm2, 1),
       num(e?.iz_a),
       num(item.length_m, 0),
       num(e?.drop_percent, 2),

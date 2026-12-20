@@ -48,6 +48,7 @@ class ProjectBoardIn(BaseModel):
     magnetic_setting_a: float | None = Field(default=None, gt=0)
     curve: Curve = Curve.C
     section_mm2: float | None = Field(default=None, gt=0)
+    parallel_cables: int | None = Field(default=None, ge=1, le=8)
 
 
 class ProjectLoadIn(BaseModel):
@@ -63,6 +64,7 @@ class ProjectLoadIn(BaseModel):
     curve: Curve = Curve.C
     rated_current_a: float | None = Field(default=None, gt=0)
     section_mm2: float | None = Field(default=None, gt=0)
+    parallel_cables: int | None = Field(default=None, ge=1, le=8)
     starting_current_ratio: float | None = Field(default=None, ge=1, le=20)
     starting_power_factor: float | None = Field(default=None, gt=0, le=1)
     starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
@@ -112,6 +114,7 @@ class ProjectElementOut(BaseModel):
     ib_a: float | None
     device: ProjectDeviceOut | None
     section_mm2: float | None
+    parallel: int
     pe_mm2: float | None
     iz_a: float | None
     length_m: float
@@ -204,6 +207,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                     breaking_capacity_needed_a=e.device.breaking_capacity_needed_a,
                 ),
                 section_mm2=e.section_mm2,
+                parallel=e.parallel,
                 pe_mm2=e.pe_mm2,
                 iz_a=e.iz_a,
                 length_m=e.length_m,

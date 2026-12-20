@@ -565,3 +565,28 @@ pas un critère de conformité : les tables des constructeurs peuvent l'étendre
 **Non vérifié.** La contrainte thermique en court-circuit demande l'I²t du
 dispositif, donnée constructeur. Elle est signalée « non vérifiée » et n'est
 jamais estimée.
+
+### Câbles en parallèle
+
+Le dimensionnement automatique s'arrête à 240 mm² par câble, la plus grosse
+section pour laquelle les longueurs maximales (court-circuit et TN, méthode
+conventionnelle) sont données. Au-delà, le départ passe à n câbles
+identiques en parallèle (n ≤ 8) :
+
+- chaque câble est dimensionné pour In / n, et les n − 1 autres câbles
+  comptent comme circuits du même groupe (IEC 60364-5-52, 523.7). La
+  disposition du groupement est une donnée de l'ingénieur : sans elle, aucun
+  câble en parallèle n'est proposé, et le départ garde un seul câble de plus de
+  240 mm² dont les longueurs maximales sont signalées non vérifiées, ou il est
+  refusé avec la donnée à fournir ;
+- chute de tension calculée avec IB / n dans un câble ;
+- Icc : impédance du départ divisée par n (`Cable(..., parallel=n)`) ;
+- longueur maximale en court-circuit : n fois celle d'un câble (phase et
+  neutre sont tous deux n fois plus gros) ;
+- TN : `tn_max_length` avec Sph = n × S et un PE dans chaque câble
+  (SPE total = n × PE simplifié de S) ;
+- relèvement (chute de tension, protection) : section suivante du même
+  nombre de câbles jusqu'à 240 mm², puis un câble de plus avec la plus petite
+  section qui ajoute du cuivre ;
+- point toujours listé « non vérifié » : même longueur, même section et même
+  cheminement des câbles, condition du partage égal du courant.

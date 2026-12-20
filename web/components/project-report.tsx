@@ -5,7 +5,7 @@ import { fill, type ProjectText } from "@/i18n/project";
 
 import { Diagram, deviceLabel } from "./project-diagram";
 import { OriginSummary } from "./project-summary";
-import { governingLength, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
+import { governingLength, times, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
 export type Header = { project: string; reference: string; author: string };
 export const HEADER_KEY = "report-header";
@@ -107,8 +107,8 @@ export function ProjectReport({
               <td className="num">{fmt(e.ib_a, locale)}</td>
               <td>{deviceLabel(e, locale)}</td>
               <td className="num">{fmt(e.device?.breaking_capacity_needed_a ? e.device.breaking_capacity_needed_a / 1000 : null, locale)}</td>
-              <td className="num">{fmt(e.section_mm2, locale)}</td>
-              <td className="num">{fmt(e.pe_mm2, locale)}</td>
+              <td className="num">{times(e.parallel, fmt(e.section_mm2, locale))}</td>
+              <td className="num">{times(e.parallel, fmt(e.pe_mm2, locale))}</td>
               <td className="num">{fmt(e.iz_a, locale)}</td>
               <td className="num">{fmt(e.length_m, locale, 0)}</td>
               <td className="num">{fmt(e.drop_percent, locale, 2)}</td>

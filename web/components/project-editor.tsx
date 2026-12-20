@@ -37,6 +37,7 @@ import {
   type ProjectResult,
   type ProjectState,
   type Supply,
+  times,
 } from "./project-model";
 import { HEADER_KEY, ProjectReport, readHeader, type Header } from "./project-report";
 import { messages } from "@/i18n/messages";
@@ -689,15 +690,30 @@ function LayingFields({
           />
         </Field>
       )}
-      {value.circuits_in_group > 1 && enums.grouping.length > 0 && (
-        <Field label={text.arrangement}>
-          <Select
-            value={value.grouping_arrangement ?? enums.grouping[0]}
-            options={enums.grouping.map((g) => ({ value: g, label: label(g, locale) }))}
-            onChange={(g) => set({ grouping_arrangement: g })}
-          />
-        </Field>
-      )}
+      {enums.grouping.length > 0 &&
+        (value.circuits_in_group > 1 ? (
+          <Field label={text.arrangement}>
+            <Select
+              value={value.grouping_arrangement ?? enums.grouping[0]}
+              options={enums.grouping.map((g) => ({ value: g, label: label(g, locale) }))}
+              onChange={(g) => set({ grouping_arrangement: g })}
+            />
+          </Field>
+        ) : (
+          // Alone, the arrangement only matters if the cable has to be laid
+          // in parallel: then the cables form a group whose arrangement is
+          // never assumed.
+          <Field label={text.arrangementParallel}>
+            <Select
+              value={value.grouping_arrangement ?? ""}
+              options={[
+                { value: "", label: text.arrangementNone },
+                ...enums.grouping.map((g) => ({ value: g, label: label(g, locale) })),
+              ]}
+              onChange={(g) => set({ grouping_arrangement: g || null })}
+            />
+          </Field>
+        ))}
     </>
   );
 }
@@ -860,6 +876,17 @@ function ItemPanel({
           <Field label={text.imposedSection}>
             <NumberInput value={item.section_mm2} min={1.5} optional placeholder={text.automatic} onChange={(v) => set({ section_mm2: v })} />
           </Field>
+          <Field label={text.imposedParallel}>
+            <NumberInput
+              value={item.parallel_cables ?? null}
+              min={1}
+              max={8}
+              step="1"
+              optional
+              placeholder={text.automatic}
+              onChange={(v) => set({ parallel_cables: v === null ? null : Math.round(v) })}
+            />
+          </Field>
         </div>
       </details>
 
@@ -918,7 +945,10 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
         : "–",
     ],
     [text.breaking, d?.breaking_capacity_needed_a ? `≥ ${fmt(d.breaking_capacity_needed_a / 1000, locale)} kA` : "–"],
-    [text.section, `${fmt(result.section_mm2, locale)} mm² · ${text.pe} ${fmt(result.pe_mm2, locale)} mm²`],
+    [
+      text.section,
+      `${times(result.parallel, fmt(result.section_mm2, locale))} mm² · ${text.pe} ${times(result.parallel, fmt(result.pe_mm2, locale))} mm²`,
+    ],
     [text.iz, `${fmt(result.iz_a, locale)} A`],
     [text.drop, `${fmt(result.drop_percent, locale, 2)} %`],
     [

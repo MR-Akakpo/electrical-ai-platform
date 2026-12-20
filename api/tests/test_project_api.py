@@ -85,3 +85,31 @@ def test_motor_starting_drop_is_returned() -> None:
     pump = data["elements"][-1]
     assert pump["starting_drop_percent"] > pump["drop_from_origin_percent"]
     assert any(c["key"] == "starting_drop" for c in pump["checks"])
+
+
+def test_cables_in_parallel_are_returned_and_can_be_imposed() -> None:
+    ladder = {
+        "method": "E",
+        "insulation": "XLPE",
+        "grouping_arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+    }
+    big = {
+        "name": "Compressor",
+        "board": "TGBT",
+        "power_w": 400_000,
+        "power_factor": 0.85,
+        "phases": 3,
+        "length_m": 60,
+        "laying": ladder,
+    }
+    tgbt = {**BODY["boards"][0], "laying": ladder}  # type: ignore[index, dict-item]
+    body = {**BODY, "boards": [tgbt, BODY["boards"][1]], "loads": [*BODY["loads"], big]}  # type: ignore[index, misc]
+    data = client.post("/projects/design", json=body).json()
+    element = data["elements"][-1]
+    assert element["parallel"] == 2 and element["section_mm2"] <= 240
+    big["parallel_cables"] = 3
+    big["section_mm2"] = 185
+    data = client.post("/projects/design", json=body).json()
+    assert (data["elements"][-1]["parallel"], data["elements"][-1]["section_mm2"]) == (3, 185)
+    big["parallel_cables"] = 9
+    assert client.post("/projects/design", json=body).status_code == 422
