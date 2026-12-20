@@ -538,6 +538,7 @@ def build(definition: Definition) -> tuple[dict[str, Any], dict[str, Any]]:
         for field in ("at", "value", "decided_by", "decided_on", "rule", "reason"):
             if not ruling.get(field) and ruling.get(field) != 0:
                 raise ValueError(f"ruling {ruling.get('at')} lacks {field!r}")
+        _check_validation(ruling)
     counts = {"kept": 0, "ruled": 0, "disputed": 0, "unconfirmed": 0, "not_tabulated": 0}
 
     def cell(at: dict[str, Key]) -> float | None:
@@ -679,6 +680,31 @@ def _grid(
     return [_grid(rest, {**at, name: key}, cell) for key in keys]
 
 
+VALIDATION_FIELDS = ("by", "qualification", "on")
+
+
+def _check_validation(ruling: dict[str, Any]) -> None:
+    """A ruling made on delegation awaits a qualified person's validation:
+    ``validation = {by, qualification, on}``, filled by that person only."""
+    validation = ruling.get("validation")
+    if validation is None:
+        return
+    missing = [f for f in VALIDATION_FIELDS if not validation.get(f)]
+    if missing:
+        raise ValueError(f"ruling {ruling['at']}: validation lacks {missing}")
+
+
+def validation_text(ruling: dict[str, Any]) -> str:
+    validation = ruling.get("validation")
+    if validation:
+        return (
+            f"validated by {validation['by']} ({validation['qualification']}) on {validation['on']}"
+        )
+    if "delegation" in str(ruling["decided_by"]):
+        return "human validation pending"
+    return "decided by the project owner"
+
+
 def _covers(observation: dict[str, Any], at: dict[str, Key]) -> bool:
     return any(c["at"] == at for c in observation["cells"])
 
@@ -736,7 +762,7 @@ def render_report(summaries: list[dict[str, Any]]) -> str:
             lines.append(
                 f"- **ruled {ruling['value']:g}** ({where}) by {ruling['decided_by']} on "
                 f"{ruling['decided_on']}, rule: {ruling['rule']}. {ruling['reason']} "
-                f"Settled: {ruling['settled']}"
+                f"Settled: {ruling['settled']}. **{validation_text(ruling).capitalize()}.**"
             )
     lines += render_validations(run_validations())
     lines += ["", "## Sources", ""]

@@ -2702,6 +2702,219 @@
     }
    ],
    "note": "As read from the online bulletin; 18 and 16 AWG (90 °C only) not compared."
+  },
+  {
+   "source": "mikeholt_nec_2026_310_16",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 165.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 200.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 260.0
+    }
+   ],
+   "note": "Only the copper rows 2/0 to 4/0 are recorded: the text extraction of the other rows is not reliable enough to compare."
+  },
+  {
+   "source": "mdp_electrical_310_16",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2/0"
+     },
+     "value": 145.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2/0"
+     },
+     "value": 175.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "3/0"
+     },
+     "value": 165.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "3/0"
+     },
+     "value": 200.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "3/0"
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "4/0"
+     },
+     "value": 195.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "4/0"
+     },
+     "value": 230.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "4/0"
+     },
+     "value": 260.0
+    }
+   ],
+   "note": "Only the copper rows 2/0 to 4/0 are recorded (no edition named)."
+  },
+  {
+   "source": "inchcalculator_ampacity",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "1750"
+     },
+     "value": 545.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "1750"
+     },
+     "value": 650.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "1750"
+     },
+     "value": 735.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 60,
+      "size": "2000"
+     },
+     "value": 555.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 75,
+      "size": "2000"
+     },
+     "value": 665.0
+    },
+    {
+     "at": {
+      "conductor_material": "copper",
+      "temperature_rating": 90,
+      "size": "2000"
+     },
+     "value": 750.0
+    }
+   ],
+   "note": "Only the copper rows 1750 and 2000 kcmil are recorded; the page cites the most recent Table 310.16 without naming the edition."
   }
  ],
  "excluded": [
@@ -2719,9 +2932,9 @@
    },
    "value": 195.0,
    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-   "decided_on": "2026-12-19",
+   "decided_on": "2026-12-20",
    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-   "reason": "Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed."
+   "reason": "Four sources give 195 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 145 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription."
   },
   {
    "at": {
@@ -2731,9 +2944,9 @@
    },
    "value": 225.0,
    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-   "decided_on": "2026-12-19",
+   "decided_on": "2026-12-20",
    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-   "reason": "Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed."
+   "reason": "Four sources give 225 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 165 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription."
   },
   {
    "at": {
@@ -2743,9 +2956,9 @@
    },
    "value": 260.0,
    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-   "decided_on": "2026-12-19",
+   "decided_on": "2026-12-20",
    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
-   "reason": "Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed."
+   "reason": "Four sources give 260 A: Omni Cable, Mike Holt's commentary on the 2026 NEC, MDP Electrical, and the 1996 edition (excluded as another edition, consulted only for this row). Schneider's bulletin gives 195 A, which is below its own 75 °C value for the same size: physically impossible, since a conductor allowed a higher temperature carries more current. It is also exactly its own 60 °C value, the mark of a column shifted in transcription."
   },
   {
    "at": {
@@ -2753,11 +2966,11 @@
     "temperature_rating": 75,
     "size": "2000"
    },
-   "value": 655.0,
+   "value": 665.0,
    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-   "decided_on": "2026-12-19",
-   "rule": "En cas de doute, la valeur la plus sûre (when in doubt, the safer value)",
-   "reason": "Omni Cable gives 665 A, Schneider 655 A, and no third free source for this edition covers 2000 kcmil. The lower ampacity, 655 A, is the safer one: a cable sized on it is never undersized if the true value is 665 A."
+   "decided_on": "2026-12-20",
+   "rule": "Erreur de transcription d'une source écartée (a source's transcription error set aside)",
+   "reason": "Omni Cable and Inch Calculator, independent of each other, both give 665 A, and both agree with Omni on the neighbouring 1750 kcmil row (545/650/735 A). Schneider's bulletin gives 655 A; the same bulletin is shown above to carry three transcription errors in this table, so its single deviating cell does not outweigh two agreeing sources. The previous ruling kept the lower value (655 A) for want of a third source; that doubt is now settled."
   }
  ]
 }

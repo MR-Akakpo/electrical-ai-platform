@@ -154,7 +154,7 @@
      "accessed_on": "2026-12-18"
     },
     "cells_compared": 24,
-    "note": "Sections 4.4.1 (item 2, method C, p. 21) and 4.4.5 (item 1, method B1, p. 24)."
+    "note": "Sections 4.4.1 (item 2, method C, p. 21) and 4.4.5 (item 1, method B1, p. 24). Cells for 12, 16 and 20 circuits in row 2 carry the 9-circuit value, as the source's note on more than nine circuits directs."
    },
    {
     "source": {
@@ -167,7 +167,7 @@
      "accessed_on": "2026-12-18"
     },
     "cells_compared": 60,
-    "note": "Figure G16 (IEC table B.52.17). Rows 2 to 5 leave 12, 16 and 20 empty, with the note 'no further reduction factor for more than nine circuits'."
+    "note": "Figure G16 (IEC table B.52.17). Rows 2 to 5 leave 12, 16 and 20 empty, with the note 'no further reduction factor for more than nine circuits'. Cells for 12, 16 and 20 circuits in rows 2 to 5 carry the 9-circuit value, as the note directs; Schneider's support confirms it for row 5 ('remains the same for up to 20 touching circuits', community.se.com, EcoStruxure Power Design grouping factor thread)."
    }
   ],
   "excluded_sources": [
@@ -185,151 +185,6 @@
    }
   ],
   "flags": [],
-  "rulings": [
-   {
-    "at": {
-     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
-     "number_of_circuits": 12
-    },
-    "value": 0.7,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
-     "number_of_circuits": 16
-    },
-    "value": 0.7,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
-     "number_of_circuits": 20
-    },
-    "value": 0.7,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 12
-    },
-    "value": 0.61,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 16
-    },
-    "value": 0.61,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
-     "number_of_circuits": 20
-    },
-    "value": 0.61,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 12
-    },
-    "value": 0.72,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 16
-    },
-    "value": 0.72,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
-     "number_of_circuits": 20
-    },
-    "value": 0.72,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 12
-    },
-    "value": 0.78,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 16
-    },
-    "value": 0.78,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
-   },
-   {
-    "at": {
-     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
-     "number_of_circuits": 20
-    },
-    "value": 0.78,
-    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
-    "rule": "Note du tableau appliquée (the table's own note applied)",
-    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
-    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
-   }
-  ]
+  "rulings": []
  }
 }

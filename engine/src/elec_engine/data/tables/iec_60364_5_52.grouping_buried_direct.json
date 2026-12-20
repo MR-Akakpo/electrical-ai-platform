@@ -174,6 +174,19 @@
     },
     "cells_compared": 55,
     "note": "Figure G18 (IEC table B.52.18). Its 16-circuit, 0.5 m value reads 0.38, out of sequence with its column."
+   },
+   {
+    "source": {
+     "id": "siemens_simaris_burying",
+     "publisher": "Siemens",
+     "title": "Cable sizing with SIMARIS design for cable burying (technical paper 12)",
+     "edition": "online, undated",
+     "locator": "Tab. A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20",
+     "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/12-cable-sizing-with-simaris-design-for-cable-burying.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 12,
+    "note": "Rows 12, 16 and 20 only. The text extraction drops the 0.25 m column; the four remaining blocks are read as touching, one diameter, 0.125 m and 0.5 m, a reading confirmed by the exact match of all twelve values with the other sources."
    }
   ],
   "excluded_sources": [],
@@ -186,10 +199,10 @@
     },
     "value": 0.68,
     "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
-    "decided_on": "2026-12-18",
+    "decided_on": "2026-12-20",
     "rule": "Coquille manifeste écartée (obvious misprint set aside)",
-    "reason": "Eupen and Prysmian give 0.68. Schneider's 0.38 breaks its own column, which must decrease steadily with the number of circuits (0.71 at 12, 0.66 at 20): 0.38 at 16 is impossible between them, so it is a misprint, not a disagreement.",
-    "settled": "disputed: consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38"
+    "reason": "Three sources give 0.68: Eupen, Prysmian and Siemens (SIMARIS technical paper, Tab. A.6). Schneider's 0.38 breaks its own column, which must decrease steadily with the number of circuits (0.71 at 12, 0.66 at 20), and it equals the 'one cable diameter' value of the same row (0.38): a value copied from the neighbouring column, not a disagreement.",
+    "settled": "disputed: consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38; siemens_simaris_burying: 0.68"
    }
   ]
  }
