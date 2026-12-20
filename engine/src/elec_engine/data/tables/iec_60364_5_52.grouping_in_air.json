@@ -1,0 +1,335 @@
+{
+ "format": 1,
+ "table_id": "iec_60364_5_52.grouping_in_air",
+ "standard": "iec",
+ "title": "Reduction factors for groups of circuits or multicore cables (air, surfaces, trays)",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60364-5-52",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Annex B, Table B.52.17 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "arrangement",
+   "unit": "",
+   "keys": [
+    "1. bunched in air, on a surface, embedded or enclosed (methods A to F)",
+    "2. single layer on wall, floor or unperforated tray (method C)",
+    "3. single layer fixed directly under a wooden ceiling (method C)",
+    "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+    "5. single layer on ladder support or cleats (methods E, F)"
+   ]
+  },
+  {
+   "name": "number_of_circuits",
+   "unit": "",
+   "keys": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    16,
+    20
+   ]
+  }
+ ],
+ "values": [
+  [
+   1.0,
+   0.8,
+   0.7,
+   0.65,
+   0.6,
+   0.57,
+   0.54,
+   0.52,
+   0.5,
+   0.45,
+   0.41,
+   0.38
+  ],
+  [
+   1.0,
+   0.85,
+   0.79,
+   0.75,
+   0.73,
+   0.72,
+   0.72,
+   0.71,
+   0.7,
+   0.7,
+   0.7,
+   0.7
+  ],
+  [
+   0.95,
+   0.81,
+   0.72,
+   0.68,
+   0.66,
+   0.64,
+   0.63,
+   0.62,
+   0.61,
+   0.61,
+   0.61,
+   0.61
+  ],
+  [
+   1.0,
+   0.88,
+   0.82,
+   0.77,
+   0.75,
+   0.73,
+   0.73,
+   0.72,
+   0.72,
+   0.72,
+   0.72,
+   0.72
+  ],
+  [
+   1.0,
+   0.87,
+   0.82,
+   0.8,
+   0.8,
+   0.79,
+   0.79,
+   0.78,
+   0.78,
+   0.78,
+   0.78,
+   0.78
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources reproducing IEC 60364-5-52 (2009 edition onwards)",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "IEC 60364-5-52:2009 as reproduced by the sources; not compared with the official text",
+    "sources": [
+     "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "prysmian_asean_lv_electrical",
+     "publisher": "Prysmian Group (ASEAN)",
+     "title": "Electrical Information for Low Voltage Cables",
+     "edition": "file dated 2024-12-18",
+     "locator": "Tables 2.5 to 2.7 (factors), 3.1 to 3.7 (methods A1 to D2, pp. 20-26) and 3.9 to 3.11 (methods E, F, G, pp. 28-33), non-armoured cables",
+     "url": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 60,
+    "note": "Section 2.5, p. 15. Rows 2 to 5 repeat the 9-circuit factor up to 20 circuits."
+   },
+   {
+    "source": {
+     "id": "eupen_lv_2022",
+     "publisher": "Eupen Cable",
+     "title": "Technical Data for Low Voltage Power and Control cable 0,6/1 kV",
+     "edition": "Ed. 05/2022",
+     "locator": "Correction factors and short-circuit data (cites IEC 60502-1, IEC 60364-5-52)",
+     "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 24,
+    "note": "Sections 4.4.1 (item 2, method C, p. 21) and 4.4.5 (item 1, method B1, p. 24)."
+   },
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 60,
+    "note": "Figure G16 (IEC table B.52.17). Rows 2 to 5 leave 12, 16 and 20 empty, with the note 'no further reduction factor for more than nine circuits'."
+   }
+  ],
+  "excluded_sources": [
+   {
+    "source": {
+     "id": "schneider_eig_cable_sizing",
+     "publisher": "Schneider Electric",
+     "title": "Electrical Installation Guide (wiki), General method for cable sizing",
+     "edition": "online, undated",
+     "locator": "Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15)",
+     "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
+     "accessed_on": "2026-12-18"
+    },
+    "reason": "Figure G22 of the simplified approach (table C.52.3) is not compared: it is the simplified method's table, not B.52.17. Figure G16 of the general method is used instead."
+   }
+  ],
+  "flags": [],
+  "rulings": [
+   {
+    "at": {
+     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+     "number_of_circuits": 12
+    },
+    "value": 0.7,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+     "number_of_circuits": 16
+    },
+    "value": 0.7,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "2. single layer on wall, floor or unperforated tray (method C)",
+     "number_of_circuits": 20
+    },
+    "value": 0.7,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.7; eupen_lv_2022: empty; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+     "number_of_circuits": 12
+    },
+    "value": 0.61,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+     "number_of_circuits": 16
+    },
+    "value": 0.61,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "3. single layer fixed directly under a wooden ceiling (method C)",
+     "number_of_circuits": 20
+    },
+    "value": 0.61,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.61; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+     "number_of_circuits": 12
+    },
+    "value": 0.72,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+     "number_of_circuits": 16
+    },
+    "value": 0.72,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "4. single layer on perforated horizontal or vertical tray (methods E, F)",
+     "number_of_circuits": 20
+    },
+    "value": 0.72,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.72; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+     "number_of_circuits": 12
+    },
+    "value": 0.78,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+     "number_of_circuits": 16
+    },
+    "value": 0.78,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
+   },
+   {
+    "at": {
+     "arrangement": "5. single layer on ladder support or cleats (methods E, F)",
+     "number_of_circuits": 20
+    },
+    "value": 0.78,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "Note du tableau appliquée (the table's own note applied)",
+    "reason": "Schneider and Eupen leave these cells empty under the note 'no further reduction factor for more than nine circuits'; the factor to apply is therefore the 9-circuit value, which is what Prysmian prints. All three sources agree on that 9-circuit value.",
+    "settled": "disputed: consensus; observations: prysmian_asean_lv_electrical: 0.78; schneider_eig_cable_sizing: empty"
+   }
+  ]
+ }
+}

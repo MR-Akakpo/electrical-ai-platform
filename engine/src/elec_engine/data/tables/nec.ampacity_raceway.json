@@ -1,0 +1,394 @@
+{
+ "format": 1,
+ "table_id": "nec.ampacity_raceway",
+ "standard": "nec",
+ "title": "Allowable ampacities, not more than three current-carrying conductors in raceway, cable or earth, 30 °C ambient",
+ "unit": "A",
+ "source": {
+  "document": "NFPA 70, National Electrical Code (2017 and later)",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Table 310.16 (2017: Table 310.15(B)(16)) (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "conductor_material",
+   "unit": "",
+   "keys": [
+    "copper",
+    "aluminum"
+   ]
+  },
+  {
+   "name": "temperature_rating",
+   "unit": "°C",
+   "keys": [
+    60,
+    75,
+    90
+   ]
+  },
+  {
+   "name": "size",
+   "unit": "",
+   "keys": [
+    "14",
+    "12",
+    "10",
+    "8",
+    "6",
+    "4",
+    "3",
+    "2",
+    "1",
+    "1/0",
+    "2/0",
+    "3/0",
+    "4/0",
+    "250",
+    "300",
+    "350",
+    "400",
+    "500",
+    "600",
+    "700",
+    "750",
+    "800",
+    "900",
+    "1000",
+    "1250",
+    "1500",
+    "1750",
+    "2000"
+   ]
+  }
+ ],
+ "values": [
+  [
+   [
+    15.0,
+    20.0,
+    30.0,
+    40.0,
+    55.0,
+    70.0,
+    85.0,
+    95.0,
+    110.0,
+    125.0,
+    145.0,
+    165.0,
+    195.0,
+    215.0,
+    240.0,
+    260.0,
+    280.0,
+    320.0,
+    350.0,
+    385.0,
+    400.0,
+    410.0,
+    435.0,
+    455.0,
+    495.0,
+    525.0,
+    545.0,
+    555.0
+   ],
+   [
+    20.0,
+    25.0,
+    35.0,
+    50.0,
+    65.0,
+    85.0,
+    100.0,
+    115.0,
+    130.0,
+    150.0,
+    175.0,
+    200.0,
+    230.0,
+    255.0,
+    285.0,
+    310.0,
+    335.0,
+    380.0,
+    420.0,
+    460.0,
+    475.0,
+    490.0,
+    520.0,
+    545.0,
+    590.0,
+    625.0,
+    650.0,
+    655.0
+   ],
+   [
+    25.0,
+    30.0,
+    40.0,
+    55.0,
+    75.0,
+    95.0,
+    115.0,
+    130.0,
+    145.0,
+    170.0,
+    195.0,
+    225.0,
+    260.0,
+    290.0,
+    320.0,
+    350.0,
+    380.0,
+    430.0,
+    475.0,
+    520.0,
+    535.0,
+    555.0,
+    585.0,
+    615.0,
+    665.0,
+    705.0,
+    735.0,
+    750.0
+   ]
+  ],
+  [
+   [
+    null,
+    15.0,
+    25.0,
+    35.0,
+    40.0,
+    55.0,
+    65.0,
+    75.0,
+    85.0,
+    100.0,
+    115.0,
+    130.0,
+    150.0,
+    170.0,
+    195.0,
+    210.0,
+    225.0,
+    260.0,
+    285.0,
+    315.0,
+    320.0,
+    330.0,
+    355.0,
+    375.0,
+    405.0,
+    435.0,
+    455.0,
+    470.0
+   ],
+   [
+    null,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    65.0,
+    75.0,
+    90.0,
+    100.0,
+    120.0,
+    135.0,
+    155.0,
+    180.0,
+    205.0,
+    230.0,
+    250.0,
+    270.0,
+    310.0,
+    340.0,
+    375.0,
+    385.0,
+    395.0,
+    425.0,
+    445.0,
+    485.0,
+    520.0,
+    545.0,
+    560.0
+   ],
+   [
+    null,
+    25.0,
+    35.0,
+    45.0,
+    55.0,
+    75.0,
+    85.0,
+    100.0,
+    115.0,
+    135.0,
+    150.0,
+    175.0,
+    205.0,
+    230.0,
+    260.0,
+    280.0,
+    305.0,
+    350.0,
+    385.0,
+    425.0,
+    435.0,
+    445.0,
+    480.0,
+    500.0,
+    545.0,
+    585.0,
+    615.0,
+    630.0
+   ]
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free publications reproducing NEC 2017+ Table 310.16",
+  "formula": "none: values set by the standard, not computed here",
+  "decimals": 0,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "NEC 2017 and later as reproduced by the sources; not compared with NFPA 70",
+    "sources": [
+     "https://omnicable.com/technical-resources/nec-ampacity-data",
+     "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "omnicable_nec_ampacity",
+     "publisher": "Omni Cable",
+     "title": "NEC Ampacity Data",
+     "edition": "online, undated",
+     "locator": "Table 310.15(B)(16) (formerly 310.16)",
+     "url": "https://omnicable.com/technical-resources/nec-ampacity-data",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 168,
+    "note": "Aluminum starts at 12 AWG."
+   },
+   {
+    "source": {
+     "id": "schneider_nec_2017_ampacity",
+     "publisher": "Schneider Electric",
+     "title": "Conductor Ampacity Based on the 2017 National Electrical Code (data bulletin)",
+     "edition": "NEC 2017",
+     "locator": "NEC 2017 Table 310.15(B)(16)",
+     "url": "https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 168,
+    "note": "As read from the online bulletin; 18 and 16 AWG (90 °C only) not compared."
+   }
+  ],
+  "excluded_sources": [
+   {
+    "source": {
+     "id": "border_states_nec_1996",
+     "publisher": "Border States",
+     "title": "Allowable Ampacities of Insulated Conductors",
+     "edition": "NEC 1996",
+     "locator": "Table 310-16, reproduced from NEC 1996",
+     "url": "https://solutions.borderstates.com/resources/allowable-ampacities-insulated-conductors/",
+     "accessed_on": "2026-12-18"
+    },
+    "reason": "Reproduces the 1996 edition of Table 310-16, which differs from 2017 and later on several rows (14 AWG 60 °C 20 A, aluminum 8 AWG 60 °C 30 A, copper 3 AWG 90 °C 110 A, ...). Not compared: another edition. Consulted only to confirm that the copper 90 °C values for 2/0 to 4/0 (195, 225, 260 A) are long-standing."
+   }
+  ],
+  "flags": [
+   {
+    "at": {
+     "conductor_material": "aluminum",
+     "temperature_rating": 60,
+     "size": "14"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "conductor_material": "aluminum",
+     "temperature_rating": 75,
+     "size": "14"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   },
+   {
+    "at": {
+     "conductor_material": "aluminum",
+     "temperature_rating": 90,
+     "size": "14"
+    },
+    "reason": "not_tabulated",
+    "detail": "sources leave this cell empty"
+   }
+  ],
+  "rulings": [
+   {
+    "at": {
+     "conductor_material": "copper",
+     "temperature_rating": 75,
+     "size": "2000"
+    },
+    "value": 655.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-19",
+    "rule": "En cas de doute, la valeur la plus sûre (when in doubt, the safer value)",
+    "reason": "Omni Cable gives 665 A, Schneider 655 A, and no third free source for this edition covers 2000 kcmil. The lower ampacity, 655 A, is the safer one: a cable sized on it is never undersized if the true value is 665 A.",
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 665; schneider_nec_2017_ampacity: 655"
+   },
+   {
+    "at": {
+     "conductor_material": "copper",
+     "temperature_rating": 90,
+     "size": "2/0"
+    },
+    "value": 195.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-19",
+    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+    "reason": "Schneider's bulletin, as read, gives 145 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 195 A, and the 1996 edition (excluded as another edition) gives the same 195 A for this row, which no edition has changed.",
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 195; schneider_nec_2017_ampacity: 145"
+   },
+   {
+    "at": {
+     "conductor_material": "copper",
+     "temperature_rating": 90,
+     "size": "3/0"
+    },
+    "value": 225.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-19",
+    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+    "reason": "Schneider's bulletin, as read, gives 165 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 225 A, and the 1996 edition (excluded as another edition) gives the same 225 A for this row, which no edition has changed.",
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 225; schneider_nec_2017_ampacity: 165"
+   },
+   {
+    "at": {
+     "conductor_material": "copper",
+     "temperature_rating": 90,
+     "size": "4/0"
+    },
+    "value": 260.0,
+    "decided_by": "Claude (Anthropic), on delegation from MOUHAMED (project owner)",
+    "decided_on": "2026-12-19",
+    "rule": "Valeur physiquement impossible écartée (physically impossible value set aside)",
+    "reason": "Schneider's bulletin, as read, gives 195 A at 90 °C, below its own 75 °C value: impossible, since a conductor rated for a higher temperature carries more current. Omni Cable gives 260 A, and the 1996 edition (excluded as another edition) gives the same 260 A for this row, which no edition has changed.",
+    "settled": "disputed: consensus; observations: omnicable_nec_ampacity: 260; schneider_nec_2017_ampacity: 195"
+   }
+  ]
+ }
+}

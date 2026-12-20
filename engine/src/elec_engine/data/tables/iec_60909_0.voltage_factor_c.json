@@ -1,0 +1,159 @@
+{
+ "format": 1,
+ "table_id": "iec_60909_0.voltage_factor_c",
+ "standard": "iec",
+ "title": "Voltage factor c for maximum and minimum short-circuit currents",
+ "unit": "1",
+ "source": {
+  "document": "IEC 60909-0",
+  "edition": "not compared: computed or cross-checked",
+  "locator": "Table 1 (presumed)",
+  "note": "Computed and cross-checked against free sources, pending comparison with the official standard. Not a transcription of the standard."
+ },
+ "axes": [
+  {
+   "name": "nominal_voltage_range",
+   "unit": "",
+   "keys": [
+    "LV 100 V-1 kV, tolerance +6 %",
+    "LV 100 V-1 kV, tolerance +10 %",
+    "MV above 1 kV up to 35 kV",
+    "HV above 35 kV up to 230 kV"
+   ]
+  },
+  {
+   "name": "case",
+   "unit": "",
+   "keys": [
+    "cmax",
+    "cmin"
+   ]
+  }
+ ],
+ "values": [
+  [
+   1.05,
+   0.95
+  ],
+  [
+   1.1,
+   0.95
+  ],
+  [
+   1.1,
+   1.0
+  ],
+  [
+   1.1,
+   1.0
+  ]
+ ],
+ "derivation": {
+  "kind": "cross_checked_consensus",
+  "status": "pending_official_comparison",
+  "method": "consensus of free sources describing IEC 60909-0 (2001 and 2016 editions)",
+  "formula": "none: c is a convention of the standard, not a physical quantity",
+  "decimals": 2,
+  "inputs": [
+   {
+    "name": "edition",
+    "value": "2001/2016 as described by the sources; IEC 60909-0:2026 (ed. 3) not checked",
+    "sources": [
+     "https://www.phasetophase.nl/help/vision/9.7.0/nl/iec_60909__algemeen.htm"
+    ]
+   }
+  ],
+  "cross_checks": [
+   {
+    "source": {
+     "id": "phasetophase_vision_iec60909",
+     "publisher": "Phase to Phase",
+     "title": "Vision 9.7 help, IEC 60909 general",
+     "edition": "Vision 9.7",
+     "locator": "Voltage factor c table (current IEC 60909, compared with IEC 909:1988)",
+     "url": "https://www.phasetophase.nl/help/vision/9.7.0/nl/iec_60909__algemeen.htm",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 8
+   },
+   {
+    "source": {
+     "id": "filipinoengineer_sc",
+     "publisher": "Filipino Engineer",
+     "title": "Calculation of Maximum and Minimum Short-circuit Currents",
+     "edition": "May 2022",
+     "locator": "Table 1, voltage factor c",
+     "url": "https://filipinoengineer.com/blog/2022/05/calculation-of-maximum-and-minimum-short-circuit-currents.html",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 6,
+    "note": "The high-voltage row is blank on the page."
+   }
+  ],
+  "excluded_sources": [
+   {
+    "source": {
+     "id": "industrialmonitordirect_c",
+     "publisher": "Industrial Monitor Direct",
+     "title": "IEC 60909 c-factor Short Circuit Calculation Requirements",
+     "edition": "online, undated",
+     "locator": "Voltage factor table (cites IEC 60909-0:2016)",
+     "url": "https://industrialmonitordirect.com/blogs/knowledgebase/iec-60909-c-factor-short-circuit-calculation-requirements",
+     "accessed_on": "2026-12-18"
+    },
+    "reason": "Gives a single low-voltage row (cmax 1.10, cmin 0.95) without the +6 % / +10 % tolerance classes, so it cannot be mapped to this table's rows without guessing."
+   },
+   {
+    "source": {
+     "id": "schneider_ct158",
+     "publisher": "Schneider Electric",
+     "title": "Cahier Technique no. 158, Calculation of short-circuit currents",
+     "edition": "June 2000",
+     "locator": "Figure 25 (values of IEC 909:1988)",
+     "url": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/3357/3357-ect158.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "reason": "Gives the values of the superseded IEC 909:1988 (LV 230/400 V: cmax 1.00, cmin 0.95; other LV: 1.05 / 1.00; HV: 1.10 / 1.00). Different edition, not a disagreement."
+   },
+   {
+    "source": {
+     "id": "bis_is_13234_1992",
+     "publisher": "Bureau of Indian Standards (via Public.Resource.Org)",
+     "title": "IS 13234:1992, identical with IEC 909 (1988)",
+     "edition": "1992",
+     "locator": "Table I, voltage factor c",
+     "url": "https://law.resource.org/pub/in/bis/S05/is.13234.1992.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "reason": "Identical with IEC 909:1988; same values as Schneider CT 158. Different edition, not a disagreement."
+   }
+  ],
+  "flags": [],
+  "rulings": [
+   {
+    "at": {
+     "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+     "case": "cmax"
+    },
+    "value": 1.1,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV).",
+    "settled": "unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1.1)"
+   },
+   {
+    "at": {
+     "nominal_voltage_range": "HV above 35 kV up to 230 kV",
+     "case": "cmin"
+    },
+    "value": 1.0,
+    "decided_by": "MOUHAMED (project owner)",
+    "decided_on": "2026-12-18",
+    "rule": "En cas de doute, retenir la valeur la plus sûre (when in doubt, take the safer value)",
+    "reason": "Accepted: same as the MV row confirmed by two sources (c applies alike above 1 kV).",
+    "settled": "unconfirmed: consensus; only 1 source(s) give this cell (phasetophase_vision_iec60909: 1)"
+   }
+  ]
+ }
+}

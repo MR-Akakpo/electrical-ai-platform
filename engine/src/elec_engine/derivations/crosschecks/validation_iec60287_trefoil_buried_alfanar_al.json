@@ -1,0 +1,179 @@
+{
+ "model": "trefoil_buried_rating",
+ "source": "alfanar_lv_power_cables",
+ "product": "Single-core Al/XLPE/PVC 0.6/1 kV, unarmoured",
+ "locators": {
+  "ratings": "p. 40, 'Direct in ground'",
+  "conditions": "p. 38 laying conditions"
+ },
+ "conditions": {
+  "ground_temperature_c": 35,
+  "soil_thermal_resistivity_k_m_per_w": 1.5,
+  "depth_to_axis_m": 0.5,
+  "max_conductor_temperature_c": 90,
+  "frequency_hz": 50
+ },
+ "assumptions": [
+  "The page does not say whether the ground ratings are for trefoil or flat; trefoil touching is assumed.",
+  "The laying conditions do not state the conductor temperature; 90 °C is taken from the 'AC at 90 °C' resistance column and the XLPE rating.",
+  "Insulation thicknesses are not printed; the IEC 60502-1 nominal values are used (identical to Universal Cable's catalogue).",
+  "Sheath thicknesses are not printed; they are derived from the overall diameter with the IEC 60502-1 rule 0.035·D + 1.0 mm, minimum 1.4 mm.",
+  "Depth 0.5 m taken as depth to the cable axis."
+ ],
+ "tolerance_percent": 5,
+ "cables": [
+  {
+   "cross_section_mm2": 10,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 7.9,
+   "dc_resistance_20c_ohm_per_km": 3.08,
+   "conductor": "aluminium",
+   "published_rating_a": 60
+  },
+  {
+   "cross_section_mm2": 16,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 8.9,
+   "dc_resistance_20c_ohm_per_km": 1.91,
+   "conductor": "aluminium",
+   "published_rating_a": 75
+  },
+  {
+   "cross_section_mm2": 25,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 10.5,
+   "dc_resistance_20c_ohm_per_km": 1.2,
+   "conductor": "aluminium",
+   "published_rating_a": 96
+  },
+  {
+   "cross_section_mm2": 35,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 11.5,
+   "dc_resistance_20c_ohm_per_km": 0.868,
+   "conductor": "aluminium",
+   "published_rating_a": 116
+  },
+  {
+   "cross_section_mm2": 50,
+   "insulation_thickness_mm": 1,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 12.9,
+   "dc_resistance_20c_ohm_per_km": 0.641,
+   "conductor": "aluminium",
+   "published_rating_a": 136
+  },
+  {
+   "cross_section_mm2": 70,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 14.7,
+   "dc_resistance_20c_ohm_per_km": 0.443,
+   "conductor": "aluminium",
+   "published_rating_a": 166
+  },
+  {
+   "cross_section_mm2": 95,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 16.5,
+   "dc_resistance_20c_ohm_per_km": 0.32,
+   "conductor": "aluminium",
+   "published_rating_a": 199
+  },
+  {
+   "cross_section_mm2": 120,
+   "insulation_thickness_mm": 1.2,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 18.0,
+   "dc_resistance_20c_ohm_per_km": 0.253,
+   "conductor": "aluminium",
+   "published_rating_a": 226
+  },
+  {
+   "cross_section_mm2": 150,
+   "insulation_thickness_mm": 1.4,
+   "sheath_thickness_mm": 1.6,
+   "overall_diameter_mm": 20.1,
+   "dc_resistance_20c_ohm_per_km": 0.206,
+   "conductor": "aluminium",
+   "published_rating_a": 254
+  },
+  {
+   "cross_section_mm2": 185,
+   "insulation_thickness_mm": 1.6,
+   "sheath_thickness_mm": 1.7,
+   "overall_diameter_mm": 22.2,
+   "dc_resistance_20c_ohm_per_km": 0.164,
+   "conductor": "aluminium",
+   "published_rating_a": 288
+  },
+  {
+   "cross_section_mm2": 240,
+   "insulation_thickness_mm": 1.7,
+   "sheath_thickness_mm": 1.7,
+   "overall_diameter_mm": 24.9,
+   "dc_resistance_20c_ohm_per_km": 0.125,
+   "conductor": "aluminium",
+   "published_rating_a": 333
+  },
+  {
+   "cross_section_mm2": 300,
+   "insulation_thickness_mm": 1.8,
+   "sheath_thickness_mm": 1.8,
+   "overall_diameter_mm": 27.7,
+   "dc_resistance_20c_ohm_per_km": 0.1,
+   "conductor": "aluminium",
+   "published_rating_a": 378
+  },
+  {
+   "cross_section_mm2": 400,
+   "insulation_thickness_mm": 2,
+   "sheath_thickness_mm": 1.9,
+   "overall_diameter_mm": 30.9,
+   "dc_resistance_20c_ohm_per_km": 0.0778,
+   "conductor": "aluminium",
+   "published_rating_a": 430
+  },
+  {
+   "cross_section_mm2": 500,
+   "insulation_thickness_mm": 2.2,
+   "sheath_thickness_mm": 2.1,
+   "overall_diameter_mm": 34.9,
+   "dc_resistance_20c_ohm_per_km": 0.0605,
+   "conductor": "aluminium",
+   "published_rating_a": 490
+  },
+  {
+   "cross_section_mm2": 630,
+   "insulation_thickness_mm": 2.4,
+   "sheath_thickness_mm": 2.2,
+   "overall_diameter_mm": 39.3,
+   "dc_resistance_20c_ohm_per_km": 0.0469,
+   "conductor": "aluminium",
+   "published_rating_a": 557
+  },
+  {
+   "cross_section_mm2": 800,
+   "insulation_thickness_mm": 2.6,
+   "sheath_thickness_mm": 2.4,
+   "overall_diameter_mm": 43.7,
+   "dc_resistance_20c_ohm_per_km": 0.0367,
+   "conductor": "aluminium",
+   "published_rating_a": 622
+  },
+  {
+   "cross_section_mm2": 1000,
+   "insulation_thickness_mm": 2.8,
+   "sheath_thickness_mm": 2.6,
+   "overall_diameter_mm": 52.2,
+   "dc_resistance_20c_ohm_per_km": 0.0291,
+   "conductor": "aluminium",
+   "published_rating_a": 692
+  }
+ ]
+}

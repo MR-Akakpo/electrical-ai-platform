@@ -1,0 +1,77 @@
+{
+ "table_id": "iec_60364_5_52.voltage_drop_limits",
+ "observations": [
+  {
+   "source": "schneider_eig_voltage_drop",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "installation_type": "A: supplied directly from a public LV distribution system",
+      "use": "lighting"
+     },
+     "value": 3.0
+    },
+    {
+     "at": {
+      "installation_type": "A: supplied directly from a public LV distribution system",
+      "use": "other uses"
+     },
+     "value": 5.0
+    },
+    {
+     "at": {
+      "installation_type": "B: supplied from a private LV supply",
+      "use": "lighting"
+     },
+     "value": 6.0
+    },
+    {
+     "at": {
+      "installation_type": "B: supplied from a private LV supply",
+      "use": "other uses"
+     },
+     "value": 8.0
+    }
+   ],
+   "note": "Figure G27."
+  },
+  {
+   "source": "cabledatasheet_voltage_drop",
+   "decimals": 0,
+   "cells": [
+    {
+     "at": {
+      "installation_type": "A: supplied directly from a public LV distribution system",
+      "use": "lighting"
+     },
+     "value": 3.0
+    },
+    {
+     "at": {
+      "installation_type": "A: supplied directly from a public LV distribution system",
+      "use": "other uses"
+     },
+     "value": 5.0
+    },
+    {
+     "at": {
+      "installation_type": "B: supplied from a private LV supply",
+      "use": "lighting"
+     },
+     "value": 6.0
+    },
+    {
+     "at": {
+      "installation_type": "B: supplied from a private LV supply",
+      "use": "other uses"
+     },
+     "value": 8.0
+    }
+   ],
+   "note": "Table G.52.1 and its notes (+0.005 % per metre beyond 100 m, at most +0.5 %; motor starting excluded)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

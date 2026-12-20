@@ -1,0 +1,193 @@
+{
+ "model": "trefoil_buried_rating",
+ "source": "ucable_xlpe_catalogue",
+ "product": "Single-core Cu/XLPE/PVC 0.6/1 (1.2) kV, unarmoured",
+ "locators": {
+  "dimensions": "page 15",
+  "resistance": "Table 20, p. 58",
+  "ratings": "Table 7a, p. 49, column 1C in ground"
+ },
+ "conditions": {
+  "ground_temperature_c": 15,
+  "soil_thermal_resistivity_k_m_per_w": 1.2,
+  "depth_to_axis_m": 0.5,
+  "max_conductor_temperature_c": 90,
+  "frequency_hz": 50
+ },
+ "assumptions": [
+  "Trefoil touching: the catalogue gives trefoil group factors but does not label Table 7a's arrangement.",
+  "Depth 0.5 m taken as depth to the cable axis.",
+  "Conductor diameter derived as De − 2·(sheath + insulation)."
+ ],
+ "tolerance_percent": 5,
+ "cables": [
+  {
+   "cross_section_mm2": 1.5,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 5.8,
+   "dc_resistance_20c_ohm_per_km": 12.1,
+   "published_rating_a": 35
+  },
+  {
+   "cross_section_mm2": 2.5,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 6.2,
+   "dc_resistance_20c_ohm_per_km": 7.41,
+   "published_rating_a": 46
+  },
+  {
+   "cross_section_mm2": 4,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 6.8,
+   "dc_resistance_20c_ohm_per_km": 4.61,
+   "published_rating_a": 59
+  },
+  {
+   "cross_section_mm2": 6,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 7.3,
+   "dc_resistance_20c_ohm_per_km": 3.08,
+   "published_rating_a": 73
+  },
+  {
+   "cross_section_mm2": 10,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 8.3,
+   "dc_resistance_20c_ohm_per_km": 1.83,
+   "published_rating_a": 98
+  },
+  {
+   "cross_section_mm2": 16,
+   "insulation_thickness_mm": 0.7,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 9.0,
+   "dc_resistance_20c_ohm_per_km": 1.15,
+   "published_rating_a": 125
+  },
+  {
+   "cross_section_mm2": 25,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 10.6,
+   "dc_resistance_20c_ohm_per_km": 0.727,
+   "published_rating_a": 161
+  },
+  {
+   "cross_section_mm2": 35,
+   "insulation_thickness_mm": 0.9,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 11.8,
+   "dc_resistance_20c_ohm_per_km": 0.524,
+   "published_rating_a": 193
+  },
+  {
+   "cross_section_mm2": 50,
+   "insulation_thickness_mm": 1.0,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 13.2,
+   "dc_resistance_20c_ohm_per_km": 0.387,
+   "published_rating_a": 228
+  },
+  {
+   "cross_section_mm2": 70,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.4,
+   "overall_diameter_mm": 15.1,
+   "dc_resistance_20c_ohm_per_km": 0.268,
+   "published_rating_a": 279
+  },
+  {
+   "cross_section_mm2": 95,
+   "insulation_thickness_mm": 1.1,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 17.0,
+   "dc_resistance_20c_ohm_per_km": 0.193,
+   "published_rating_a": 335
+  },
+  {
+   "cross_section_mm2": 120,
+   "insulation_thickness_mm": 1.2,
+   "sheath_thickness_mm": 1.5,
+   "overall_diameter_mm": 18.8,
+   "dc_resistance_20c_ohm_per_km": 0.153,
+   "published_rating_a": 380
+  },
+  {
+   "cross_section_mm2": 150,
+   "insulation_thickness_mm": 1.4,
+   "sheath_thickness_mm": 1.6,
+   "overall_diameter_mm": 20.8,
+   "dc_resistance_20c_ohm_per_km": 0.124,
+   "published_rating_a": 426
+  },
+  {
+   "cross_section_mm2": 185,
+   "insulation_thickness_mm": 1.6,
+   "sheath_thickness_mm": 1.6,
+   "overall_diameter_mm": 23.0,
+   "dc_resistance_20c_ohm_per_km": 0.0991,
+   "published_rating_a": 482
+  },
+  {
+   "cross_section_mm2": 240,
+   "insulation_thickness_mm": 1.7,
+   "sheath_thickness_mm": 1.7,
+   "overall_diameter_mm": 25.8,
+   "dc_resistance_20c_ohm_per_km": 0.0754,
+   "published_rating_a": 558
+  },
+  {
+   "cross_section_mm2": 300,
+   "insulation_thickness_mm": 1.8,
+   "sheath_thickness_mm": 1.8,
+   "overall_diameter_mm": 28.5,
+   "dc_resistance_20c_ohm_per_km": 0.0601,
+   "published_rating_a": 629
+  },
+  {
+   "cross_section_mm2": 400,
+   "insulation_thickness_mm": 2.0,
+   "sheath_thickness_mm": 1.9,
+   "overall_diameter_mm": 31.9,
+   "dc_resistance_20c_ohm_per_km": 0.047,
+   "published_rating_a": 712
+  },
+  {
+   "cross_section_mm2": 500,
+   "insulation_thickness_mm": 2.2,
+   "sheath_thickness_mm": 2.0,
+   "overall_diameter_mm": 35.5,
+   "dc_resistance_20c_ohm_per_km": 0.0366,
+   "published_rating_a": 802
+  },
+  {
+   "cross_section_mm2": 630,
+   "insulation_thickness_mm": 2.4,
+   "sheath_thickness_mm": 2.2,
+   "overall_diameter_mm": 40.0,
+   "dc_resistance_20c_ohm_per_km": 0.0283,
+   "published_rating_a": 900
+  },
+  {
+   "cross_section_mm2": 800,
+   "insulation_thickness_mm": 2.6,
+   "sheath_thickness_mm": 2.3,
+   "overall_diameter_mm": 43.5,
+   "dc_resistance_20c_ohm_per_km": 0.0221,
+   "published_rating_a": 1002
+  },
+  {
+   "cross_section_mm2": 1000,
+   "insulation_thickness_mm": 2.8,
+   "sheath_thickness_mm": 2.4,
+   "overall_diameter_mm": 52.0,
+   "dc_resistance_20c_ohm_per_km": 0.0176,
+   "published_rating_a": 1090
+  }
+ ]
+}

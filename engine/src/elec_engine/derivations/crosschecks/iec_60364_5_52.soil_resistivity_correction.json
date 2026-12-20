@@ -1,0 +1,322 @@
+{
+ "table_id": "iec_60364_5_52.soil_resistivity_correction",
+ "observations": [
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.18
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.88
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.62
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.5
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.9
+    }
+   ],
+   "note": "Section 4.3.3, p. 21 (ducts: valid up to 0.8 m depth)."
+  },
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.18
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.88
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.62
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.5
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.9
+    }
+   ],
+   "note": "Section 2.3, pp. 14-15 (D1 multicore in ducts; D2 direct in ground)."
+  },
+  {
+   "source": "schneider_eig_cable_sizing",
+   "decimals": 2,
+   "cells": [
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.2
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.18
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.1
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.05
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables in buried ducts",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.96
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.5
+     },
+     "value": 1.88
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 0.7
+     },
+     "value": 1.62
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.0
+     },
+     "value": 1.5
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 1.5
+     },
+     "value": 1.28
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.0
+     },
+     "value": 1.12
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 2.5
+     },
+     "value": 1.0
+    },
+    {
+     "at": {
+      "laying": "Cables direct in the ground",
+      "soil_thermal_resistivity": 3.0
+     },
+     "value": 0.9
+    }
+   ],
+   "note": "Figure G14 (IEC table B.52.16)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}

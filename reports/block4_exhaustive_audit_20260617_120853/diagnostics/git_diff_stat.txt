@@ -1,2 +1,0 @@
-COMMAND_FAILED_READ_ONLY
-warning: in the working copy of 'backend/app/main.py', LF will be replaced by CRLF the next time Git touches it

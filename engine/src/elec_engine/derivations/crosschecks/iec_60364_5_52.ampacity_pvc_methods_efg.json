@@ -1,0 +1,4277 @@
+{
+ "table_id": "iec_60364_5_52.ampacity_pvc_methods_efg",
+ "observations": [
+  {
+   "source": "eupen_lv_2022",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 51.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 70.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 94.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 119.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 148.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 180.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 232.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 328.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 379.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 434.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 514.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 593.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 73.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 89.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 111.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 173.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 210.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 244.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 322.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 439.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 34.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 43.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 60.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 80.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 101.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 126.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 153.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 238.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 276.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 319.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 364.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 497.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 61.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 78.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 183.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 212.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 245.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 381.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 131.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 162.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 304.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 352.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 406.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 463.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 546.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 629.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 754.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 868.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1005.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 98.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 122.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 149.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 192.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 235.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 273.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 316.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 363.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 497.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 600.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 694.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 808.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 110.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 137.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 167.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 216.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 264.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 308.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 356.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 409.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 485.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 561.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 656.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 749.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 855.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 105.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 128.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 166.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 203.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 237.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 274.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 315.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 434.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 526.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 610.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 711.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 114.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 143.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 275.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 321.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 372.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 427.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 507.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 587.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 689.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 789.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 905.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 87.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 109.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 133.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 173.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 212.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 247.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 287.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 392.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 552.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 640.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 746.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 146.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 181.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 219.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 281.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 341.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 396.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 456.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 521.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 709.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 852.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 982.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1138.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 112.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 139.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 169.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 217.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 265.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 308.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 356.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 407.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 482.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 557.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 671.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 775.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 900.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 162.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 254.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 311.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 362.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 419.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 480.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 569.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 659.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 795.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 920.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1070.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 99.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 124.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 152.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 241.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 327.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 376.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 447.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 519.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 629.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 730.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 852.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    }
+   ],
+   "note": "Sections 4.2.4 (PVC, p. 18) and 4.2.5 (XLPE, p. 19)."
+  },
+  {
+   "source": "prysmian_asean_lv_electrical",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 40.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 51.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 70.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 94.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 119.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 148.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 180.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 232.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 328.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 379.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 434.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 514.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 593.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 89.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 111.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 135.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 173.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 210.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 244.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 322.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 380.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 439.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": 34.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": 43.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": 60.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": 80.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 101.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 126.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 153.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 238.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 276.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 319.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 364.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 497.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 78.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 96.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 117.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 150.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 183.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 212.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 245.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 280.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 381.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 131.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 162.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 251.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 304.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 352.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 406.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 463.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 546.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 629.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 754.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 868.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1005.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 98.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 122.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 149.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 192.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 235.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 273.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 316.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 363.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 430.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 497.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 600.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 694.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 808.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 2 loaded conductors, touching",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 110.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 137.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 167.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 216.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 264.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 308.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 356.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 409.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 485.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 561.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 656.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 749.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 855.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 84.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 105.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 128.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 166.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 203.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 237.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 274.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 315.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 375.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 434.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 526.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 610.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 711.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, trefoil",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 114.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 143.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 174.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 225.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 275.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 321.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 372.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 427.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 507.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 587.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 689.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 789.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 905.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 87.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 109.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 133.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 173.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 212.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 247.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 287.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 330.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 392.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 455.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 552.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 640.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 746.0
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "F: single-core, 3 loaded conductors, flat touching",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 146.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 181.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 219.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 281.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 341.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 396.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 456.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 521.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 615.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 709.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 852.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 982.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1138.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 112.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 139.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 169.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 217.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 265.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 308.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 356.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 407.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 482.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 557.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 671.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 775.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 900.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced horizontally",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 25
+     },
+     "value": 130.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 35
+     },
+     "value": 162.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 50
+     },
+     "value": 197.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 70
+     },
+     "value": 254.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 95
+     },
+     "value": 311.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 120
+     },
+     "value": 362.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 150
+     },
+     "value": 419.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 185
+     },
+     "value": 480.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 240
+     },
+     "value": 569.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 300
+     },
+     "value": 659.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 400
+     },
+     "value": 795.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 500
+     },
+     "value": 920.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 630
+     },
+     "value": 1070.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "copper",
+      "cross_section": 16
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 25
+     },
+     "value": 99.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 35
+     },
+     "value": 124.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 50
+     },
+     "value": 152.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 70
+     },
+     "value": 196.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 95
+     },
+     "value": 241.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 120
+     },
+     "value": 282.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 150
+     },
+     "value": 327.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 185
+     },
+     "value": 376.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 240
+     },
+     "value": 447.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 300
+     },
+     "value": 519.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 400
+     },
+     "value": 629.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 500
+     },
+     "value": 730.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 630
+     },
+     "value": 852.0
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 1.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "arrangement": "G: single-core, 3 loaded conductors, flat spaced vertically",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": null
+    }
+   ],
+   "note": "Tables 3.9 to 3.11 and the vertical-spacing table, pp. 28-33 (aluminium from 25 mm² for method E)."
+  }
+ ],
+ "excluded": [],
+ "rulings": []
+}
