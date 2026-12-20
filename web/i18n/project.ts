@@ -83,6 +83,7 @@ export type ProjectText = {
   ok: string;
   ko: string;
   checkNames: Record<string, string>;
+  alternatives: string;
   correctionText: Record<string, string>;
   uncheckedText: Record<string, string>;
   reportTitle: string;
@@ -218,10 +219,15 @@ const fr: ProjectText = {
     sc_length: "Court-circuit en bout de ligne",
     starting_drop: "Chute de tension au démarrage",
   },
+  alternatives: "Variantes possibles",
   correctionText: {
     section_raised_starting_drop: "Section portée de {from} à {to} mm² pour la chute de tension au démarrage.",
     starting_drop_unresolved:
       "Chute au démarrage trop forte : démarreur progressif, étoile-triangle, variateur, ou section supérieure imposée.",
+    alternative_magnetic_setting:
+      "Variante sans cuivre supplémentaire : garder {section} mm² avec un seuil magnétique Im ≤ {im} A (vérifier la plage de réglage du disjoncteur, la sélectivité et les pointes de courant).",
+    alternative_curve:
+      "Variante sans cuivre supplémentaire : garder {section} mm² avec la courbe {curve} (vérifier les pointes de courant du récepteur et la sélectivité).",
     section_raised_short_circuit:
       "Section portée de {from} à {to} mm² pour que le court-circuit minimal fasse déclencher la protection.",
     short_circuit_unresolved:
@@ -406,10 +412,15 @@ const en: ProjectText = {
     sc_length: "Short circuit at the far end",
     starting_drop: "Voltage drop at start",
   },
+  alternatives: "Possible alternatives",
   correctionText: {
     section_raised_starting_drop: "Cross-section raised from {from} to {to} mm² for the voltage drop at start.",
     starting_drop_unresolved:
       "Drop at start too high: soft starter, star-delta, drive, or impose a larger section.",
+    alternative_magnetic_setting:
+      "Option without extra copper: keep {section} mm² with an instantaneous setting Im ≤ {im} A (check the breaker's setting range, selectivity and inrush currents).",
+    alternative_curve:
+      "Option without extra copper: keep {section} mm² with curve {curve} (check the load's inrush current and selectivity).",
     section_raised_short_circuit:
       "Cross-section raised from {from} to {to} mm² so that the minimum short-circuit current trips the device.",
     short_circuit_unresolved:
@@ -593,10 +604,15 @@ const es: ProjectText = {
     sc_length: "Cortocircuito al final de la línea",
     starting_drop: "Caída de tensión en el arranque",
   },
+  alternatives: "Variantes posibles",
   correctionText: {
     section_raised_starting_drop: "Sección aumentada de {from} a {to} mm² por la caída de tensión en el arranque.",
     starting_drop_unresolved:
       "Caída en el arranque excesiva: arrancador suave, estrella-triángulo, variador o sección mayor impuesta.",
+    alternative_magnetic_setting:
+      "Variante sin cobre adicional: mantener {section} mm² con un umbral magnético Im ≤ {im} A (verificar el rango de ajuste del interruptor, la selectividad y las puntas de corriente).",
+    alternative_curve:
+      "Variante sin cobre adicional: mantener {section} mm² con la curva {curve} (verificar las puntas de corriente del receptor y la selectividad).",
     section_raised_short_circuit:
       "Sección aumentada de {from} a {to} mm² para que el cortocircuito mínimo haga disparar la protección.",
     short_circuit_unresolved:

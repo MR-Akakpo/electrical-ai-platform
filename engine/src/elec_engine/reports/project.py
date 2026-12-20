@@ -324,6 +324,11 @@ class _Cable:
     imposed_parallel: int | None = None
     section: float = 0.0
     parallel: int = 1
+    # Arrangement sized on Iz, before any raise for protection, and the
+    # shorter of its two protected lengths: kept to offer a protective
+    # device setting instead of copper.
+    first_size: tuple[int, float] | None = None
+    first_reach_m: float | None = None
     iz: float = 0.0
     drop: float = 0.0
     limit: float | None = None
@@ -731,6 +736,11 @@ class _Design:
         # Protection (short circuit at the far end, then persons in TN) on each
         # cable, then voltage drop along each path.
         for cable in self.cables.values():
+            if cable.refused is None and cable.imposed_section is None:
+                reaches = [x for x in (cable.sc_lmax, cable.lmax) if x is not None]
+                if reaches and self.protection_shortfall(cable) is not None:
+                    cable.first_size = (cable.parallel, cable.section)
+                    cable.first_reach_m = min(reaches)
             while cable.refused is None and cable.imposed_section is None:
                 reason = self.protection_shortfall(cable)
                 if reason is None or not self._try_raise(cable, reason):
@@ -760,6 +770,90 @@ class _Design:
                         break
             if not moved:
                 break
+
+    def _device_alternative(self, cable: _Cable, device: Device) -> Correction | None:
+        """Setting that would have kept the section sized on Iz.
+
+        Both protected lengths are inversely proportional to the tripping
+        current Ia, so the section raised for protection could stay at its
+        Iz size with Ia ≤ Ia · Lmax(S0) / L: a lower instantaneous setting
+        (adjustable breaker; on a board, still above every device it
+        feeds) or a lower curve (MCB, final circuits only, never a motor
+        with its starting current given). Offered only when the voltage
+        drops below the cable still hold with S0, with no starting drop
+        limit below it and no imposed setting. The engineer then checks
+        the setting range, selectivity and inrush.
+        """
+        if cable.first_size is None or cable.first_reach_m is None or cable.length_m == 0:
+            return None
+        n, section = cable.first_size
+        if (n, section) == (cable.parallel, cable.section):
+            return None
+        if not self._drops_hold_with(cable, n, section):
+            return None
+        ia_max = device.trip_current_a * cable.first_reach_m / cable.length_m
+        label = _label(n, section)
+        if device.kind == "adjustable":
+            board = self.boards.get(cable.name)
+            if board is not None and board.magnetic_setting_a is not None:
+                return None
+            im_max = math.floor(ia_max / trip_current_iec_60947(1.0))
+            if im_max <= device.rating_a:
+                return None
+            # A board feeder must keep tripping above every device it feeds,
+            # or no selectivity is left at all.
+            if trip_current_iec_60947(im_max) <= self._largest_child_trip(cable):
+                return None
+            return Correction(
+                "alternative_magnetic_setting", (("section", label), ("im", str(im_max)))
+            )
+        assert device.curve is not None
+        if cable.kind == "board":
+            return None  # a lower curve on a board feeder costs selectivity
+        load = self.loads.get(cable.name)
+        if load is not None and load.starting_current_ratio is not None:
+            return None  # a lower curve against a motor inrush: not offered
+        current = CURVE_MULTIPLE[Curve(device.curve)]
+        lower = [c for c in Curve if CURVE_MULTIPLE[c] < current]
+        fitting = [c for c in lower if CURVE_MULTIPLE[c] * device.rating_a <= ia_max]
+        if not fitting:
+            return None
+        best = max(fitting, key=lambda c: CURVE_MULTIPLE[c])
+        return Correction("alternative_curve", (("section", label), ("curve", best.value)))
+
+    def _largest_child_trip(self, cable: _Cable) -> float:
+        trips = [
+            child.device.trip_current_a
+            for name in self.children.get(cable.name, [])
+            if (child := self.cables[name]).device is not None
+        ]
+        return max(trips, default=0.0)
+
+    def _drops_hold_with(self, cable: _Cable, parallel: int, section: float) -> bool:
+        """Whether every load fed through ``cable`` keeps its drop limit (and
+        has no starting limit to hold) with the arrangement given."""
+        p = self.project
+        vd = check_voltage_drop(
+            cable.ib / parallel,
+            cable.length_m,
+            cable.voltage_v,
+            cable.system,
+            cable.laying.conductor_material,
+            section,
+            cable.power_factor,
+            p.installation_type,
+            cable.use,
+        )
+        extra = vd.drop.percent.value - cable.drop
+        for load in p.loads:
+            if all(c is not cable for c in self.path(load.name)):
+                continue
+            if load.starting_drop_limit_percent is not None:
+                return False
+            limit = self.cables[load.name].limit
+            if limit is None or self.total_drop(load.name) + extra > limit + 1e-9:
+                return False
+        return True
 
     def _starting_exceeded(self, load: Load) -> bool:
         if load.starting_drop_limit_percent is None:
@@ -1045,6 +1139,9 @@ class _Design:
             unchecked.append("IT: second-fault check needs the network data")
         if cable.kind == "load" and limit is not None and total > limit + 1e-9:
             corrections.append(Correction("voltage_drop_unresolved"))
+        alternative = self._device_alternative(cable, device)
+        if alternative is not None:
+            corrections.append(alternative)
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)
@@ -1087,5 +1184,7 @@ def summary(elements: Sequence[Element]) -> dict[str, int]:
         "elements": len(elements),
         "compliant": sum(e.compliant for e in elements),
         "refused": sum(e.refused is not None for e in elements),
-        "corrections": sum(len(e.corrections) for e in elements),
+        "corrections": sum(
+            not c.key.startswith("alternative_") for e in elements for c in e.corrections
+        ),
     }
