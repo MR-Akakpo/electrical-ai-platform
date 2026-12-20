@@ -597,7 +597,9 @@ function LayingFields({
   enums,
   locale,
   text,
+  threePhase,
 }: {
+  threePhase: boolean;
   value: Laying;
   onChange: (value: Laying) => void;
   enums: Enums;
@@ -635,6 +637,18 @@ function LayingFields({
           onChange={(v) => v && set({ circuits_in_group: Math.round(v), grouping_arrangement: value.grouping_arrangement ?? enums.grouping[0] ?? null })}
         />
       </Field>
+      {threePhase && !["F", "G"].includes(value.method) && (
+        <Field label={text.harmonics}>
+          <NumberInput
+            value={value.third_harmonic_percent ?? null}
+            min={0}
+            max={100}
+            optional
+            placeholder="0"
+            onChange={(v) => set({ third_harmonic_percent: v })}
+          />
+        </Field>
+      )}
       {value.circuits_in_group > 1 && enums.grouping.length > 0 && (
         <Field label={text.arrangement}>
           <Select
@@ -764,7 +778,14 @@ function ItemPanel({
       <details className="advanced">
         <summary>{text.advanced}</summary>
         <div className="fields">
-          <LayingFields value={item.laying} onChange={(l) => set({ laying: l })} enums={enums} locale={locale} text={text} />
+          <LayingFields
+            value={item.laying}
+            onChange={(l) => set({ laying: l })}
+            enums={enums}
+            locale={locale}
+            text={text}
+            threePhase={item.kind === "board" || item.phases === 3}
+          />
           {item.kind === "load" && (
             <Field label={text.ku}>
               <NumberInput value={item.utilisation_factor} min={0.05} max={1} onChange={(v) => v && set({ utilisation_factor: v })} />

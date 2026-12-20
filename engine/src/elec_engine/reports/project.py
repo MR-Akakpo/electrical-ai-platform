@@ -126,6 +126,7 @@ class Laying:
     circuits_in_group: int = 1
     grouping_arrangement: str | None = None
     single_core_arrangement: str | None = None
+    third_harmonic_percent: float | None = None  # three-phase cables with a neutral
 
     def installation(self, loaded_conductors: int) -> Installation:
         return Installation(
@@ -139,6 +140,7 @@ class Laying:
             circuits_in_group=self.circuits_in_group,
             grouping_arrangement=self.grouping_arrangement,
             single_core_arrangement=self.single_core_arrangement,
+            third_harmonic_percent=self.third_harmonic_percent,
         )
 
 

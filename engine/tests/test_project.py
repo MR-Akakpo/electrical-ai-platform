@@ -195,3 +195,21 @@ def test_selectivity_is_reported_against_the_board_feeder() -> None:
     assert lighting.selectivity.method == "current"
     assert lighting.selectivity.limit_a == 250
     assert result.element("TGBT").selectivity is None
+
+
+def test_third_harmonics_size_on_the_neutral_current() -> None:
+    plain = design_project(project()).element("Motor")
+    loaded = Laying("C", third_harmonic_percent=50)
+    motor = Load("Motor", "TD1", 15_000, 0.85, 3, 60, loaded)
+    harmonic = design_project(project(loads=(motor,))).element("Motor")
+    assert harmonic.iz_a is not None and plain.iz_a is not None
+    assert harmonic.section_mm2 is not None and plain.section_mm2 is not None
+    assert harmonic.section_mm2 >= plain.section_mm2
+    # above 45 %, the neutral current 3 · 50 % · In governs (Annex E)
+    assert harmonic.iz_a >= 1.5 * 32 - 1e-6
+
+
+def test_harmonics_on_a_single_phase_load_are_refused() -> None:
+    lighting = Load("Lighting", "TD1", 2_000, 0.9, 1, 30, Laying("B1", third_harmonic_percent=20))
+    result = design_project(project(loads=(lighting,)))
+    assert result.element("Lighting").refused is not None

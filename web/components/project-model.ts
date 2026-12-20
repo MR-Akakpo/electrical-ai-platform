@@ -8,6 +8,7 @@ export type Laying = {
   ambient_temperature_c: number;
   circuits_in_group: number;
   grouping_arrangement: string | null;
+  third_harmonic_percent?: number | null;
 };
 
 export type BoardItem = {
@@ -265,10 +266,11 @@ export function uniqueName(state: ProjectState, base: string): string {
   }
 }
 
-function layingPayload(l: Laying) {
+function layingPayload(l: Laying, threePhase: boolean) {
   return {
     ...l,
     grouping_arrangement: l.circuits_in_group > 1 ? l.grouping_arrangement : null,
+    third_harmonic_percent: threePhase && !["F", "G"].includes(l.method) ? (l.third_harmonic_percent ?? null) : null,
   };
 }
 
@@ -289,7 +291,7 @@ export function payload(state: ProjectState) {
       name: b.name.trim(),
       parent: b.parent ? nameOf.get(b.parent) : null,
       length_m: b.length_m,
-      laying: layingPayload(b.laying),
+      laying: layingPayload(b.laying, true),
       diversity_factor: b.diversity_factor,
       curve: b.curve,
       rated_current_a: b.rated_current_a,
@@ -304,7 +306,7 @@ export function payload(state: ProjectState) {
       phases: l.phases,
       length_m: l.length_m,
       use: l.use,
-      laying: layingPayload(l.laying),
+      laying: layingPayload(l.laying, l.phases === 3),
       utilisation_factor: l.utilisation_factor,
       curve: l.curve,
       rated_current_a: l.rated_current_a,

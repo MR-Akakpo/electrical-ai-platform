@@ -105,6 +105,7 @@ export type ProjectText = {
   saved: string;
   cartouche: string;
   scLmax: string;
+  harmonics: string;
   selectivity: string;
   selectivityText: Record<string, string>;
 };
@@ -255,6 +256,7 @@ const fr: ProjectText = {
   saved: "Enregistré automatiquement dans ce navigateur.",
   cartouche: "Cartouche de la note",
   scLmax: "Longueur maximale protégée contre les courts-circuits",
+  harmonics: "Taux d'harmonique 3 (%)",
   selectivity: "Sélectivité avec l'amont",
   selectivityText: {
     total: "totale (réglages)",
@@ -408,6 +410,7 @@ const en: ProjectText = {
   saved: "Saved automatically in this browser.",
   cartouche: "Title block",
   scLmax: "Maximum length protected against short circuits",
+  harmonics: "Third-harmonic content (%)",
   selectivity: "Selectivity with the upstream device",
   selectivityText: {
     total: "total (settings)",
@@ -562,6 +565,7 @@ const es: ProjectText = {
   saved: "Guardado automáticamente en este navegador.",
   cartouche: "Cajetín de la nota",
   scLmax: "Longitud máxima protegida contra cortocircuitos",
+  harmonics: "Tasa de tercer armónico (%)",
   selectivity: "Selectividad con aguas arriba",
   selectivityText: {
     total: "total (ajustes)",

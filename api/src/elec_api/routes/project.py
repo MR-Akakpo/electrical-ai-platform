@@ -35,6 +35,7 @@ class ProjectLayingIn(BaseModel):
     circuits_in_group: int = Field(default=1, ge=1)
     grouping_arrangement: str | None = Field(default=None, json_schema_extra=GROUPING_KEYS)
     single_core_arrangement: SingleCoreArrangement | None = None
+    third_harmonic_percent: float | None = Field(default=None, ge=0, le=100)
 
 
 class ProjectBoardIn(BaseModel):
