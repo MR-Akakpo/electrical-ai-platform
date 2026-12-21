@@ -8,7 +8,7 @@ import type { ProjectText } from "@/i18n/project";
 import { deviceLabel, placeAll } from "./project-diagram";
 import type { ElementResult, ProjectState } from "./project-model";
 
-type Header = { project: string; reference: string; author: string };
+import type { Header } from "./project-report";
 
 const LAYERS: [string, number][] = [
   ["SLD-BUSBAR", 7], // white/black
@@ -205,7 +205,8 @@ export function diagramDxf(
   dxf.text("SLD-TITLE", 16, y0 + 14, 6, header.project || text.reportDiagram);
   dxf.text("SLD-TITLE", 16, y0 + 30, 4, text.reportDiagram);
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date());
-  const meta = [header.reference, header.author, date].filter(Boolean).join(" - ");
+  const revision = header.revisions.at(-1);
+  const meta = [header.reference, header.author, revision ? `${text.revisionIndex} ${revision.index}` : "", date].filter(Boolean).join(" - ");
   dxf.text("SLD-TITLE", 16 + w * 0.6, y0 + 14, 4, meta);
   dxf.text("SLD-TITLE", 16 + w * 0.6, y0 + 30, 3, text.dxfLegend);
   return dxf.document();

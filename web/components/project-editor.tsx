@@ -41,7 +41,7 @@ import {
   type Supply,
   times,
 } from "./project-model";
-import { HEADER_KEY, ProjectReport, readHeader, type Header } from "./project-report";
+import { HEADER_KEY, ProjectReport, nextRevisionIndex, readHeader, toHeader, type Header } from "./project-report";
 import { messages } from "@/i18n/messages";
 
 type Enums = { grouping: string[]; uses: string[]; supplies: string[] };
@@ -231,8 +231,14 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     setResult(null);
   }
 
+  function saveHeader(next: Header) {
+    setHeader(next);
+    window.localStorage.setItem(HEADER_KEY, JSON.stringify(next));
+  }
+
   function exportJson() {
-    download(`${projectFileName()}.json`, JSON.stringify(state, null, 2), "application/json");
+    // The cartouche (with its revisions) travels with the project file.
+    download(`${projectFileName()}.json`, JSON.stringify({ ...state, header }, null, 2), "application/json");
   }
 
   function exportCsv() {
@@ -256,7 +262,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       .then((content) => {
         const parsed: unknown = JSON.parse(content);
         if (!isProjectState(parsed)) throw new Error("invalid");
-        replaceProject(parsed);
+        const { header: saved, ...project } = parsed as typeof parsed & { header?: unknown };
+        replaceProject(project);
+        if (saved !== undefined) saveHeader(toHeader(saved));
         setNotice(null);
       })
       .catch(() => setNotice(text.importFailed));
@@ -376,10 +384,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             header={header}
             locale={locale}
             text={text}
-            onChange={(next) => {
-              setHeader(next);
-              window.localStorage.setItem(HEADER_KEY, JSON.stringify(next));
-            }}
+            onChange={saveHeader}
           />
           <SupplyForm supply={state.supply} onChange={updateSupply} enums={enums} locale={locale} text={text} />
           {item ? (
@@ -427,12 +432,47 @@ function HeaderForm({
         {header.project ? ` : ${header.project}` : ""}
       </summary>
       <div className="fields">
-        {(["project", "reference", "author"] as const).map((key) => (
-          <Field key={key} label={labels[key]}>
+        {(["project", "reference", "author", "checker", "approver"] as const).map((key) => (
+          <Field key={key} label={key === "checker" ? text.checker : key === "approver" ? text.approver : labels[key]}>
             <input value={header[key]} maxLength={120} onChange={(e) => onChange({ ...header, [key]: e.target.value })} />
           </Field>
         ))}
       </div>
+      <h4>{text.revisions}</h4>
+      {header.revisions.map((r, i) => {
+        const setRevision = (patch: Partial<typeof r>) =>
+          onChange({ ...header, revisions: header.revisions.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+        return (
+          <div className="fields revision" key={i}>
+            <Field label={text.revisionIndex}>
+              <input value={r.index} maxLength={4} onChange={(e) => setRevision({ index: e.target.value })} />
+            </Field>
+            <Field label={labels.date}>
+              <input type="date" value={r.date} onChange={(e) => setRevision({ date: e.target.value })} />
+            </Field>
+            <Field label={text.revisionNote}>
+              <input value={r.note} maxLength={160} onChange={(e) => setRevision({ note: e.target.value })} />
+            </Field>
+            <button type="button" className="danger" onClick={() => onChange({ ...header, revisions: header.revisions.filter((_, j) => j !== i) })}>
+              {text.remove}
+            </button>
+          </div>
+        );
+      })}
+      <button
+        type="button"
+        onClick={() =>
+          onChange({
+            ...header,
+            revisions: [
+              ...header.revisions,
+              { index: nextRevisionIndex(header.revisions), date: new Date().toISOString().slice(0, 10), note: header.revisions.length ? "" : text.firstIssue },
+            ],
+          })
+        }
+      >
+        {text.addRevision}
+      </button>
     </details>
   );
 }

@@ -77,6 +77,13 @@ export type ProjectText = {
   ik3max: string;
   ik3min: string;
   boardBalance: string;
+  checker: string;
+  approver: string;
+  revisions: string;
+  revisionIndex: string;
+  revisionNote: string;
+  addRevision: string;
+  firstIssue: string;
   phase: string;
   phaseAuto: string;
   phaseChosen: string;
@@ -215,6 +222,13 @@ const fr: ProjectText = {
   ik3max: "Icc triphasé maximal",
   ik3min: "Icc triphasé minimal",
   boardBalance: "Bilan du tableau (foisonné)",
+  checker: "Vérifié par",
+  approver: "Approuvé par",
+  revisions: "Indices de révision",
+  revisionIndex: "Indice",
+  revisionNote: "Objet de la révision",
+  addRevision: "Nouvel indice",
+  firstIssue: "Première diffusion",
   phase: "Phase",
   phaseAuto: "Automatique (équilibrage)",
   phaseChosen: "équilibrage automatique",
@@ -419,6 +433,13 @@ const en: ProjectText = {
   ik3max: "Maximum three-phase fault current",
   ik3min: "Minimum three-phase fault current",
   boardBalance: "Board balance (after diversity)",
+  checker: "Checked by",
+  approver: "Approved by",
+  revisions: "Revisions",
+  revisionIndex: "Rev.",
+  revisionNote: "Description",
+  addRevision: "New revision",
+  firstIssue: "First issue",
   phase: "Phase",
   phaseAuto: "Automatic (balancing)",
   phaseChosen: "automatic balancing",
@@ -622,6 +643,13 @@ const es: ProjectText = {
   ik3max: "Icc trifásica máxima",
   ik3min: "Icc trifásica mínima",
   boardBalance: "Balance del cuadro (con simultaneidad)",
+  checker: "Verificado por",
+  approver: "Aprobado por",
+  revisions: "Revisiones",
+  revisionIndex: "Revisión",
+  revisionNote: "Objeto de la revisión",
+  addRevision: "Nueva revisión",
+  firstIssue: "Primera emisión",
   phase: "Fase",
   phaseAuto: "Automática (equilibrado)",
   phaseChosen: "equilibrado automático",
