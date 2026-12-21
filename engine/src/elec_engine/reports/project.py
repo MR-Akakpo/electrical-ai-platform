@@ -256,6 +256,10 @@ class Element:
     selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
     ik3_min_a: float | None = None
+    # Boards: balance after diversity (P and Q added separately)
+    active_kw: float | None = None
+    reactive_kvar: float | None = None
+    apparent_kva: float | None = None
     checks: tuple[Check, ...] = ()
     corrections: tuple[Correction, ...] = ()
     unchecked: tuple[str, ...] = ()
@@ -1161,6 +1165,11 @@ class _Design:
             starting_drop_percent=starting,
             short_circuit_max_length_m=cable.sc_lmax,
             selectivity=selectivity,
+            active_kw=cable.p_w / 1000 if cable.kind == "board" else None,
+            reactive_kvar=cable.q_var / 1000 if cable.kind == "board" else None,
+            apparent_kva=math.hypot(cable.p_w, cable.q_var) / 1000
+            if cable.kind == "board"
+            else None,
             ik3_max_a=ik[0] if ik else None,
             ik3_min_a=ik[1] if ik else None,
             checks=tuple(checks),

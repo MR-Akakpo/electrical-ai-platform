@@ -76,6 +76,7 @@ export type ProjectText = {
   lmax: string;
   ik3max: string;
   ik3min: string;
+  boardBalance: string;
   checks: string;
   corrections: string;
   unchecked: string;
@@ -208,6 +209,7 @@ const fr: ProjectText = {
   lmax: "Longueur maximale protégée (TN)",
   ik3max: "Icc triphasé maximal",
   ik3min: "Icc triphasé minimal",
+  boardBalance: "Bilan du tableau (foisonné)",
   checks: "Vérifications",
   corrections: "Corrections appliquées",
   unchecked: "Non vérifié (données manquantes)",
@@ -405,6 +407,7 @@ const en: ProjectText = {
   lmax: "Maximum protected length (TN)",
   ik3max: "Maximum three-phase fault current",
   ik3min: "Minimum three-phase fault current",
+  boardBalance: "Board balance (after diversity)",
   checks: "Checks",
   corrections: "Corrections applied",
   unchecked: "Not checked (missing data)",
@@ -601,6 +604,7 @@ const es: ProjectText = {
   lmax: "Longitud máxima protegida (TN)",
   ik3max: "Icc trifásica máxima",
   ik3min: "Icc trifásica mínima",
+  boardBalance: "Balance del cuadro (con simultaneidad)",
   checks: "Verificaciones",
   corrections: "Correcciones aplicadas",
   unchecked: "No verificado (faltan datos)",

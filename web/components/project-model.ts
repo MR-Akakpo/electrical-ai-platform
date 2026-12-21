@@ -97,6 +97,9 @@ export type ElementResult = {
   selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
   ik3_min_a: number | null;
+  active_kw?: number | null; // boards, after diversity
+  reactive_kvar?: number | null;
+  apparent_kva?: number | null;
   checks: Check[];
   corrections: { key: string; params: Record<string, string> }[];
   unchecked: string[];
