@@ -427,3 +427,64 @@ export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: 
   const quote = (cell: string) => (cell.includes(sep) || /["\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell);
   return "\ufeff" + [header, ...rows].map((r) => r.map(quote).join(sep)).join("\r\n");
 }
+
+export type QuantityRow = {
+  material: "copper" | "aluminium";
+  insulation: string;
+  phases: 1 | 3;
+  section_mm2: number;
+  pe_mm2: number | null;
+  circuits: number; // departures
+  cables: number; // cables, parallel ones counted
+  length_m: number; // total cable length, parallel cables counted
+};
+
+/** Bill of quantities: total length per cable type, from the sized diagram
+ * (refused departures left out). Lengths are the entered route lengths,
+ * without any allowance for slack or terminations. */
+export function billOfQuantities(state: ProjectState, result: ProjectResult): QuantityRow[] {
+  const byName = new Map(result.elements.map((e) => [e.name, e]));
+  const rows = new Map<string, QuantityRow>();
+  for (const item of state.items) {
+    const e = byName.get(item.name.trim());
+    if (!e || e.refused || e.section_mm2 === null || item.length_m <= 0) continue;
+    const phases: 1 | 3 = item.kind === "load" ? item.phases : 3;
+    const material = item.laying.conductor_material;
+    const key = [material, item.laying.insulation, phases, e.section_mm2, e.pe_mm2].join("|");
+    const row = rows.get(key) ?? {
+      material,
+      insulation: item.laying.insulation,
+      phases,
+      section_mm2: e.section_mm2,
+      pe_mm2: e.pe_mm2,
+      circuits: 0,
+      cables: 0,
+      length_m: 0,
+    };
+    row.circuits += 1;
+    row.cables += e.parallel;
+    row.length_m += e.parallel * item.length_m;
+    rows.set(key, row);
+  }
+  return [...rows.values()].sort(
+    (a, b) => a.material.localeCompare(b.material) || a.phases - b.phases || a.section_mm2 - b.section_mm2 || a.insulation.localeCompare(b.insulation),
+  );
+}
+
+/** Bill of quantities as CSV, in the same spreadsheet conventions as the schedule. */
+export function quantitiesCsv(rows: QuantityRow[], locale: string, header: string[], phaseLabel: (phases: 1 | 3) => string): string {
+  const decimal = locale === "en" ? "." : ",";
+  const sep = locale === "en" ? "," : ";";
+  const num = (v: number | null, digits = 1) => (v === null ? "" : v.toFixed(digits).replace(".", decimal));
+  const lines = rows.map((r) => [
+    r.material === "copper" ? "Cu" : "Al",
+    r.insulation,
+    phaseLabel(r.phases),
+    num(r.section_mm2),
+    num(r.pe_mm2),
+    String(r.circuits),
+    String(r.cables),
+    num(r.length_m, 0),
+  ]);
+  return "\ufeff" + [header, ...lines].map((r) => r.join(sep)).join("\r\n");
+}

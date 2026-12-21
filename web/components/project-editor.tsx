@@ -28,6 +28,8 @@ import {
   pasteLoads,
   payload,
   scheduleCsv,
+  billOfQuantities,
+  quantitiesCsv,
   uniqueName,
   type BoardItem,
   type ElementResult,
@@ -238,6 +240,12 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     download(`${projectFileName()}-carnet-de-cables.csv`, scheduleCsv(state, result, locale, text.scheduleHeader), "text/csv;charset=utf-8");
   }
 
+  function exportQuantities() {
+    if (!result) return;
+    const csv = quantitiesCsv(billOfQuantities(state, result), locale, text.quantitiesHeader, (n) => (n === 1 ? text.single : text.three));
+    download(`${projectFileName()}-metre-des-cables.csv`, csv, "text/csv;charset=utf-8");
+  }
+
   function exportDxf() {
     download(`${projectFileName()}-schema-unifilaire.dxf`, diagramDxf(state, results, header, locale, text), "application/dxf");
   }
@@ -303,6 +311,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         />
         <button type="button" onClick={exportCsv} disabled={!result || stale}>
           {text.exportCsv}
+        </button>
+        <button type="button" onClick={exportQuantities} disabled={!result || stale}>
+          {text.exportQuantities}
         </button>
         <button type="button" onClick={exportDxf} disabled={!result || stale}>
           {text.exportDxf}
