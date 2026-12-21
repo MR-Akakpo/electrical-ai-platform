@@ -20,6 +20,7 @@ export const TOOLS: readonly Tool[] = [
   { path: "/calculations/power-factor-correction", category: "general", name: ["Compensation d'énergie réactive", "Power factor correction", "Compensación de energía reactiva"] },
   { path: "/calculations/earth-rod", category: "general", name: ["Piquet de terre", "Earth rod", "Pica de tierra"] },
   { path: "/calculations/pv-string", category: "general", name: ["Chaîne photovoltaïque", "PV string", "Cadena fotovoltaica"] },
+  { path: "/calculations/arc-flash-ieee-1584", category: "general", name: ["Arc électrique en armoire (modèle IEEE 1584-2018)", "Arc flash in enclosures (IEEE 1584-2018 model)", "Arco eléctrico en envolvente (modelo IEEE 1584-2018)"] },
   { path: "/calculations/arc-flash-lee", category: "general", name: ["Arc électrique (méthode de Lee)", "Arc flash (Lee method)", "Arco eléctrico (método de Lee)"] },
   { path: "/calculations/iec/cable-section", category: "iec", name: ["Section de câble", "Cable cross-section", "Sección de cable"] },
   { path: "/calculations/iec/voltage-drop", category: "iec", name: ["Chute de tension", "Voltage drop", "Caída de tensión"] },
@@ -46,6 +47,13 @@ export const CATEGORIES: Record<Category, Text> = {
 
 /** Field labels, by API field name. A field without a label shows its name. */
 export const FIELDS: Record<string, Text> = {
+  arc_duration_ms: ["Durée de l'arc à Iarc (ms), lue sur la courbe de la protection", "Arc duration at Iarc (ms), from the device curve", "Duración del arco a Iarc (ms), según la curva de la protección"],
+  electrodes: ["Configuration des électrodes", "Electrode configuration", "Configuración de electrodos"],
+  enclosure_depth_mm: ["Profondeur de l'enveloppe (mm)", "Enclosure depth (mm)", "Profundidad de la envolvente (mm)"],
+  enclosure_height_mm: ["Hauteur de l'enveloppe (mm)", "Enclosure height (mm)", "Altura de la envolvente (mm)"],
+  enclosure_width_mm: ["Largeur de l'enveloppe (mm)", "Enclosure width (mm)", "Anchura de la envolvente (mm)"],
+  gap_mm: ["Écart entre conducteurs (mm)", "Gap between conductors (mm)", "Separación entre conductores (mm)"],
+  reduced_arc_duration_ms: ["Durée de l'arc à Iarc,min (ms)", "Arc duration at Iarc,min (ms)", "Duración del arco a Iarc,min (ms)"],
   active_power_kw: ["Puissance active (kW)", "Active power (kW)", "Potencia activa (kW)"],
   active_power_w: ["Puissance active (W)", "Active power (W)", "Potencia activa (W)"],
   ambient_c: ["Température ambiante (°C)", "Ambient temperature (°C)", "Temperatura ambiente (°C)"],
@@ -128,6 +136,13 @@ export const FIELDS: Record<string, Text> = {
 
 /** Labels for common enum values. Values without a label are shown as the API gives them. */
 export const VALUES: Record<string, Text> = {
+  VCB: ["VCB : conducteurs verticaux en armoire", "VCB: vertical conductors in a box", "VCB: conductores verticales en envolvente"],
+  VCBB: ["VCBB : verticaux sur barrière isolante, en armoire", "VCBB: vertical, terminated in a barrier, in a box", "VCBB: verticales sobre barrera, en envolvente"],
+  HCB: ["HCB : conducteurs horizontaux en armoire", "HCB: horizontal conductors in a box", "HCB: conductores horizontales en envolvente"],
+  VOA: ["VOA : conducteurs verticaux à l'air libre", "VOA: vertical conductors in open air", "VOA: conductores verticales al aire libre"],
+  HOA: ["HOA : horizontaux à l'air libre (refusé, coefficient contesté)", "HOA: horizontal in open air (refused, disputed coefficient)", "HOA: horizontales al aire libre (rechazado, coeficiente discutido)"],
+  arcing: ["Courant d'arc Iarc", "Arcing current Iarc", "Corriente de arco Iarc"],
+  reduced: ["Courant d'arc réduit Iarc,min", "Reduced arcing current Iarc,min", "Corriente de arco reducida Iarc,min"],
   copper: ["Cuivre", "Copper", "Cobre"],
   aluminium: ["Aluminium", "Aluminium", "Aluminio"],
   aluminum: ["Aluminium", "Aluminum", "Aluminio"],
@@ -152,6 +167,14 @@ export const VALUES: Record<string, Text> = {
 
 /** Labels for result fields, by API field name (falls back to FIELDS, then the name). */
 export const RESULTS: Record<string, Text> = {
+  arcing_current: ["Courant d'arc Iarc", "Arcing current Iarc", "Corriente de arco Iarc"],
+  enclosure_factor: ["Facteur de correction de l'enveloppe CF", "Enclosure correction factor CF", "Factor de corrección de la envolvente CF"],
+  energy_at_arcing_current: ["Énergie à Iarc", "Energy at Iarc", "Energía a Iarc"],
+  energy_at_reduced_current: ["Énergie à Iarc,min", "Energy at Iarc,min", "Energía a Iarc,min"],
+  governing_case: ["Cas dimensionnant", "Governing case", "Caso determinante"],
+  provenance: ["Origine des coefficients", "Origin of the coefficients", "Origen de los coeficientes"],
+  reduced_arcing_current: ["Courant d'arc réduit Iarc,min", "Reduced arcing current Iarc,min", "Corriente de arco reducida Iarc,min"],
+  shallow_enclosure: ["Enveloppe peu profonde", "Shallow enclosure", "Envolvente poco profunda"],
   adiabatic: ["Méthode adiabatique", "Adiabatic method", "Método adiabático"],
   ampacity: ["Intensité admissible (bornes)", "Ampacity (terminations)", "Intensidad admisible (bornes)"],
   apparent_kva: ["Puissance apparente", "Apparent power", "Potencia aparente"],

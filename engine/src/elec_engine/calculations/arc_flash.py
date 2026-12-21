@@ -10,9 +10,8 @@ which gives the larger (safer) energy, is kept.
 
 Scope, from OSHA 29 CFR 1926 Subpart V, Appendix E, Table 3: the Lee method
 is acceptable for arcs in open air up to 15 kV (conservative from 601 V), and
-NOT for three-phase arcs in an enclosure, nor above 15 kV. Enclosed arcs
-need IEEE 1584-2018, whose coefficients have not been cross-checked from two
-free sources: such cases are refused here rather than estimated.
+NOT for three-phase arcs in an enclosure, nor above 15 kV. Enclosed arcs are
+refused here: they use the IEEE 1584-2018 model (``arc_flash_ieee1584``).
 """
 
 from __future__ import annotations
@@ -40,7 +39,7 @@ def _check(voltage_v: float, bolted_fault_ka: float, arcing_time_s: float, enclo
         raise InvalidInputError("Voltage, fault current and arcing time must be positive")
     if enclosed:
         raise InvalidInputError(
-            "Arcs in an enclosure need IEEE 1584-2018, not covered: the Lee method is not "
+            "Arcs in an enclosure need the IEEE 1584-2018 model: the Lee method is not "
             "acceptable there (OSHA 1926 Subpart V, App. E, Table 3)"
         )
     if voltage_v > 15_000:
