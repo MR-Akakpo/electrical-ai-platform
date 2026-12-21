@@ -78,6 +78,9 @@ export type ProjectText = {
   ik3min: string;
   boardBalance: string;
   checker: string;
+  bulkTitle: string;
+  bulkLaying: string;
+  bulkCurve: string;
   approver: string;
   revisions: string;
   revisionIndex: string;
@@ -223,6 +226,9 @@ const fr: ProjectText = {
   ik3min: "Icc triphasé minimal",
   boardBalance: "Bilan du tableau (foisonné)",
   checker: "Vérifié par",
+  bulkTitle: "Modifier ses {n} départs en une fois",
+  bulkLaying: "Appliquer cette pose à tous",
+  bulkCurve: "Appliquer cette courbe à tous",
   approver: "Approuvé par",
   revisions: "Indices de révision",
   revisionIndex: "Indice",
@@ -434,6 +440,9 @@ const en: ProjectText = {
   ik3min: "Minimum three-phase fault current",
   boardBalance: "Board balance (after diversity)",
   checker: "Checked by",
+  bulkTitle: "Change its {n} circuits at once",
+  bulkLaying: "Apply this installation to all",
+  bulkCurve: "Apply this curve to all",
   approver: "Approved by",
   revisions: "Revisions",
   revisionIndex: "Rev.",
@@ -644,6 +653,9 @@ const es: ProjectText = {
   ik3min: "Icc trifásica mínima",
   boardBalance: "Balance del cuadro (con simultaneidad)",
   checker: "Verificado por",
+  bulkTitle: "Modificar sus {n} circuitos a la vez",
+  bulkLaying: "Aplicar esta instalación a todos",
+  bulkCurve: "Aplicar esta curva a todos",
   approver: "Aprobado por",
   revisions: "Revisiones",
   revisionIndex: "Revisión",

@@ -198,6 +198,26 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     setState((s) => ({ ...s, items: s.items.map((i) => (i.id === id ? change(i) : i)) }), `item:${id}`);
   }
 
+  /** One undo step: the same laying (each load keeps its own harmonics) or
+   * curve on every load the board feeds directly. */
+  function applyToLoads(board: BoardItem, change: { laying?: Laying; curve?: LoadItem["curve"] }) {
+    setState(
+      (s) => ({
+        ...s,
+        items: s.items.map((i) =>
+          i.kind === "load" && i.board === board.id
+            ? {
+                ...i,
+                ...(change.laying ? { laying: { ...change.laying, third_harmonic_percent: i.laying.third_harmonic_percent ?? null } } : {}),
+                ...(change.curve ? { curve: change.curve } : {}),
+              }
+            : i,
+        ),
+      }),
+      `bulk:${board.id}`,
+    );
+  }
+
   function updateSupply(change: Partial<Supply>) {
     setState((s) => ({ ...s, supply: { ...s.supply, ...change } }), "supply");
   }
@@ -401,6 +421,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
               onAdd={add}
               onDuplicate={duplicateItem}
               onRemove={remove}
+              onApplyToLoads={applyToLoads}
             />
           ) : (
             <p className="muted">{text.selectHint}</p>
@@ -769,6 +790,50 @@ function LayingFields({
   );
 }
 
+function BulkLoads({
+  board,
+  state,
+  enums,
+  locale,
+  text,
+  onApply,
+}: {
+  board: BoardItem;
+  state: ProjectState;
+  enums: Enums;
+  locale: Locale;
+  text: ProjectText;
+  onApply: (board: BoardItem, change: { laying?: Laying; curve?: LoadItem["curve"] }) => void;
+}) {
+  const loads = childrenOf(state, board.id).filter((i): i is LoadItem => i.kind === "load");
+  const [value, setValue] = useState<Laying>(() => loads[0]?.laying ?? laying("B1"));
+  const [curve, setCurve] = useState<LoadItem["curve"]>(() => loads[0]?.curve ?? "C");
+  if (loads.length < 2) return null;
+  return (
+    <details className="advanced">
+      <summary>{fill(text.bulkTitle, { n: loads.length })}</summary>
+      <div className="fields">
+        <LayingFields value={value} onChange={setValue} enums={enums} locale={locale} text={text} threePhase={false} />
+      </div>
+      <div className="row">
+        <button type="button" onClick={() => onApply(board, { laying: value })}>
+          {text.bulkLaying}
+        </button>
+      </div>
+      <div className="fields">
+        <Field label={text.curve}>
+          <Select value={curve} options={(["B", "C", "D"] as const).map((c) => ({ value: c, label: c }))} onChange={setCurve} />
+        </Field>
+      </div>
+      <div className="row">
+        <button type="button" onClick={() => onApply(board, { curve })}>
+          {text.bulkCurve}
+        </button>
+      </div>
+    </details>
+  );
+}
+
 function ItemPanel({
   item,
   state,
@@ -781,6 +846,7 @@ function ItemPanel({
   onAdd,
   onDuplicate,
   onRemove,
+  onApplyToLoads,
 }: {
   item: Item;
   state: ProjectState;
@@ -793,6 +859,7 @@ function ItemPanel({
   onAdd: (kind: "board" | "load", parent: BoardItem) => void;
   onDuplicate: (item: LoadItem) => void;
   onRemove: (item: Item) => void;
+  onApplyToLoads: (board: BoardItem, change: { laying?: Laying; curve?: LoadItem["curve"] }) => void;
 }) {
   const set = (change: Partial<BoardItem> | Partial<LoadItem>) => onChange((i) => ({ ...i, ...change }) as Item);
   const hasChildren = item.kind === "board" && childrenOf(state, item.id).length > 0;
@@ -949,6 +1016,10 @@ function ItemPanel({
           </Field>
         </div>
       </details>
+
+      {item.kind === "board" && (
+        <BulkLoads board={item} state={state} enums={enums} locale={locale} text={text} onApply={onApplyToLoads} />
+      )}
 
       <div className="row">
         {item.kind === "board" ? (
