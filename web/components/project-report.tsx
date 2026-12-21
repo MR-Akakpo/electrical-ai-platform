@@ -7,16 +7,48 @@ import { Diagram, deviceLabel } from "./project-diagram";
 import { OriginSummary } from "./project-summary";
 import { billOfQuantities, governingLength, times, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
-export type Header = { project: string; reference: string; author: string };
+export type Revision = { index: string; date: string; note: string };
+export type Header = { project: string; reference: string; author: string; checker: string; approver: string; revisions: Revision[] };
 export const HEADER_KEY = "report-header";
+export const EMPTY_HEADER: Header = { project: "", reference: "", author: "", checker: "", approver: "", revisions: [] };
+
+/** A header from a save (browser or project file), any missing field emptied. */
+export function toHeader(value: unknown): Header {
+  const v = (value && typeof value === "object" ? value : {}) as Partial<Record<keyof Header, unknown>>;
+  const str = (x: unknown) => (typeof x === "string" ? x.slice(0, 200) : "");
+  const revisions = Array.isArray(v.revisions)
+    ? v.revisions
+        .filter((r): r is Record<string, unknown> => !!r && typeof r === "object")
+        .map((r) => ({ index: str(r.index), date: str(r.date), note: str(r.note) }))
+    : [];
+  return {
+    project: str(v.project),
+    reference: str(v.reference),
+    author: str(v.author),
+    checker: str(v.checker),
+    approver: str(v.approver),
+    revisions,
+  };
+}
 
 export function readHeader(): Header {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(HEADER_KEY) ?? "{}") as Partial<Header>;
-    return { project: saved.project ?? "", reference: saved.reference ?? "", author: saved.author ?? "" };
+    return toHeader(JSON.parse(window.localStorage.getItem(HEADER_KEY) ?? "{}"));
   } catch {
-    return { project: "", reference: "", author: "" };
+    return EMPTY_HEADER;
   }
+}
+
+/** Next revision index: A, B, … Z, then AA; the first one is A. */
+export function nextRevisionIndex(revisions: Revision[]): string {
+  const last = revisions.at(-1)?.index.trim().toUpperCase() ?? "";
+  if (!/^[A-Z]+$/.test(last)) return "A";
+  const chars = last.split("");
+  let i = chars.length - 1;
+  while (i >= 0 && chars[i] === "Z") chars[i--] = "A";
+  if (i < 0) return "A" + chars.join("");
+  chars[i] = String.fromCharCode(chars[i].charCodeAt(0) + 1);
+  return chars.join("");
 }
 
 function fmt(value: number | null | undefined, locale: Locale, digits = 1): string {
@@ -50,6 +82,7 @@ export function ProjectReport({
   const unchecked = [...new Set(result.elements.flatMap((e) => e.unchecked))];
   const head = text.scheduleHeader;
   const quantities = billOfQuantities(state, result);
+  const current = header.revisions.at(-1);
 
   return (
     <article className="project-report" aria-hidden="true">
@@ -71,10 +104,49 @@ export function ProjectReport({
               <dd>{header.author}</dd>
             </>
           )}
+          {header.checker && (
+            <>
+              <dt>{text.checker}</dt>
+              <dd>{header.checker}</dd>
+            </>
+          )}
+          {header.approver && (
+            <>
+              <dt>{text.approver}</dt>
+              <dd>{header.approver}</dd>
+            </>
+          )}
+          {current && (
+            <>
+              <dt>{text.revisionIndex}</dt>
+              <dd>{current.index}</dd>
+            </>
+          )}
           <dt>{labels.date}</dt>
           <dd>{date}</dd>
         </dl>
       </header>
+
+      {header.revisions.length > 0 && (
+        <table className="schedule revisions">
+          <thead>
+            <tr>
+              <th scope="col">{text.revisionIndex}</th>
+              <th scope="col">{labels.date}</th>
+              <th scope="col">{text.revisionNote}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {header.revisions.map((r, i) => (
+              <tr key={i}>
+                <td>{r.index}</td>
+                <td>{/^\d{4}-\d{2}-\d{2}$/.test(r.date) ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(`${r.date}T12:00:00`)) : r.date}</td>
+                <td>{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
 
       <p>
         {text.transformer} {fmt(s.kva, locale, 0)} kVA, ucc {fmt(s.ukr, locale)} %, {fmt(s.mv_kv, locale)} kV /{" "}

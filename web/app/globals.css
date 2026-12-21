@@ -914,3 +914,17 @@ dd {
   padding: 3px 8px;
   min-width: 0;
 }
+
+.fields.revision {
+  grid-template-columns: 6rem 1fr;
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.fields.revision > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.fields.revision > button {
+  justify-self: start;
+}
