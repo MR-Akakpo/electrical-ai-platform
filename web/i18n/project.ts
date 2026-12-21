@@ -77,6 +77,11 @@ export type ProjectText = {
   ik3max: string;
   ik3min: string;
   boardBalance: string;
+  phase: string;
+  phaseAuto: string;
+  phaseChosen: string;
+  phaseCurrents: string;
+  imbalance: string;
   checks: string;
   corrections: string;
   unchecked: string;
@@ -210,6 +215,11 @@ const fr: ProjectText = {
   ik3max: "Icc triphasé maximal",
   ik3min: "Icc triphasé minimal",
   boardBalance: "Bilan du tableau (foisonné)",
+  phase: "Phase",
+  phaseAuto: "Automatique (équilibrage)",
+  phaseChosen: "équilibrage automatique",
+  phaseCurrents: "Courants par phase (foisonnés)",
+  imbalance: "Déséquilibre (écart au courant moyen)",
   checks: "Vérifications",
   corrections: "Corrections appliquées",
   unchecked: "Non vérifié (données manquantes)",
@@ -408,6 +418,11 @@ const en: ProjectText = {
   ik3max: "Maximum three-phase fault current",
   ik3min: "Minimum three-phase fault current",
   boardBalance: "Board balance (after diversity)",
+  phase: "Phase",
+  phaseAuto: "Automatic (balancing)",
+  phaseChosen: "automatic balancing",
+  phaseCurrents: "Phase currents (after diversity)",
+  imbalance: "Imbalance (deviation from the mean current)",
   checks: "Checks",
   corrections: "Corrections applied",
   unchecked: "Not checked (missing data)",
@@ -605,6 +620,11 @@ const es: ProjectText = {
   ik3max: "Icc trifásica máxima",
   ik3min: "Icc trifásica mínima",
   boardBalance: "Balance del cuadro (con simultaneidad)",
+  phase: "Fase",
+  phaseAuto: "Automática (equilibrado)",
+  phaseChosen: "equilibrado automático",
+  phaseCurrents: "Corrientes por fase (con simultaneidad)",
+  imbalance: "Desequilibrio (desviación respecto a la corriente media)",
   checks: "Verificaciones",
   corrections: "Correcciones aplicadas",
   unchecked: "No verificado (faltan datos)",

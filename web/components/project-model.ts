@@ -42,6 +42,7 @@ export type LoadItem = {
   rated_current_a: number | null;
   section_mm2: number | null;
   parallel_cables?: number | null;
+  phase?: "L1" | "L2" | "L3" | null; // single-phase loads; null: chosen by the platform
   starting_current_ratio?: number | null;
   starting_power_factor?: number | null;
   starting_drop_limit_percent?: number | null;
@@ -97,6 +98,10 @@ export type ElementResult = {
   selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
   ik3_min_a: number | null;
+  phase?: string | null; // single-phase loads
+  phase_assigned?: boolean;
+  phase_currents_a?: [number, number, number] | null; // boards
+  neutral_current_a?: number | null;
   active_kw?: number | null; // boards, after diversity
   reactive_kvar?: number | null;
   apparent_kva?: number | null;
@@ -334,6 +339,7 @@ export function payload(state: ProjectState) {
       rated_current_a: l.rated_current_a,
       section_mm2: l.section_mm2,
       parallel_cables: l.parallel_cables ?? null,
+      phase: l.phases === 1 ? (l.phase ?? null) : null,
       starting_current_ratio: l.starting_current_ratio ?? null,
       starting_power_factor: l.starting_current_ratio ? (l.starting_power_factor ?? null) : null,
       starting_drop_limit_percent: l.starting_current_ratio ? (l.starting_drop_limit_percent ?? null) : null,

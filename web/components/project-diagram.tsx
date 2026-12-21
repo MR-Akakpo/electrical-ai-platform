@@ -121,7 +121,7 @@ export function Diagram({
         const isSelected = selected === item.id;
         const section = result?.section_mm2;
         const lines = [
-          deviceLabel(result, locale),
+          result?.phase ? `${deviceLabel(result, locale)} · ${result.phase}` : deviceLabel(result, locale),
           section ? `${times(result?.parallel, fmt(section, locale))} mm² · ${fmt(item.length_m, locale, 0)} m` : `${fmt(item.length_m, locale, 0)} m`,
           result?.drop_from_origin_percent !== null && result?.drop_from_origin_percent !== undefined
             ? `ΔU ${fmt(result.drop_from_origin_percent, locale, 2)} %`

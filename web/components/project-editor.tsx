@@ -824,6 +824,15 @@ function ItemPanel({
                 onChange={(v) => set({ phases: v })}
               />
             </Field>
+            {item.phases === 1 && (
+              <Field label={text.phase}>
+                <Select
+                  value={item.phase ?? ""}
+                  options={[{ value: "", label: text.phaseAuto }, ...(["L1", "L2", "L3"] as const).map((p) => ({ value: p, label: p }))]}
+                  onChange={(v) => set({ phase: v === "" ? null : (v as "L1" | "L2" | "L3") })}
+                />
+              </Field>
+            )}
             <Field label={text.use}>
               <Select value={item.use} options={enums.uses.map((u) => ({ value: u, label: label(u, locale) }))} onChange={(v) => set({ use: v })} />
             </Field>
@@ -983,6 +992,16 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
             })
           : text.selectivityText.none,
     ]);
+  if (result.phase) rows.push([text.phase, result.phase_assigned ? `${result.phase} (${text.phaseChosen})` : result.phase]);
+  if (result.phase_currents_a) {
+    const [l1, l2, l3] = result.phase_currents_a;
+    const mean = (l1 + l2 + l3) / 3;
+    rows.push([
+      text.phaseCurrents,
+      `L1 ${fmt(l1, locale)} · L2 ${fmt(l2, locale)} · L3 ${fmt(l3, locale)} · N ${fmt(result.neutral_current_a ?? 0, locale)} A`,
+    ]);
+    if (mean > 0) rows.push([text.imbalance, `${fmt(((Math.max(l1, l2, l3) - mean) / mean) * 100, locale, 0)} %`]);
+  }
   if (result.apparent_kva != null && result.active_kw != null && result.reactive_kvar != null)
     rows.push([
       text.boardBalance,

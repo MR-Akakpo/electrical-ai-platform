@@ -612,3 +612,22 @@ maximales sont inversement proportionnelles au courant de déclenchement Ia
 La variante est listée à part (« Variantes possibles »), n'est pas appliquée,
 et rappelle de vérifier la plage de réglage, la sélectivité et les pointes de
 courant.
+
+### Équilibrage des phases
+
+Chaque récepteur monophasé est placé sur L1, L2 ou L3 : sur la phase imposée
+par l'ingénieur, sinon par équilibrage (le plus gros récepteur d'abord, sur la
+phase la moins chargée du tableau à ce moment, départs vers les sous-tableaux
+compris). Au tableau :
+
+- courant de chaque phase = ks × somme des modules des courants qu'elle porte
+  (somme arithmétique : côté sûr) ; IB du départ = phase la plus chargée ;
+- courant de neutre = ks × |somme des phaseurs| des récepteurs monophasés
+  (tension de phase à 0°, −120°, +120°, courant en retard de φ ; un récepteur
+  triphasé équilibré n'en ajoute pas) ; harmoniques non comprises ;
+- chute de tension du départ = chute équilibrée avec IB + |Z| · IN · L / U0
+  pour la phase la plus défavorisée (|Z| majore R cos φ + X sin φ quel que
+  soit φ).
+
+Avant ce changement, les courants monophasés étaient additionnés comme s'ils
+étaient tous sur la même phase, et la chute du neutre n'était pas comptée.

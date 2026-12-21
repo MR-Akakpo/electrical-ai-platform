@@ -45,6 +45,7 @@ angles ignored), which overstates feeder currents slightly: the safer side.
 
 from __future__ import annotations
 
+import cmath
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
@@ -188,6 +189,7 @@ class Load:
     rated_current_a: float | None = None
     section_mm2: float | None = None
     parallel_cables: int | None = None
+    phase: str | None = None  # single-phase loads: "L1", "L2" or "L3"; None: balanced
     # Motors: the engineer's data (manufacturer's Id/In and cos φ at start,
     # and the acceptable drop for the driven machine). No default is assumed.
     starting_current_ratio: float | None = None  # Id / In
@@ -256,6 +258,10 @@ class Element:
     selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
     ik3_min_a: float | None = None
+    phase: str | None = None  # single-phase loads
+    phase_assigned: bool = False  # True when the platform chose the phase
+    phase_currents_a: tuple[float, float, float] | None = None  # boards
+    neutral_current_a: float | None = None  # boards, from the phase imbalance
     # Boards: balance after diversity (P and Q added separately)
     active_kw: float | None = None
     reactive_kvar: float | None = None
@@ -331,6 +337,12 @@ class _Cable:
     # Arrangement sized on Iz, before any raise for protection, and the
     # shorter of its two protected lengths: kept to offer a protective
     # device setting instead of copper.
+    phase: str | None = None
+    phase_assigned: bool = False
+    # Current magnitude in L1, L2, L3, and the neutral current phasor (from
+    # the single-phase loads; balanced three-phase loads add none).
+    phase_currents: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    neutral: complex = 0j
     first_size: tuple[int, float] | None = None
     first_reach_m: float | None = None
     iz: float = 0.0
@@ -346,6 +358,17 @@ class _Cable:
 
 def _sections(laying: Laying) -> tuple[float, ...]:
     return EFG_SECTIONS if laying.method in FREE_AIR_METHODS else SECTIONS
+
+
+PHASES = ("L1", "L2", "L3")
+
+
+def _phasor(cable: _Cable) -> complex:
+    """Current of a single-phase load as a phasor: its phase voltage at 0°,
+    −120° or +120°, lagging by φ."""
+    assert cable.phase is not None
+    angle = -2 * math.pi / 3 * PHASES.index(cable.phase) - math.acos(cable.power_factor)
+    return cmath.rect(cable.ib, angle)
 
 
 def _fmt(value: float) -> str:
@@ -469,16 +492,43 @@ class _Design:
             ).value
             cable.p_w = load.power_w * load.utilisation_factor
             cable.q_var = cable.p_w * math.tan(math.acos(load.power_factor))
+            if load.phase is not None:
+                if load.phase not in PHASES:
+                    raise InvalidInputError(f"Phase of {load.name!r}: L1, L2 or L3")
+                if not single:
+                    raise InvalidInputError(f"{load.name!r} is three-phase: no phase to give")
+                cable.phase = load.phase
+            if not single:
+                cable.phase_currents = (cable.ib, cable.ib, cable.ib)
             self.cables[load.name] = cable
         for name in self._boards_bottom_up():
             board = self.boards[name]
-            active = reactive = current = 0.0
+            active = reactive = 0.0
+            phases = [0.0, 0.0, 0.0]
+            neutral = 0j
+            free: list[_Cable] = []
             for child in self.children.get(name, []):
                 c = self.cables[child]
-                current += c.ib
                 active += c.p_w
                 reactive += c.q_var
-            if current == 0:
+                if c.kind == "load" and c.system is SystemType.SINGLE_PHASE:
+                    if c.phase is None:
+                        free.append(c)
+                        continue
+                    phases[PHASES.index(c.phase)] += c.ib
+                    neutral += _phasor(c)
+                else:
+                    phases = [a + b for a, b in zip(phases, c.phase_currents, strict=True)]
+                    neutral += c.neutral
+            # Balancing: largest single-phase load first, on the phase that
+            # carries the least current so far at this board.
+            for c in sorted(free, key=lambda c: -c.ib):
+                k = min(range(3), key=lambda i: phases[i])
+                c.phase = PHASES[k]
+                c.phase_assigned = True
+                phases[k] += c.ib
+                neutral += _phasor(c)
+            if max(phases) == 0:
                 raise InvalidInputError(f"Board {name!r} feeds nothing")
             ks = board.diversity_factor
             cable = _Cable(
@@ -492,12 +542,14 @@ class _Design:
                 un,
                 active / math.hypot(active, reactive),
                 "other uses",
-                ib=ks * current,
+                ib=ks * max(phases),
                 imposed_section=board.section_mm2,
                 imposed_parallel=board.parallel_cables,
             )
             cable.p_w = ks * active
             cable.q_var = ks * reactive
+            cable.phase_currents = (ks * phases[0], ks * phases[1], ks * phases[2])
+            cable.neutral = ks * neutral
             self.cables[name] = cable
 
     def _boards_bottom_up(self) -> list[str]:
@@ -600,7 +652,7 @@ class _Design:
                 p.installation_type,
                 cable.use,
             )
-            cable.drop = vd.drop.percent.value
+            cable.drop = vd.drop.percent.value + self.neutral_drop(cable)
             cable.limit = vd.limit.value
             self.sources.extend(vd.drop.volts.sources)
         if cable.kind == "load" and cable.limit is None:
@@ -634,6 +686,34 @@ class _Design:
             )
             cable.lmax = lmax.value
             self.sources.extend(pe.sources + lmax.sources)
+
+    def neutral_drop(self, cable: _Cable) -> float:
+        """Extra drop (% of U0) of the worst phase from the neutral current
+        of an unbalanced feeder: |Z| · IN · L / U0, |Z| bounding R cos φ +
+        X sin φ for any φ. Taken from the single-phase drop (2 conductors)
+        halved, at cos φ = 1 (R) and at cos φ = 0.6 (to recover X)."""
+        current = abs(cable.neutral) / cable.parallel
+        if cable.kind != "board" or current < 1e-9:
+            return 0.0
+        p = self.project
+
+        def half(pf: float) -> float:
+            vd = check_voltage_drop(
+                current,
+                cable.length_m,
+                p.u0_v,
+                SystemType.SINGLE_PHASE,
+                cable.laying.conductor_material,
+                cable.section,
+                pf,
+                p.installation_type,
+                cable.use,
+            )
+            return vd.drop.percent.value / 2
+
+        r = half(1.0)
+        x = (half(0.6) - 0.6 * r) / 0.8
+        return math.hypot(r, x)
 
     def protection_shortfall(self, cable: _Cable) -> str | None:
         """Reason to raise the section for protection, if the length exceeds a limit."""
@@ -1165,6 +1245,10 @@ class _Design:
             starting_drop_percent=starting,
             short_circuit_max_length_m=cable.sc_lmax,
             selectivity=selectivity,
+            phase=cable.phase,
+            phase_assigned=cable.phase_assigned,
+            phase_currents_a=cable.phase_currents if cable.kind == "board" else None,
+            neutral_current_a=abs(cable.neutral) if cable.kind == "board" else None,
             active_kw=cable.p_w / 1000 if cable.kind == "board" else None,
             reactive_kvar=cable.q_var / 1000 if cable.kind == "board" else None,
             apparent_kva=math.hypot(cable.p_w, cable.q_var) / 1000

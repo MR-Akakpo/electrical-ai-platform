@@ -113,3 +113,15 @@ def test_cables_in_parallel_are_returned_and_can_be_imposed() -> None:
     assert (data["elements"][-1]["parallel"], data["elements"][-1]["section_mm2"]) == (3, 185)
     big["parallel_cables"] = 9
     assert client.post("/projects/design", json=body).status_code == 422
+
+
+def test_phases_are_returned_and_can_be_imposed() -> None:
+    data = client.post("/projects/design", json=BODY).json()
+    lighting = data["elements"][2]
+    assert lighting["phase"] == "L1" and lighting["phase_assigned"] is True
+    assert len(data["elements"][1]["phase_currents_a"]) == 3
+    body = {**BODY, "loads": [{**BODY["loads"][0], "phase": "L3"}, BODY["loads"][1]]}  # type: ignore[index, dict-item]
+    data = client.post("/projects/design", json=body).json()
+    assert data["elements"][2]["phase"] == "L3" and data["elements"][2]["phase_assigned"] is False
+    body = {**BODY, "loads": [{**BODY["loads"][0], "phase": "L4"}, BODY["loads"][1]]}  # type: ignore[index, dict-item]
+    assert client.post("/projects/design", json=body).status_code == 422
