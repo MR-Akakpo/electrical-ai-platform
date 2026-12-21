@@ -288,6 +288,15 @@ _ALL += (
         edition="June 2023",
     ),
     FreeSource(
+        "abb_electrical_devices_2004",
+        "ABB SACE",
+        "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
+        "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation "
+        "(method A-B-C), p. 38 of the handbook (methods A1 and A2 read)",
+        "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
+        edition="2nd edition, 2004",
+    ),
+    FreeSource(
         "bicc_power_cables_2025",
         "BICC (Egypt)",
         "Power Cables Catalogue 2025",

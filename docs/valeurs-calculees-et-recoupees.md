@@ -153,10 +153,13 @@ MOUHAMED avait délégué ces choix (« utilise ton expertise la plus avancée p
 
 **Validation humaine.** Les 5 arbitrages délégués ont été validés le 20/12/2026 par M R AKAKPO, Ingénieur en Génie Electrique. Chaque arbitrage délégué peut recevoir un champ `validation` (nom, qualité, date), que seule la personne qui valide remplit. Le rapport de recoupement indique « validation humaine en attente » tant qu'il est vide. Les 11 arbitrages décidés directement par MOUHAMED (valeur la plus sûre) sont signalés comme tels.
 
+**Méthodes A1 et A2 confirmées le 21/12/2026.** Le manuel ABB *Electrical installation handbook, Electrical devices* (1SDC010001D0202, tableau 8, p. 38 du manuel) donne les méthodes A1 et A2 pour le PVC et le PR (XLPE), cuivre et aluminium, 2 et 3 conducteurs chargés. Il concorde avec Prysmian sur les 200 cases communes, avec Schneider sur les 52 cases PVC communes, sans aucun écart. Ainsi :
+- les méthodes A1 et A2 en PR (XLPE), jusque-là à source unique, sont confirmées (52 cases par tableau) ;
+- l'aluminium 16 mm² en A1 et A2 PVC est confirmé par Schneider et ABB.
+
 **Cases laissées refusées :**
-- **Aluminium 16 mm², méthodes A1 et A2 en PVC :** une seule source.
-- **Aluminium 16 mm² en XLPE :** une seule source, Eupen. Le calcul IEC 60287 donne 65 A en D2, contre 64 A chez Eupen, ce qui est plausible mais ne remplace pas une seconde source.
-- **XLPE, méthodes A1 et A2 :** une seule source.
+- **Aluminium 2,5 à 16 mm² en A1 et A2 (PR), 2,5 à 10 mm² (PVC) :** ABB les donne, Prysmian ne les donne pas : une seule source.
+- **Aluminium 16 mm² en XLPE, méthodes B1 à D2 :** une seule source, Eupen. Le calcul IEC 60287 donne 65 A en D2, contre 64 A chez Eupen, ce qui est plausible mais ne remplace pas une seconde source.
 
 ## Protection des personnes en schéma TN : longueur maximale protégée
 

@@ -58,22 +58,22 @@
  "values": [
   [
    [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    17.0,
+    23.0,
+    31.0,
+    40.0,
+    54.0,
+    73.0,
+    95.0,
+    117.0,
+    141.0,
+    179.0,
+    216.0,
+    249.0,
+    285.0,
+    324.0,
+    380.0,
+    435.0
    ],
    [
     null,
@@ -82,36 +82,36 @@
     null,
     null,
     null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    76.0,
+    94.0,
+    113.0,
+    142.0,
+    171.0,
+    197.0,
+    226.0,
+    256.0,
+    300.0,
+    344.0
    ]
   ],
   [
    [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    16.5,
+    22.0,
+    30.0,
+    38.0,
+    51.0,
+    68.0,
+    89.0,
+    109.0,
+    130.0,
+    164.0,
+    197.0,
+    227.0,
+    259.0,
+    295.0,
+    346.0,
+    396.0
    ],
    [
     null,
@@ -120,16 +120,16 @@
     null,
     null,
     null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
+    71.0,
+    87.0,
+    104.0,
+    131.0,
+    157.0,
+    180.0,
+    206.0,
+    233.0,
+    273.0,
+    313.0
    ]
   ],
   [
@@ -365,6 +365,18 @@
     },
     "cells_compared": 160,
     "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns)."
+   },
+   {
+    "source": {
+     "id": "abb_electrical_devices_2004",
+     "publisher": "ABB SACE",
+     "title": "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
+     "edition": "2nd edition, 2004",
+     "locator": "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (method A-B-C), p. 38 of the handbook (methods A1 and A2 read)",
+     "url": "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 62
    }
   ],
   "excluded_sources": [],
@@ -372,150 +384,6 @@
    {
     "at": {
      "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 1.5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 17)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 2.5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 23)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 4
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 31)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 6
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 40)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 10
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 54)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 16
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 73)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 25
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 95)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 35
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 117)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 50
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 141)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 70
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 179)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 95
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 216)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 120
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 249)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 150
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 285)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 185
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 324)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 240
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 380)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "copper",
-     "cross_section": 300
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 435)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
      "conductor_material": "aluminium",
      "cross_section": 1.5
     },
@@ -528,8 +396,8 @@
      "conductor_material": "aluminium",
      "cross_section": 2.5
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 19"
    },
    {
     "at": {
@@ -537,8 +405,8 @@
      "conductor_material": "aluminium",
      "cross_section": 4
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 25"
    },
    {
     "at": {
@@ -546,8 +414,8 @@
      "conductor_material": "aluminium",
      "cross_section": 6
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 32"
    },
    {
     "at": {
@@ -555,8 +423,8 @@
      "conductor_material": "aluminium",
      "cross_section": 10
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 44"
    },
    {
     "at": {
@@ -564,242 +432,8 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 25
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 76)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 35
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 94)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 50
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 113)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 70
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 142)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 95
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 171)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 120
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 197)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 150
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 226)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 185
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 256)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 240
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 300)"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 300
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 344)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 1.5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 16.5)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 2.5
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 22)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 4
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 30)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 6
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 38)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 10
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 51)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 16
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 68)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 25
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 89)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 35
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 109)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 50
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 130)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 70
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 164)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 95
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 197)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 120
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 227)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 150
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 259)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 185
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 295)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 240
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 346)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "copper",
-     "cross_section": 300
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 396)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 58"
    },
    {
     "at": {
@@ -816,8 +450,8 @@
      "conductor_material": "aluminium",
      "cross_section": 2.5
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 18"
    },
    {
     "at": {
@@ -825,8 +459,8 @@
      "conductor_material": "aluminium",
      "cross_section": 4
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 24"
    },
    {
     "at": {
@@ -834,8 +468,8 @@
      "conductor_material": "aluminium",
      "cross_section": 6
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 31"
    },
    {
     "at": {
@@ -843,8 +477,8 @@
      "conductor_material": "aluminium",
      "cross_section": 10
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 41"
    },
    {
     "at": {
@@ -852,98 +486,8 @@
      "conductor_material": "aluminium",
      "cross_section": 16
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 25
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 71)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 35
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 87)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 50
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 104)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 70
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 131)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 95
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 157)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 120
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 180)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 150
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 206)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 185
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 233)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 240
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 273)"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 300
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (prysmian_asean_lv_electrical: 313)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 55"
    },
    {
     "at": {

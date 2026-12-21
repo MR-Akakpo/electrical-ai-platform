@@ -45,7 +45,9 @@ def test_aluminium_skips_untabulated_sizes_but_stops_on_a_disputed_one() -> None
 
 
 def test_unconfirmed_cells_are_refused_not_skipped() -> None:
-    inst = Installation("A1", "copper", "XLPE", 3)  # A1 XLPE: single free source
+    # A1 aluminium XLPE below 16 mm²: one free source only (ABB), so the
+    # walk up the sections stops there instead of skipping the cell.
+    inst = Installation("A1", "aluminium", "XLPE", 3)
     with pytest.raises(DisputedNormativeDataError):
         select_section(10, inst)
 
