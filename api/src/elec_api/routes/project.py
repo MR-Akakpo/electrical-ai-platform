@@ -127,6 +127,9 @@ class ProjectElementOut(BaseModel):
     selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
     ik3_min_a: float | None
+    active_kw: float | None
+    reactive_kvar: float | None
+    apparent_kva: float | None
     checks: list[CheckOut]
     corrections: list[ProjectCorrectionOut]
     unchecked: list[str]
@@ -227,6 +230,9 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 ),
                 ik3_max_a=e.ik3_max_a,
                 ik3_min_a=e.ik3_min_a,
+                active_kw=e.active_kw,
+                reactive_kvar=e.reactive_kvar,
+                apparent_kva=e.apparent_kva,
                 checks=[
                     CheckOut(
                         key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant

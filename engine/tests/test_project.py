@@ -442,3 +442,15 @@ def test_no_lower_curve_on_a_board_feeder() -> None:
     td = design_project(project(boards=boards, loads=loads)).element("TD")
     keys = [c.key for c in td.corrections]
     assert keys == ["section_raised_short_circuit"]  # copper, not curve B upstream
+
+
+def test_board_balance_adds_p_and_q_after_diversity() -> None:
+    result = design_project(project())
+    td1 = result.element("TD1")
+    loads = [x for x in LOADS if x.board == "TD1"]
+    p = 0.8 * sum(x.power_w for x in loads) / 1000
+    q = 0.8 * sum(x.power_w * math.tan(math.acos(x.power_factor)) for x in loads) / 1000
+    assert td1.active_kw == pytest.approx(p)
+    assert td1.reactive_kvar == pytest.approx(q)
+    assert td1.apparent_kva == pytest.approx(math.hypot(p, q))
+    assert result.element("Lighting").apparent_kva is None

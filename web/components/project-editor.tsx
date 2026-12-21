@@ -983,6 +983,15 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
             })
           : text.selectivityText.none,
     ]);
+  if (result.apparent_kva != null && result.active_kw != null && result.reactive_kvar != null)
+    rows.push([
+      text.boardBalance,
+      `${fmt(result.active_kw, locale)} kW · ${fmt(result.reactive_kvar, locale)} kvar · ${fmt(result.apparent_kva, locale)} kVA · cos φ ${fmt(
+        result.apparent_kva > 0 ? result.active_kw / result.apparent_kva : null,
+        locale,
+        2,
+      )}`,
+    ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   return (
