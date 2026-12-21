@@ -65,6 +65,7 @@ class ProjectLoadIn(BaseModel):
     rated_current_a: float | None = Field(default=None, gt=0)
     section_mm2: float | None = Field(default=None, gt=0)
     parallel_cables: int | None = Field(default=None, ge=1, le=8)
+    phase: Literal["L1", "L2", "L3"] | None = None  # single-phase loads; None: balanced
     starting_current_ratio: float | None = Field(default=None, ge=1, le=20)
     starting_power_factor: float | None = Field(default=None, gt=0, le=1)
     starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
@@ -127,6 +128,10 @@ class ProjectElementOut(BaseModel):
     selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
     ik3_min_a: float | None
+    phase: str | None
+    phase_assigned: bool
+    phase_currents_a: tuple[float, float, float] | None
+    neutral_current_a: float | None
     active_kw: float | None
     reactive_kvar: float | None
     apparent_kva: float | None
@@ -230,6 +235,10 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 ),
                 ik3_max_a=e.ik3_max_a,
                 ik3_min_a=e.ik3_min_a,
+                phase=e.phase,
+                phase_assigned=e.phase_assigned,
+                phase_currents_a=e.phase_currents_a,
+                neutral_current_a=e.neutral_current_a,
                 active_kw=e.active_kw,
                 reactive_kvar=e.reactive_kvar,
                 apparent_kva=e.apparent_kva,

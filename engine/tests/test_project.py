@@ -10,6 +10,7 @@ from elec_engine.calculations.fault_protection import (
     tn_max_length,
 )
 from elec_engine.core.errors import InvalidInputError
+from elec_engine.data.tables import load_table
 from elec_engine.reports.network import Source
 from elec_engine.reports.project import (
     Board,
@@ -59,9 +60,13 @@ def test_proposed_diagram_is_complete_and_compliant() -> None:
     assert lighting.device is not None and lighting.device.rating_a == 10
     assert lighting.device.trip_current_a == 100  # curve C, 10 In
     td1 = result.element("TD1")
-    loads = sum(result.element(n).ib_a or 0 for n in ("Lighting", "Sockets", "Motor"))
+    # Sockets (the larger single-phase load) on L1, Lighting on L2, the motor
+    # on all three: L1 carries the most.
+    assert result.element("Sockets").phase == "L1"
+    assert result.element("Lighting").phase == "L2"
+    loads = sum(result.element(n).ib_a or 0 for n in ("Sockets", "Motor"))
     assert td1.ib_a == pytest.approx(0.8 * loads)
-    assert td1.device is not None and td1.device.rating_a == 50
+    assert td1.device is not None and td1.device.rating_a == 40
 
 
 def test_adjustable_breaker_above_125_a() -> None:
@@ -199,9 +204,9 @@ def test_selectivity_is_reported_against_the_board_feeder() -> None:
     lighting = result.element("Lighting")
     assert lighting.selectivity is not None
     assert lighting.selectivity.upstream == "TD1"
-    # C10 under C50: current-based, limited to the upstream lowest threshold 5 × 50 A
+    # C10 under C40: current-based, limited to the upstream lowest threshold 5 × 40 A
     assert lighting.selectivity.method == "current"
-    assert lighting.selectivity.limit_a == 250
+    assert lighting.selectivity.limit_a == 200
     assert result.element("TGBT").selectivity is None
 
 
@@ -454,3 +459,55 @@ def test_board_balance_adds_p_and_q_after_diversity() -> None:
     assert td1.reactive_kvar == pytest.approx(q)
     assert td1.apparent_kva == pytest.approx(math.hypot(p, q))
     assert result.element("Lighting").apparent_kva is None
+
+
+def _singles(*phases: str | None) -> tuple[Load, ...]:
+    return tuple(
+        Load(f"S{i}", "TD1", 3_000, 0.9, 1, 20, B1, phase=ph) for i, ph in enumerate(phases)
+    )
+
+
+def test_single_phase_loads_are_spread_over_the_three_phases() -> None:
+    result = design_project(project(loads=_singles(None, None, None)))
+    assert sorted(result.element(f"S{i}").phase or "" for i in range(3)) == ["L1", "L2", "L3"]
+    assert all(result.element(f"S{i}").phase_assigned for i in range(3))
+    td1 = result.element("TD1")
+    one = 3_000 / (230 * 0.9)
+    assert td1.phase_currents_a == pytest.approx((0.8 * one,) * 3)
+    assert td1.ib_a == pytest.approx(0.8 * one)
+    assert td1.neutral_current_a == pytest.approx(0, abs=1e-9)
+
+
+def test_imposed_phases_load_one_phase_and_the_neutral() -> None:
+    result = design_project(project(loads=_singles("L1", "L1", "L1")))
+    one = 3_000 / (230 * 0.9)
+    td1 = result.element("TD1")
+    assert td1.phase_currents_a == pytest.approx((0.8 * 3 * one, 0, 0))
+    assert td1.ib_a == pytest.approx(0.8 * 3 * one)
+    assert td1.neutral_current_a == pytest.approx(0.8 * 3 * one)
+    assert not result.element("S0").phase_assigned
+    # The worst phase adds |Z| · IN · L / U0 to the balanced drop.
+    assert td1.section_mm2 is not None and td1.ib_a is not None
+    balanced = check_voltage_drop(
+        td1.ib_a,
+        40,
+        400,
+        SystemType.THREE_PHASE,
+        "copper",
+        td1.section_mm2,
+        0.9,
+        "B: supplied from a private LV supply",
+        "other uses",
+    ).drop.percent.value
+    rho1 = load_table("iec_60364_5_52.voltage_drop_resistivity").lookup(conductor_material="copper")
+    r = rho1 * 1000 / td1.section_mm2  # Ω/km
+    neutral = math.hypot(r, 0.08) * td1.ib_a * 0.040 / 230 * 100
+    assert td1.drop_percent == pytest.approx(balanced + neutral, rel=1e-3)
+
+
+def test_phase_is_refused_for_a_three_phase_load_or_an_unknown_phase() -> None:
+    three = replace(LOADS[2], phase="L1")
+    with pytest.raises(InvalidInputError):
+        design_project(project(loads=(*LOADS[:2], three, LOADS[3])))
+    with pytest.raises(InvalidInputError):
+        design_project(project(loads=_singles("L4")))
