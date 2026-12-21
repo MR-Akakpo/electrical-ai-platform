@@ -631,3 +631,8 @@ compris). Au tableau :
 
 Avant ce changement, les courants monophasés étaient additionnés comme s'ils
 étaient tous sur la même phase, et la chute du neutre n'était pas comptée.
+
+Le neutre peut porter plus que chaque phase quand les cos φ diffèrent (deux
+phases chargées du même courant, déphasées de 60° : IN = √3 · I). L'IB d'un
+départ de tableau est donc le plus grand du courant de la phase la plus
+chargée et du courant de neutre, et la vérification « IN ≤ Iz » est affichée.

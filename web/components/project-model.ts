@@ -431,6 +431,7 @@ export function scheduleCsv(state: ProjectState, result: ProjectResult, locale: 
       num(e?.drop_from_origin_percent, 2),
       num(governingLength(e), 0),
       e ? (e.refused ? "refused" : e.compliant ? "OK" : "NOK") : "",
+      e?.phase ?? (item.kind === "load" && item.phases === 3 ? "L1-L2-L3" : ""),
     ];
   });
   const quote = (cell: string) => (cell.includes(sep) || /["\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell);
