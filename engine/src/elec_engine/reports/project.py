@@ -542,7 +542,10 @@ class _Design:
                 un,
                 active / math.hypot(active, reactive),
                 "other uses",
-                ib=ks * max(phases),
+                # The neutral carries the imbalance; with loads of different
+                # cos φ it can exceed every phase (two phases 60° apart:
+                # √3 I), so the feeder is sized on the larger of the two.
+                ib=ks * max(*phases, abs(neutral)),
                 imposed_section=board.section_mm2,
                 imposed_parallel=board.parallel_cables,
             )
@@ -1134,6 +1137,18 @@ class _Design:
                 f"IB = {cable.ib:.1f} A",
                 f"≤ In = {_fmt(device.rating_a)} A",
                 cable.ib <= device.rating_a + 1e-9,
+            ),
+            *(
+                [
+                    Check(
+                        "neutral_current",
+                        f"IN = {abs(cable.neutral):.1f} A",
+                        f"≤ Iz = {cable.iz:.1f} A",
+                        abs(cable.neutral) <= cable.iz + 1e-9,
+                    )
+                ]
+                if cable.kind == "board" and abs(cable.neutral) > 1e-9
+                else []
             ),
             Check(
                 "section",

@@ -93,7 +93,7 @@ export function ProjectReport({
       <table className="schedule">
         <thead>
           <tr>
-            {[0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15].map((i) => (
+            {[0, 1, 2, 16, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15].map((i) => (
               <th key={i} scope="col">
                 {head[i]}
               </th>
@@ -106,6 +106,7 @@ export function ProjectReport({
               <th scope="row">{e.name}</th>
               <td>{e.parent ?? text.fromTransformer}</td>
               <td className="num">{fmt(e.ib_a, locale)}</td>
+              <td>{e.phase ?? ""}</td>
               <td>{deviceLabel(e, locale)}</td>
               <td className="num">{fmt(e.device?.breaking_capacity_needed_a ? e.device.breaking_capacity_needed_a / 1000 : null, locale)}</td>
               <td className="num">{times(e.parallel, fmt(e.section_mm2, locale))}</td>

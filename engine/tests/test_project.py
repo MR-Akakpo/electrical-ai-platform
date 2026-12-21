@@ -511,3 +511,19 @@ def test_phase_is_refused_for_a_three_phase_load_or_an_unknown_phase() -> None:
         design_project(project(loads=(*LOADS[:2], three, LOADS[3])))
     with pytest.raises(InvalidInputError):
         design_project(project(loads=_singles("L4")))
+
+
+def test_neutral_above_the_phases_sizes_the_feeder() -> None:
+    # Resistive load on L1 (0°), a cos φ 0.5 load on L2 (−120° − 60°): the
+    # currents are 60° apart and the neutral carries √3 times each.
+    current = 4_000 / 230
+    loads = (
+        Load("Heater", "TD1", 4_000, 1.0, 1, 20, B1, phase="L2"),
+        Load("Ballast", "TD1", 2_000, 0.5, 1, 20, B1, phase="L1"),
+    )
+    td1 = design_project(project(loads=loads)).element("TD1")
+    assert td1.neutral_current_a == pytest.approx(0.8 * math.sqrt(3) * current)
+    assert td1.phase_currents_a is not None and td1.neutral_current_a is not None
+    assert td1.neutral_current_a > max(td1.phase_currents_a)
+    assert td1.ib_a == pytest.approx(td1.neutral_current_a)
+    assert any(c.key == "neutral_current" and c.compliant for c in td1.checks)

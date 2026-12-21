@@ -228,6 +228,7 @@ const fr: ProjectText = {
   ko: "non conforme",
   checkNames: {
     ib_le_in: "IB ≤ In",
+    neutral_current: "Courant de neutre (déséquilibre)",
     section: "Courant admissible",
     voltage_drop: "Chute de tension",
     tn_length: "Protection des personnes (TN)",
@@ -303,7 +304,7 @@ const fr: ProjectText = {
   },
   scheduleHeader: [
     "Repère", "Alimenté par", "IB (A)", "Protection", "PdC requis (kA)", "Pose", "Âme", "Isolant",
-    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU câble (%)", "ΔU origine (%)", "Lmax (m)", "Verdict",
+    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU câble (%)", "ΔU origine (%)", "Lmax (m)", "Verdict", "Phase",
   ],
   lengthToFill: "longueur à renseigner",
   saved: "Enregistré automatiquement dans ce navigateur.",
@@ -431,6 +432,7 @@ const en: ProjectText = {
   ko: "not compliant",
   checkNames: {
     ib_le_in: "IB ≤ In",
+    neutral_current: "Neutral current (imbalance)",
     section: "Current-carrying capacity",
     voltage_drop: "Voltage drop",
     tn_length: "Fault protection (TN)",
@@ -505,7 +507,7 @@ const en: ProjectText = {
   },
   scheduleHeader: [
     "Tag", "Fed from", "IB (A)", "Device", "Breaking capacity (kA)", "Method", "Conductor", "Insulation",
-    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "Cable drop (%)", "Drop from origin (%)", "Lmax (m)", "Verdict",
+    "Section (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "Cable drop (%)", "Drop from origin (%)", "Lmax (m)", "Verdict", "Phase",
   ],
   lengthToFill: "length to fill in",
   saved: "Saved automatically in this browser.",
@@ -633,6 +635,7 @@ const es: ProjectText = {
   ko: "no conforme",
   checkNames: {
     ib_le_in: "IB ≤ In",
+    neutral_current: "Corriente de neutro (desequilibrio)",
     section: "Intensidad admisible",
     voltage_drop: "Caída de tensión",
     tn_length: "Protección de las personas (TN)",
@@ -708,7 +711,7 @@ const es: ProjectText = {
   },
   scheduleHeader: [
     "Referencia", "Alimentado desde", "IB (A)", "Protección", "Poder de corte (kA)", "Instalación", "Conductor", "Aislamiento",
-    "Sección (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU cable (%)", "ΔU origen (%)", "Lmax (m)", "Veredicto",
+    "Sección (mm²)", "PE (mm²)", "Iz (A)", "L (m)", "ΔU cable (%)", "ΔU origen (%)", "Lmax (m)", "Veredicto", "Fase",
   ],
   lengthToFill: "longitud por indicar",
   saved: "Guardado automáticamente en este navegador.",
