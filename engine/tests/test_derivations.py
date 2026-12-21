@@ -103,9 +103,17 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
         xlpe.lookup(installation_method="C", conductor_material="aluminium", cross_section=240)
         == 382
     )
-    # A1/A2 for XLPE come from one free source only: refused until confirmed.
-    with pytest.raises(DisputedNormativeDataError, match="unconfirmed"):
-        xlpe.lookup(installation_method="A1", conductor_material="copper", cross_section=16)
+    # A1/A2 for XLPE: Prysmian and ABB (handbook Table 8) agree.
+    assert (
+        xlpe.lookup(installation_method="A1", conductor_material="copper", cross_section=16) == 73
+    )
+    assert (
+        xlpe.lookup(installation_method="A2", conductor_material="aluminium", cross_section=240)
+        == 273
+    )
+    # Small aluminium sections: ABB alone gives them, Prysmian leaves them empty.
+    with pytest.raises(DisputedNormativeDataError, match="unconfirmed|disputed"):
+        xlpe.lookup(installation_method="A1", conductor_material="aluminium", cross_section=10)
     pvc = load_table("iec_60364_5_52.ampacity_pvc_3_loaded")
     assert (
         pvc.lookup(installation_method="A1", conductor_material="copper", cross_section=1.5) == 13.5
@@ -115,8 +123,10 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
     assert (
         pvc.lookup(installation_method="B1", conductor_material="aluminium", cross_section=16) == 53
     )
-    with pytest.raises(DisputedNormativeDataError, match="unconfirmed|disputed"):
-        pvc.lookup(installation_method="A1", conductor_material="aluminium", cross_section=16)
+    # A1 aluminium 16 mm²: Schneider and ABB agree (Prysmian lists no 16 mm² aluminium).
+    assert (
+        pvc.lookup(installation_method="A1", conductor_material="aluminium", cross_section=16) == 43
+    )
 
 
 def test_grouping_and_soil_factors() -> None:

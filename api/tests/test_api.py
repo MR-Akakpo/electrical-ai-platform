@@ -92,8 +92,9 @@ def test_iec_cable_section_and_refusal() -> None:
     out = client.post("/calculations/iec/cable-section", json=body).json()
     assert out["cross_section_mm2"] == 16
     assert out["capacity"]["sources"]
-    refused = client.post("/calculations/iec/cable-section", json={**body, "method": "A1"})
-    assert refused.status_code == 409
+    small_al = {**body, "method": "A1", "conductor_material": "aluminium", "rated_current_a": 10}
+    refused = client.post("/calculations/iec/cable-section", json=small_al)
+    assert refused.status_code == 409  # one free source only below 16 mm² aluminium
     fuse = {**body, "device": "fuse"}
     assert (
         client.post("/calculations/iec/cable-section", json=fuse).json()["cross_section_mm2"] == 25

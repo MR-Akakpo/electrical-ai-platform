@@ -81,7 +81,7 @@
     null,
     null,
     null,
-    null,
+    43.0,
     57.0,
     70.0,
     84.0,
@@ -119,7 +119,7 @@
     null,
     null,
     null,
-    null,
+    41.0,
     53.0,
     65.0,
     78.0,
@@ -378,6 +378,18 @@
     },
     "cells_compared": 189,
     "note": "Figure G20 (IEC table B.52.4). Aluminium rows below 16 mm² print six values for seven columns and are not used."
+   },
+   {
+    "source": {
+     "id": "abb_electrical_devices_2004",
+     "publisher": "ABB SACE",
+     "title": "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
+     "edition": "2nd edition, 2004",
+     "locator": "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (method A-B-C), p. 38 of the handbook (methods A1 and A2 read)",
+     "url": "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 62
    }
   ],
   "excluded_sources": [],
@@ -397,8 +409,8 @@
      "conductor_material": "aluminium",
      "cross_section": 2.5
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 14"
    },
    {
     "at": {
@@ -406,8 +418,8 @@
      "conductor_material": "aluminium",
      "cross_section": 4
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 18.5"
    },
    {
     "at": {
@@ -415,8 +427,8 @@
      "conductor_material": "aluminium",
      "cross_section": 6
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 24"
    },
    {
     "at": {
@@ -424,17 +436,8 @@
      "conductor_material": "aluminium",
      "cross_section": 10
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 16
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (schneider_eig_cable_sizing: 43)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 32"
    },
    {
     "at": {
@@ -451,8 +454,8 @@
      "conductor_material": "aluminium",
      "cross_section": 2.5
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 13.5"
    },
    {
     "at": {
@@ -460,8 +463,8 @@
      "conductor_material": "aluminium",
      "cross_section": 4
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 17.5"
    },
    {
     "at": {
@@ -469,8 +472,8 @@
      "conductor_material": "aluminium",
      "cross_section": 6
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 23"
    },
    {
     "at": {
@@ -478,17 +481,8 @@
      "conductor_material": "aluminium",
      "cross_section": 10
     },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 16
-    },
-    "reason": "unconfirmed",
-    "detail": "consensus; only 1 source(s) give this cell (schneider_eig_cable_sizing: 41)"
+    "reason": "disputed",
+    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 31"
    },
    {
     "at": {
