@@ -999,6 +999,44 @@ function SupplyForm({
             </Field>
           </>
         )}
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={Boolean(supply.ups)}
+            onChange={(e) =>
+              onChange({ ups: e.target.checked && boardList[0] ? { board: boardList[0].id, kva: null, ik_multiple: null, hold_ms: null } : null })
+            }
+          />
+          {text.upsEnable}
+        </label>
+        {supply.ups && (
+          <>
+            <p className="hint">{text.upsHint}</p>
+            <Field label={text.upsBoard}>
+              <Select
+                value={supply.ups.board}
+                options={boardList.map((b) => ({ value: b.id, label: b.name }))}
+                onChange={(board) => supply.ups && onChange({ ups: { ...supply.ups, board } })}
+              />
+            </Field>
+            <Field label={text.upsKva}>
+              <NumberInput value={supply.ups.kva} min={0.1} optional placeholder={text.toEnter} onChange={(v) => supply.ups && onChange({ ups: { ...supply.ups, kva: v } })} />
+            </Field>
+            <Field label={text.upsIkMultiple}>
+              <NumberInput
+                value={supply.ups.ik_multiple}
+                min={0.1}
+                max={20}
+                optional
+                placeholder={text.toEnter}
+                onChange={(v) => supply.ups && onChange({ ups: { ...supply.ups, ik_multiple: v } })}
+              />
+            </Field>
+            <Field label={text.upsHold}>
+              <NumberInput value={supply.ups.hold_ms} min={1} max={60000} optional onChange={(v) => supply.ups && onChange({ ups: { ...supply.ups, hold_ms: v } })} />
+            </Field>
+          </>
+        )}
         {supply.earthing === "TT" && (
           <>
             <Field label={text.rcd}>
@@ -1557,6 +1595,7 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.backup_ik3_min_a) rows.push([text.backupIk, `${fmt(result.backup_ik3_min_a / 1000, locale, 2)} kA`]);
+  if (result.ups_ik_min_a) rows.push([text.upsIk, `${fmt(result.ups_ik_min_a, locale, 0)} A`]);
   const arc = result.arc_flash;
   if (arc) {
     rows.push([text.arcEnergy, `${fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm² (${fmt(arc.incident_energy_cal_cm2 * 4.184, locale, 1)} J/cm²)`]);

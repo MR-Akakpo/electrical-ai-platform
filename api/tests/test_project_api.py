@@ -195,3 +195,13 @@ def test_project_transformers_in_parallel() -> None:
     assert data["summary"]["transformers_in_service"] == 1
     bad = client.post("/projects/design", json={**body, "transformers_min_in_service": 3})
     assert bad.status_code == 422
+
+
+def test_project_ups_on_battery() -> None:
+    ups = {"board": "TD1", "rated_power_va": 40_000, "sc_current_a": 144, "sc_duration_ms": 100}
+    data = client.post("/projects/design", json={**BODY, "ups": ups}).json()
+    td1 = next(e for e in data["elements"] if e["name"] == "TD1")
+    assert any(c["key"] == "ups_loading" for c in td1["checks"])
+    lighting = next(e for e in data["elements"] if e["name"] == "Lighting")
+    assert lighting["ups_ik_min_a"] > 0
+    assert any(c["key"] == "ups_fault_trip" for c in lighting["checks"])

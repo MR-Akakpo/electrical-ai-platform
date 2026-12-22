@@ -15,6 +15,7 @@ from elec_engine.reports.project import (
     Laying,
     Load,
     Project,
+    Ups,
     design_project,
 )
 from fastapi import APIRouter
@@ -163,6 +164,15 @@ class ProjectGeneratorIn(BaseModel):
     subtransient_reactance_percent: float | None = Field(default=None, gt=0, le=100)
 
 
+class ProjectUpsIn(BaseModel):
+    """UPS on battery (manufacturer's data sheet)."""
+
+    board: str = Field(min_length=1, max_length=80)
+    rated_power_va: float = Field(gt=0)
+    sc_current_a: float = Field(gt=0)
+    sc_duration_ms: float | None = Field(default=None, gt=0, le=60_000)
+
+
 class ProjectIn(BaseModel):
     supply: NetworkSourceIn
     boards: list[ProjectBoardIn] = Field(min_length=1, max_length=200)
@@ -176,6 +186,7 @@ class ProjectIn(BaseModel):
     earth_resistance_ohm: float | None = Field(default=None, gt=0)
     target_power_factor: float | None = Field(default=None, gt=0, le=1)
     generator: ProjectGeneratorIn | None = None
+    ups: ProjectUpsIn | None = None
     standard: Literal["iec", "nf_c_15_100"] = "iec"
     transformers: int = Field(default=1, ge=1, le=4)
     transformers_min_in_service: int | None = Field(default=None, ge=1, le=4)
@@ -234,6 +245,7 @@ class ProjectElementOut(BaseModel):
     arc_flash: ProjectArcFlashOut | None
     arc_flash_refused: str | None
     backup_ik3_min_a: float | None
+    ups_ik_min_a: float | None
     checks: list[CheckOut]
     corrections: list[ProjectCorrectionOut]
     unchecked: list[str]
@@ -286,6 +298,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
         earth_resistance_ohm=body.earth_resistance_ohm,
         target_power_factor=body.target_power_factor,
         generator=Generator(**body.generator.model_dump()) if body.generator else None,
+        ups=Ups(**body.ups.model_dump()) if body.ups else None,
         standard=body.standard,
         transformers=body.transformers,
         transformers_min_in_service=body.transformers_min_in_service,
@@ -357,6 +370,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 arc_flash=ProjectArcFlashOut.of(e),
                 arc_flash_refused=e.arc_flash_refused,
                 backup_ik3_min_a=e.backup_ik3_min_a,
+                ups_ik_min_a=e.ups_ik_min_a,
                 checks=[
                     CheckOut(
                         key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant

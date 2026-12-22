@@ -127,6 +127,14 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  upsEnable: string;
+  upsHint: string;
+  upsBoard: string;
+  upsKva: string;
+  upsIkMultiple: string;
+  upsHold: string;
+  upsIk: string;
+  toEnter: string;
   standard: string;
   transformers: string;
   transformersMin: string;
@@ -357,6 +365,14 @@ const fr: ProjectText = {
   dwellingNone: "Aucun (hors logement)",
   points: "Nombre de points ou de prises",
   dwellingHint: "Le circuit choisi fixe la section minimale, le calibre maximal et le nombre de points : la plateforme les applique au dimensionnement.",
+  upsEnable: "Prévoir une alimentation sans interruption (ASI, onduleur)",
+  upsHint: "Sur batterie, l'onduleur limite le courant de court-circuit : le moteur vérifie la charge de l'ASI et que chaque protection en aval déclenche encore instantanément sur ce courant limité, défaut phase-neutre compris.",
+  upsBoard: "Tableau ondulé",
+  upsKva: "Puissance de l'ASI (kVA)",
+  upsIkMultiple: "Courant de court-circuit de l'onduleur (× In, fiche constructeur)",
+  upsHold: "Durée de maintien de ce courant (ms), facultatif",
+  upsIk: "Icc min. sur onduleur",
+  toEnter: "à renseigner",
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -365,6 +381,9 @@ const fr: ProjectText = {
   genHint: "Le moteur vérifie que le groupe tient la charge du tableau secouru et que chaque protection en aval déclenche encore instantanément sur son courant de court-circuit permanent.",
   backupIk: "Icc min. sur groupe",
   checkNames: {
+    ups_loading: "Charge de l'ASI",
+    ups_fault_trip: "Déclenchement sur onduleur (courant limité)",
+    ups_hold_time: "Maintien du courant par l'onduleur",
     dwelling_section: "Section minimale du circuit (7-771)",
     dwelling_breaker: "Calibre maximal du circuit (7-771)",
     dwelling_points: "Nombre de points (7-771)",
@@ -401,6 +420,7 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "ASI : l'onduleur doit maintenir son courant de défaut jusqu'au déclenchement (durée sur la fiche ASI, temps de coupure sur la courbe du dispositif)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformateurs en parallèle : même rapport, même couplage et même tension de court-circuit (plaques signalétiques)",
     "dwelling circuit: number of points to give": "Circuit de logement : nombre de points à renseigner",
     "dwelling circuit: minimum section not confirmed by two sources": "Circuit de logement : section minimale non confirmée par deux sources, non vérifiée",
@@ -445,7 +465,7 @@ const fr: ProjectText = {
   compareSupply: "Alimentation",
   compareComputing: "Recalcul de l'indice précédent…",
   compareHeader: ["Élément", "Modification", "Données modifiées", "Effet sur les résultats"],
-  compareFields: { standard: "Norme", dwelling: "Circuit de logement", points: "Points", parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
+  compareFields: { ups: "ASI", standard: "Norme", dwelling: "Circuit de logement", points: "Points", parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
   compareValues: { compliant: "conforme", notCompliant: "non conforme", refused: "refusé", copper: "cuivre", aluminium: "aluminium" },
   importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
   importDetected: "Colonnes reconnues (modifiables)",
@@ -659,6 +679,14 @@ const en: ProjectText = {
   dwellingNone: "None (not a dwelling)",
   points: "Number of points or sockets",
   dwellingHint: "The circuit type sets the minimum section, the maximum breaker rating and the number of points: the platform applies them when sizing.",
+  upsEnable: "Provide an uninterruptible power supply (UPS)",
+  upsHint: "On battery, the inverter limits the short-circuit current: the engine checks the UPS loading and that every device downstream still trips instantaneously on this limited current, phase-to-neutral faults included.",
+  upsBoard: "Board on UPS",
+  upsKva: "UPS power (kVA)",
+  upsIkMultiple: "Inverter short-circuit current (× In, data sheet)",
+  upsHold: "How long it holds this current (ms), optional",
+  upsIk: "Min. fault current on UPS",
+  toEnter: "to enter",
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -667,6 +695,9 @@ const en: ProjectText = {
   genHint: "The engine checks that the generator carries the load of the backed-up board and that every device downstream still trips instantaneously on its sustained fault current.",
   backupIk: "Min. fault current on generator",
   checkNames: {
+    ups_loading: "UPS loading",
+    ups_fault_trip: "Tripping on UPS (limited current)",
+    ups_hold_time: "Current held by the inverter",
     dwelling_section: "Minimum circuit section (7-771)",
     dwelling_breaker: "Maximum circuit breaker rating (7-771)",
     dwelling_points: "Number of points (7-771)",
@@ -702,6 +733,7 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "UPS: the inverter must hold its fault current until the device trips (hold time on the UPS data sheet, clearing time on the device curve)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)",
     "dwelling circuit: number of points to give": "Dwelling circuit: number of points to enter",
     "dwelling circuit: minimum section not confirmed by two sources": "Dwelling circuit: minimum section not confirmed by two sources, not checked",
@@ -746,7 +778,7 @@ const en: ProjectText = {
   compareSupply: "Supply",
   compareComputing: "Recomputing the previous revision…",
   compareHeader: ["Item", "Change", "Data changed", "Effect on the results"],
-  compareFields: { standard: "Standard", dwelling: "Dwelling circuit", points: "Points", parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
+  compareFields: { ups: "UPS", standard: "Standard", dwelling: "Dwelling circuit", points: "Points", parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
   compareValues: { compliant: "compliant", notCompliant: "not compliant", refused: "refused", copper: "copper", aluminium: "aluminium" },
   importFile: "Open an Excel (.xlsx) or CSV file",
   importDetected: "Columns recognised (editable)",
@@ -960,6 +992,14 @@ const es: ProjectText = {
   dwellingNone: "Ninguno (fuera de vivienda)",
   points: "Número de puntos o tomas",
   dwellingHint: "El tipo de circuito fija la sección mínima, el calibre máximo y el número de puntos: la plataforma los aplica al dimensionar.",
+  upsEnable: "Prever un sistema de alimentación ininterrumpida (SAI)",
+  upsHint: "Con batería, el ondulador limita la corriente de cortocircuito: el motor verifica la carga del SAI y que cada protección aguas abajo siga disparando instantáneamente con esta corriente limitada, incluido el defecto fase-neutro.",
+  upsBoard: "Cuadro alimentado por el SAI",
+  upsKva: "Potencia del SAI (kVA)",
+  upsIkMultiple: "Corriente de cortocircuito del ondulador (× In, ficha del fabricante)",
+  upsHold: "Duración de esta corriente (ms), opcional",
+  upsIk: "Icc mín. con SAI",
+  toEnter: "por indicar",
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",
@@ -968,6 +1008,9 @@ const es: ProjectText = {
   genHint: "El motor comprueba que el grupo soporta la carga del cuadro socorrido y que cada protección aguas abajo sigue disparando instantáneamente con su corriente de cortocircuito permanente.",
   backupIk: "Icc mín. con grupo",
   checkNames: {
+    ups_loading: "Carga del SAI",
+    ups_fault_trip: "Disparo con SAI (corriente limitada)",
+    ups_hold_time: "Mantenimiento de la corriente por el ondulador",
     dwelling_section: "Sección mínima del circuito (7-771)",
     dwelling_breaker: "Calibre máximo del circuito (7-771)",
     dwelling_points: "Número de puntos (7-771)",
@@ -1004,6 +1047,7 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "SAI: el ondulador debe mantener su corriente de defecto hasta el disparo (duración en la ficha del SAI, tiempo de corte en la curva del dispositivo)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformadores en paralelo: misma relación, mismo grupo de conexión y misma tensión de cortocircuito (placas de características)",
     "dwelling circuit: number of points to give": "Circuito de vivienda: número de puntos por indicar",
     "dwelling circuit: minimum section not confirmed by two sources": "Circuito de vivienda: sección mínima no confirmada por dos fuentes, no verificada",
@@ -1048,7 +1092,7 @@ const es: ProjectText = {
   compareSupply: "Alimentación",
   compareComputing: "Recalculando el índice anterior…",
   compareHeader: ["Elemento", "Cambio", "Datos modificados", "Efecto en los resultados"],
-  compareFields: { standard: "Norma", dwelling: "Circuito de vivienda", points: "Puntos", parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
+  compareFields: { ups: "SAI", standard: "Norma", dwelling: "Circuito de vivienda", points: "Puntos", parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
   compareValues: { compliant: "conforme", notCompliant: "no conforme", refused: "rechazado", copper: "cobre", aluminium: "aluminio" },
   importFile: "Abrir un archivo Excel (.xlsx) o CSV",
   importDetected: "Columnas reconocidas (modificables)",

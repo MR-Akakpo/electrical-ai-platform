@@ -524,6 +524,28 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   même rapport, même couplage et même tension de court-circuit. Elles se lisent sur les plaques
   signalétiques.
 
+## Alimentation sans interruption (ASI) sur batterie (ajouté le 22/12/2026)
+
+- **Données de la fiche ASI, sans valeur par défaut** : le tableau ondulé, la puissance, le
+  courant de court-circuit de l'onduleur (en multiple de In) et, en option, la durée pendant
+  laquelle il le maintient. Tant que la puissance et le courant ne sont pas renseignés, l'ASI
+  n'est pas prise en compte.
+- **Charge de l'ASI** : le courant d'emploi foisonné du tableau ondulé doit rester inférieur ou
+  égal au courant assigné de l'ASI.
+- **Courant de défaut minimal sur batterie** : l'onduleur est modélisé comme une source
+  d'impédance U / Ilim, ce qui garantit que le courant ne dépasse jamais la limite. Les modules
+  des impédances sont additionnés, ce qui donne une borne sûre.
+  - Circuits triphasés : Ik2 = √3/2 · cmin · Un / (√3 · (Un / (√3 · Ilim) + |Σ Zcâbles|)).
+  - Circuits monophasés : I1 = cmin · U0 / (U0 / Ilim + 2 · |Σ Zcâbles|). La boucle
+    phase-neutre compte le neutre de même section que la phase, comme le moteur le dimensionne.
+  - Contrairement au groupe, le défaut phase-neutre est vérifié : le courant de l'onduleur est
+    limité de la même façon quel que soit le type de défaut.
+- **Déclenchement sur onduleur** : ce courant doit atteindre le seuil instantané Ia de chaque
+  protection en aval.
+- **Maintien du courant** : la durée de maintien de l'onduleur est comparée à la borne de
+  100 ms des courbes B et C (IEC 60898-1, déjà recoupée). Pour les autres dispositifs, ou sans
+  durée renseignée, ce point est signalé comme non vérifié.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et
