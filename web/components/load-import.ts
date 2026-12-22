@@ -278,7 +278,7 @@ async function inflate(data: Uint8Array): Promise<Uint8Array> {
 }
 
 /** The files of a zip archive (enough for .xlsx: stored or deflated entries). */
-async function unzip(buffer: ArrayBuffer, wanted: (name: string) => boolean): Promise<Map<string, string>> {
+export async function unzip(buffer: ArrayBuffer, wanted: (name: string) => boolean): Promise<Map<string, string>> {
   const view = new DataView(buffer);
   const bytes = new Uint8Array(buffer);
   let eocd = -1;

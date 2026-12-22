@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/messages";
 import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, fieldLabel, pick } from "@/i18n/tools";
 
+import { AssistantPanel } from "./assistant/panel";
 import { Menu } from "./menu";
 import { Diagram, deviceLabel, placeAll } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
@@ -449,6 +450,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
           {text.print}
         </button>
       </div>
+      <AssistantPanel state={state} result={stale || busy ? null : result} locale={locale} onApply={setState} />
 
       {pasting && (
         <PastePanel

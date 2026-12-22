@@ -24,6 +24,7 @@ Plateforme open source de calcul pour les bureaux d'études électriques, les co
 | `api/` | API HTTP (FastAPI) |
 | `web/` | Interface web (Next.js), en français, anglais et espagnol |
 | `preview/` | Version en ligne sans serveur (moteur dans le navigateur) |
+| `relay/` | Relais facultatif : garde la clé de l'assistant IA hors du site |
 | `docs/` | Architecture et documentation |
 
 ## Démarrer
@@ -118,6 +119,14 @@ unifilaire dimensionné et le recalcule à chaque modification :
   et métré des câbles (longueurs totales par type) pour Excel et note de calcul PDF du projet complet.
 
 API : `POST /projects/design`.
+
+## Assistant IA
+
+Sous la barre d'outils du projet, l'assistant lit une description ou un cahier des charges (PDF, Word,
+Excel) et prépare les tableaux et les départs. Chaque valeur est recherchée mot pour mot dans le document :
+introuvable, elle est signalée et la ligne attend l'ingénieur. Il répond aussi aux questions sur les
+résultats. Il ne calcule jamais. Une lecture simplifiée fonctionne sans IA ; la lecture complète demande une
+clé personnelle ou le relais du bureau (`relay/`). Voir [docs/assistant-ia.md](docs/assistant-ia.md).
 
 ## Tables normatives sous droits
 

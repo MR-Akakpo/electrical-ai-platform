@@ -1,0 +1,305 @@
+/* Assistant panel, under the project toolbar. */
+
+.assistant {
+  margin: 0 0 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.assistant > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.assistant > summary span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.assistant-body {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 16px;
+}
+
+.assistant-body > div {
+  min-width: 0;
+}
+
+.assistant button:where(:not(.link)) {
+  min-height: 40px;
+  padding: 6px 14px;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.assistant button.primary,
+.assistant-modes button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.assistant button.danger {
+  color: var(--error);
+}
+
+.assistant button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.assistant .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assistant .check input {
+  width: 20px;
+  height: 20px;
+}
+
+.assistant textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.assistant .hint {
+  max-width: 80ch;
+  margin: 8px 0 0;
+}
+
+.assistant :is(button, summary, input, select, textarea, a):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.assistant-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-self: start;
+}
+
+.assistant-note {
+  margin: 12px 0 0;
+}
+
+.assistant-working {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.assistant-pulse {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: assistant-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes assistant-pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-pulse {
+    animation: none;
+  }
+}
+
+.assistant-review {
+  margin-top: 20px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.assistant-table {
+  max-height: 480px;
+  overflow: auto;
+}
+
+.assistant-table table {
+  min-width: 860px;
+}
+
+.assistant-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+}
+
+.assistant-table :is(td, th) {
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.assistant-table td :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 4.5em;
+  min-height: 34px;
+  padding: 4px 6px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.assistant-table td:nth-child(2) input {
+  min-width: 12em;
+}
+
+.assistant-table td:nth-child(3) input {
+  min-width: 9em;
+}
+
+.assistant-table input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 7px;
+}
+
+.assistant-table small {
+  color: var(--muted);
+}
+
+.assistant-table td[data-status="missing"] :is(input, select) {
+  border: 1px dashed var(--warn);
+}
+
+.assistant-table td[data-status="doubtful"] :is(input, select) {
+  background: color-mix(in srgb, var(--warn) 14%, var(--bg));
+  border-color: var(--warn);
+}
+
+.assistant [data-status="doubtful"]:not(td) {
+  text-decoration: underline wavy var(--warn);
+  text-underline-offset: 3px;
+}
+
+.assistant-table .link {
+  min-height: 34px;
+}
+
+.assistant-detail p {
+  margin: 0;
+  color: var(--warn);
+  font-size: 0.85rem;
+}
+
+.assistant-detail blockquote {
+  margin: 6px 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.assistant-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.assistant-fill .field {
+  flex: 0 1 12em;
+}
+
+.assistant-notes h4 {
+  margin: 14px 0 4px;
+}
+
+.assistant-notes ul {
+  max-width: 85ch;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.assistant-review > .check {
+  margin-top: 12px;
+}
+
+.assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+
+.assistant-answer {
+  max-width: 80ch;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.assistant-answer h4 {
+  margin: 0 0 6px;
+}
+
+.assistant-answer > p:not(.hint) {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.assistant-answer mark {
+  color: inherit;
+  background: none;
+  text-decoration: underline wavy var(--error);
+  text-underline-offset: 3px;
+}
+
+.assistant-connection {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.assistant-connection > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.assistant-connection form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 460px;
+  margin-top: 12px;
+}
+
+.assistant-connection .field {
+  width: 100%;
+}

@@ -4,6 +4,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./guided.css";
 import "./theme.css";
+import "./assistant.css";
 
 export const metadata: Metadata = {
   title: "Plateforme ouverte de calcul électrique",
