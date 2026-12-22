@@ -22,6 +22,7 @@ from elec_engine.reports.project import (
     Laying,
     Load,
     Project,
+    Ups,
     design_project,
 )
 from elec_engine.standards.iec.cable_sizing import select_section
@@ -704,3 +705,37 @@ def test_transformer_counts_are_checked() -> None:
         design_project(project(transformers=5))
     with pytest.raises(InvalidInputError, match="left in service"):
         design_project(project(transformers=2, transformers_min_in_service=3))
+
+
+def test_ups_on_battery_checks_loading_tripping_and_hold_time() -> None:
+    # 40 kVA UPS on TD1, inverter limit 2.5 In for 100 ms (data sheet)
+    rated = 40_000 / (math.sqrt(3) * 400)
+    ups = Ups("TD1", 40_000, 2.5 * rated, sc_duration_ms=100)
+    result = design_project(project(ups=ups))
+    td1 = result.element("TD1")
+    loading = next(c for c in td1.checks if c.key == "ups_loading")
+    assert loading.compliant
+    assert td1.ups_ik_min_a == pytest.approx(2.5 * rated)
+    lighting = result.element("Lighting")  # single-phase: phase-to-neutral loop
+    assert lighting.ups_ik_min_a is not None and lighting.ups_ik_min_a < 2.5 * rated
+    trip = next(c for c in lighting.checks if c.key == "ups_fault_trip")
+    assert trip.value.startswith("I1 min")
+    assert trip.compliant == (lighting.ups_ik_min_a >= lighting.device.trip_current_a)  # type: ignore[union-attr]
+    motor = result.element("Motor")  # 15 kW, C curve: Ia far above the inverter limit
+    assert not next(c for c in motor.checks if c.key == "ups_fault_trip").compliant
+    assert all(c.key != "ups_hold_time" for c in motor.checks)
+    assert "Pump" not in [e.name for e in result.elements if e.ups_ik_min_a is not None]
+
+
+def test_ups_hold_time_is_checked_only_with_a_reliable_bound() -> None:
+    small = Load("Desk", "TD1", 500, 0.9, 1, 10, B1, curve=Curve.B)
+    loads = (*LOADS, small)
+    rated = 40_000 / (math.sqrt(3) * 400)
+    short = design_project(project(loads=loads, ups=Ups("TD1", 40_000, 2.5 * rated, 50)))
+    desk = short.element("Desk")
+    hold = next(c for c in desk.checks if c.key == "ups_hold_time")
+    assert not hold.compliant  # 50 ms < the 100 ms bound of a B curve
+    unknown = design_project(project(loads=loads, ups=Ups("TD1", 40_000, 2.5 * rated)))
+    assert any(u.startswith("UPS: the inverter") for u in unknown.element("Desk").unchecked)
+    with pytest.raises(InvalidInputError, match="unknown board"):
+        design_project(project(ups=Ups("X", 40_000, 150)))

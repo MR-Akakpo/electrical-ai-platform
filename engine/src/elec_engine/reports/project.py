@@ -329,6 +329,21 @@ def dwelling_rule(circuit: str) -> DwellingRule:
 
 
 @dataclass(frozen=True, slots=True)
+class Ups:
+    """Uninterruptible power supply: the manufacturer's data, none assumed.
+
+    It supplies ``board`` (and everything downstream). On battery, mains
+    absent, its inverter limits a short circuit to ``sc_current_a`` (per
+    phase, the same for every fault type) for ``sc_duration_ms``.
+    """
+
+    board: str
+    rated_power_va: float
+    sc_current_a: float
+    sc_duration_ms: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class Project:
     supply: Supply
     boards: tuple[Board, ...]
@@ -340,6 +355,7 @@ class Project:
     earth_resistance_ohm: float | None = None  # TT, RA
     target_power_factor: float | None = None  # for the compensation bank
     generator: Generator | None = None  # backup supply
+    ups: Ups | None = None  # inverter-fed board
     standard: str = "iec"  # "iec" (IEC 60364) or "nf_c_15_100"
     # Identical transformers in parallel at the origin (each as ``supply``),
     # and the fewest left in service in the worst operating mode (None: all).
@@ -412,6 +428,9 @@ class Element:
     # Backup supply: minimum three-phase fault current at the circuit's end
     # (or the board) when the generator supplies it.
     backup_ik3_min_a: float | None = None
+    # UPS on battery: minimum fault current at the circuit's end (the fault
+    # type of the circuit: phase-to-neutral for single-phase loads).
+    ups_ik_min_a: float | None = None
     checks: tuple[Check, ...] = ()
     corrections: tuple[Correction, ...] = ()
     unchecked: tuple[str, ...] = ()
@@ -1405,20 +1424,7 @@ class _Design:
             nominal_voltage_range=LV_RANGE[self.project.supply.lv_tolerance_percent], case="cmin"
         )
         zs = un / (math.sqrt(3) * g.sustained_sc_current_a)
-        zc = sum(
-            (
-                cable_impedance_hot(
-                    m.resistance_ohm_per_km,
-                    m.reactance_ohm_per_km,
-                    m.length_m,
-                    OPERATING_TEMPERATURE_C[c.laying.insulation],
-                    m.parallel,
-                )
-                for c in downstream
-                for m in (self.cable_model(c),)
-            ),
-            complex(0, 0),
-        )
+        zc = self._hot_impedance(downstream)
         ik3 = c_min * un / (math.sqrt(3) * (zs + abs(zc)))
         if cable.name == g.board:
             return ik3
@@ -1438,6 +1444,99 @@ class _Design:
             )
         )
         return ik3
+
+    def _hot_impedance(self, cables: Sequence[_Cable]) -> complex:
+        """Phase conductor impedance of ``cables`` in series, hot."""
+        return sum(
+            (
+                cable_impedance_hot(
+                    m.resistance_ohm_per_km,
+                    m.reactance_ohm_per_km,
+                    m.length_m,
+                    OPERATING_TEMPERATURE_C[c.laying.insulation],
+                    m.parallel,
+                )
+                for c in cables
+                for m in (self.cable_model(c),)
+            ),
+            complex(0, 0),
+        )
+
+    def _ups(
+        self, cable: _Cable, device: Device, checks: list[Check], unchecked: list[str]
+    ) -> float | None:
+        """Checks on the UPS on battery: its loading, and that each device
+        downstream trips instantaneously on the inverter's limited fault
+        current. Returns the minimum fault current at the circuit's end.
+
+        The inverter is a source of impedance U / I limited: Zs = Un/(√3·Ilim)
+        for three-phase faults, U0/Ilim for phase-to-neutral ones, so the
+        current never exceeds the limit. Moduli are added (a safe bound), and
+        the phase-to-neutral loop counts the neutral as long as the phase
+        conductor and of the same section, as the engine sizes it.
+        """
+        u = self.project.ups
+        if u is None:
+            return None
+        if u.board not in self.boards:
+            raise InvalidInputError(f"The UPS supplies an unknown board {u.board!r}")
+        if min(u.rated_power_va, u.sc_current_a) <= 0:
+            raise InvalidInputError("UPS power and fault current must be positive")
+        if u.sc_duration_ms is not None and u.sc_duration_ms <= 0:
+            raise InvalidInputError("UPS fault current duration must be positive")
+        path = self.path(cable.name)
+        names = [c.name for c in path]
+        if u.board not in names:
+            return None
+        p = self.project
+        un = p.supply.nominal_voltage_v
+        if cable.name == u.board:
+            rated = u.rated_power_va / (math.sqrt(3) * un)
+            checks.append(
+                Check(
+                    "ups_loading",
+                    f"IB = {cable.ib:.1f} A",
+                    f"≤ In UPS = {rated:.1f} A",
+                    cable.ib <= rated + 1e-9,
+                )
+            )
+            return u.sc_current_a
+        c_min = load_table(C_TABLE).lookup(
+            nominal_voltage_range=LV_RANGE[p.supply.lv_tolerance_percent], case="cmin"
+        )
+        zc = abs(self._hot_impedance(path[names.index(u.board) + 1 :]))
+        if cable.kind == "load" and cable.system is not SystemType.THREE_PHASE:
+            current = c_min * p.u0_v / (p.u0_v / u.sc_current_a + 2 * zc)
+            fault = "I1 min"
+        else:
+            ik3 = c_min * un / (math.sqrt(3) * (un / (math.sqrt(3) * u.sc_current_a) + zc))
+            current = math.sqrt(3) / 2 * ik3
+            fault = "Ik2 min"
+        trips = current >= device.trip_current_a - 1e-9
+        checks.append(
+            Check(
+                "ups_fault_trip",
+                f"{fault} = {current:.0f} A",
+                f"≥ Ia = {device.trip_current_a:.0f} A",
+                trips,
+            )
+        )
+        bound = self._bound_ms(device, current) if trips else None
+        if trips and u.sc_duration_ms is not None and bound is not None:
+            checks.append(
+                Check(
+                    "ups_hold_time",
+                    f"t = {_fmt(u.sc_duration_ms)} ms",
+                    f"≥ {_fmt(bound)} ms",
+                    u.sc_duration_ms >= bound - 1e-9,
+                )
+            )
+        elif trips:
+            unchecked.append(
+                "UPS: the inverter must hold its fault current until the device trips "
+                "(hold time on the data sheet, clearing time on the device curve)"
+            )
+        return current
 
     def _bound_ms(self, device: Device, current_a: float) -> float | None:
         """Upper bound of the clearing time at ``current_a``, when one is reliable."""
@@ -1683,6 +1782,7 @@ class _Design:
                 "(rating plates)"
             )
         backup_ik = self._backup(cable, device, checks, unchecked)
+        ups_ik = self._ups(cable, device, checks, unchecked)
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)
         if sc_error:
@@ -1715,6 +1815,7 @@ class _Design:
             ik3_min_a=ik[1] if ik else None,
             **arc,  # type: ignore[arg-type]
             backup_ik3_min_a=backup_ik,
+            ups_ik_min_a=ups_ik,
             checks=tuple(checks),
             corrections=tuple(corrections),
             unchecked=tuple(unchecked),

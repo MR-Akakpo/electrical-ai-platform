@@ -86,6 +86,7 @@ export function compareProjects(baseline: Baseline, state: ProjectState, result:
     lvVoltage: `${num(s.lv_v, locale, 0)} V`,
     earthing: s.earthing,
     standard: s.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364",
+    ups: s.ups?.kva && s.ups.ik_multiple ? `${num(s.ups.kva, locale)} kVA, ${num(s.ups.ik_multiple, locale)} In` : "–",
     mvFault: `${num(s.mv_sc_max_ka, locale)} / ${num(s.mv_sc_min_ka, locale)} kA`,
   });
   const before = new Map(baseline.state.items.map((i) => [i.name.trim(), i]));
