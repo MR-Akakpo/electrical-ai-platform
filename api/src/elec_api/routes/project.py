@@ -11,6 +11,7 @@ from elec_engine.reports.project import (
     Board,
     Earthing,
     Element,
+    Generator,
     Laying,
     Load,
     Project,
@@ -149,6 +150,15 @@ class ProjectLoadIn(BaseModel):
     starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
 
 
+class ProjectGeneratorIn(BaseModel):
+    """Backup generator set (manufacturer's data sheet)."""
+
+    board: str = Field(min_length=1, max_length=80)
+    rated_power_va: float = Field(gt=0)
+    sustained_sc_current_a: float = Field(gt=0)
+    subtransient_reactance_percent: float | None = Field(default=None, gt=0, le=100)
+
+
 class ProjectIn(BaseModel):
     supply: NetworkSourceIn
     boards: list[ProjectBoardIn] = Field(min_length=1, max_length=200)
@@ -161,6 +171,7 @@ class ProjectIn(BaseModel):
     rcd_residual_current_a: float | None = Field(default=None, gt=0)
     earth_resistance_ohm: float | None = Field(default=None, gt=0)
     target_power_factor: float | None = Field(default=None, gt=0, le=1)
+    generator: ProjectGeneratorIn | None = None
 
 
 class ProjectDeviceOut(BaseModel):
@@ -215,6 +226,7 @@ class ProjectElementOut(BaseModel):
     apparent_kva: float | None
     arc_flash: ProjectArcFlashOut | None
     arc_flash_refused: str | None
+    backup_ik3_min_a: float | None
     checks: list[CheckOut]
     corrections: list[ProjectCorrectionOut]
     unchecked: list[str]
@@ -264,6 +276,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
         rcd_residual_current_a=body.rcd_residual_current_a,
         earth_resistance_ohm=body.earth_resistance_ohm,
         target_power_factor=body.target_power_factor,
+        generator=Generator(**body.generator.model_dump()) if body.generator else None,
     )
     result = design_project(project)
     summary = result.summary
@@ -329,6 +342,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 apparent_kva=e.apparent_kva,
                 arc_flash=ProjectArcFlashOut.of(e),
                 arc_flash_refused=e.arc_flash_refused,
+                backup_ik3_min_a=e.backup_ik3_min_a,
                 checks=[
                     CheckOut(
                         key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant
