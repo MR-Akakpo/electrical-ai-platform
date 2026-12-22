@@ -1,15 +1,13 @@
 // Starts the built engine in Node and asks it for two answers, so that a broken
 // Python package or Pyodide version fails here and not on a visitor's screen.
 import { readFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 import { loadPyodide } from "pyodide";
 import { startEngine } from "./src/engine.mjs";
 
-const read = (name) => readFile(new URL(`./dist/moteur/${name}`, import.meta.url));
-const call = startEngine(
-  await loadPyodide(),
-  JSON.parse(await read("packages.json")),
-  await read("pydantic_core.wasm"),
-);
+const read = async (name) =>
+  new Uint8Array(gunzipSync(await readFile(new URL(`./dist/moteur/${name}`, import.meta.url))));
+const call = startEngine(await loadPyodide(), await read("packages.bin"));
 
 async function ask(method, path, body) {
   const [status, answer] = (await call(method, path, body)).toJs();

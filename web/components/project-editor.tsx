@@ -8,9 +8,11 @@ import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, fieldLabel, pick } from "@/i18n/tools";
 
 import { Menu } from "./menu";
-import { Diagram, deviceLabel } from "./project-diagram";
+import { Diagram, deviceLabel, placeAll } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
+import { CircuitTable, type CellPatch } from "./project-table";
+import { DiagramFrame, ViewSwitch, savedView, type ViewName } from "./project-view";
 import { useHistory } from "./use-history";
 import { compareProjects, type Baseline } from "./project-compare";
 import { ComparisonTable } from "./project-compare-view";
@@ -147,6 +149,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   const [header, setHeader] = useState<Header>(readHeader);
   const [baseline, setBaseline] = useState<Baseline | null>(readBaseline);
   const baselineInput = useRef<HTMLInputElement>(null);
+  const [view, setView] = useState<ViewName>(savedView);
 
   const duplicate = duplicateName(state);
 
@@ -220,6 +223,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   const results = useMemo(() => new Map((result?.elements ?? []).map((e) => [e.name, e])), [result]);
   const item = state.items.find((i) => i.id === selected) ?? null;
   const stale = Boolean(error || duplicate);
+  const diagramWidth = useMemo(() => placeAll(state).width, [state]);
 
   const counts = useMemo(() => {
     const elements = result?.elements ?? [];
@@ -233,6 +237,14 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
 
   function update(id: string, change: (item: Item) => Item) {
     setState((s) => ({ ...s, items: s.items.map((i) => (i.id === id ? change(i) : i)) }), `item:${id}`);
+  }
+
+  /** Cells of the table: one undo step for a pasted block, or for a burst of typing. */
+  function editCells(patches: Map<string, CellPatch>) {
+    setState(
+      (s) => ({ ...s, items: s.items.map((i) => (patches.has(i.id) ? ({ ...i, ...patches.get(i.id) } as Item) : i)) }),
+      patches.size === 1 ? `item:${[...patches.keys()][0]}` : null,
+    );
   }
 
   /** One undo step: the same laying (each load keeps its own harmonics) or
@@ -488,6 +500,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       )}
 
       <div className="project-status no-print" aria-live="polite">
+        <ViewSwitch view={view} onChange={setView} text={text} />
         {busy && <span className="pill">{text.computing}</span>}
         {duplicate && <span className="pill pill-error">{fill(text.duplicateName, { name: duplicate })}</span>}
         {error && !duplicate && <span className="pill pill-error">{text.stale}</span>}
@@ -513,9 +526,23 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       {result?.summary && !stale && <OriginSummary summary={result.summary} locale={locale} text={text} />}
 
       <div className="project-layout no-print">
-        <div className={`diagram-frame${stale ? " stale" : ""}`}>
-          <Diagram state={state} results={results} selected={selected} onSelect={setSelected} locale={locale} text={text} />
-        </div>
+        {view === "table" ? (
+          <CircuitTable
+            state={state}
+            results={results}
+            selected={selected}
+            stale={stale}
+            locale={locale}
+            text={text}
+            onSelect={setSelected}
+            onEdit={editCells}
+            onAddLoad={(parent) => add("load", parent)}
+          />
+        ) : (
+          <DiagramFrame width={diagramWidth} selected={selected} stale={stale} text={text}>
+            {(scale) => <Diagram state={state} results={results} selected={selected} onSelect={setSelected} locale={locale} text={text} scale={scale} />}
+          </DiagramFrame>
+        )}
         <aside className="project-panel">
           <HeaderForm
             header={header}
@@ -1347,7 +1374,7 @@ function ItemPanel({
   const parentOptions = boards(state).filter((b) => b.id !== item.id && !excluded.has(b.id));
 
   return (
-    <div className="panel-block">
+    <div className="panel-block item-panel">
       <div className="panel-title">
         <span className="kind">{item.kind === "board" ? text.board : text.load}</span>
         <ResultBadge result={result} stale={stale} text={text} />

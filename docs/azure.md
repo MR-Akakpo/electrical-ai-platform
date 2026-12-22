@@ -9,7 +9,7 @@ le navigateur du visiteur. Azure n'a donc aucun calcul à faire.
 
 | Option | Coût | Verdict |
 | --- | --- | --- |
-| Static Web Apps, plan Free | 0 $, crédit intact | **Retenu.** 100 Go de trafic par mois, 250 Mo par site (le nôtre : environ 37 Mo) |
+| Static Web Apps, plan Free | 0 $, crédit intact | **Retenu.** 100 Go de trafic par mois, 250 Mo par site (le nôtre : environ 12 Mo) |
 | Stockage, site statique | Payé sur le crédit, à l'usage | **Secours**, si la région est refusée |
 | Serveur (App Service, conteneur) | Payé sur le crédit, en continu | Inutile tant que le moteur tourne dans le navigateur |
 

@@ -73,6 +73,7 @@ export function Diagram({
   locale,
   text,
   printable = false,
+  scale = 1,
 }: {
   state: ProjectState;
   results: Map<string, ElementResult>;
@@ -81,6 +82,7 @@ export function Diagram({
   locale: Locale;
   text: ProjectText;
   printable?: boolean;
+  scale?: number;
 }) {
   const { placed, width, height } = placeAll(state);
   const byId = new Map(placed.map((p) => [p.item.id, p]));
@@ -93,8 +95,8 @@ export function Diagram({
     <svg
       className={printable ? "diagram diagram-print" : "diagram"}
       viewBox={`0 0 ${width} ${height}`}
-      width={printable ? "100%" : width}
-      height={printable ? undefined : height}
+      width={printable ? "100%" : width * scale}
+      height={printable ? undefined : height * scale}
       role="img"
       aria-label={text.reportDiagram}
     >

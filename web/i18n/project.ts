@@ -65,6 +65,20 @@ export type ProjectText = {
   advanced: string;
   duplicateName: string;
   selectHint: string;
+  view: string;
+  viewDiagram: string;
+  viewTable: string;
+  zoom: string;
+  zoomIn: string;
+  zoomOut: string;
+  zoomFit: string;
+  tableHint: string;
+  tableSkipped: string;
+  tableSearch: string;
+  tableFaults: string;
+  tableCount: string;
+  tableIb: string;
+  tableSection: string;
   results: string;
   ib: string;
   device: string;
@@ -251,7 +265,7 @@ export type ProjectText = {
 const fr: ProjectText = {
   title: "Projet : schéma unifilaire calculé en direct",
   intro:
-    "Saisissez vos tableaux et vos récepteurs : la plateforme propose le schéma dimensionné (protections, sections, chutes de tension, courants de court-circuit, protection des personnes) et le recalcule à chaque modification. Cliquez sur un élément du schéma pour le modifier.",
+    "Décrivez vos tableaux et vos départs dans le schéma ou dans le tableau. Protections, sections, chutes de tension et courts-circuits se recalculent à chaque modification.",
   example: "Exemple",
   blank: "Nouveau projet",
   menuProject: "Projet",
@@ -313,6 +327,20 @@ const fr: ProjectText = {
   advanced: "Réglages avancés",
   duplicateName: "Deux éléments portent le repère « {name} ».",
   selectHint: "Cliquez sur un tableau ou un départ du schéma.",
+  view: "Affichage",
+  viewDiagram: "Schéma",
+  viewTable: "Tableau des circuits",
+  zoom: "Zoom",
+  zoomIn: "Agrandir",
+  zoomOut: "Réduire",
+  zoomFit: "Ajuster à la largeur",
+  tableSkipped: "Cellules collées laissées de côté, car illisibles ou en trop : {n}. Vérifiez ces lignes.",
+  tableHint: "Entrée passe à la ligne suivante. Un bloc copié depuis Excel se colle dans plusieurs cellules à la fois.",
+  tableSearch: "Chercher un repère",
+  tableFaults: "À revoir seulement",
+  tableCount: "{n} sur {total}",
+  tableIb: "IB (A)",
+  tableSection: "Section (mm²)",
   results: "Résultats",
   ib: "Courant d'emploi IB",
   device: "Protection",
@@ -588,7 +616,7 @@ const en: ProjectText = {
   ...fr,
   title: "Project: single-line diagram calculated live",
   intro:
-    "Enter your boards and loads: the platform proposes the sized diagram (protective devices, cross-sections, voltage drops, short-circuit currents, fault protection) and recalculates it at every change. Click an element of the diagram to edit it.",
+    "Describe your boards and circuits in the diagram or in the table. Protective devices, cross-sections, voltage drops and short circuits are recalculated at every change.",
   example: "Example",
   blank: "New project",
   menuProject: "Project",
@@ -650,6 +678,20 @@ const en: ProjectText = {
   advanced: "Advanced settings",
   duplicateName: "Two elements share the tag “{name}”.",
   selectHint: "Click a board or a circuit in the diagram.",
+  view: "View",
+  viewDiagram: "Diagram",
+  viewTable: "Circuit table",
+  zoom: "Zoom",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  zoomFit: "Fit to width",
+  tableSkipped: "Pasted cells left out because they could not be read or did not fit: {n}. Check these rows.",
+  tableHint: "Enter goes to the next row. A block copied from Excel pastes into several cells at once.",
+  tableSearch: "Find a name",
+  tableFaults: "To review only",
+  tableCount: "{n} of {total}",
+  tableIb: "IB (A)",
+  tableSection: "Section (mm²)",
   results: "Results",
   ib: "Design current IB",
   device: "Protective device",
@@ -923,7 +965,7 @@ const es: ProjectText = {
   ...en,
   title: "Proyecto: esquema unifilar calculado en directo",
   intro:
-    "Introduzca sus cuadros y receptores: la plataforma propone el esquema dimensionado (protecciones, secciones, caídas de tensión, corrientes de cortocircuito, protección de las personas) y lo recalcula en cada cambio. Haga clic en un elemento del esquema para modificarlo.",
+    "Describa sus cuadros y salidas en el esquema o en la tabla. Protecciones, secciones, caídas de tensión y cortocircuitos se recalculan en cada cambio.",
   example: "Ejemplo",
   blank: "Proyecto nuevo",
   menuProject: "Proyecto",
@@ -985,6 +1027,20 @@ const es: ProjectText = {
   advanced: "Ajustes avanzados",
   duplicateName: "Dos elementos tienen la referencia «{name}».",
   selectHint: "Haga clic en un cuadro o una salida del esquema.",
+  view: "Vista",
+  viewDiagram: "Esquema",
+  viewTable: "Tabla de circuitos",
+  zoom: "Zoom",
+  zoomIn: "Ampliar",
+  zoomOut: "Reducir",
+  zoomFit: "Ajustar al ancho",
+  tableSkipped: "Celdas pegadas omitidas por ilegibles o sobrantes: {n}. Revise esas filas.",
+  tableHint: "Intro pasa a la fila siguiente. Un bloque copiado de Excel se pega en varias celdas a la vez.",
+  tableSearch: "Buscar un nombre",
+  tableFaults: "Solo por revisar",
+  tableCount: "{n} de {total}",
+  tableIb: "IB (A)",
+  tableSection: "Sección (mm²)",
   results: "Resultados",
   ib: "Corriente de empleo IB",
   device: "Protección",
