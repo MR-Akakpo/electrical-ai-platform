@@ -58,6 +58,7 @@ Le premier chargement est plus long, le temps de recevoir le moteur.
 ```bash
 (cd web && npm ci) && (cd preview && npm ci --ignore-scripts)
 python preview/build.py && node preview/check.mjs   # résultat dans preview/dist
+node preview/check-site.mjs                          # contrôle dans Chrome : calcul, projet, PDF
 ```
 
 Le workflow `azure.yml` la met en ligne sur Azure à chaque fusion dans `main` : voir

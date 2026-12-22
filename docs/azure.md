@@ -84,7 +84,9 @@ mettre_en_ligne() {
 mettre_en_ligne
 ```
 
-Fusionner ensuite dans `main`, ou relancer le workflow « Azure ».
+Fusionner ensuite dans `main`, ou relancer le workflow « Azure ». L'adresse actuelle est dans
+`SITE_URL`, en haut de l'étape `deploy` de `azure.yml` : la modifier si le compte change. Après
+chaque envoi, le workflow ouvre le site et vérifie un calcul, un projet et sa note PDF.
 
 Coût : quelques centimes par mois au plus tant que le trafic sortant reste sous 100 Go, la
 part gratuite d'Azure (environ 2 700 premières visites). Au-delà, de 0,087 à 0,12 $ par Go
