@@ -11,6 +11,18 @@ import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
 import { useHistory } from "./use-history";
 import {
+  COLUMN_FIELDS,
+  POWER_UNITS,
+  detectMapping,
+  parseDelimited,
+  previewRows,
+  readTableFile,
+  type ColumnField,
+  type ImportedLoad,
+  type Mapping,
+  type PowerUnit,
+} from "./load-import";
+import {
   ARC_DEFAULT,
   ARC_PRESETS,
   type ArcFlashData,
@@ -28,7 +40,7 @@ import {
   laying,
   load,
   newId,
-  pasteLoads,
+  importLoads,
   payload,
   scheduleCsv,
   billOfQuantities,
@@ -359,11 +371,10 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         <PastePanel
           text={text}
           onCancel={() => setPasting(false)}
-          onApply={(content) => {
-            const { state: next, rejected } = pasteLoads(state, content);
-            setState(next);
+          onApply={(loads) => {
+            setState(importLoads(state, loads));
             setPasting(false);
-            setNotice(rejected.length ? fill(text.pasteRejected, { lines: rejected.join(", ") }) : null);
+            setNotice(null);
           }}
         />
       )}
@@ -520,21 +531,151 @@ function download(name: string, content: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (content: string) => void; onCancel: () => void }) {
+function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (loads: ImportedLoad[]) => void; onCancel: () => void }) {
   const [content, setContent] = useState("");
+  const [rows, setRows] = useState<string[][]>([]);
+  const [mapping, setMapping] = useState<Mapping | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+  const file = useRef<HTMLInputElement>(null);
+  const load = (table: string[][]) => {
+    setRows(table);
+    setMapping(table.length ? detectMapping(table) : null);
+  };
+  const preview = mapping ? previewRows(rows, mapping) : [];
+  const ready = preview.filter((r) => r.load).map((r) => r.load as ImportedLoad);
+  const columns = mapping?.headerRow !== null && mapping ? rows[mapping.headerRow] : (rows[0] ?? []).map((_, i) => `${i + 1}`);
+  const setCell = (row: number, column: number, value: string) =>
+    setRows((current) => current.map((r, i) => (i === row ? Object.assign([...r], { [column]: value }) : r)));
+  const setColumn = (field: ColumnField, value: string) => {
+    if (!mapping) return;
+    const next = { ...mapping.columns };
+    if (value === "") delete next[field];
+    else next[field] = Number(value);
+    setMapping({ ...mapping, columns: next });
+  };
   return (
     <div className="paste-panel no-print">
       <label htmlFor="paste-area">{text.pasteHelp}</label>
+      <div className="row">
+        <button type="button" onClick={() => file.current?.click()}>
+          {text.importFile}
+        </button>
+        <input
+          ref={file}
+          type="file"
+          accept=".xlsx,.csv,.txt,text/csv"
+          hidden
+          onChange={async (e) => {
+            const chosen = e.target.files?.[0];
+            e.target.value = "";
+            if (!chosen) return;
+            try {
+              setFailure(null);
+              load(await readTableFile(chosen));
+            } catch (error) {
+              setFailure(error instanceof Error && error.message === "xls" ? text.importXls : text.importError);
+            }
+          }}
+        />
+      </div>
       <textarea
         id="paste-area"
-        rows={6}
+        rows={5}
         value={content}
-        onChange={(e) => setContent(e.target.value)}
-        placeholder={"Éclairage hall\tTD Bureaux\t1,2\t0,9\t1\t25\téclairage\nPompe\tTGBT\t11\t0,85\t3\t60"}
+        onChange={(e) => {
+          setContent(e.target.value);
+          load(e.target.value.trim() ? parseDelimited(e.target.value) : []);
+        }}
+        placeholder={"Repère\tTableau\tPuissance (kW)\tcos φ\tPhases\tLongueur (m)\nÉclairage hall\tTD Bureaux\t1,2\t0,9\t1\t25"}
       />
+      {failure && (
+        <p className="error" role="alert">
+          {failure}
+        </p>
+      )}
+      {mapping && (
+        <>
+          <h4>{text.importDetected}</h4>
+          <div className="fields">
+            {COLUMN_FIELDS.map((field) => (
+              <Field key={field} label={text.importFields[field] ?? field}>
+                <select value={mapping.columns[field] ?? ""} onChange={(e) => setColumn(field, e.target.value)}>
+                  <option value="">{text.importNone}</option>
+                  {columns.map((name, i) => (
+                    <option key={i} value={i}>
+                      {name || `${i + 1}`}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            ))}
+            <Field label={text.importUnit}>
+              <select
+                value={mapping.powerUnit ?? ""}
+                onChange={(e) => setMapping({ ...mapping, powerUnit: (e.target.value || null) as PowerUnit | null })}
+              >
+                <option value="">–</option>
+                {POWER_UNITS.map((u) => (
+                  <option key={u} value={u}>
+                    {u}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <label className="check">
+              <input type="checkbox" checked={mapping.unitPower} onChange={(e) => setMapping({ ...mapping, unitPower: e.target.checked })} />
+              {text.importUnitPower}
+            </label>
+          </div>
+          <p role="status">
+            {preview.length === ready.length
+              ? fill(text.importAllReady, { n: ready.length })
+              : fill(text.importReady, { n: ready.length, m: preview.length - ready.length })}
+          </p>
+          <div className="import-preview">
+            <table className="schedule">
+              <thead>
+                <tr>
+                  <th scope="col">{text.importLine}</th>
+                  {columns.map((name, i) => (
+                    <th key={i} scope="col">
+                      {name || `${i + 1}`}
+                    </th>
+                  ))}
+                  <th scope="col">{text.importStatus}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {preview.slice(0, 200).map((r) => (
+                  <tr key={r.line} className={r.load ? "" : "row-flagged"}>
+                    <td className="num">{r.line}</td>
+                    {columns.map((_, i) => (
+                      <td key={i}>
+                        {r.load ? (
+                          (r.cells[i] ?? "")
+                        ) : (
+                          <input
+                            className="cell-edit"
+                            aria-label={`${text.importLine} ${r.line}, ${columns[i] || i + 1}`}
+                            value={r.cells[i] ?? ""}
+                            onChange={(e) => setCell(r.line - 1, i, e.target.value)}
+                          />
+                        )}
+                      </td>
+                    ))}
+                    <td className={r.load ? "status-ok" : "status-fail"}>
+                      {r.load ? text.importOk : r.issues.map((x) => text.importIssues[x] ?? x).join(", ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
       <div className="row">
-        <button type="button" className="primary" onClick={() => onApply(content)} disabled={!content.trim()}>
-          {text.pasteApply}
+        <button type="button" className="primary" onClick={() => onApply(ready)} disabled={ready.length === 0}>
+          {fill(text.importApply, { n: ready.length })}
         </button>
         <button type="button" onClick={onCancel}>
           {text.cancel}

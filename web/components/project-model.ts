@@ -1,3 +1,5 @@
+import type { ImportedLoad } from "./load-import";
+
 /** Project model of the single-line editor: what the engineer enters, how it is
  * stored, sent to the API, pasted from a spreadsheet and exported. */
 
@@ -422,46 +424,29 @@ export function isProjectState(value: unknown): value is ProjectState {
   return v.version === 1 && !!v.supply && Array.isArray(v.items) && v.items.every((i) => i && (i.kind === "board" || i.kind === "load"));
 }
 
-function parseNumber(text: string): number {
-  return Number(text.trim().replace(/\s/g, "").replace(",", "."));
-}
-
 /**
- * Loads pasted from a spreadsheet, one per line, columns separated by tabs or
- * semicolons: tag, board, power (kW), power factor, phases (1 or 3), length (m),
- * then optionally "lighting" (or "éclairage") and the installation method.
- * Unknown boards are created, fed from the first main board, with a length
- * left at 0 m for the engineer to fill. Returns the new state and the lines
- * that could not be read.
+ * Adds loads read from a spreadsheet (see load-import.ts). Unknown boards are
+ * created, fed from the first main board, with a length left at 0 m for the
+ * engineer to fill. A name already used gets a suffix " (2)", " (3)"...
  */
-export function pasteLoads(state: ProjectState, text: string): { state: ProjectState; rejected: number[] } {
+export function importLoads(state: ProjectState, imported: readonly ImportedLoad[]): ProjectState {
   const items = [...state.items];
-  const rejected: number[] = [];
   const main = items.find((i): i is BoardItem => i.kind === "board" && i.parent === null);
-  if (!main) return { state, rejected: [] };
-  text.split(/\r?\n/).forEach((line, index) => {
-    if (!line.trim()) return;
-    const cells = line.split(/\t|;/).map((c) => c.trim());
-    const [name, boardName, kw, pf, phases, length, use, method] = cells;
-    const values = [kw, pf, phases, length].map((c) => parseNumber(c ?? ""));
-    const [power, factor, ph, len] = values;
-    if (!name || !boardName || values.some((v) => !Number.isFinite(v)) || power <= 0 || factor <= 0 || factor > 1 || (ph !== 1 && ph !== 3) || len <= 0) {
-      if (index > 0 || Number.isFinite(power)) rejected.push(index + 1);
-      return;
-    }
-    let target = items.find((i): i is BoardItem => i.kind === "board" && i.name === boardName);
+  if (!main) return state;
+  for (const row of imported) {
+    let target = items.find((i): i is BoardItem => i.kind === "board" && i.name === row.board);
     if (!target) {
-      target = board(boardName, main.id, 0, laying("C"));
+      target = board(row.board, main.id, 0, laying("C"));
       items.push(target);
     }
-    const isLighting = /^(lighting|éclairage|eclairage|alumbrado)$/i.test(use ?? "");
-    const chosen = method && METHODS.includes(method.toUpperCase()) ? method.toUpperCase() : ph === 1 ? "B1" : "C";
+    const method = row.method && METHODS.includes(row.method) ? row.method : row.phases === 1 ? "B1" : "C";
     const names = new Set(items.map((i) => i.name));
-    let unique = name;
-    for (let n = 2; names.has(unique); n += 1) unique = `${name} (${n})`;
-    items.push(load(unique, target.id, power, factor, ph as 1 | 3, len, laying(chosen), isLighting ? "lighting" : "other uses"));
-  });
-  return { state: { ...state, items }, rejected };
+    let unique = row.name;
+    for (let n = 2; names.has(unique); n += 1) unique = `${row.name} (${n})`;
+    const item = load(unique, target.id, row.power_kw, row.power_factor, row.phases, row.length_m, laying(method), row.lighting ? "lighting" : "other uses");
+    items.push(row.utilisation_factor ? { ...item, utilisation_factor: row.utilisation_factor } : item);
+  }
+  return { ...state, items };
 }
 
 /** "2 × 240" for cables in parallel, the section alone otherwise. */

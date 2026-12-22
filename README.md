@@ -49,8 +49,12 @@ Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && np
 
 ## Projet : schéma unifilaire calculé en direct
 
-L'écran principal. L'ingénieur saisit ses tableaux et ses récepteurs (ou colle
-son bilan de puissance depuis Excel) ; la plateforme propose le schéma
+L'écran principal. L'ingénieur saisit ses tableaux et ses récepteurs, ou importe
+son bilan de puissance tel quel (fichier .xlsx ou CSV, ou copier-coller) : les
+colonnes sont reconnues par leurs en-têtes, les unités converties (W, kW, VA,
+kVA, puissance unitaire × quantité, tension 230/400 V vers phases), et les lignes
+incomplètes sont signalées et corrigées dans l'aperçu, jamais devinées. La
+plateforme propose le schéma
 unifilaire dimensionné et le recalcule à chaque modification :
 
 - protection de chaque départ (calibres préférentiels IEC 60898-1, disjoncteur
