@@ -9,6 +9,24 @@ permissions:
   contents: read
 
 jobs:
+  relay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: relay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The relay shares the assistant's protocol with the site, types included.
+      - run: npm ci
+        working-directory: web
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
   python:
     runs-on: ubuntu-latest
     strategy:
@@ -49,23 +67,5 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run lint
-      - run: npm test
-      - run: npm run build
-
-  relay:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: relay
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      # The relay shares the assistant's protocol with the site, types included.
-      - run: npm ci
-        working-directory: web
-      - run: npm ci
-      - run: npm run check
       - run: npm test
       - run: npm run build
