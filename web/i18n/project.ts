@@ -5,6 +5,8 @@ export type ProjectText = {
   intro: string;
   example: string;
   blank: string;
+  menuProject: string;
+  menuExport: string;
   exportJson: string;
   importJson: string;
   importFailed: string;
@@ -226,6 +228,8 @@ const fr: ProjectText = {
     "Saisissez vos tableaux et vos récepteurs : la plateforme propose le schéma dimensionné (protections, sections, chutes de tension, courants de court-circuit, protection des personnes) et le recalcule à chaque modification. Cliquez sur un élément du schéma pour le modifier.",
   example: "Exemple",
   blank: "Nouveau projet",
+  menuProject: "Projet",
+  menuExport: "Exporter",
   exportJson: "Enregistrer (fichier)",
   importJson: "Ouvrir un fichier",
   importFailed: "Ce fichier n'est pas un projet valide.",
@@ -529,6 +533,8 @@ const en: ProjectText = {
     "Enter your boards and loads: the platform proposes the sized diagram (protective devices, cross-sections, voltage drops, short-circuit currents, fault protection) and recalculates it at every change. Click an element of the diagram to edit it.",
   example: "Example",
   blank: "New project",
+  menuProject: "Project",
+  menuExport: "Export",
   exportJson: "Save (file)",
   importJson: "Open a file",
   importFailed: "This file is not a valid project.",
@@ -830,6 +836,8 @@ const es: ProjectText = {
     "Introduzca sus cuadros y receptores: la plataforma propone el esquema dimensionado (protecciones, secciones, caídas de tensión, corrientes de cortocircuito, protección de las personas) y lo recalcula en cada cambio. Haga clic en un elemento del esquema para modificarlo.",
   example: "Ejemplo",
   blank: "Proyecto nuevo",
+  menuProject: "Proyecto",
+  menuExport: "Exportar",
   exportJson: "Guardar (archivo)",
   importJson: "Abrir un archivo",
   importFailed: "Este archivo no es un proyecto válido.",

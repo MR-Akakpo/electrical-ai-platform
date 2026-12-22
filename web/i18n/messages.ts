@@ -40,6 +40,8 @@ export type Messages = {
     title: string;
     intro: string;
     choose: string;
+    search: string;
+    none: string;
     optional: string;
     run: string;
     running: string;
@@ -146,6 +148,8 @@ export const messages: Record<Locale, Messages> = {
       title: "Calculateurs",
       intro: "Chaque calcul affiche sa formule, ses données et ses sources. Une donnée non confirmée par au moins deux sources est refusée, jamais estimée.",
       choose: "Calcul",
+      search: "Chercher un calcul",
+      none: "Aucun calcul ne correspond.",
       optional: "facultatif",
       run: "Calculer",
       running: "Calcul…",
@@ -256,6 +260,8 @@ export const messages: Record<Locale, Messages> = {
       title: "Calculators",
       intro: "Every calculation shows its formula, inputs and sources. A value that two sources do not confirm is refused, never estimated.",
       choose: "Calculation",
+      search: "Find a calculation",
+      none: "No calculation matches.",
       optional: "optional",
       run: "Calculate",
       running: "Calculating…",
@@ -367,6 +373,8 @@ export const messages: Record<Locale, Messages> = {
       title: "Calculadoras",
       intro: "Cada cálculo muestra su fórmula, sus datos y sus fuentes. Un valor no confirmado por dos fuentes se rechaza, nunca se estima.",
       choose: "Cálculo",
+      search: "Buscar un cálculo",
+      none: "Ningún cálculo coincide.",
       optional: "opcional",
       run: "Calcular",
       running: "Calculando…",

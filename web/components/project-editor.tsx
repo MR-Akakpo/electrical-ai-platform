@@ -2,10 +2,12 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
+import { refusal } from "@/i18n/errors";
 import type { Locale } from "@/i18n/messages";
 import { fill, projectText, type ProjectText } from "@/i18n/project";
-import { VALUES, pick } from "@/i18n/tools";
+import { VALUES, fieldLabel, pick } from "@/i18n/tools";
 
+import { Menu } from "./menu";
 import { Diagram, deviceLabel } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
@@ -86,6 +88,13 @@ function enumOf(schema: unknown): string[] {
 function fmt(value: number | null | undefined, locale: Locale, digits = 1): string {
   if (value === null || value === undefined) return "–";
   return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+}
+
+/** Field of the project named with its board or load: "Pompe, Longueur (m)". */
+function requestLabel(path: (string | number)[], request: object, locale: Locale): string {
+  const list = (request as Record<string, unknown>)[String(path[0])];
+  const item = Array.isArray(list) ? (list[Number(path[1])] as { name?: string } | undefined) : undefined;
+  return [item?.name, fieldLabel(path, locale)].filter(Boolean).join(", ");
 }
 
 /** Engine check texts use a decimal point: shown with the locale's separator. */
@@ -189,14 +198,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         });
         const data: unknown = await response.json();
         if (!response.ok) {
-          const detail = (data as { detail?: unknown }).detail;
-          setError(
-            typeof detail === "string"
-              ? detail
-              : Array.isArray(detail)
-                ? detail.map((d: { loc?: unknown[]; msg?: string }) => `${(d.loc ?? []).slice(1).join(" › ")} : ${d.msg ?? ""}`).join(" · ")
-                : String(response.status),
-          );
+          setError(refusal(data, locale, (path) => requestLabel(path, payload(state), locale)) ?? String(response.status));
         } else {
           setResult(data as ProjectResult);
           setError(null);
@@ -211,7 +213,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [state, apiUrl, duplicate]);
+  }, [state, apiUrl, duplicate, locale]);
 
   const results = useMemo(() => new Map((result?.elements ?? []).map((e) => [e.name, e])), [result]);
   const item = state.items.find((i) => i.id === selected) ?? null;
@@ -371,27 +373,23 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   return (
     <>
       <div className="project-toolbar no-print">
-        <button type="button" onClick={undo} disabled={!canUndo} title="Ctrl+Z" aria-keyshortcuts="Control+Z">
-          {text.undo}
-        </button>
-        <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
-          {text.redo}
-        </button>
-        <button type="button" onClick={() => replaceProject(exampleProject())}>
-          {text.example}
-        </button>
-        <button type="button" onClick={() => replaceProject(blankProject())}>
-          {text.blank}
-        </button>
-        <button type="button" onClick={() => setPasting((p) => !p)} aria-expanded={pasting}>
-          {text.paste}
-        </button>
-        <button type="button" onClick={exportJson}>
-          {text.exportJson}
-        </button>
-        <button type="button" onClick={() => fileInput.current?.click()}>
-          {text.importJson}
-        </button>
+        <Menu label={text.menuProject}>
+          <button type="button" onClick={() => replaceProject(blankProject())}>
+            {text.blank}
+          </button>
+          <button type="button" onClick={() => replaceProject(exampleProject())}>
+            {text.example}
+          </button>
+          <button type="button" onClick={() => fileInput.current?.click()}>
+            {text.importJson}
+          </button>
+          <button type="button" onClick={exportJson}>
+            {text.exportJson}
+          </button>
+          <button type="button" onClick={() => baselineInput.current?.click()}>
+            {text.compare}
+          </button>
+        </Menu>
         <input
           ref={fileInput}
           type="file"
@@ -403,9 +401,6 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             e.target.value = "";
           }}
         />
-        <button type="button" onClick={() => baselineInput.current?.click()}>
-          {text.compare}
-        </button>
         <input
           ref={baselineInput}
           type="file"
@@ -417,20 +412,31 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             e.target.value = "";
           }}
         />
-        <button type="button" onClick={exportCsv} disabled={!result || stale}>
-          {text.exportCsv}
+        <button type="button" onClick={() => setPasting((p) => !p)} aria-expanded={pasting}>
+          {text.paste}
         </button>
-        <button type="button" onClick={exportQuantities} disabled={!result || stale}>
-          {text.exportQuantities}
+        <button type="button" onClick={undo} disabled={!canUndo} title="Ctrl+Z" aria-keyshortcuts="Control+Z">
+          {text.undo}
         </button>
-        <button type="button" onClick={exportDxf} disabled={!result || stale}>
-          {text.exportDxf}
+        <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
+          {text.redo}
         </button>
+        <span className="project-saved">{text.saved}</span>
+        <Menu label={text.menuExport}>
+          <button type="button" onClick={exportCsv} disabled={!result || stale}>
+            {text.exportCsv}
+          </button>
+          <button type="button" onClick={exportQuantities} disabled={!result || stale}>
+            {text.exportQuantities}
+          </button>
+          <button type="button" onClick={exportDxf} disabled={!result || stale}>
+            {text.exportDxf}
+          </button>
+        </Menu>
         <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
           {text.print}
         </button>
       </div>
-      <p className="project-saved no-print">{text.saved}</p>
 
       {pasting && (
         <PastePanel

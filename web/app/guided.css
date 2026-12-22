@@ -345,6 +345,60 @@
   color: var(--muted);
 }
 
+.g-town,
+.g-site {
+  margin-bottom: 16px;
+}
+
+.g-town .g-field {
+  max-width: 420px;
+}
+
+.g-towns {
+  max-width: 420px;
+  margin: 8px 0 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.g-towns button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.g-towns button:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.g-towns small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.g-site {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.g-site p {
+  margin: 4px 0 0;
+}
+
 .g-problem {
   margin: 12px 0;
   padding: 12px 14px;
