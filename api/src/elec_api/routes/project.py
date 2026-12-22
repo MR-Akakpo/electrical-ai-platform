@@ -21,6 +21,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 from elec_api.routes.calculations import (
+    DWELLING_KEYS,
     GROUPING_KEYS,
     SUPPLY_KEYS,
     USE_KEYS,
@@ -148,6 +149,9 @@ class ProjectLoadIn(BaseModel):
     starting_current_ratio: float | None = Field(default=None, ge=1, le=20)
     starting_power_factor: float | None = Field(default=None, gt=0, le=1)
     starting_drop_limit_percent: float | None = Field(default=None, gt=0, le=50)
+    # NF C 15-100 dwellings (part 7-771)
+    dwelling_circuit: str | None = Field(default=None, json_schema_extra=DWELLING_KEYS)
+    points: int | None = Field(default=None, ge=1, le=100)
 
 
 class ProjectGeneratorIn(BaseModel):
@@ -172,6 +176,7 @@ class ProjectIn(BaseModel):
     earth_resistance_ohm: float | None = Field(default=None, gt=0)
     target_power_factor: float | None = Field(default=None, gt=0, le=1)
     generator: ProjectGeneratorIn | None = None
+    standard: Literal["iec", "nf_c_15_100"] = "iec"
 
 
 class ProjectDeviceOut(BaseModel):
@@ -277,6 +282,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
         earth_resistance_ohm=body.earth_resistance_ohm,
         target_power_factor=body.target_power_factor,
         generator=Generator(**body.generator.model_dump()) if body.generator else None,
+        standard=body.standard,
     )
     result = design_project(project)
     summary = result.summary

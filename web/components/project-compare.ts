@@ -3,6 +3,7 @@
  * did to the results (device, section, voltage drop, fault level, compliance). */
 
 import type { Locale } from "@/i18n/messages";
+import { VALUES, pick } from "@/i18n/tools";
 
 import type { ElementResult, Item, ProjectResult, ProjectState } from "./project-model";
 
@@ -48,6 +49,9 @@ function inputsOf(state: ProjectState, item: Item, locale: Locale): Record<strin
     powerFactor: num(item.power_factor, locale),
     phases: String(item.phases),
     utilisation: num(item.utilisation_factor, locale),
+    ...(item.dwelling_circuit
+      ? { dwelling: pick(VALUES[item.dwelling_circuit], locale) ?? item.dwelling_circuit, points: item.points ? String(item.points) : "–" }
+      : {}),
   };
 }
 
@@ -81,6 +85,7 @@ export function compareProjects(baseline: Baseline, state: ProjectState, result:
     ukr: `${num(s.ukr, locale)} %`,
     lvVoltage: `${num(s.lv_v, locale, 0)} V`,
     earthing: s.earthing,
+    standard: s.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364",
     mvFault: `${num(s.mv_sc_max_ka, locale)} / ${num(s.mv_sc_min_ka, locale)} kA`,
   });
   const before = new Map(baseline.state.items.map((i) => [i.name.trim(), i]));

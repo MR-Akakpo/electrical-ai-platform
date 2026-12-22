@@ -164,3 +164,25 @@ def test_project_backup_generator() -> None:
     assert any(c["key"] == "backup_fault_trip" for c in pump["checks"])
     bad = client.post("/projects/design", json={**BODY, "generator": {**gen, "board": "X"}})
     assert bad.status_code == 422
+
+
+def test_project_nf_c_15_100_dwelling_circuit() -> None:
+    plugs = {
+        "name": "Plugs",
+        "board": "TD1",
+        "power_w": 1_500,
+        "power_factor": 1,
+        "phases": 1,
+        "length_m": 20,
+        "laying": {"method": "B1"},
+        "dwelling_circuit": "sockets 16 A on 2.5 mm²",
+        "points": 13,
+    }
+    body = {**BODY, "loads": [*BODY["loads"], plugs], "standard": "nf_c_15_100"}  # type: ignore[list-item]
+    data = client.post("/projects/design", json=body).json()
+    element = next(e for e in data["elements"] if e["name"] == "Plugs")
+    assert element["section_mm2"] == 2.5
+    points = next(c for c in element["checks"] if c["key"] == "dwelling_points")
+    assert not points["compliant"]
+    iec = client.post("/projects/design", json={**body, "standard": "iec"})
+    assert iec.status_code == 422
