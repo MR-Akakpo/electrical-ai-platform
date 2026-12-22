@@ -606,3 +606,66 @@ def test_generator_too_small_is_flagged_and_unknown_board_refused() -> None:
     ).compliant
     with pytest.raises(InvalidInputError, match="unknown board"):
         design_project(project(generator=Generator("TGBT-S", 100_000, 400)))
+
+
+SOCKETS_25 = "sockets 16 A on 2.5 mm²"
+DWELLING = (
+    Load("Lights", "TD1", 300, 1.0, 1, 15, B1, use="lighting", dwelling_circuit="lighting"),
+    Load("Plugs", "TD1", 1_500, 1.0, 1, 20, B1, dwelling_circuit=SOCKETS_25, points=10),
+    Load("Plugs2", "TD1", 1_500, 1.0, 1, 20, B1, dwelling_circuit=SOCKETS_25),
+    Load("Motor", "TD1", 15_000, 0.85, 3, 60, C),
+)
+
+
+def test_nf_dwelling_rules_floor_the_section_and_check_breaker_and_points() -> None:
+    result = design_project(project(loads=DWELLING, standard="nf_c_15_100"))
+    plugs = result.element("Plugs")
+    # 1.5 kW needs far less than 2.5 mm² by current-carrying capacity: the
+    # dwelling rule sets the floor.
+    assert plugs.section_mm2 == 2.5
+    keys = {c.key: c for c in plugs.checks}
+    assert keys["dwelling_section"].compliant
+    assert keys["dwelling_breaker"].compliant
+    assert keys["dwelling_points"].compliant
+    assert keys["dwelling_points"].requirement == "≤ 12"
+    lights = result.element("Lights")
+    assert lights.section_mm2 is not None and lights.section_mm2 >= 1.5
+    assert all(c.key != "dwelling_points" for c in lights.checks)  # no tabulated limit
+    plugs2 = result.element("Plugs2")
+    assert any(u == "dwelling circuit: number of points to give" for u in plugs2.unchecked)
+    # NF voltage drop limits: Table 52W, same values as IEC Table G.52.1.
+    assert lights.drop_limit_percent == 6.0  # private LV supply, lighting
+    assert any("52W" in str(s) for s in result.sources)
+
+
+def test_nf_dwelling_breaker_and_points_over_the_limit_fail() -> None:
+    over = (
+        replace(DWELLING[1], rated_current_a=25, points=13),
+        *DWELLING[2:],
+    )
+    plugs = design_project(project(loads=over, standard="nf_c_15_100")).element("Plugs")
+    keys = {c.key: c for c in plugs.checks}
+    assert not keys["dwelling_breaker"].compliant
+    assert not keys["dwelling_points"].compliant
+    assert not plugs.compliant
+
+
+def test_dwelling_circuit_needs_nf_standard_and_a_known_type() -> None:
+    with pytest.raises(InvalidInputError, match="choose that standard"):
+        design_project(project(loads=DWELLING))
+    bad = (replace(DWELLING[0], dwelling_circuit="sauna"), *DWELLING[1:])
+    with pytest.raises(InvalidInputError, match="Unknown dwelling circuit"):
+        design_project(project(loads=bad, standard="nf_c_15_100"))
+    with pytest.raises(InvalidInputError, match="Standard"):
+        design_project(project(standard="bs"))
+
+
+def test_nf_unconfirmed_dwelling_limit_is_reported_unchecked() -> None:
+    ev = Load(
+        "EV", "TD1", 7_000, 1.0, 1, 20, B1, dwelling_circuit="electric vehicle charging point 32 A"
+    )
+    element = design_project(project(loads=(ev, DWELLING[3]), standard="nf_c_15_100")).element("EV")
+    assert any(
+        u == "dwelling circuit: minimum section not confirmed by two sources"
+        for u in element.unchecked
+    )

@@ -127,6 +127,13 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  standard: string;
+  standardIec: string;
+  standardNf: string;
+  dwellingCircuit: string;
+  dwellingNone: string;
+  points: string;
+  dwellingHint: string;
   genBoard: string;
   genKva: string;
   genIkMultiple: string;
@@ -337,6 +344,13 @@ const fr: ProjectText = {
   ok: "conforme",
   ko: "non conforme",
   genTitle: "Groupe électrogène de secours",
+  standard: "Norme du projet",
+  standardIec: "IEC 60364",
+  standardNf: "NF C 15-100",
+  dwellingCircuit: "Circuit de logement (NF C 15-100, 7-771)",
+  dwellingNone: "Aucun (hors logement)",
+  points: "Nombre de points ou de prises",
+  dwellingHint: "Le circuit choisi fixe la section minimale, le calibre maximal et le nombre de points : la plateforme les applique au dimensionnement.",
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -345,6 +359,9 @@ const fr: ProjectText = {
   genHint: "Le moteur vérifie que le groupe tient la charge du tableau secouru et que chaque protection en aval déclenche encore instantanément sur son courant de court-circuit permanent.",
   backupIk: "Icc min. sur groupe",
   checkNames: {
+    dwelling_section: "Section minimale du circuit (7-771)",
+    dwelling_breaker: "Calibre maximal du circuit (7-771)",
+    dwelling_points: "Nombre de points (7-771)",
     generator_loading: "Charge du groupe électrogène",
     backup_fault_trip: "Déclenchement sur groupe (Icc permanent)",
     ib_le_in: "IB ≤ In",
@@ -378,6 +395,10 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "dwelling circuit: number of points to give": "Circuit de logement : nombre de points à renseigner",
+    "dwelling circuit: minimum section not confirmed by two sources": "Circuit de logement : section minimale non confirmée par deux sources, non vérifiée",
+    "dwelling circuit: maximum breaker rating not confirmed by two sources": "Circuit de logement : calibre maximal non confirmé par deux sources, non vérifié",
+    "dwelling circuit: maximum number of points not confirmed by two sources": "Circuit de logement : nombre de points maximal non confirmé par deux sources, non vérifié",
     "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
       "Secours : un défaut phase-neutre sur le groupe demande ses réactances homopolaire et inverse (fiche constructeur)",
     "thermal withstand: I²t of the device (manufacturer data)":
@@ -417,7 +438,7 @@ const fr: ProjectText = {
   compareSupply: "Alimentation",
   compareComputing: "Recalcul de l'indice précédent…",
   compareHeader: ["Élément", "Modification", "Données modifiées", "Effet sur les résultats"],
-  compareFields: { parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
+  compareFields: { standard: "Norme", dwelling: "Circuit de logement", points: "Points", parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
   compareValues: { compliant: "conforme", notCompliant: "non conforme", refused: "refusé", copper: "cuivre", aluminium: "aluminium" },
   importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
   importDetected: "Colonnes reconnues (modifiables)",
@@ -618,6 +639,13 @@ const en: ProjectText = {
   ok: "compliant",
   ko: "not compliant",
   genTitle: "Backup generator set",
+  standard: "Project standard",
+  standardIec: "IEC 60364",
+  standardNf: "NF C 15-100",
+  dwellingCircuit: "Dwelling circuit (NF C 15-100, 7-771)",
+  dwellingNone: "None (not a dwelling)",
+  points: "Number of points or sockets",
+  dwellingHint: "The circuit type sets the minimum section, the maximum breaker rating and the number of points: the platform applies them when sizing.",
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -626,6 +654,9 @@ const en: ProjectText = {
   genHint: "The engine checks that the generator carries the load of the backed-up board and that every device downstream still trips instantaneously on its sustained fault current.",
   backupIk: "Min. fault current on generator",
   checkNames: {
+    dwelling_section: "Minimum circuit section (7-771)",
+    dwelling_breaker: "Maximum circuit breaker rating (7-771)",
+    dwelling_points: "Number of points (7-771)",
     generator_loading: "Generator loading",
     backup_fault_trip: "Tripping on the generator (sustained fault current)",
     ib_le_in: "IB ≤ In",
@@ -658,6 +689,10 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "dwelling circuit: number of points to give": "Dwelling circuit: number of points to enter",
+    "dwelling circuit: minimum section not confirmed by two sources": "Dwelling circuit: minimum section not confirmed by two sources, not checked",
+    "dwelling circuit: maximum breaker rating not confirmed by two sources": "Dwelling circuit: maximum breaker rating not confirmed by two sources, not checked",
+    "dwelling circuit: maximum number of points not confirmed by two sources": "Dwelling circuit: maximum number of points not confirmed by two sources, not checked",
     "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
       "Backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)",
     "thermal withstand: I²t of the device (manufacturer data)":
@@ -697,7 +732,7 @@ const en: ProjectText = {
   compareSupply: "Supply",
   compareComputing: "Recomputing the previous revision…",
   compareHeader: ["Item", "Change", "Data changed", "Effect on the results"],
-  compareFields: { parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
+  compareFields: { standard: "Standard", dwelling: "Dwelling circuit", points: "Points", parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
   compareValues: { compliant: "compliant", notCompliant: "not compliant", refused: "refused", copper: "copper", aluminium: "aluminium" },
   importFile: "Open an Excel (.xlsx) or CSV file",
   importDetected: "Columns recognised (editable)",
@@ -898,6 +933,13 @@ const es: ProjectText = {
   ok: "conforme",
   ko: "no conforme",
   genTitle: "Grupo electrógeno de emergencia",
+  standard: "Norma del proyecto",
+  standardIec: "IEC 60364",
+  standardNf: "NF C 15-100",
+  dwellingCircuit: "Circuito de vivienda (NF C 15-100, 7-771)",
+  dwellingNone: "Ninguno (fuera de vivienda)",
+  points: "Número de puntos o tomas",
+  dwellingHint: "El tipo de circuito fija la sección mínima, el calibre máximo y el número de puntos: la plataforma los aplica al dimensionar.",
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",
@@ -906,6 +948,9 @@ const es: ProjectText = {
   genHint: "El motor comprueba que el grupo soporta la carga del cuadro socorrido y que cada protección aguas abajo sigue disparando instantáneamente con su corriente de cortocircuito permanente.",
   backupIk: "Icc mín. con grupo",
   checkNames: {
+    dwelling_section: "Sección mínima del circuito (7-771)",
+    dwelling_breaker: "Calibre máximo del circuito (7-771)",
+    dwelling_points: "Número de puntos (7-771)",
     generator_loading: "Carga del grupo electrógeno",
     backup_fault_trip: "Disparo con el grupo (Icc permanente)",
     ib_le_in: "IB ≤ In",
@@ -939,6 +984,10 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "dwelling circuit: number of points to give": "Circuito de vivienda: número de puntos por indicar",
+    "dwelling circuit: minimum section not confirmed by two sources": "Circuito de vivienda: sección mínima no confirmada por dos fuentes, no verificada",
+    "dwelling circuit: maximum breaker rating not confirmed by two sources": "Circuito de vivienda: calibre máximo no confirmado por dos fuentes, no verificado",
+    "dwelling circuit: maximum number of points not confirmed by two sources": "Circuito de vivienda: número máximo de puntos no confirmado por dos fuentes, no verificado",
     "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
       "Socorro: un defecto fase-neutro en el grupo requiere sus reactancias homopolar e inversa (ficha del fabricante)",
     "thermal withstand: I²t of the device (manufacturer data)":
@@ -978,7 +1027,7 @@ const es: ProjectText = {
   compareSupply: "Alimentación",
   compareComputing: "Recalculando el índice anterior…",
   compareHeader: ["Elemento", "Cambio", "Datos modificados", "Efecto en los resultados"],
-  compareFields: { parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
+  compareFields: { standard: "Norma", dwelling: "Circuito de vivienda", points: "Puntos", parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
   compareValues: { compliant: "conforme", notCompliant: "no conforme", refused: "rechazado", copper: "cobre", aluminium: "aluminio" },
   importFile: "Abrir un archivo Excel (.xlsx) o CSV",
   importDetected: "Columnas reconocidas (modificables)",

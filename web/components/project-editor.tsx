@@ -61,8 +61,8 @@ import {
 import { HEADER_KEY, ProjectReport, nextRevisionIndex, readHeader, toHeader, type Header } from "./project-report";
 import { messages } from "@/i18n/messages";
 
-type Enums = { grouping: string[]; uses: string[]; supplies: string[] };
-const NO_ENUMS: Enums = { grouping: [], uses: ["other uses", "lighting"], supplies: [] };
+type Enums = { grouping: string[]; uses: string[]; supplies: string[]; dwelling: string[] };
+const NO_ENUMS: Enums = { grouping: [], uses: ["other uses", "lighting"], supplies: [], dwelling: [] };
 
 function subscribeNothing() {
   return () => {};
@@ -148,6 +148,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
           grouping: enumOf(s.ProjectLayingIn?.properties.grouping_arrangement),
           uses: enumOf(s.ProjectLoadIn?.properties.use),
           supplies: enumOf(s.ProjectIn?.properties.installation_type),
+          dwelling: enumOf(s.ProjectLoadIn?.properties.dwelling_circuit),
         });
       })
       .catch(() => undefined);
@@ -877,9 +878,19 @@ function SupplyForm({
   return (
     <details className="panel-block">
       <summary>
-        {text.supply} : {fmt(supply.kva, locale, 0)} kVA · {supply.earthing}
+        {text.supply} : {fmt(supply.kva, locale, 0)} kVA · {supply.earthing} · {supply.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364"}
       </summary>
       <div className="fields">
+        <Field label={text.standard}>
+          <Select
+            value={supply.standard ?? "iec"}
+            options={[
+              { value: "iec" as const, label: text.standardIec },
+              { value: "nf_c_15_100" as const, label: text.standardNf },
+            ]}
+            onChange={(v) => onChange({ standard: v })}
+          />
+        </Field>
         <Field label={text.transformerKva}>
           <NumberInput value={supply.kva} min={1} onChange={(v) => v && onChange({ kva: v })} />
         </Field>
@@ -1312,6 +1323,35 @@ function ItemPanel({
             <Field label={text.use}>
               <Select value={item.use} options={enums.uses.map((u) => ({ value: u, label: label(u, locale) }))} onChange={(v) => set({ use: v })} />
             </Field>
+            {state.supply.standard === "nf_c_15_100" && enums.dwelling.length > 0 && (
+              <>
+                <Field label={text.dwellingCircuit}>
+                  <Select
+                    value={item.dwelling_circuit ?? ""}
+                    options={[
+                      { value: "", label: text.dwellingNone },
+                      ...enums.dwelling
+                        .filter((d) => d.includes("three-phase") === (item.phases === 3))
+                        .map((d) => ({ value: d, label: label(d, locale) })),
+                    ]}
+                    onChange={(v) =>
+                      set({
+                        dwelling_circuit: v || null,
+                        ...(v === "lighting" ? { use: "lighting" } : v ? { use: "other uses" } : {}),
+                      })
+                    }
+                  />
+                </Field>
+                {item.dwelling_circuit && (
+                  <>
+                    <Field label={text.points}>
+                      <NumberInput value={item.points ?? null} min={1} max={100} optional onChange={(v) => set({ points: v })} />
+                    </Field>
+                    <p className="hint">{text.dwellingHint}</p>
+                  </>
+                )}
+              </>
+            )}
           </>
         )}
         <Field label={text.length}>

@@ -132,6 +132,8 @@ export function ProjectReport({
               <dd>{current.index}</dd>
             </>
           )}
+          <dt>{text.standard}</dt>
+          <dd>{s.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364"}</dd>
           <dt>{labels.date}</dt>
           <dd>{date}</dd>
         </dl>

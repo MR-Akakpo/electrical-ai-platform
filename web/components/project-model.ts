@@ -98,6 +98,9 @@ export type LoadItem = {
   starting_current_ratio?: number | null;
   starting_power_factor?: number | null;
   starting_drop_limit_percent?: number | null;
+  // NF C 15-100 dwellings (part 7-771): circuit type and number of points
+  dwelling_circuit?: string | null;
+  points?: number | null;
 };
 
 export type Item = BoardItem | LoadItem;
@@ -116,7 +119,10 @@ export type Supply = {
   ra_ohm: number | null;
   target_pf?: number | null;
   generator?: GeneratorData | null; // backup supply
+  standard?: ProjectStandard; // absent: IEC 60364
 };
+
+export type ProjectStandard = "iec" | "nf_c_15_100";
 
 /** Backup generator set, from its data sheet: the sustained short-circuit
  * current is entered as a multiple of its rated current (excitation system). */
@@ -418,12 +424,15 @@ export function payload(state: ProjectState) {
       starting_current_ratio: l.starting_current_ratio ?? null,
       starting_power_factor: l.starting_current_ratio ? (l.starting_power_factor ?? null) : null,
       starting_drop_limit_percent: l.starting_current_ratio ? (l.starting_drop_limit_percent ?? null) : null,
+      dwelling_circuit: s.standard === "nf_c_15_100" ? (l.dwelling_circuit ?? null) : null,
+      points: s.standard === "nf_c_15_100" && l.dwelling_circuit ? (l.points ?? null) : null,
     })),
     installation_type: s.installation_type,
     earthing: s.earthing,
     rcd_residual_current_a: s.earthing === "TT" && s.rcd_ma ? s.rcd_ma / 1000 : null,
     earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
     target_power_factor: s.target_pf ?? null,
+    standard: s.standard ?? "iec",
     generator:
       s.generator && nameOf.get(s.generator.board)
         ? {

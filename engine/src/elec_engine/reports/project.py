@@ -33,6 +33,9 @@ length, laying). The engine proposes, for every cable:
 9. the selectivity of every device against the feeder device of its board,
    from settings alone (reported, not a compliance criterion: a tested limit
    from the manufacturers' tables can only extend it).
+10. under NF C 15-100, the Table 52W drop limits and, for dwelling circuits
+    (part 7-771), the minimum section as a floor of the sizing, and the
+    maximum breaker rating and number of points as checks.
 
 Every change the engine makes to its first proposal is recorded as a
 correction, and every check it cannot make is listed as unchecked: nothing is
@@ -71,7 +74,11 @@ from elec_engine.calculations.power_balance import standard_transformer_rating
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
 from elec_engine.calculations.short_circuit import cable_impedance_hot
 from elec_engine.core.citation import Source, Traced
-from elec_engine.core.errors import ElecEngineError, InvalidInputError
+from elec_engine.core.errors import (
+    ElecEngineError,
+    InvalidInputError,
+    MissingNormativeDataError,
+)
 from elec_engine.data.tables import load_table
 from elec_engine.reports.circuit_note import Check
 from elec_engine.reports.network import OPERATING_TEMPERATURE_C
@@ -93,6 +100,7 @@ from elec_engine.standards.iec.short_circuit import (
     lv_three_phase_min,
 )
 from elec_engine.standards.iec.voltage_drop import DEFAULT_REACTANCE_MOHM_PER_M, check_voltage_drop
+from elec_engine.standards.nf_c_15_100 import voltage_drop as nf_voltage_drop
 
 # Preferred rated currents of IEC 60898-1 circuit-breakers. 6 to 63 A: the
 # Wikipedia list (citing IEC 60898-1) and the Siemens 5SL range agree; 80 to
@@ -244,6 +252,10 @@ class Load:
     starting_current_ratio: float | None = None  # Id / In
     starting_power_factor: float | None = None
     starting_drop_limit_percent: float | None = None
+    # NF C 15-100 dwellings (part 7-771): the circuit type, as the tables name
+    # it, and its number of points or socket-outlets.
+    dwelling_circuit: str | None = None
+    points: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -261,6 +273,60 @@ class Generator:
     subtransient_reactance_percent: float | None = None  # x"d, for Ik" (data sheet)
 
 
+STANDARDS = ("iec", "nf_c_15_100")
+NF_SUPPLY: dict[str, nf_voltage_drop.Supply] = {v: k for k, v in nf_voltage_drop.IEC_KEYS.items()}
+DWELLING_LIMITS = {
+    "min_section": "minimum section",
+    "max_breaker": "maximum breaker rating",
+    "max_points": "maximum number of points",
+}
+DWELLING_TABLES = {
+    "min_section": "nf_c_15_100.dwelling_min_section",
+    "max_breaker": "nf_c_15_100.dwelling_max_breaker",
+    "max_points": "nf_c_15_100.dwelling_max_points",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class DwellingRule:
+    """Limits of a dwelling circuit (NF C 15-100 part 7-771). A limit is None
+    when the circuit has none (not tabulated) or when the two sources do not
+    confirm it; the latter is listed in ``gaps``."""
+
+    circuit: str
+    min_section: Traced[float] | None
+    max_breaker: Traced[float] | None
+    max_points: Traced[float] | None
+    gaps: tuple[str, ...]
+
+
+def dwelling_rule(circuit: str) -> DwellingRule:
+    limits: dict[str, Traced[float] | None] = {}
+    gaps: list[str] = []
+    for key, table_id in DWELLING_TABLES.items():
+        table = load_table(table_id)
+        if circuit not in table.content.axes[0].keys:
+            raise InvalidInputError(f"Unknown dwelling circuit {circuit!r}")
+        flag = table.flag(circuit_type=circuit)
+        try:
+            value = table.lookup(circuit_type=circuit)
+        except MissingNormativeDataError:
+            limits[key] = None
+            if flag is None or flag.reason != "not_tabulated":
+                gaps.append(f"{DWELLING_LIMITS[key]} not confirmed by two sources")
+            continue
+        limits[key] = Traced(
+            value=value,
+            unit=table.content.unit,
+            formula=table_id.split(".", 1)[1],
+            sources=(table.content.source,),
+            inputs=(("circuit", circuit),),
+        )
+    return DwellingRule(
+        circuit, limits["min_section"], limits["max_breaker"], limits["max_points"], tuple(gaps)
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class Project:
     supply: Supply
@@ -273,6 +339,7 @@ class Project:
     earth_resistance_ohm: float | None = None  # TT, RA
     target_power_factor: float | None = None  # for the compensation bank
     generator: Generator | None = None  # backup supply
+    standard: str = "iec"  # "iec" (IEC 60364) or "nf_c_15_100"
 
 
 @dataclass(frozen=True, slots=True)
@@ -482,6 +549,7 @@ class _Design:
         self.children: dict[str | None, list[str]] = {}
         self.resistance = load_table(RESISTANCE_TABLE)
         self.sources: list[Source] = list(RATING_SOURCES)
+        self.dwelling: dict[str, DwellingRule] = {}
 
     # -- structure
 
@@ -496,6 +564,8 @@ class _Design:
             names.add(load.name)
         if not p.boards:
             raise InvalidInputError("The project needs at least one board")
+        if p.standard not in STANDARDS:
+            raise InvalidInputError(f"Standard: one of {', '.join(STANDARDS)}")
         if p.target_power_factor is not None and not 0 < p.target_power_factor <= 1:
             raise InvalidInputError("The target power factor is in ]0, 1]")
         for board in p.boards:
@@ -514,6 +584,19 @@ class _Design:
                 raise InvalidInputError(f"Load {load.name!r}: length > 0, 0 < ku ≤ 1")
             if load.starting_current_ratio is not None and load.starting_current_ratio < 1:
                 raise InvalidInputError(f"Load {load.name!r}: Id / In is at least 1")
+            if load.points is not None and load.points < 1:
+                raise InvalidInputError(f"Load {load.name!r}: a circuit has at least one point")
+            if load.dwelling_circuit is not None:
+                if p.standard != "nf_c_15_100":
+                    raise InvalidInputError(
+                        f"Load {load.name!r}: dwelling circuits are NF C 15-100 part 7-771, "
+                        "choose that standard for the project"
+                    )
+                if load.phases != 1 and "three-phase" not in load.dwelling_circuit:
+                    raise InvalidInputError(
+                        f"Load {load.name!r}: {load.dwelling_circuit!r} is a single-phase circuit"
+                    )
+                self.dwelling[load.name] = dwelling_rule(load.dwelling_circuit)
             if load.starting_power_factor is not None and not 0 < load.starting_power_factor <= 1:
                 raise InvalidInputError(f"Load {load.name!r}: cos φ at start in ]0, 1]")
             self.children.setdefault(load.board, []).append(load.name)
@@ -717,6 +800,24 @@ class _Design:
         p = self.project
         if cable.length_m == 0:
             cable.drop = 0.0
+        elif p.standard == "nf_c_15_100":
+            supply = NF_SUPPLY.get(p.installation_type)
+            if supply is None:
+                raise InvalidInputError(f"Unknown installation type {p.installation_type!r}")
+            vd = nf_voltage_drop.check_voltage_drop(
+                cable.ib / cable.parallel,
+                cable.length_m,
+                cable.voltage_v,
+                cable.system,
+                cable.laying.conductor_material,
+                cable.section,
+                cable.power_factor,
+                supply,
+                "lighting" if cable.use == "lighting" else "other",
+            )
+            cable.drop = vd.drop.percent.value + self.neutral_drop(cable)
+            cable.limit = vd.limit.value
+            self.sources.extend(vd.drop.volts.sources + vd.limit.sources)
         else:
             vd = check_voltage_drop(
                 cable.ib / cable.parallel,
@@ -880,7 +981,7 @@ class _Design:
             cable = self.cables[name]
             try:
                 if cable.imposed_section is None:
-                    self.size(cable, 0.0)
+                    self.size(cable, self._floor(cable))
                 else:
                     n = cable.imposed_parallel or 1
                     self.size(cable, 0.0, n)
@@ -931,6 +1032,56 @@ class _Design:
                         break
             if not moved:
                 break
+
+    def _floor(self, cable: _Cable) -> float:
+        """Smallest section a rule imposes: NF C 15-100 7-771 for dwellings."""
+        rule = self.dwelling.get(cable.name)
+        if rule is None or rule.min_section is None:
+            return 0.0
+        return rule.min_section.value
+
+    def _dwelling_checks(
+        self, cable: _Cable, device: Device, checks: list[Check], unchecked: list[str]
+    ) -> None:
+        rule = self.dwelling.get(cable.name)
+        if rule is None:
+            return
+        load = self.loads[cable.name]
+        for gap in rule.gaps:
+            unchecked.append(f"dwelling circuit: {gap}")
+        if rule.min_section is not None:
+            checks.append(
+                Check(
+                    "dwelling_section",
+                    f"S = {_fmt(cable.section)} mm²",
+                    f"≥ {_fmt(rule.min_section.value)} mm²",
+                    cable.section >= rule.min_section.value - 1e-9,
+                    (rule.min_section,),
+                )
+            )
+        if rule.max_breaker is not None:
+            checks.append(
+                Check(
+                    "dwelling_breaker",
+                    f"In = {_fmt(device.rating_a)} A",
+                    f"≤ {_fmt(rule.max_breaker.value)} A",
+                    device.rating_a <= rule.max_breaker.value + 1e-9,
+                    (rule.max_breaker,),
+                )
+            )
+        if rule.max_points is not None:
+            if load.points is None:
+                unchecked.append("dwelling circuit: number of points to give")
+            else:
+                checks.append(
+                    Check(
+                        "dwelling_points",
+                        f"{load.points} points",
+                        f"≤ {_fmt(rule.max_points.value)}",
+                        load.points <= rule.max_points.value,
+                        (rule.max_points,),
+                    )
+                )
 
     def _device_alternative(self, cable: _Cable, device: Device) -> Correction | None:
         """Setting that would have kept the section sized on Iz.
@@ -1123,6 +1274,10 @@ class _Design:
         for cable in self.cables.values():
             for trace in cable.traces:
                 sources.extend(trace.sources)
+        for rule in self.dwelling.values():
+            for limit in (rule.min_section, rule.max_breaker, rule.max_points):
+                if limit is not None:
+                    sources.extend(limit.sources)
         for element in elements:
             if element.arc_flash is not None:
                 sources.extend(element.arc_flash.incident_energy.sources)
@@ -1501,6 +1656,7 @@ class _Design:
         if alternative is not None:
             corrections.append(alternative)
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
+        self._dwelling_checks(cable, device, checks, unchecked)
         backup_ik = self._backup(cable, device, checks, unchecked)
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)

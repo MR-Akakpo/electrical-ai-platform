@@ -483,6 +483,28 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   - les pouvoirs de coupure en secours, si l'Icc subtransitoire du groupe (In/x"d) dépasse celui
     du réseau.
 
+## Projet complet en NF C 15-100 (ajouté le 22/12/2026)
+
+- **Choix de la norme du projet** : IEC 60364 ou NF C 15-100, dans l'alimentation. La norme
+  figure dans le cartouche de la note de calcul et dans la comparaison d'indices.
+- **Ce qui ne change pas** : la NF C 15-100 reprend les intensités admissibles, les facteurs de
+  correction, les temps de coupure et la section du PE de la CEI 60364. Le moteur garde donc le
+  cœur IEC recoupé pour ces calculs, sans nouvelle valeur.
+- **Chute de tension** : les limites viennent du tableau 52W de la NF C 15-100, avec ses deux
+  sources libres. Elles sont identiques à celles du tableau G.52.1 de la CEI :
+  - réseau public : 3 % pour l'éclairage, 5 % pour les autres usages ;
+  - poste privé : 6 % et 8 %.
+- **Circuits de logement (partie 7-771)** : pour chaque départ, l'ingénieur peut choisir le type
+  de circuit et donner son nombre de points. Les trois tables recoupées ci-dessous s'appliquent
+  alors au projet :
+  - la section minimale est un plancher du dimensionnement : la plateforme ne propose jamais
+    moins ;
+  - le calibre maximal est vérifié ; un départ dont le courant d'emploi dépasse ce calibre est
+    déclaré non conforme, il faut le scinder ;
+  - le nombre de points est vérifié ; s'il manque, il est signalé à renseigner.
+- **Refus** : une limite que les deux sources ne confirment pas n'est pas vérifiée et apparaît
+  comme telle. Un circuit de logement n'est accepté que dans un projet en NF C 15-100.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et
