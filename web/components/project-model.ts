@@ -156,6 +156,7 @@ export type ElementResult = {
   parent: string | null;
   compliant: boolean;
   refused: string | null;
+  refused_translations?: Partial<Record<string, string>>;
   ib_a: number | null;
   device: Device | null;
   section_mm2: number | null; // per cable
@@ -181,6 +182,7 @@ export type ElementResult = {
   apparent_kva?: number | null;
   arc_flash?: ArcFlashResult | null; // boards
   arc_flash_refused?: string | null;
+  arc_flash_refused_translations?: Partial<Record<string, string>>;
   backup_ik3_min_a?: number | null;
   ups_ik_min_a?: number | null;
   checks: Check[];

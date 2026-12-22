@@ -534,6 +534,9 @@ dd {
 
 .project-toolbar button,
 .project-panel button,
+.library button,
+.review button:not(.link),
+.compare-panel button,
 .paste-panel button {
   font: inherit;
   font-size: 0.9rem;

@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 import { refusal } from "@/i18n/errors";
+import { workspaceText } from "@/i18n/workspace";
 import type { Locale } from "@/i18n/messages";
 import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, fieldLabel, pick } from "@/i18n/tools";
@@ -11,6 +12,10 @@ import { Menu } from "./menu";
 import { Diagram, deviceLabel, placeAll } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
+import { designProject } from "./project-api";
+import { BASELINE_KEY, startProject } from "./project-library";
+import { LibraryDialog } from "./project-library-dialog";
+import { ProjectReview } from "./project-review";
 import { CircuitTable, type CellPatch } from "./project-table";
 import { DiagramFrame, ViewSwitch, savedView, type ViewName } from "./project-view";
 import { useHistory } from "./use-history";
@@ -104,6 +109,11 @@ function decimals(textValue: string, locale: Locale): string {
   return locale === "en" ? textValue : textValue.replace(/(\d)\.(\d)/g, "$1,$2");
 }
 
+/** Brings a part of the screen into sight once it is drawn. */
+function reveal(selector: string) {
+  window.setTimeout(() => document.querySelector(selector)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
+}
+
 function label(value: string, locale: Locale): string {
   return pick(VALUES[value], locale) ?? value;
 }
@@ -112,16 +122,15 @@ export function ProjectEditor({ apiUrl, locale }: { apiUrl: string; locale: Loca
   // The saved project lives in this browser: render it only once mounted.
   const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const text = projectText[locale];
+  const [session, setSession] = useState(0); // another project: a new editor, with its own history
   return (
     <section className="project" aria-labelledby="project-title">
       <h2 id="project-title">{text.title}</h2>
       <p className="no-print">{text.intro}</p>
-      {mounted ? <Editor apiUrl={apiUrl} locale={locale} text={text} /> : <p>{text.computing}</p>}
+      {mounted ? <Editor key={session} apiUrl={apiUrl} locale={locale} text={text} onSwitch={() => setSession((n) => n + 1)} /> : <p>{text.computing}</p>}
     </section>
   );
 }
-
-const BASELINE_KEY = "baseline-v1";
 
 function readBaseline(): Baseline | null {
   try {
@@ -134,7 +143,8 @@ function readBaseline(): Baseline | null {
   }
 }
 
-function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text: ProjectText }) {
+function Editor({ apiUrl, locale, text, onSwitch }: { apiUrl: string; locale: Locale; text: ProjectText; onSwitch: () => void }) {
+  const work = workspaceText[locale];
   const { state, set: setState, undo, redo, canUndo, canRedo } = useHistory<ProjectState>(readSaved);
   const [selected, setSelected] = useState<string | null>(() => state.items[0]?.id ?? null);
   const [result, setResult] = useState<ProjectResult | null>(null);
@@ -148,6 +158,8 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   const [baseline, setBaseline] = useState<Baseline | null>(readBaseline);
   const baselineInput = useRef<HTMLInputElement>(null);
   const [view, setView] = useState<ViewName>(savedView);
+  const [library, setLibrary] = useState(false);
+  const [unsaved, setUnsaved] = useState(false);
 
   const duplicate = duplicateName(state);
 
@@ -187,23 +199,23 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
 
   // Save and recalculate after every change (debounced).
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let full = false;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      full = true;
+    }
     if (duplicate) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
+      setUnsaved(full);
       setBusy(true);
       try {
-        const response = await fetch(`${apiUrl}/projects/design`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload(state)),
-          signal: controller.signal,
-        });
-        const data: unknown = await response.json();
-        if (!response.ok) {
-          setError(refusal(data, locale, (path) => requestLabel(path, payload(state), locale)) ?? String(response.status));
+        const answer = await designProject(apiUrl, state, locale, controller.signal);
+        if ("refused" in answer) {
+          setError(refusal(answer.refused, locale, (path) => requestLabel(path, payload(state), locale)) ?? String(answer.status));
         } else {
-          setResult(data as ProjectResult);
+          setResult(answer.result);
           setError(null);
         }
       } catch (e) {
@@ -292,10 +304,14 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     setSelected(target.kind === "load" ? target.board : target.parent);
   }
 
-  function replaceProject(next: ProjectState) {
-    setState(next);
-    setSelected(next.items[0]?.id ?? null);
-    setResult(null);
+  /** The open project goes to the library first. */
+  function replaceProject(next: ProjectState, nextHeader?: Header) {
+    try {
+      startProject(next, nextHeader);
+      onSwitch();
+    } catch {
+      setNotice(work.storageFull);
+    }
   }
 
   function saveHeader(next: Header) {
@@ -330,9 +346,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         const parsed: unknown = JSON.parse(content);
         if (!isProjectState(parsed)) throw new Error("invalid");
         const { header: saved, ...project } = parsed as typeof parsed & { header?: unknown };
-        replaceProject(project);
-        if (saved !== undefined) saveHeader(toHeader(saved));
-        setNotice(null);
+        replaceProject(project, saved === undefined ? undefined : toHeader(saved));
       })
       .catch(() => setNotice(text.importFailed));
   }
@@ -344,14 +358,18 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       const { header: saved, ...project } = parsed as typeof parsed & { header?: unknown };
       const index = toHeader(saved).revisions.at(-1)?.index;
       const label = index || file.name.replace(/\.json$/i, "");
-      setBaseline({ label, state: project, result: null });
-      setNotice(null);
-      const response = await fetch(`${apiUrl}/projects/design`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload(project)),
-      });
-      const computed = response.ok ? ((await response.json()) as ProjectResult) : null;
+      await compareWith(project, label);
+    } catch {
+      setNotice(text.compareFailed);
+    }
+  }
+
+  async function compareWith(project: ProjectState, label: string) {
+    setBaseline({ label, state: project, result: null });
+    setNotice(null);
+    try {
+      const answer = await designProject(apiUrl, project, locale);
+      const computed = "result" in answer ? answer.result : null;
       const next = { label, state: project, result: computed };
       setBaseline(next);
       window.localStorage.setItem(BASELINE_KEY, JSON.stringify(next));
@@ -380,12 +398,16 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   const goToFault = () => {
     const target = firstFault && state.items.find((i) => i.name.trim() === firstFault.name);
     if (target) setSelected(target.id);
+    setView("review");
   };
 
   return (
     <>
       <div className="project-toolbar no-print">
         <Menu label={text.menuProject}>
+          <button type="button" onClick={() => setLibrary(true)}>
+            {work.myProjects}
+          </button>
           <button type="button" onClick={() => replaceProject(blankProject())}>
             {text.blank}
           </button>
@@ -433,6 +455,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
           {text.redo}
         </button>
+        <button type="button" className="project-name" onClick={() => setLibrary(true)} title={work.myProjects}>
+          {header.project || work.unnamed}
+        </button>
         <span className="project-saved">{text.saved}</span>
         <Menu label={text.menuExport}>
           <button type="button" onClick={exportCsv} disabled={!result || stale}>
@@ -449,6 +474,27 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
           {text.print}
         </button>
       </div>
+
+      {library && (
+        <LibraryDialog
+          state={state}
+          header={header}
+          locale={locale}
+          onRename={(project) => saveHeader({ ...header, project })}
+          onSwitch={onSwitch}
+          onCompare={(project, name) => {
+            setLibrary(false);
+            void compareWith(project.state, name);
+            reveal(".compare-panel");
+          }}
+          onClose={() => setLibrary(false)}
+        />
+      )}
+      {unsaved && (
+        <p className="error no-print" role="alert">
+          {work.storageFull}
+        </p>
+      )}
 
       {pasting && (
         <PastePanel
@@ -468,7 +514,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       )}
 
       <div className="project-status no-print" aria-live="polite">
-        <ViewSwitch view={view} onChange={setView} text={text} />
+        <ViewSwitch view={view} onChange={setView} review={counts.ko && !stale ? `${work.review} (${counts.ko})` : work.review} text={text} />
         {busy && <span className="pill">{text.computing}</span>}
         {duplicate && <span className="pill pill-error">{fill(text.duplicateName, { name: duplicate })}</span>}
         {error && !duplicate && <span className="pill pill-error">{text.stale}</span>}
@@ -505,6 +551,26 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             onSelect={setSelected}
             onEdit={editCells}
             onAddLoad={(parent) => add("load", parent)}
+          />
+        ) : view === "review" ? (
+          <ProjectReview
+            state={state}
+            result={result}
+            results={results}
+            stale={stale}
+            locale={locale}
+            text={text}
+            valueLabel={(value) => label(value, locale)}
+            decimals={(value) => decimals(value, locale)}
+            design={async (candidate) => {
+              const answer = await designProject(apiUrl, candidate, locale);
+              return "result" in answer ? answer.result : null;
+            }}
+            onShow={(id) => {
+              setSelected(id);
+              reveal(".item-panel");
+            }}
+            onApply={(next) => setState(next)}
           />
         ) : (
           <DiagramFrame width={diagramWidth} selected={selected} stale={stale} text={text}>
@@ -1343,6 +1409,21 @@ function ItemPanel({
         <span className="kind">{item.kind === "board" ? text.board : text.load}</span>
         <ResultBadge result={result} stale={stale} text={text} />
       </div>
+      {result && !result.refused && !stale && (
+        <dl className="key-results" aria-label={workspaceText[locale].keyResults}>
+          {[
+            ["IB", `${fmt(result.ib_a, locale)} A`],
+            [text.device, deviceLabel(result, locale) || "–"],
+            [text.section, `${times(result.parallel, fmt(result.section_mm2, locale))} mm²`],
+            ["ΔU", `${fmt(result.drop_from_origin_percent, locale, 2)} %`],
+          ].map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <div className="fields">
         <Field label={text.name}>
           <input value={item.name} maxLength={80} onChange={(e) => set({ name: e.target.value })} />

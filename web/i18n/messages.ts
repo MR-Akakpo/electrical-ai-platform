@@ -106,7 +106,7 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   fr: {
     languageName: "Français",
-    title: "Plateforme ouverte de calcul électrique",
+    title: "Calcul et conception électriques",
     tagline:
       "Un cœur IEC, des normes nationales à brancher, et des résultats qui citent toujours leur source.",
     standardsTitle: "Normes disponibles",
@@ -142,7 +142,7 @@ export const messages: Record<Locale, Messages> = {
       value: "Valeur",
       refs: "Réf.",
       sources: "Références",
-      disclaimer: "Calcul établi avec la Plateforme ouverte de calcul électrique. Les valeurs normatives sont calculées ou recoupées entre au moins deux sources gratuites indépendantes, et restent provisoires tant qu'elles n'ont pas été comparées au texte officiel de la norme. Le concepteur reste responsable de la vérification de l'installation.",
+      disclaimer: "Calcul établi avec VOLTANOUR. Les valeurs normatives sont calculées ou recoupées entre au moins deux sources gratuites indépendantes, et restent provisoires tant qu'elles n'ont pas été comparées au texte officiel de la norme. Le concepteur reste responsable de la vérification de l'installation.",
     },
     calculators: {
       title: "Calculateurs",
@@ -219,7 +219,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     languageName: "English",
-    title: "Open electrical design platform",
+    title: "Electrical calculation and design",
     tagline: "An IEC core, pluggable national standards, and results that always cite their source.",
     standardsTitle: "Available standards",
     standardsIntro: "Each project picks its standard. National modules build on the IEC core.",
@@ -254,7 +254,7 @@ export const messages: Record<Locale, Messages> = {
       value: "Value",
       refs: "Ref.",
       sources: "References",
-      disclaimer: "Calculated with the Open Electrical Calculation Platform. Normative values are computed or cross-checked between at least two independent free sources and remain provisional until compared with the official text of the standard. The designer remains responsible for verifying the installation.",
+      disclaimer: "Calculated with VOLTANOUR. Normative values are computed or cross-checked between at least two independent free sources and remain provisional until compared with the official text of the standard. The designer remains responsible for verifying the installation.",
     },
     calculators: {
       title: "Calculators",
@@ -331,7 +331,7 @@ export const messages: Record<Locale, Messages> = {
   },
   es: {
     languageName: "Español",
-    title: "Plataforma abierta de cálculo eléctrico",
+    title: "Cálculo y diseño eléctricos",
     tagline:
       "Un núcleo IEC, normas nacionales conectables y resultados que siempre citan su fuente.",
     standardsTitle: "Normas disponibles",
@@ -367,7 +367,7 @@ export const messages: Record<Locale, Messages> = {
       value: "Valor",
       refs: "Ref.",
       sources: "Referencias",
-      disclaimer: "Cálculo realizado con la Plataforma abierta de cálculo eléctrico. Los valores normativos se calculan o contrastan entre al menos dos fuentes gratuitas independientes y siguen siendo provisionales hasta compararlos con el texto oficial de la norma. El proyectista sigue siendo responsable de verificar la instalación.",
+      disclaimer: "Cálculo realizado con VOLTANOUR. Los valores normativos se calculan o contrastan entre al menos dos fuentes gratuitas independientes y siguen siendo provisionales hasta compararlos con el texto oficial de la norma. El proyectista sigue siendo responsable de verificar la instalación.",
     },
     calculators: {
       title: "Calculadoras",

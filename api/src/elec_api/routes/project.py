@@ -21,6 +21,7 @@ from elec_engine.reports.project import (
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
+from elec_api.messages import translate
 from elec_api.routes.calculations import (
     DWELLING_KEYS,
     GROUPING_KEYS,
@@ -219,6 +220,7 @@ class ProjectElementOut(BaseModel):
     parent: str | None
     compliant: bool
     refused: str | None
+    refused_translations: dict[str, str]  # French and Spanish
     ib_a: float | None
     device: ProjectDeviceOut | None
     section_mm2: float | None
@@ -244,6 +246,7 @@ class ProjectElementOut(BaseModel):
     apparent_kva: float | None
     arc_flash: ProjectArcFlashOut | None
     arc_flash_refused: str | None
+    arc_flash_refused_translations: dict[str, str]
     backup_ik3_min_a: float | None
     ups_ik_min_a: float | None
     checks: list[CheckOut]
@@ -328,6 +331,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 parent=e.parent,
                 compliant=e.compliant,
                 refused=e.refused,
+                refused_translations=translate(e.refused or ""),
                 ib_a=e.ib_a,
                 device=None
                 if e.device is None
@@ -369,6 +373,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 apparent_kva=e.apparent_kva,
                 arc_flash=ProjectArcFlashOut.of(e),
                 arc_flash_refused=e.arc_flash_refused,
+                arc_flash_refused_translations=translate(e.arc_flash_refused or ""),
                 backup_ik3_min_a=e.backup_ik3_min_a,
                 ups_ik_min_a=e.ups_ik_min_a,
                 checks=[
