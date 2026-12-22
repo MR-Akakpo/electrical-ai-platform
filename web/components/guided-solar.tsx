@@ -17,6 +17,7 @@ import {
   type Source,
   type Traced,
 } from "@/components/guided-ui";
+import { SunPicker, siteHours, siteName, type Site } from "@/components/sun-picker";
 import { APPLIANCES, C, S, SOLAR_ADVICE, SOLAR_ASSUMPTIONS, say } from "@/i18n/guided";
 import type { Locale } from "@/i18n/messages";
 
@@ -82,16 +83,24 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
   const [rows, setRows] = useState<Row[]>([]);
   const [form, setForm] = useState<Form>(INITIAL);
   const [sample, setSample] = useState(false);
+  const [site, setSite] = useState<Site | null>(null);
   const body = request(rows, form);
   const { answer, stale, retry } = useAnswer<Result>(`${apiUrl}/guided/off-grid`, body);
   const t = (text: Parameters<typeof say>[0], params?: Record<string, string>) => say(text, locale, params);
   const field = (key: keyof Form) => ({
     value: form[key],
     onChange: (v: string) => {
-      if (key === "psh") setSample(false); // the one figure that depends on the place
+      if (key === "psh") {
+        setSample(false); // the one figure that depends on the place
+        setSite(null);
+      }
       setForm((f) => ({ ...f, [key]: v }));
     },
   });
+  const pick = (chosen: Site | null) => {
+    setSite(chosen);
+    setForm((f) => ({ ...f, psh: chosen && siteHours(chosen) >= 0.5 ? String(siteHours(chosen)) : "" }));
+  };
   const change = (id: number, patch: Partial<Row>) => setRows((all) => all.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   const add = (row: Omit<Row, "id">) => setRows((all) => [...all, { ...row, id: Math.max(0, ...all.map((r) => r.id)) + 1 }]);
   const example = () => {
@@ -115,6 +124,7 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
             onClick={() => {
               setRows([]);
               setForm(INITIAL);
+              setSite(null);
               setSample(false);
             }}
           >
@@ -157,6 +167,7 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
           </Question>
 
           <Question n={2} title={t(S.q2)}>
+            <SunPicker apiUrl={apiUrl} locale={locale} site={site} onPick={pick} />
             <div className="g-fields">
               <NumberField label={t(S.psh)} min={0.5} max={9} {...field("psh")} />
             </div>
@@ -213,7 +224,7 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
               )}
             </>
           ) : (
-            <SolarResult r={answer.data} form={form} rows={rows} locale={locale} />
+            <SolarResult r={answer.data} form={form} rows={rows} site={site} locale={locale} />
           )}
         </div>
       </div>
@@ -221,7 +232,7 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
   );
 }
 
-function SolarResult({ r, form, rows, locale }: { r: Result; form: Form; rows: Row[]; locale: Locale }) {
+function SolarResult({ r, form, rows, site, locale }: { r: Result; form: Form; rows: Row[]; site: Site | null; locale: Locale }) {
   const t = (text: Parameters<typeof say>[0], params?: Record<string, string>) => say(text, locale, params);
   const n = (value: number, digits?: number) => num(value, locale, digits);
   const v = n(r.system_voltage_v);
@@ -229,7 +240,7 @@ function SolarResult({ r, form, rows, locale }: { r: Result; form: Form; rows: R
     <>
       <p className="g-given">
         <strong>{t(C.given)}</strong> :{" "}
-        {[...rows.map((a) => `${a.n} × ${a.name || t(S.custom)} ${a.w} W, ${a.h} h`), `${t(S.psh)} : ${form.psh}`, `${form.ambient} °C`].join(" · ")}
+        {[...rows.map((a) => `${a.n} × ${a.name || t(S.custom)} ${a.w} W, ${a.h} h`), ...(site ? [siteName(site, locale)] : []), `${t(S.psh)} : ${form.psh}`, `${form.ambient} °C`].join(" · ")}
       </p>
       <header className="g-result-head">
         <h3>{t(S.use)}</h3>
@@ -284,7 +295,7 @@ function SolarResult({ r, form, rows, locale }: { r: Result; form: Form; rows: R
       <List title={t(S.tips)} items={SOLAR_ASSUMPTIONS.map((a) => t(a))} />
       <Details
         locale={locale}
-        sources={r.sources}
+        sources={site ? [...r.sources, ...site.sources] : r.sources}
         rows={[
           [t(S.panels), r.array_w],
           [t(S.battery), r.battery_ah],

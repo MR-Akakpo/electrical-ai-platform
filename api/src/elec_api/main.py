@@ -15,6 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from elec_api.messages import translate
 from elec_api.routes import calculations, guided, health, project, standards
 from elec_api.settings import get_settings
 
@@ -47,7 +48,11 @@ def create_app() -> FastAPI:
             status = 409
         return JSONResponse(
             status_code=status,
-            content={"error": type(error).__name__, "detail": str(error)},
+            content={
+                "error": type(error).__name__,
+                "detail": str(error),
+                "translations": translate(str(error)),
+            },
         )
 
     return app

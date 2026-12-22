@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import type { Locale, Messages } from "@/i18n/messages";
 import { Icon } from "@/components/icons";
 import { Report } from "@/components/report";
-import { CATEGORIES, FIELDS, RESULTS, TOOLS, VALUES, pick, type Tool } from "@/i18n/tools";
+import { refusal } from "@/i18n/errors";
+import { CATEGORIES, FIELDS, RESULTS, TOOLS, VALUES, fieldLabel, pick, type Tool } from "@/i18n/tools";
 
 // --- OpenAPI (only what the forms need) -------------------------------------
 
@@ -240,16 +241,6 @@ function plain(text: string): string {
 
 type Failure = { status: number; message: string };
 
-function errorMessage(detail: unknown): string {
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) {
-    return detail
-      .map((d: { loc?: (string | number)[]; msg?: string }) => `${(d.loc ?? []).slice(1).join(".")}: ${d.msg ?? ""}`)
-      .join(" ; ");
-  }
-  return JSON.stringify(detail);
-}
-
 // --- Component -------------------------------------------------------------------
 
 export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Locale; t: Messages }) {
@@ -324,8 +315,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
       });
       const data: unknown = await response.json();
       if (!response.ok) {
-        const detail = (data as { detail?: unknown }).detail;
-        setFailure({ status: response.status, message: errorMessage(detail) });
+        setFailure({ status: response.status, message: refusal(data, locale, (path) => fieldLabel(path, locale)) ?? "" });
       } else {
         setSent(body);
         setResult(data);
