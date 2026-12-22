@@ -23,6 +23,7 @@ Plateforme open source de calcul pour les bureaux d'études électriques, les co
 | `engine/` | Moteur de calcul en Python pur : traçabilité, unités, paramètres régionaux, normes, calculs |
 | `api/` | API HTTP (FastAPI) |
 | `web/` | Interface web (Next.js), en français, anglais et espagnol |
+| `preview/` | Version en ligne sans serveur (moteur dans le navigateur) |
 | `docs/` | Architecture et documentation |
 
 ## Démarrer
@@ -46,6 +47,24 @@ cd web && npm ci && npm run dev               # Interface sur :3000
 ```
 
 Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && npm run build`.
+
+## Version en ligne, sans serveur
+
+Le dossier `preview/` produit une version faite uniquement de fichiers statiques :
+le moteur Python et l'API tournent dans le navigateur du visiteur (Pyodide). Rien
+n'est envoyé à un serveur, et n'importe quel hébergement de fichiers convient.
+Le premier chargement est plus long, le temps de recevoir le moteur.
+
+```bash
+(cd web && npm ci) && (cd preview && npm ci --ignore-scripts)
+python preview/build.py && node preview/check.mjs   # résultat dans preview/dist
+node preview/check-site.mjs                          # contrôle dans Chrome : calcul, projet, PDF
+```
+
+Le workflow `azure.yml` la met en ligne sur Azure à chaque fusion dans `main` : voir
+[docs/azure.md](docs/azure.md).
+Pour changer de version de Pyodide ou de FastAPI, mettez à jour ensemble
+`preview/package.json` et `preview/requirements.txt` (versions et empreintes figées).
 
 ## Écrans guidés : ouverts à tous
 

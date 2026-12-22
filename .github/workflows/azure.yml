@@ -1,0 +1,92 @@
+# Builds the browser-only edition (preview/) and puts it online on Azure at each merge.
+#
+# The target depends on the secret set in the repository (Settings > Secrets > Actions):
+#   AZURE_STATIC_WEB_APPS_API_TOKEN   Azure Static Web Apps, free plan (preferred)
+#   AZURE_STORAGE_CONNECTION_STRING   static website of a storage account, for
+#                                     subscriptions whose regions exclude the former
+# With neither, the site is built and checked but not deployed. See docs/azure.md.
+name: Azure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [preview/**, web/**, engine/**, api/**, .github/workflows/azure.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm ci
+        working-directory: web
+      - run: npm ci --ignore-scripts
+        working-directory: preview
+      - run: python preview/build.py
+      - run: node preview/check.mjs
+      - run: node preview/check-site.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: preview/dist
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://plateformebe2552418168.z1.web.core.windows.net/
+      STATIC_WEB_APP: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+      STORAGE: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING != '' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - id: static-web-app
+        if: env.STATIC_WEB_APP == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: site
+          output_location: ""
+          skip_app_build: true
+      - if: env.STATIC_WEB_APP != 'true' && env.STORAGE == 'true'
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        run: |
+          az storage blob service-properties update --static-website \
+            --index-document index.html --404-document 404.html --output none
+          # no-cache: browsers keep the files but check that they are current.
+          az storage blob upload-batch --source site --destination '$web' --overwrite \
+            --content-cache-control no-cache --no-progress --output none
+      - if: env.STATIC_WEB_APP != 'true' && env.STORAGE != 'true'
+        run: echo "::notice::Site built, not deployed - no Azure secret yet (see docs/azure.md)"
+      # Opens the published site like a visitor: calculation, project, PDF report.
+      - if: env.STATIC_WEB_APP == 'true' || env.STORAGE == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: source
+      - if: env.STATIC_WEB_APP == 'true' || env.STORAGE == 'true'
+        working-directory: source/preview
+        env:
+          DEPLOYED: ${{ steps.static-web-app.outputs.static_web_app_url }}
+        run: |
+          npm ci --ignore-scripts
+          node check-site.mjs "${DEPLOYED:-$SITE_URL}"

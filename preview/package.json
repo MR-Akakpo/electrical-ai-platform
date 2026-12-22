@@ -1,0 +1,12 @@
+{
+  "name": "elec-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python runtime (Pyodide) used by the browser-only edition.",
+  "dependencies": {
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}
