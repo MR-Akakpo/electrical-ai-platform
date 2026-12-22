@@ -669,3 +669,34 @@ def test_nf_unconfirmed_dwelling_limit_is_reported_unchecked() -> None:
         u == "dwelling circuit: minimum section not confirmed by two sources"
         for u in element.unchecked
     )
+
+
+def test_transformers_in_parallel_raise_ik_max_and_keep_ik_min_on_those_in_service() -> None:
+    single = design_project(project())
+    double = design_project(project(transformers=2, transformers_min_in_service=1))
+    one, two = single.element("TGBT"), double.element("TGBT")
+    assert (
+        one.ik3_max_a and two.ik3_max_a and two.ik3_max_a > 1.2 * one.ik3_max_a
+    )  # TGBT is 10 m away
+    assert two.ik3_min_a == pytest.approx(one.ik3_min_a)  # one unit left in service
+    # Two units of 630 kVA, both in service: the same as one unit of 1260 kVA.
+    both = design_project(project(transformers=2)).element("TGBT")
+    big = replace(SUPPLY, transformer_power_va=1_260_000, transformer_losses_w=13_000)
+    equivalent = design_project(project(supply=big)).element("TGBT")
+    assert both.ik3_min_a == pytest.approx(equivalent.ik3_min_a)
+    assert both.ik3_max_a == pytest.approx(equivalent.ik3_max_a)
+    assert any("parallel" in u for u in two.unchecked)
+    assert double.summary is not None and single.summary is not None
+    assert double.summary.transformer_loading_percent == pytest.approx(
+        single.summary.transformer_loading_percent
+    )
+    assert design_project(project(transformers=2)).summary.transformer_loading_percent == (  # type: ignore[union-attr]
+        pytest.approx(single.summary.transformer_loading_percent / 2)
+    )
+
+
+def test_transformer_counts_are_checked() -> None:
+    with pytest.raises(InvalidInputError, match="1 to 4"):
+        design_project(project(transformers=5))
+    with pytest.raises(InvalidInputError, match="left in service"):
+        design_project(project(transformers=2, transformers_min_in_service=3))

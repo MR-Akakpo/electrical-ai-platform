@@ -878,7 +878,8 @@ function SupplyForm({
   return (
     <details className="panel-block">
       <summary>
-        {text.supply} : {fmt(supply.kva, locale, 0)} kVA · {supply.earthing} · {supply.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364"}
+        {text.supply} : {(supply.transformers ?? 1) > 1 ? `${supply.transformers} × ` : ""}
+        {fmt(supply.kva, locale, 0)} kVA · {supply.earthing} · {supply.standard === "nf_c_15_100" ? "NF C 15-100" : "IEC 60364"}
       </summary>
       <div className="fields">
         <Field label={text.standard}>
@@ -894,6 +895,25 @@ function SupplyForm({
         <Field label={text.transformerKva}>
           <NumberInput value={supply.kva} min={1} onChange={(v) => v && onChange({ kva: v })} />
         </Field>
+        <Field label={text.transformers}>
+          <Select
+            value={supply.transformers ?? 1}
+            options={[1, 2, 3, 4].map((n) => ({ value: n, label: String(n) }))}
+            onChange={(n) => onChange({ transformers: n, transformers_min: n > 1 ? Math.min(supply.transformers_min ?? n - 1, n) : null })}
+          />
+        </Field>
+        {(supply.transformers ?? 1) > 1 && (
+          <>
+            <Field label={text.transformersMin}>
+              <Select
+                value={supply.transformers_min ?? supply.transformers ?? 1}
+                options={Array.from({ length: supply.transformers ?? 1 }, (_, k) => k + 1).map((n) => ({ value: n, label: String(n) }))}
+                onChange={(n) => onChange({ transformers_min: n })}
+              />
+            </Field>
+            <p className="hint">{text.transformersHint}</p>
+          </>
+        )}
         <Field label={text.ukr}>
           <NumberInput value={supply.ukr} min={0.5} max={20} onChange={(v) => v && onChange({ ukr: v })} />
         </Field>
