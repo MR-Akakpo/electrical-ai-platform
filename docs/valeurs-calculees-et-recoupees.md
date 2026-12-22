@@ -581,6 +581,35 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Cas signalé comme non vérifié** : quand aucune référence ne convient, le départ est signalé.
   La plateforme ne propose rien à la place.
 
+## Import de la maquette du bâtiment (IFC) (ajouté le 22/12/2026)
+
+- **Lecture dans le navigateur** : la maquette est lue sur le poste de l'ingénieur, sans envoi
+  à un serveur. Les récepteurs lus passent par le même aperçu que l'import de bilan : rien n'est
+  ajouté au projet avant que l'ingénieur ait vérifié et validé les lignes.
+- **Récepteurs** :
+  - les appareils électriques, luminaires, prises et moteurs ;
+  - tout autre équipement technique (pompe, ventilateur, groupe, etc.) qui porte une puissance.
+- **Tableaux** : IfcElectricDistributionBoard (IFC4) et IfcElectricDistributionPoint (IFC2x3).
+- **Tableau d'un récepteur**, déterminé de deux façons :
+  - le circuit ou le système auquel le tableau et le récepteur sont tous deux rattachés
+    (IfcRelAssignsToGroup, comme le prévoit IfcDistributionCircuit) ;
+  - à défaut, une connexion directe entre un port du récepteur et un port du tableau.
+- **Puissance**, cherchée dans cet ordre (la propriété retenue est affichée dans l'aperçu) :
+  1. NominalPowerConsumption de Pset_ElectricalDeviceCommon ;
+  2. Power de ce même jeu de propriétés (borne haute) ;
+  3. une propriété nommée d'après la puissance, avec une mesure de puissance ou une unité W ou kW
+     dans son nom.
+- **Unités** : celles de la maquette (IfcSIUnit, avec leur préfixe).
+- **cos φ et phases** : lus dans PowerFactor, NumberOfPoles ou RatedVoltage. Quand la maquette ne
+  les donne pas, ils restent vides et la ligne est signalée à compléter. Aucune valeur n'est
+  supposée.
+- **Longueur estimée** : trajet en équerre (|Δx| + |Δy| + |Δz|) entre l'appareil et son tableau.
+  - Elle est calculée à partir des placements cumulés, rotations comprises.
+  - C'est un minimum, sans majoration pour le cheminement réel, et l'aperçu l'indique comme
+    estimation à vérifier.
+- **Tests** : web/tests/ifc-import.test.mjs, sur une maquette d'essai écrite pour l'occasion
+  (web/tests/fixtures/sample-electrical.ifc).
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés : Nexans, « Tableau section et calibres », et Legrand, infographie

@@ -129,6 +129,9 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  ifcSource: string;
+  ifcEstimated: string;
+  ifcNote: string;
   catTitle: string;
   catCount: string;
   catEmpty: string;
@@ -401,6 +404,9 @@ const fr: ProjectText = {
   catNoHeader: "Fichier non reconnu : il faut une ligne de titres avec au moins Référence, Calibre et Pouvoir de coupure.",
   catReference: "Référence",
   catIssues: {reference: "référence manquante", kind: "type à préciser (modulaire ou réglable)", rating: "calibre", breaking: "pouvoir de coupure (kA)", curve: "courbe B, C ou D", poles: "pôles", ir: "plage de réglage Ir"},
+  ifcSource: "Propriété IFC lue",
+  ifcEstimated: "(estimée)",
+  ifcNote: "Maquette IFC : récepteurs, tableaux et puissances lus dans le modèle, avec la propriété utilisée. Longueurs estimées en équerre entre l'appareil et son tableau, sans majoration pour le cheminement réel : à vérifier. cos φ et phases absents du modèle sont à compléter.",
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -498,7 +504,7 @@ const fr: ProjectText = {
   compareHeader: ["Élément", "Modification", "Données modifiées", "Effet sur les résultats"],
   compareFields: { ups: "ASI", standard: "Norme", dwelling: "Circuit de logement", points: "Points", parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
   compareValues: { compliant: "conforme", notCompliant: "non conforme", refused: "refusé", copper: "cuivre", aluminium: "aluminium" },
-  importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
+  importFile: "Ouvrir un fichier Excel (.xlsx), CSV ou une maquette IFC",
   importDetected: "Colonnes reconnues (modifiables)",
   importNone: "non utilisée",
   importUnit: "Unité de puissance",
@@ -732,6 +738,9 @@ const en: ProjectText = {
   catNoHeader: "File not recognised: it needs a header row with at least Reference, Rating and Breaking capacity.",
   catReference: "Reference",
   catIssues: {reference: "missing reference", kind: "type to state (modular or adjustable)", rating: "rating", breaking: "breaking capacity (kA)", curve: "curve B, C or D", poles: "poles", ir: "Ir setting range"},
+  ifcSource: "IFC property read",
+  ifcEstimated: "(estimated)",
+  ifcNote: "IFC model: loads, boards and powers read from the model, with the property used. Lengths estimated along right angles between the device and its board, with no allowance for the actual route: to check. cos φ and phases missing from the model are to complete.",
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -828,7 +837,7 @@ const en: ProjectText = {
   compareHeader: ["Item", "Change", "Data changed", "Effect on the results"],
   compareFields: { ups: "UPS", standard: "Standard", dwelling: "Dwelling circuit", points: "Points", parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
   compareValues: { compliant: "compliant", notCompliant: "not compliant", refused: "refused", copper: "copper", aluminium: "aluminium" },
-  importFile: "Open an Excel (.xlsx) or CSV file",
+  importFile: "Open an Excel (.xlsx) or CSV file, or an IFC model",
   importDetected: "Columns recognised (editable)",
   importNone: "not used",
   importUnit: "Power unit",
@@ -1062,6 +1071,9 @@ const es: ProjectText = {
   catNoHeader: "Archivo no reconocido: necesita una fila de títulos con al menos Referencia, Calibre y Poder de corte.",
   catReference: "Referencia",
   catIssues: {reference: "falta la referencia", kind: "tipo por precisar (modular o regulable)", rating: "calibre", breaking: "poder de corte (kA)", curve: "curva B, C o D", poles: "polos", ir: "rango de ajuste Ir"},
+  ifcSource: "Propiedad IFC leída",
+  ifcEstimated: "(estimada)",
+  ifcNote: "Modelo IFC: receptores, cuadros y potencias leídos del modelo, con la propiedad utilizada. Longitudes estimadas en ángulo recto entre el aparato y su cuadro, sin margen para el recorrido real: por verificar. El cos φ y las fases que faltan en el modelo deben completarse.",
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",
@@ -1159,7 +1171,7 @@ const es: ProjectText = {
   compareHeader: ["Elemento", "Cambio", "Datos modificados", "Efecto en los resultados"],
   compareFields: { ups: "SAI", standard: "Norma", dwelling: "Circuito de vivienda", points: "Puntos", parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
   compareValues: { compliant: "conforme", notCompliant: "no conforme", refused: "rechazado", copper: "cobre", aluminium: "aluminio" },
-  importFile: "Abrir un archivo Excel (.xlsx) o CSV",
+  importFile: "Abrir un archivo Excel (.xlsx), CSV o un modelo IFC",
   importDetected: "Columnas reconocidas (modificables)",
   importNone: "no usada",
   importUnit: "Unidad de potencia",

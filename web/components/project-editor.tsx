@@ -630,6 +630,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Mapping | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
+  const [ifc, setIfc] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const load = (table: string[][]) => {
     setRows(table);
@@ -657,7 +658,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
         <input
           ref={file}
           type="file"
-          accept=".xlsx,.csv,.txt,text/csv"
+          accept=".xlsx,.csv,.txt,.ifc,text/csv"
           hidden
           onChange={async (e) => {
             const chosen = e.target.files?.[0];
@@ -665,7 +666,8 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
             if (!chosen) return;
             try {
               setFailure(null);
-              load(await readTableFile(chosen));
+              load(await readTableFile(chosen, { source: text.ifcSource, estimated: text.ifcEstimated }));
+              setIfc(/\.ifc$/i.test(chosen.name));
             } catch (error) {
               setFailure(error instanceof Error && error.message === "xls" ? text.importXls : text.importError);
             }
@@ -682,6 +684,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
         }}
         placeholder={"Repère\tTableau\tPuissance (kW)\tcos φ\tPhases\tLongueur (m)\nÉclairage hall\tTD Bureaux\t1,2\t0,9\t1\t25"}
       />
+      {ifc && <p className="hint">{text.ifcNote}</p>}
       {failure && (
         <p className="error" role="alert">
           {failure}
