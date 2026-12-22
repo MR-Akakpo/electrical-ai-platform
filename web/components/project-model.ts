@@ -1,3 +1,4 @@
+import type { CatalogueEntry } from "./catalogue-import";
 import type { ImportedLoad } from "./load-import";
 
 /** Project model of the single-line editor: what the engineer enters, how it is
@@ -139,7 +140,9 @@ export type UpsData = { board: string; kva: number | null; ik_multiple: number |
 /** Nominal LV voltage the engine works with (Supply.nominal_voltage_v). */
 export const NOMINAL_LV_V = 400;
 
-export type ProjectState = { version: 1; supply: Supply; items: Item[] };
+/** The engineer's catalogue of devices travels with the project, so that a
+ * revision recomputes with the references it was designed with. */
+export type ProjectState = { version: 1; supply: Supply; items: Item[]; catalogue?: CatalogueEntry[] };
 
 export type Check = { key: string; value: string; requirement: string; compliant: boolean };
 export type Device = {
@@ -173,6 +176,7 @@ export type ElementResult = {
   selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
   ik3_min_a: number | null;
+  ik3_motors_a?: number | null; // boards: share of the maximum fed by the motors
   phase?: string | null; // single-phase loads
   phase_assigned?: boolean;
   phase_currents_a?: [number, number, number] | null; // boards
@@ -185,6 +189,7 @@ export type ElementResult = {
   arc_flash_refused_translations?: Partial<Record<string, string>>;
   backup_ik3_min_a?: number | null;
   ups_ik_min_a?: number | null;
+  reference?: { manufacturer: string; reference: string; breaking_capacity_ka: number } | null;
   checks: Check[];
   corrections: { key: string; params: Record<string, string> }[];
   unchecked: string[];
@@ -455,6 +460,7 @@ export function payload(state: ProjectState) {
           }
         : null,
     standard: s.standard ?? "iec",
+    catalogue: state.catalogue ?? [],
     transformers: s.transformers ?? 1,
     transformers_min_in_service: (s.transformers ?? 1) > 1 ? (s.transformers_min ?? null) : null,
     generator:

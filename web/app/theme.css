@@ -718,7 +718,7 @@ section[data-view="standards"] > h2 + p {
 
 .project-toolbar .project-saved {
   flex: 1;
-  min-width: 12em;
+  min-width: 5em;
   padding-inline: 8px;
 }
 

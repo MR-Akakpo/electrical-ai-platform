@@ -9,6 +9,7 @@ from elec_engine.reports.network import Source as Supply
 from elec_engine.reports.project import (
     ArcFlashInput,
     Board,
+    CatalogueDevice,
     Earthing,
     Element,
     Generator,
@@ -174,6 +175,26 @@ class ProjectUpsIn(BaseModel):
     sc_duration_ms: float | None = Field(default=None, gt=0, le=60_000)
 
 
+class ProjectCatalogueDeviceIn(BaseModel):
+    """One reference of the engineer's catalogue (manufacturer's data)."""
+
+    manufacturer: str = Field(min_length=1, max_length=80)
+    reference: str = Field(min_length=1, max_length=80)
+    kind: Literal["mcb", "adjustable"]
+    rating_a: float = Field(gt=0, le=6_300)
+    breaking_capacity_ka: float = Field(gt=0, le=200)
+    curve: Literal["B", "C", "D"] | None = None
+    poles: Literal[1, 2, 3, 4] | None = None
+    ir_min_a: float | None = Field(default=None, gt=0)
+    ir_max_a: float | None = Field(default=None, gt=0)
+
+
+class ProjectReferenceOut(BaseModel):
+    manufacturer: str
+    reference: str
+    breaking_capacity_ka: float
+
+
 class ProjectIn(BaseModel):
     supply: NetworkSourceIn
     boards: list[ProjectBoardIn] = Field(min_length=1, max_length=200)
@@ -188,6 +209,7 @@ class ProjectIn(BaseModel):
     target_power_factor: float | None = Field(default=None, gt=0, le=1)
     generator: ProjectGeneratorIn | None = None
     ups: ProjectUpsIn | None = None
+    catalogue: list[ProjectCatalogueDeviceIn] = Field(default=[], max_length=5_000)
     standard: Literal["iec", "nf_c_15_100"] = "iec"
     transformers: int = Field(default=1, ge=1, le=4)
     transformers_min_in_service: int | None = Field(default=None, ge=1, le=4)
@@ -237,6 +259,9 @@ class ProjectElementOut(BaseModel):
     selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
     ik3_min_a: float | None
+    ik3_motors_a: float | None = Field(
+        None, description='Boards: share of I"k3 max fed by the motors (IEC 60909)'
+    )
     phase: str | None
     phase_assigned: bool
     phase_currents_a: tuple[float, float, float] | None
@@ -249,6 +274,7 @@ class ProjectElementOut(BaseModel):
     arc_flash_refused_translations: dict[str, str]
     backup_ik3_min_a: float | None
     ups_ik_min_a: float | None
+    reference: ProjectReferenceOut | None
     checks: list[CheckOut]
     corrections: list[ProjectCorrectionOut]
     unchecked: list[str]
@@ -302,6 +328,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
         target_power_factor=body.target_power_factor,
         generator=Generator(**body.generator.model_dump()) if body.generator else None,
         ups=Ups(**body.ups.model_dump()) if body.ups else None,
+        catalogue=tuple(CatalogueDevice(**c.model_dump()) for c in body.catalogue),
         standard=body.standard,
         transformers=body.transformers,
         transformers_min_in_service=body.transformers_min_in_service,
@@ -364,6 +391,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 ),
                 ik3_max_a=e.ik3_max_a,
                 ik3_min_a=e.ik3_min_a,
+                ik3_motors_a=e.ik3_motors_a,
                 phase=e.phase,
                 phase_assigned=e.phase_assigned,
                 phase_currents_a=e.phase_currents_a,
@@ -376,6 +404,13 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 arc_flash_refused_translations=translate(e.arc_flash_refused or ""),
                 backup_ik3_min_a=e.backup_ik3_min_a,
                 ups_ik_min_a=e.ups_ik_min_a,
+                reference=ProjectReferenceOut(
+                    manufacturer=e.reference.manufacturer,
+                    reference=e.reference.reference,
+                    breaking_capacity_ka=e.reference.breaking_capacity_ka,
+                )
+                if e.reference
+                else None,
                 checks=[
                     CheckOut(
                         key=c.key, value=c.value, requirement=c.requirement, compliant=c.compliant

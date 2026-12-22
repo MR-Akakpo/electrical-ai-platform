@@ -191,7 +191,10 @@ export function ProjectReport({
               <td>{e.parent ?? text.fromTransformer}</td>
               <td className="num">{fmt(e.ib_a, locale)}</td>
               <td>{e.phase ?? ""}</td>
-              <td>{deviceLabel(e, locale)}</td>
+              <td>
+                {deviceLabel(e, locale)}
+                {e.reference ? ` · ${e.reference.manufacturer} ${e.reference.reference}` : ""}
+              </td>
               <td className="num">{fmt(e.device?.breaking_capacity_needed_a ? e.device.breaking_capacity_needed_a / 1000 : null, locale)}</td>
               <td className="num">{times(e.parallel, fmt(e.section_mm2, locale))}</td>
               <td className="num">{times(e.parallel, fmt(e.pe_mm2, locale))}</td>
