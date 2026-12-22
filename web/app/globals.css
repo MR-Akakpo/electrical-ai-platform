@@ -949,3 +949,27 @@ dd {
   min-width: 4em;
   padding: 2px 4px;
 }
+
+.compare-panel {
+  margin: 16px 0;
+}
+
+.compare-panel .panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compare-list {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.compare .compare-added td:first-child {
+  border-left: 3px solid var(--ok, #157f3b);
+}
+
+.compare .compare-removed td:first-child {
+  border-left: 3px solid var(--error);
+}

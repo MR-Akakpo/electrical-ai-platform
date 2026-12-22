@@ -5,6 +5,8 @@ import { fill, type ProjectText } from "@/i18n/project";
 
 import { Diagram, deviceLabel } from "./project-diagram";
 import { OriginSummary } from "./project-summary";
+import type { Comparison } from "./project-compare";
+import { ComparisonTable } from "./project-compare-view";
 import { billOfQuantities, governingLength, times, type ElementResult, type ProjectResult, type ProjectState } from "./project-model";
 
 export type Revision = { index: string; date: string; note: string };
@@ -64,8 +66,10 @@ export function ProjectReport({
   locale,
   text,
   header,
+  comparison = null,
 }: {
   header: Header;
+  comparison?: { label: string; data: Comparison } | null;
   state: ProjectState;
   result: ProjectResult;
   results: Map<string, ElementResult>;
@@ -267,6 +271,13 @@ export function ProjectReport({
           <p className="muted">
             {text.arcProvenance}.{arcs.some((a) => a.arc.durations_derived) ? ` * ${text.arcDerived}.` : ""}
           </p>
+        </>
+      )}
+
+      {comparison && (
+        <>
+          <h3>{fill(text.compareTitle, { label: comparison.label })}</h3>
+          <ComparisonTable comparison={comparison.data} label={comparison.label} text={text} />
         </>
       )}
 

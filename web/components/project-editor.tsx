@@ -10,6 +10,8 @@ import { Diagram, deviceLabel } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
 import { useHistory } from "./use-history";
+import { compareProjects, type Baseline } from "./project-compare";
+import { ComparisonTable } from "./project-compare-view";
 import {
   COLUMN_FIELDS,
   POWER_UNITS,
@@ -108,6 +110,19 @@ export function ProjectEditor({ apiUrl, locale }: { apiUrl: string; locale: Loca
   );
 }
 
+const BASELINE_KEY = "baseline-v1";
+
+function readBaseline(): Baseline | null {
+  try {
+    const raw = window.localStorage.getItem(BASELINE_KEY);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as Partial<Baseline>;
+    return typeof value.label === "string" && isProjectState(value.state) ? { label: value.label, state: value.state, result: value.result ?? null } : null;
+  } catch {
+    return null;
+  }
+}
+
 function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text: ProjectText }) {
   const { state, set: setState, undo, redo, canUndo, canRedo } = useHistory<ProjectState>(readSaved);
   const [selected, setSelected] = useState<string | null>(() => state.items[0]?.id ?? null);
@@ -119,6 +134,8 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   const [notice, setNotice] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [header, setHeader] = useState<Header>(readHeader);
+  const [baseline, setBaseline] = useState<Baseline | null>(readBaseline);
+  const baselineInput = useRef<HTMLInputElement>(null);
 
   const duplicate = duplicateName(state);
 
@@ -305,6 +322,39 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
       .catch(() => setNotice(text.importFailed));
   }
 
+  async function loadBaseline(file: File) {
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!isProjectState(parsed)) throw new Error("invalid");
+      const { header: saved, ...project } = parsed as typeof parsed & { header?: unknown };
+      const index = toHeader(saved).revisions.at(-1)?.index;
+      const label = index || file.name.replace(/\.json$/i, "");
+      setBaseline({ label, state: project, result: null });
+      setNotice(null);
+      const response = await fetch(`${apiUrl}/projects/design`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload(project)),
+      });
+      const computed = response.ok ? ((await response.json()) as ProjectResult) : null;
+      const next = { label, state: project, result: computed };
+      setBaseline(next);
+      window.localStorage.setItem(BASELINE_KEY, JSON.stringify(next));
+    } catch {
+      setNotice(text.compareFailed);
+    }
+  }
+
+  function clearBaseline() {
+    setBaseline(null);
+    window.localStorage.removeItem(BASELINE_KEY);
+  }
+
+  const comparison = useMemo(
+    () => (baseline && result && !stale ? compareProjects(baseline, state, result, locale) : null),
+    [baseline, state, result, stale, locale],
+  );
+
   function printReport() {
     document.body.dataset.print = "project";
     window.print();
@@ -349,6 +399,20 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) importJson(file);
+            e.target.value = "";
+          }}
+        />
+        <button type="button" onClick={() => baselineInput.current?.click()}>
+          {text.compare}
+        </button>
+        <input
+          ref={baselineInput}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void loadBaseline(file);
             e.target.value = "";
           }}
         />
@@ -443,7 +507,28 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
         </aside>
       </div>
 
-      {result && !stale && <ProjectReport header={header} state={state} result={result} results={results} locale={locale} text={text} />}
+      {baseline && (
+        <section className="compare-panel no-print">
+          <div className="panel-title">
+            <h3>{fill(text.compareTitle, { label: baseline.label })}</h3>
+            <button type="button" onClick={clearBaseline}>
+              {text.compareClear}
+            </button>
+          </div>
+          {comparison ? <ComparisonTable comparison={comparison} label={baseline.label} text={text} /> : <p>{text.compareComputing}</p>}
+        </section>
+      )}
+      {result && !stale && (
+        <ProjectReport
+          header={header}
+          state={state}
+          result={result}
+          results={results}
+          locale={locale}
+          text={text}
+          comparison={comparison && baseline ? { label: baseline.label, data: comparison } : null}
+        />
+      )}
     </>
   );
 }
