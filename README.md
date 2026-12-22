@@ -126,7 +126,7 @@ Sous la barre d'outils du projet, l'assistant lit une description ou un cahier d
 Excel) et prépare les tableaux et les départs. Chaque valeur est recherchée mot pour mot dans le document :
 introuvable, elle est signalée et la ligne attend l'ingénieur. Il répond aussi aux questions sur les
 résultats. Il ne calcule jamais. Une lecture simplifiée fonctionne sans IA ; la lecture complète demande une
-clé personnelle ou le relais du bureau (`relay/`). Voir [docs/assistant-ia.md](docs/assistant-ia.md).
+clé personnelle (gratuite chez Google, avec des limites) ou le relais du bureau (`relay/`). Voir [docs/assistant-ia.md](docs/assistant-ia.md).
 
 ## Tables normatives sous droits
 

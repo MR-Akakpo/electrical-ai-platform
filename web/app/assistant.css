@@ -99,6 +99,15 @@
   justify-self: start;
 }
 
+.assistant-warning {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid #d97706;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
 .assistant-note {
   margin: 12px 0 0;
 }

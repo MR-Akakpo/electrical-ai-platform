@@ -2,9 +2,14 @@
  * (it stays in this browser and goes to the AI provider only), or the address
  * of a relay that keeps the key on a server (relay/) with an access code. */
 
+import { GoogleError, runGoogle } from "./google";
 import { AssistantError, DEFAULT_MODEL, MODELS, runTask, type AssistantReply, type AssistantRequest, type ModelId } from "./protocol";
 
-export type Connection = { kind: "key"; key: string } | { kind: "relay"; url: string; code: string };
+export type Provider = "google" | "anthropic";
+export type Connection =
+  | { kind: "key"; provider: Provider; key: string }
+  | { kind: "relay"; url: string; code: string };
+/** `model` is for Claude; google.ts picks its own. */
 export type Settings = { connection: Connection | null; model: ModelId };
 
 const KEY = "assistant-v1";
@@ -13,7 +18,8 @@ export function readSettings(): Settings {
   try {
     const saved = JSON.parse(window.sessionStorage.getItem(KEY) ?? window.localStorage.getItem(KEY) ?? "null") as Partial<Settings> | null;
     const c = saved?.connection;
-    const valid = c?.kind === "key" ? typeof c.key === "string" : c?.kind === "relay" && typeof c.url === "string" && typeof c.code === "string";
+    const valid =
+      c?.kind === "key" ? typeof c.key === "string" && (c.provider === "google" || c.provider === "anthropic") : c?.kind === "relay" && typeof c.url === "string" && typeof c.code === "string";
     return { connection: valid && c ? c : null, model: saved?.model && Object.hasOwn(MODELS, saved.model) ? saved.model : DEFAULT_MODEL };
   } catch {
     return { connection: null, model: DEFAULT_MODEL };
@@ -41,7 +47,7 @@ export function isRelayAddress(url: string): boolean {
   }
 }
 
-export type Failure = "access" | "credit" | "busy" | "network" | "refused" | "too_long" | "unreadable";
+export type Failure = "access" | "credit" | "quota" | "busy" | "network" | "refused" | "too_long" | "unreadable";
 
 export class AccessError extends Error {
   readonly failure: Failure;
@@ -79,6 +85,15 @@ export async function askAi(settings: Settings, request: AssistantRequest, signa
     if (!response.ok) throw new AccessError(body?.error ?? failureOf(response.status, ""));
     if (typeof body?.text !== "string") throw new AccessError("unreadable");
     return { text: body.text, cost_usd: Number(body.cost_usd) || 0 };
+  }
+  if (connection.provider === "google") {
+    try {
+      return await runGoogle(connection.key, request, signal);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      if (error instanceof AssistantError) throw new AccessError(error.code);
+      throw new AccessError(error instanceof GoogleError ? error.failure : "network");
+    }
   }
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   // The key belongs to the visitor who typed it, so it may be used in their browser.

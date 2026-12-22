@@ -9,10 +9,10 @@ import { fill } from "@/i18n/project";
 import { blankProject, boards, type ProjectResult, type ProjectState } from "../project-model";
 import { applyDraft, loadsOf, projectForAsk } from "./apply";
 import { checkReading, doubts, gaps, leftOut, markFigures, plain, type Cell, type Draft, type LoadRow, type RowField } from "./check";
-import { AccessError, askAi, isRelayAddress, isRemembered, readSettings, saveSettings, type Settings } from "./client";
+import { AccessError, askAi, isRelayAddress, isRemembered, readSettings, saveSettings, type Provider, type Settings } from "./client";
 import { DocumentError, readDocument } from "./documents";
 import { readLocally } from "./local-reader";
-import { MAX_DOCUMENT, MAX_QUESTION, MODELS, toReading, type ModelId, type Reading } from "./protocol";
+import { MAX_DOCUMENT, MAX_QUESTION, MODELS, toReading, type AssistantReply, type ModelId, type Reading } from "./protocol";
 
 type Props = {
   state: ProjectState;
@@ -62,6 +62,24 @@ function dollars(value: number, locale: Locale): string {
   return new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: value < 0.01 ? 3 : 2 }).format(value);
 }
 
+/** What the answer cost, or the free model that gave it. */
+function origin(reply: AssistantReply, text: AssistantText, locale: Locale): string {
+  return reply.model ? fill(text.by, { model: reply.model }) : fill(text.cost, { usd: dollars(reply.cost_usd, locale) });
+}
+
+/** Where the text goes, shown before it is sent. */
+function Privacy({ settings, text }: { settings: Settings; text: AssistantText }) {
+  const c = settings.connection;
+  if (!c) return null;
+  return c.kind === "key" && c.provider === "google" ? (
+    <p className="assistant-warning" role="note">
+      <strong>{text.googleWarning}</strong> {text.googleHint}
+    </p>
+  ) : (
+    <p className="hint">{text.aiHint}</p>
+  );
+}
+
 function useAi() {
   const running = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(false);
@@ -82,7 +100,7 @@ function useAi() {
 
 // ------------------------------------------------------------- reading a document
 
-type Proposal = { draft: Draft; leftOut: string[]; unread: string[]; cost: number | null };
+type Proposal = { draft: Draft; leftOut: string[]; unread: string[]; origin: string | null };
 
 function Reader({ state, locale, onApply, text, settings }: Props & { text: AssistantText; settings: Settings }) {
   const [content, setContent] = useState("");
@@ -92,9 +110,9 @@ function Reader({ state, locale, onApply, text, settings }: Props & { text: Assi
   const { busy, run, stop } = useAi();
   const names = boards(state).map((b) => b.name.trim());
 
-  function show(reading: Reading, unread: string[], cost: number | null) {
+  function show(reading: Reading, unread: string[], origin: string | null) {
     const draft = checkReading(reading, content, names);
-    setProposal({ draft, leftOut: cost === null ? [] : leftOut(reading, content), unread, cost });
+    setProposal({ draft, leftOut: origin === null ? [] : leftOut(reading, content), unread, origin });
     setMessage(draft.loads.length ? null : { error: false, text: text.nothing });
   }
 
@@ -115,7 +133,7 @@ function Reader({ state, locale, onApply, text, settings }: Props & { text: Assi
         const reply = await askAi(settings, { task: "read", language: locale, model: settings.model, document: content, boards: names }, signal);
         const reading = toReading(reply.text);
         if (!reading) throw new AccessError("unreadable");
-        show(reading, [], reply.cost_usd);
+        show(reading, [], origin(reply, text, locale));
       },
       (error) => setMessage({ error: true, text: errorText(error, text) }),
     );
@@ -163,7 +181,7 @@ function Reader({ state, locale, onApply, text, settings }: Props & { text: Assi
           }}
         />
       </div>
-      <p className="hint">{connected ? text.aiHint : text.localHint}</p>
+      {connected ? <Privacy settings={settings} text={text} /> : <p className="hint">{text.localHint}</p>}
       {busy && <Working label={text.reading} stop={text.stop} onStop={stop} />}
       {message && (
         <p className={message.error ? "error" : "assistant-note"} role={message.error ? "alert" : "status"}>
@@ -379,7 +397,7 @@ function Review({
         <button type="button" onClick={onDiscard}>
           {text.discard}
         </button>
-        {proposal.cost !== null && <span className="muted">{fill(text.cost, { usd: dollars(proposal.cost, locale) })}</span>}
+        {proposal.origin && <span className="muted">{proposal.origin}</span>}
       </div>
     </section>
   );
@@ -513,7 +531,7 @@ function FillGaps({
 
 // ------------------------------------------------------ questions about the project
 
-type Answer = { question: string; parts: ReturnType<typeof markFigures>; cost: number };
+type Answer = { question: string; parts: ReturnType<typeof markFigures>; origin: string };
 
 function Questions({ state, result, locale, text, settings }: Props & { text: AssistantText; settings: Settings }) {
   const [question, setQuestion] = useState("");
@@ -530,7 +548,7 @@ function Questions({ state, result, locale, text, settings }: Props & { text: As
     void run(
       async (signal) => {
         const reply = await askAi(settings, { task: "ask", language: locale, model: settings.model, question: asked, project }, signal);
-        setAnswers((all) => [{ question: asked, parts: markFigures(reply.text, [project, asked]), cost: reply.cost_usd }, ...all]);
+        setAnswers((all) => [{ question: asked, parts: markFigures(reply.text, [project, asked]), origin: origin(reply, text, locale) }, ...all]);
         setQuestion("");
       },
       (error) => setFailure(errorText(error, text)),
@@ -555,6 +573,7 @@ function Questions({ state, result, locale, text, settings }: Props & { text: As
           {text.ask}
         </button>
       </div>
+      <Privacy settings={settings} text={text} />
       {!connected && <p className="hint">{text.askNeedsAi}</p>}
       {connected && !result && <p className="hint">{text.askStale}</p>}
       {busy && <Working label={text.asking} stop={text.stop} onStop={stop} />}
@@ -572,7 +591,7 @@ function Questions({ state, result, locale, text, settings }: Props & { text: As
             </p>
             {a.parts.some((part) => !part.known) && <p className="error">{text.markWarning}</p>}
             <p className="hint">
-              {text.disclaimer} {fill(text.cost, { usd: dollars(a.cost, locale) })}
+              {text.disclaimer} {a.origin}
             </p>
           </article>
         ))}
@@ -583,16 +602,21 @@ function Questions({ state, result, locale, text, settings }: Props & { text: As
 
 // ------------------------------------------------------------------ connection
 
+const KEY_PAGES: Record<Provider, string> = {
+  google: "https://aistudio.google.com/apikey",
+  anthropic: "https://platform.claude.com/settings/keys",
+};
+
 function ConnectionForm({ text, settings, onChange }: { text: AssistantText; settings: Settings; onChange: (settings: Settings) => void }) {
   const c = settings.connection;
-  const [kind, setKind] = useState<"key" | "relay">(c?.kind ?? "key");
+  const [kind, setKind] = useState<Provider | "relay">(c?.kind === "key" ? c.provider : (c?.kind ?? "google"));
   const [key, setKey] = useState("");
   const [url, setUrl] = useState(c?.kind === "relay" ? c.url : "");
   const [code, setCode] = useState("");
   const [model, setModel] = useState<ModelId>(settings.model);
   const [remember, setRemember] = useState(isRemembered);
   const badUrl = url !== "" && !isRelayAddress(url);
-  const ready = kind === "key" ? key.trim() !== "" : isRelayAddress(url) && code.trim() !== "";
+  const ready = kind !== "relay" ? key.trim() !== "" : isRelayAddress(url) && code.trim() !== "";
 
   function save(next: Settings) {
     saveSettings(next, remember);
@@ -607,7 +631,7 @@ function ConnectionForm({ text, settings, onChange }: { text: AssistantText; set
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          save({ model, connection: kind === "key" ? { kind, key: key.trim() } : { kind, url: url.trim(), code: code.trim() } });
+          save({ model, connection: kind !== "relay" ? { kind: "key", provider: kind, key: key.trim() } : { kind, url: url.trim(), code: code.trim() } });
           setKey("");
           setCode("");
         }}
@@ -619,21 +643,26 @@ function ConnectionForm({ text, settings, onChange }: { text: AssistantText; set
         ) : (
           <>
             <div className="assistant-modes" role="group" aria-label={text.connection}>
-              {(["key", "relay"] as const).map((k) => (
+              {(["google", "anthropic", "relay"] as const).map((k) => (
                 <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-                  {k === "key" ? text.byKey : text.byRelay}
+                  {text.accesses[k]}
                 </button>
               ))}
             </div>
-            {kind === "key" ? (
+            {kind === "google" && (
+              <p className="assistant-warning" role="note">
+                <strong>{text.googleWarning}</strong> {text.googleHint}
+              </p>
+            )}
+            {kind !== "relay" ? (
               <>
                 <label className="field">
-                  <span>{text.key}</span>
+                  <span>{text.keys[kind].label}</span>
                   <input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value)} />
                 </label>
                 <p className="hint">
-                  {text.keyHint}{" "}
-                  <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">
+                  {text.keys[kind].hint}{" "}
+                  <a href={KEY_PAGES[kind]} target="_blank" rel="noreferrer">
                     {text.keyLink}
                   </a>
                 </p>
@@ -653,23 +682,25 @@ function ConnectionForm({ text, settings, onChange }: { text: AssistantText; set
             )}
           </>
         )}
-        <label className="field">
-          <span>{text.model}</span>
-          <select
-            value={model}
-            onChange={(e) => {
-              const next = e.target.value as ModelId;
-              setModel(next);
-              if (c) save({ ...settings, model: next });
-            }}
-          >
-            {(Object.keys(MODELS) as ModelId[]).map((id) => (
-              <option key={id} value={id}>
-                {text.models[id]}
-              </option>
-            ))}
-          </select>
-        </label>
+        {kind !== "google" && (
+          <label className="field">
+            <span>{text.model}</span>
+            <select
+              value={model}
+              onChange={(e) => {
+                const next = e.target.value as ModelId;
+                setModel(next);
+                if (c) save({ ...settings, model: next });
+              }}
+            >
+              {(Object.keys(MODELS) as ModelId[]).map((id) => (
+                <option key={id} value={id}>
+                  {text.models[id]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {!c && (
           <>
             <label className="check">

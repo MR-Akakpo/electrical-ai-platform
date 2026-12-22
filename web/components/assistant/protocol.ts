@@ -35,7 +35,8 @@ export type AssistantRequest =
   | { task: "read"; language: Language; model: ModelId; document: string; boards: string[] }
   | { task: "ask"; language: Language; model: ModelId; question: string; project: string };
 
-export type AssistantReply = { text: string; cost_usd: number };
+/** `model`: named when the provider chose it; the answer is then free of charge. */
+export type AssistantReply = { text: string; cost_usd: number; model?: string };
 
 /** Dollars per million tokens, input and output (platform.claude.com pricing, 22 December 2026). */
 export const MODELS = {
@@ -134,27 +135,35 @@ export function toRequest(value: unknown): AssistantRequest | null {
   return null;
 }
 
-/** Runs one task. Throws AssistantError, or the SDK's own errors. */
-export async function runTask(client: Anthropic, request: AssistantRequest, signal?: AbortSignal): Promise<AssistantReply> {
+/** The instructions and data of a task, the same for every provider. */
+export function promptOf(request: AssistantRequest): { system: string; user: string; schema?: Record<string, unknown> } {
   const language = `Write in ${LANGUAGE_NAMES[request.language]}`;
-  const read = request.task === "read";
+  if (request.task === "read") {
+    return {
+      system: READ_SYSTEM,
+      user: `<open_project_boards>${JSON.stringify(request.boards)}</open_project_boards>\n<document>\n${request.document}\n</document>\n\nList the boards and loads of this document. ${language} in "questions"; everything else stays as written.`,
+      schema: READING_SCHEMA,
+    };
+  }
+  return {
+    system: ASK_SYSTEM,
+    user: `<project>\n${request.project}\n</project>\n\n<question>\n${request.question}\n</question>\n\n${language}.`,
+  };
+}
+
+/** Runs one task on Claude. Throws AssistantError, or the SDK's own errors. */
+export async function runTask(client: Anthropic, request: AssistantRequest, signal?: AbortSignal): Promise<AssistantReply> {
+  const { system, user, schema } = promptOf(request);
   const stream = client.beta.messages.stream(
     {
       model: request.model,
-      max_tokens: read ? 64_000 : 8_000,
+      max_tokens: schema ? 64_000 : 8_000,
       // A refused request is run again by a fallback model, in the same call.
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      system: read ? READ_SYSTEM : ASK_SYSTEM,
-      output_config: read ? { effort: "medium", format: { type: "json_schema", schema: READING_SCHEMA } } : { effort: "medium" },
-      messages: [
-        {
-          role: "user",
-          content: read
-            ? `<open_project_boards>${JSON.stringify(request.boards)}</open_project_boards>\n<document>\n${request.document}\n</document>\n\nList the boards and loads of this document. ${language} in "questions"; everything else stays as written.`
-            : `<project>\n${request.project}\n</project>\n\n<question>\n${request.question}\n</question>\n\n${language}.`,
-        },
-      ],
+      system,
+      output_config: schema ? { effort: "medium", format: { type: "json_schema", schema } } : { effort: "medium" },
+      messages: [{ role: "user", content: user }],
     },
     { signal },
   );

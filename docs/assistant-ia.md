@@ -28,14 +28,38 @@ récepteur : la relecture reste nécessaire. Un PDF scanné (images) est refusé
 
 ## Accès à l'IA
 
-Le site est public : il ne contient aucune clé. Trois modes :
+Le site est public : il ne contient aucune clé. Quatre modes :
 
 1. **Sans IA.** Un lecteur de phrases simples, dans le navigateur. Rien n'est envoyé.
-2. **Clé personnelle.** Chaque utilisateur saisit sa clé API Anthropic. Elle reste dans son navigateur
-   (jusqu'à la fermeture de l'onglet, sauf choix contraire) et n'est envoyée qu'à Anthropic.
-3. **Relais.** Un petit serveur (`relay/`) garde la clé et accepte les porteurs d'un code d'accès.
+2. **Clé Google gratuite (proposée d'abord).** Chaque utilisateur saisit sa clé Gemini, créée sans carte
+   bancaire sur <https://aistudio.google.com/apikey>. Elle reste dans son navigateur (jusqu'à la fermeture de
+   l'onglet, sauf choix contraire) et n'est envoyée qu'à Google.
+3. **Clé Claude payante.** Même principe, avec une clé Anthropic.
+4. **Relais.** Un petit serveur (`relay/`) garde la clé et accepte les porteurs d'un code d'accès.
 
-Le texte envoyé est conservé jusqu'à 30 jours par Anthropic avec le modèle par défaut.
+Anthropic conserve le texte envoyé jusqu'à 30 jours avec le modèle par défaut.
+
+### L'offre gratuite de Google
+
+- **Confidentialité.** Google peut utiliser les textes envoyés pour améliorer ses produits, et des personnes
+  peuvent les lire ; ses [conditions](https://ai.google.dev/gemini-api/terms) demandent de ne rien y envoyer de
+  confidentiel. L'assistant l'affiche avant chaque envoi.
+- **Limites.** Google ne publie pas de tableau : chaque compte voit les siennes sur
+  <https://aistudio.google.com/rate-limit>. Des utilisateurs relevaient fin 2026 environ 20 demandes par jour
+  pour chacun des meilleurs modèles et 500 pour Flash-Lite. Quand un modèle atteint sa limite ou ne répond
+  pas, l'assistant passe au suivant (`web/components/assistant/google.ts`) et nomme celui qui a répondu.
+- **Pays.** Le Sénégal est dans la [liste](https://ai.google.dev/gemini-api/docs/available-regions). Pour des
+  utilisateurs de l'Espace économique européen, de Suisse ou du Royaume-Uni, Google impose l'offre payante.
+
+Comparaison du 22 décembre 2026 :
+
+| Offre gratuite | Pourquoi elle n'est pas retenue |
+| --- | --- |
+| Mistral | Le mode gratuit [n'inclut plus l'API](https://docs.mistral.ai/deployment/ai-studio/tier) |
+| Groq | [8 000 jetons par minute](https://console.groq.com/docs/rate-limits) : trop peu pour un cahier des charges |
+| Cloudflare Workers AI | Pas d'entraînement sur les textes, mais [10 000 unités par jour](https://developers.cloudflare.com/workers-ai/platform/pricing/), soit environ 300 000 jetons lus au mieux, et un serveur à installer |
+| GitHub Models | Service arrêté le 30 juillet 2026 |
+| Crédit Azure étudiant | Microsoft ne confirme pas l'accès aux modèles GPT avec ce compte |
 
 ## Mettre le relais en service (Azure Functions)
 

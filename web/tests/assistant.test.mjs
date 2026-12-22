@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import { applyDraft, loadsOf } from "../components/assistant/apply.ts";
 import { checkReading, contains, doubts, gaps, leftOut, markFigures, plain, readNumber } from "../components/assistant/check.ts";
+import { GOOGLE_MODELS, readAnswer, runGoogle } from "../components/assistant/google.ts";
 import { readLocally } from "../components/assistant/local-reader.ts";
 import { AssistantError, runTask, toReading, toRequest } from "../components/assistant/protocol.ts";
 import { blankProject, boards, loads } from "../components/project-model.ts";
@@ -148,4 +149,42 @@ test("a power no load has taken up is reported", () => {
   assert.deepEqual(leftOut(r, DOC), []);
   r.loads.pop();
   assert.deepEqual(leftOut(r, DOC), ["Éclairage du restaurant : 24 luminaires de 36 W, monophasé, 32 m"]);
+});
+
+const sse = (...chunks) => chunks.map((c) => `data: ${JSON.stringify(c)}\r\n\r\n`).join("");
+const said = (text, finishReason, thought) => ({ candidates: [{ content: { parts: [{ text, thought }] }, finishReason }] });
+
+test("Google: the next free model takes over, and names itself", async (t) => {
+  const calls = [];
+  const replies = [
+    new Response("{}", { status: 429 }),
+    new Response("{}", { status: 503 }),
+    new Response(sse(said("thinking", undefined, true), said('{"a"'), said(":1}", "STOP"))),
+  ];
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    calls.push({ url, init });
+    return replies.shift();
+  });
+  const reply = await runGoogle("k", { task: "read", language: "fr", model: "claude-opus-5-6", document: "Four 9 kW", boards: [] });
+  assert.deepEqual(reply, { text: '{"a":1}', cost_usd: 0, model: GOOGLE_MODELS[2].name });
+  assert.equal(calls.length, 3);
+  assert.ok(calls.every((c) => !c.url.includes("key=") && c.init.headers["x-goog-api-key"] === "k"));
+  assert.ok(JSON.parse(calls[0].init.body).generationConfig.responseFormat.text.schema.properties.loads);
+});
+
+test("Google: a refused key stops at once, a spent quota is said", async (t) => {
+  const ask = { task: "ask", language: "fr", model: "claude-opus-5-6", question: "?", project: "{}" };
+  const mock = t.mock.method(globalThis, "fetch", async () => new Response('{"error":{"details":[{"reason":"API_KEY_INVALID"}]}}', { status: 400 }));
+  await assert.rejects(runGoogle("k", ask), { failure: "access" });
+  assert.equal(mock.mock.callCount(), 1);
+  mock.mock.mockImplementation(async () => new Response("{}", { status: 429 }));
+  await assert.rejects(runGoogle("k", ask), { failure: "quota" });
+  assert.equal(mock.mock.callCount(), 1 + GOOGLE_MODELS.length);
+});
+
+test("Google: a cut or blocked answer is never used", () => {
+  assert.throws(() => readAnswer(sse(said("half"))), { code: "unreadable" });
+  assert.throws(() => readAnswer(sse(said("half", "MAX_TOKENS"))), { code: "too_long" });
+  assert.throws(() => readAnswer(sse(said("half", "SAFETY"))), { code: "refused" });
+  assert.throws(() => readAnswer(sse({ promptFeedback: { blockReason: "OTHER" } })), { code: "refused" });
 });
