@@ -455,6 +455,34 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Livrables** : l'énergie figure sur le schéma unifilaire, dans le panneau du tableau et dans
   un tableau dédié de la note de calcul. L'origine des coefficients y est rappelée.
 
+## Groupe électrogène de secours (ajouté le 22/12/2026)
+
+- **Données du constructeur, sans valeur par défaut** :
+  - le tableau secouru ;
+  - la puissance du groupe ;
+  - son courant de court-circuit permanent, en multiple de In (il dépend du système
+    d'excitation) ;
+  - en option, la réactance subtransitoire x"d.
+- **Charge du groupe** : le courant d'emploi foisonné du tableau secouru doit rester inférieur
+  ou égal au courant assigné du groupe, In = S / (√3 · Un).
+- **Icc minimal sur groupe**, en chaque point en aval du tableau secouru :
+  Ik3 = cmin · Un / (√3 · (|Zs| + |Σ Zcâbles|)).
+  - Zs = Un / (√3 · Ik permanent) est l'impédance de source du groupe.
+  - Les câbles sont pris chauds.
+  - Les modules sont additionnés : cela ne peut que diminuer le courant, quel que soit le
+    rapport R/X du groupe. C'est donc une borne sûre.
+- **Déclenchement sur groupe** : pour chaque circuit triphasé en aval, le moteur vérifie que
+  Ik2 = √3/2 · Ik3 atteint le seuil de déclenchement instantané Ia de sa protection.
+  - Sur un alternateur synchrone, le courant biphasé permanent n'est pas inférieur à cette
+    valeur.
+  - C'est souvent le point faible des installations secourues : un départ conforme sur le
+    réseau peut ne plus déclencher instantanément sur le groupe.
+- **Non vérifié, et signalé comme tel** :
+  - le défaut phase-neutre sur le groupe, qui demande les réactances homopolaire et inverse de
+    la fiche constructeur ;
+  - les pouvoirs de coupure en secours, si l'Icc subtransitoire du groupe (In/x"d) dépasse celui
+    du réseau.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et

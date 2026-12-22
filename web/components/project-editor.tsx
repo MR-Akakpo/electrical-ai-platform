@@ -484,7 +484,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             text={text}
             onChange={saveHeader}
           />
-          <SupplyForm supply={state.supply} onChange={updateSupply} enums={enums} locale={locale} text={text} />
+          <SupplyForm supply={state.supply} boards={boards(state)} onChange={updateSupply} enums={enums} locale={locale} text={text} />
           {item ? (
             <ItemPanel
               key={item.id}
@@ -861,12 +861,14 @@ function Select<T extends string | number>({
 
 function SupplyForm({
   supply,
+  boards: boardList,
   onChange,
   enums,
   locale,
   text,
 }: {
   supply: Supply;
+  boards: BoardItem[];
   onChange: (change: Partial<Supply>) => void;
   enums: Enums;
   locale: Locale;
@@ -918,6 +920,54 @@ function SupplyForm({
         <Field label={text.targetPf}>
           <NumberInput value={supply.target_pf ?? null} min={0.5} max={1} optional onChange={(v) => onChange({ target_pf: v })} />
         </Field>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={Boolean(supply.generator)}
+            onChange={(e) =>
+              onChange({
+                generator: e.target.checked && boardList[0] ? { board: boardList[0].id, kva: 100, ik_multiple: 3, xd_percent: null } : null,
+              })
+            }
+          />
+          {text.genEnable}
+        </label>
+        {supply.generator && (
+          <>
+            <p className="hint">{text.genHint}</p>
+            <Field label={text.genBoard}>
+              <Select
+                value={supply.generator.board}
+                options={boardList.map((b) => ({ value: b.id, label: b.name }))}
+                onChange={(board) => supply.generator && onChange({ generator: { ...supply.generator, board } })}
+              />
+            </Field>
+            <Field label={text.genKva}>
+              <NumberInput
+                value={supply.generator.kva}
+                min={1}
+                onChange={(v) => v && supply.generator && onChange({ generator: { ...supply.generator, kva: v } })}
+              />
+            </Field>
+            <Field label={text.genIkMultiple}>
+              <NumberInput
+                value={supply.generator.ik_multiple}
+                min={0.1}
+                max={50}
+                onChange={(v) => v && supply.generator && onChange({ generator: { ...supply.generator, ik_multiple: v } })}
+              />
+            </Field>
+            <Field label={text.genXd}>
+              <NumberInput
+                value={supply.generator.xd_percent}
+                min={1}
+                max={100}
+                optional
+                onChange={(v) => supply.generator && onChange({ generator: { ...supply.generator, xd_percent: v } })}
+              />
+            </Field>
+          </>
+        )}
         {supply.earthing === "TT" && (
           <>
             <Field label={text.rcd}>
@@ -1446,6 +1496,7 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
     ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
+  if (result.backup_ik3_min_a) rows.push([text.backupIk, `${fmt(result.backup_ik3_min_a / 1000, locale, 2)} kA`]);
   const arc = result.arc_flash;
   if (arc) {
     rows.push([text.arcEnergy, `${fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm² (${fmt(arc.incident_energy_cal_cm2 * 4.184, locale, 1)} J/cm²)`]);

@@ -115,7 +115,15 @@ export type Supply = {
   rcd_ma: number | null;
   ra_ohm: number | null;
   target_pf?: number | null;
+  generator?: GeneratorData | null; // backup supply
 };
+
+/** Backup generator set, from its data sheet: the sustained short-circuit
+ * current is entered as a multiple of its rated current (excitation system). */
+export type GeneratorData = { board: string; kva: number; ik_multiple: number; xd_percent: number | null };
+
+/** Nominal LV voltage the engine works with (Supply.nominal_voltage_v). */
+export const NOMINAL_LV_V = 400;
 
 export type ProjectState = { version: 1; supply: Supply; items: Item[] };
 
@@ -159,6 +167,7 @@ export type ElementResult = {
   apparent_kva?: number | null;
   arc_flash?: ArcFlashResult | null; // boards
   arc_flash_refused?: string | null;
+  backup_ik3_min_a?: number | null;
   checks: Check[];
   corrections: { key: string; params: Record<string, string> }[];
   unchecked: string[];
@@ -415,6 +424,15 @@ export function payload(state: ProjectState) {
     rcd_residual_current_a: s.earthing === "TT" && s.rcd_ma ? s.rcd_ma / 1000 : null,
     earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
     target_power_factor: s.target_pf ?? null,
+    generator:
+      s.generator && nameOf.get(s.generator.board)
+        ? {
+            board: nameOf.get(s.generator.board),
+            rated_power_va: s.generator.kva * 1000,
+            sustained_sc_current_a: (s.generator.ik_multiple * s.generator.kva * 1000) / (Math.sqrt(3) * NOMINAL_LV_V),
+            subtransient_reactance_percent: s.generator.xd_percent,
+          }
+        : null,
   };
 }
 

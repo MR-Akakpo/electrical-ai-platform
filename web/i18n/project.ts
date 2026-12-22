@@ -125,6 +125,14 @@ export type ProjectText = {
   refused: string;
   ok: string;
   ko: string;
+  genTitle: string;
+  genEnable: string;
+  genBoard: string;
+  genKva: string;
+  genIkMultiple: string;
+  genXd: string;
+  genHint: string;
+  backupIk: string;
   checkNames: Record<string, string>;
   alternatives: string;
   correctionText: Record<string, string>;
@@ -328,7 +336,17 @@ const fr: ProjectText = {
   refused: "Calcul refusé",
   ok: "conforme",
   ko: "non conforme",
+  genTitle: "Groupe électrogène de secours",
+  genEnable: "Prévoir un groupe électrogène de secours",
+  genBoard: "Tableau secouru",
+  genKva: "Puissance du groupe (kVA)",
+  genIkMultiple: "Icc permanent du groupe (× In, fiche constructeur)",
+  genXd: "x\"d subtransitoire (%), facultatif",
+  genHint: "Le moteur vérifie que le groupe tient la charge du tableau secouru et que chaque protection en aval déclenche encore instantanément sur son courant de court-circuit permanent.",
+  backupIk: "Icc min. sur groupe",
   checkNames: {
+    generator_loading: "Charge du groupe électrogène",
+    backup_fault_trip: "Déclenchement sur groupe (Icc permanent)",
     ib_le_in: "IB ≤ In",
     neutral_current: "Courant de neutre (déséquilibre)",
     section: "Courant admissible",
@@ -360,6 +378,8 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
+      "Secours : un défaut phase-neutre sur le groupe demande ses réactances homopolaire et inverse (fiche constructeur)",
     "thermal withstand: I²t of the device (manufacturer data)":
       "Contrainte thermique : I²t du dispositif (donnée constructeur)",
     "TT: RA and IΔn needed": "TT : RA et IΔn à renseigner",
@@ -597,7 +617,17 @@ const en: ProjectText = {
   refused: "Calculation refused",
   ok: "compliant",
   ko: "not compliant",
+  genTitle: "Backup generator set",
+  genEnable: "Provide a backup generator set",
+  genBoard: "Board supplied in backup",
+  genKva: "Generator rating (kVA)",
+  genIkMultiple: "Generator sustained short-circuit current (× In, data sheet)",
+  genXd: "Subtransient x\"d (%), optional",
+  genHint: "The engine checks that the generator carries the load of the backed-up board and that every device downstream still trips instantaneously on its sustained fault current.",
+  backupIk: "Min. fault current on generator",
   checkNames: {
+    generator_loading: "Generator loading",
+    backup_fault_trip: "Tripping on the generator (sustained fault current)",
     ib_le_in: "IB ≤ In",
     neutral_current: "Neutral current (imbalance)",
     section: "Current-carrying capacity",
@@ -628,6 +658,8 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
+      "Backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)",
     "thermal withstand: I²t of the device (manufacturer data)":
       "Thermal withstand: I²t of the device (manufacturer data)",
     "TT: RA and IΔn needed": "TT: enter RA and IΔn",
@@ -865,7 +897,17 @@ const es: ProjectText = {
   refused: "Cálculo rechazado",
   ok: "conforme",
   ko: "no conforme",
+  genTitle: "Grupo electrógeno de emergencia",
+  genEnable: "Prever un grupo electrógeno de emergencia",
+  genBoard: "Cuadro socorrido",
+  genKva: "Potencia del grupo (kVA)",
+  genIkMultiple: "Icc permanente del grupo (× In, ficha del fabricante)",
+  genXd: "x\"d subtransitoria (%), opcional",
+  genHint: "El motor comprueba que el grupo soporta la carga del cuadro socorrido y que cada protección aguas abajo sigue disparando instantáneamente con su corriente de cortocircuito permanente.",
+  backupIk: "Icc mín. con grupo",
   checkNames: {
+    generator_loading: "Carga del grupo electrógeno",
+    backup_fault_trip: "Disparo con el grupo (Icc permanente)",
     ib_le_in: "IB ≤ In",
     neutral_current: "Corriente de neutro (desequilibrio)",
     section: "Intensidad admisible",
@@ -897,6 +939,8 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "backup supply: a phase-to-neutral fault on the generator needs its zero-sequence and negative-sequence reactances (data sheet)":
+      "Socorro: un defecto fase-neutro en el grupo requiere sus reactancias homopolar e inversa (ficha del fabricante)",
     "thermal withstand: I²t of the device (manufacturer data)":
       "Esfuerzo térmico: I²t del dispositivo (dato del fabricante)",
     "TT: RA and IΔn needed": "TT: indicar RA e IΔn",

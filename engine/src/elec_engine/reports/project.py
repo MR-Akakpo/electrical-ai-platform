@@ -69,6 +69,7 @@ from elec_engine.calculations.fault_protection import (
 )
 from elec_engine.calculations.power_balance import standard_transformer_rating
 from elec_engine.calculations.selectivity import Breaker, BreakerStandard, check_selectivity
+from elec_engine.calculations.short_circuit import cable_impedance_hot
 from elec_engine.core.citation import Source, Traced
 from elec_engine.core.errors import ElecEngineError, InvalidInputError
 from elec_engine.data.tables import load_table
@@ -84,7 +85,13 @@ from elec_engine.standards.iec.cable_sizing import (
     select_section,
 )
 from elec_engine.standards.iec.protective_conductor import simplified_pe_section
-from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max, lv_three_phase_min
+from elec_engine.standards.iec.short_circuit import (
+    C_TABLE,
+    LV_RANGE,
+    Cable,
+    lv_three_phase_max,
+    lv_three_phase_min,
+)
 from elec_engine.standards.iec.voltage_drop import DEFAULT_REACTANCE_MOHM_PER_M, check_voltage_drop
 
 # Preferred rated currents of IEC 60898-1 circuit-breakers. 6 to 63 A: the
@@ -240,6 +247,21 @@ class Load:
 
 
 @dataclass(frozen=True, slots=True)
+class Generator:
+    """Backup generator set: the manufacturer's data, none assumed.
+
+    It supplies ``board`` (and everything downstream) when the normal supply
+    is lost. ``sustained_sc_current_a`` is the steady short-circuit current at
+    its terminals, which depends on its excitation system (data sheet).
+    """
+
+    board: str
+    rated_power_va: float
+    sustained_sc_current_a: float
+    subtransient_reactance_percent: float | None = None  # x"d, for Ik" (data sheet)
+
+
+@dataclass(frozen=True, slots=True)
 class Project:
     supply: Supply
     boards: tuple[Board, ...]
@@ -250,6 +272,7 @@ class Project:
     rcd_residual_current_a: float | None = None  # TT
     earth_resistance_ohm: float | None = None  # TT, RA
     target_power_factor: float | None = None  # for the compensation bank
+    generator: Generator | None = None  # backup supply
 
 
 @dataclass(frozen=True, slots=True)
@@ -314,6 +337,9 @@ class Element:
     arc_flash_ik_case: str | None = None  # "max" or "min": which Ik gave the larger energy
     arc_flash_durations_ms: tuple[float, float | None] | None = None  # at Iarc, Iarc,min
     arc_flash_durations_derived: bool = False  # True when a bound of IEC 60898-1 was used
+    # Backup supply: minimum three-phase fault current at the circuit's end
+    # (or the board) when the generator supplies it.
+    backup_ik3_min_a: float | None = None
     checks: tuple[Check, ...] = ()
     corrections: tuple[Correction, ...] = ()
     unchecked: tuple[str, ...] = ()
@@ -1158,6 +1184,86 @@ class _Design:
         self.sources.extend(result.limit.sources)
         return SelectivityResult(cable.parent, result.method, result.limit.value, result.total)
 
+    def _backup(
+        self, cable: _Cable, device: Device, checks: list[Check], unchecked: list[str]
+    ) -> float | None:
+        """Checks on the backup generator: its loading, and that each device
+        downstream still trips instantaneously on the generator's sustained
+        fault current. Returns the minimum I"k3 at the circuit's end.
+
+        Source impedance Zs = Un / (√3·Ik sustained); |Zs| and the hot cable
+        impedance are added arithmetically, which can only lower the current
+        (a safe bound whatever the generator's R/X). Ik2 = √3/2·Ik3 is taken
+        for the trip check: on a synchronous generator the sustained two-phase
+        current is not lower than this.
+        """
+        g = self.project.generator
+        if g is None:
+            return None
+        if g.board not in self.boards:
+            raise InvalidInputError(f"The generator supplies an unknown board {g.board!r}")
+        names = [c.name for c in self.path(cable.name)]
+        if g.board not in names:
+            return None
+        if min(g.rated_power_va, g.sustained_sc_current_a) <= 0:
+            raise InvalidInputError("Generator power and sustained fault current must be positive")
+        un = self.project.supply.nominal_voltage_v
+        if cable.name == g.board:
+            rated = g.rated_power_va / (math.sqrt(3) * un)
+            checks.append(
+                Check(
+                    "generator_loading",
+                    f"IB = {cable.ib:.1f} A",
+                    f"≤ In generator = {rated:.1f} A",
+                    cable.ib <= rated + 1e-9,
+                )
+            )
+            if g.subtransient_reactance_percent is not None:
+                ik_sub = rated * 100 / g.subtransient_reactance_percent
+                unchecked.append(
+                    f'backup supply: generator I"k ≈ In/x"d = {ik_sub / 1000:.2f} kA; check the '
+                    "breaking capacities if it exceeds the normal supply's fault level"
+                )
+        downstream = self.path(cable.name)[names.index(g.board) + 1 :]
+        table = load_table(C_TABLE)
+        c_min = table.lookup(
+            nominal_voltage_range=LV_RANGE[self.project.supply.lv_tolerance_percent], case="cmin"
+        )
+        zs = un / (math.sqrt(3) * g.sustained_sc_current_a)
+        zc = sum(
+            (
+                cable_impedance_hot(
+                    m.resistance_ohm_per_km,
+                    m.reactance_ohm_per_km,
+                    m.length_m,
+                    OPERATING_TEMPERATURE_C[c.laying.insulation],
+                    m.parallel,
+                )
+                for c in downstream
+                for m in (self.cable_model(c),)
+            ),
+            complex(0, 0),
+        )
+        ik3 = c_min * un / (math.sqrt(3) * (zs + abs(zc)))
+        if cable.name == g.board:
+            return ik3
+        if cable.kind == "load" and cable.system is not SystemType.THREE_PHASE:
+            unchecked.append(
+                "backup supply: a phase-to-neutral fault on the generator needs its "
+                "zero-sequence and negative-sequence reactances (data sheet)"
+            )
+            return ik3
+        ik2 = math.sqrt(3) / 2 * ik3
+        checks.append(
+            Check(
+                "backup_fault_trip",
+                f"Ik2 min = {ik2:.0f} A",
+                f"≥ Ia = {device.trip_current_a:.0f} A",
+                ik2 >= device.trip_current_a - 1e-9,
+            )
+        )
+        return ik3
+
     def _bound_ms(self, device: Device, current_a: float) -> float | None:
         """Upper bound of the clearing time at ``current_a``, when one is reliable."""
         if (
@@ -1395,6 +1501,7 @@ class _Design:
         if alternative is not None:
             corrections.append(alternative)
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
+        backup_ik = self._backup(cable, device, checks, unchecked)
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)
         if sc_error:
@@ -1426,6 +1533,7 @@ class _Design:
             ik3_max_a=ik[0] if ik else None,
             ik3_min_a=ik[1] if ik else None,
             **arc,  # type: ignore[arg-type]
+            backup_ik3_min_a=backup_ik,
             checks=tuple(checks),
             corrections=tuple(corrections),
             unchecked=tuple(unchecked),

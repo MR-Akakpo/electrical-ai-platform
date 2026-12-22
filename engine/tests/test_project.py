@@ -17,6 +17,7 @@ from elec_engine.reports.project import (
     ArcFlashInput,
     Board,
     Earthing,
+    Generator,
     Laying,
     Load,
     Project,
@@ -579,3 +580,29 @@ def test_arc_flash_refusal_stays_on_the_board() -> None:
     assert tgbt.arc_flash is None
     assert tgbt.arc_flash_refused is not None and "enclosure" in tgbt.arc_flash_refused
     assert tgbt.compliant
+
+
+def test_backup_generator_checks_loading_and_tripping() -> None:
+    gen = Generator("TGBT", 100_000, 3 * 144.3)  # 100 kVA, sustained Ik = 3 In
+    result = design_project(project(generator=gen))
+    tgbt = result.element("TGBT")
+    loading = next(c for c in tgbt.checks if c.key == "generator_loading")
+    assert loading.compliant
+    assert tgbt.backup_ik3_min_a is not None
+    # At the generator terminals: cmin · Ik sustained (cmin = 0.95 for LV)
+    assert tgbt.backup_ik3_min_a == pytest.approx(0.95 * 3 * 144.3, rel=1e-3)
+    pump = result.element("Pump")  # 30 kW, 250 m: far below the instantaneous trip
+    trip = next(c for c in pump.checks if c.key == "backup_fault_trip")
+    assert not trip.compliant and not pump.compliant
+    lighting = result.element("Lighting")  # single-phase: needs x0 and x2
+    assert all(c.key != "backup_fault_trip" for c in lighting.checks)
+    assert any("phase-to-neutral" in u for u in lighting.unchecked)
+
+
+def test_generator_too_small_is_flagged_and_unknown_board_refused() -> None:
+    small = design_project(project(generator=Generator("TGBT", 20_000, 100)))
+    assert not next(
+        c for c in small.element("TGBT").checks if c.key == "generator_loading"
+    ).compliant
+    with pytest.raises(InvalidInputError, match="unknown board"):
+        design_project(project(generator=Generator("TGBT-S", 100_000, 400)))

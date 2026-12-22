@@ -152,3 +152,15 @@ def test_project_arc_flash_per_board() -> None:
     data = client.post("/projects/design", json={**BODY, "boards": boards}).json()
     assert data["elements"][1]["arc_flash"]["durations_derived"] is True
     assert data["elements"][1]["arc_flash"]["arc_duration_ms"] == 100
+
+
+def test_project_backup_generator() -> None:
+    gen = {"board": "TGBT", "rated_power_va": 100_000, "sustained_sc_current_a": 433}
+    data = client.post("/projects/design", json={**BODY, "generator": gen}).json()
+    tgbt = data["elements"][0]
+    assert any(c["key"] == "generator_loading" for c in tgbt["checks"])
+    assert tgbt["backup_ik3_min_a"] > 0
+    pump = data["elements"][3]
+    assert any(c["key"] == "backup_fault_trip" for c in pump["checks"])
+    bad = client.post("/projects/design", json={**BODY, "generator": {**gen, "board": "X"}})
+    assert bad.status_code == 422
