@@ -138,6 +138,11 @@ DEFAULT_MAGNETIC_MULTIPLE = 10.0  # adjustable breakers: Im = 10 · Ir unless im
 RESISTANCE_TABLE = "iec_60228.conductor_resistance"
 MAX_STEPS = 200
 TN_METHOD_MAX_SECTION = 240.0
+# Asynchronous motors feeding a fault (IEC 60909-0): RM/XM of low-voltage
+# motors with their connection cables. Phase to Phase (Vision) and the IEC
+# 60909 walkthrough of Industrial Monitor Direct give the same value.
+MOTOR_R_OVER_X = 0.42
+
 # Automatic sizing: at most 240 mm² per cable (the protection length checks
 # are not given above), then cables in parallel, up to eight.
 MAX_AUTO_SECTION = TN_METHOD_MAX_SECTION
@@ -329,6 +334,27 @@ def dwelling_rule(circuit: str) -> DwellingRule:
 
 
 @dataclass(frozen=True, slots=True)
+class CatalogueDevice:
+    """One reference of the engineer's own catalogue (copied from the
+    manufacturer's data). The platform ships no reference: it only picks, for
+    each device it sized, a listed one that fits.
+
+    ``breaking_capacity_ka`` is the rated breaking capacity at the voltage of
+    use (Icn or Icu). Adjustable breakers give the Ir setting range.
+    """
+
+    manufacturer: str
+    reference: str
+    kind: str  # "mcb" or "adjustable", as Device.kind
+    rating_a: float  # In
+    breaking_capacity_ka: float
+    curve: str | None = None  # mcb: B, C or D
+    poles: int | None = None  # 1 (+N), 2, 3 or 4; None: any
+    ir_min_a: float | None = None  # adjustable: Ir range (default: In only)
+    ir_max_a: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class Ups:
     """Uninterruptible power supply: the manufacturer's data, none assumed.
 
@@ -356,6 +382,7 @@ class Project:
     target_power_factor: float | None = None  # for the compensation bank
     generator: Generator | None = None  # backup supply
     ups: Ups | None = None  # inverter-fed board
+    catalogue: tuple[CatalogueDevice, ...] = ()  # the engineer's references
     standard: str = "iec"  # "iec" (IEC 60364) or "nf_c_15_100"
     # Identical transformers in parallel at the origin (each as ``supply``),
     # and the fewest left in service in the worst operating mode (None: all).
@@ -411,6 +438,7 @@ class Element:
     selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
     ik3_min_a: float | None = None
+    ik3_motors_a: float | None = None  # boards: share of I"k3 max fed by the motors
     phase: str | None = None  # single-phase loads
     phase_assigned: bool = False  # True when the platform chose the phase
     phase_currents_a: tuple[float, float, float] | None = None  # boards
@@ -431,6 +459,8 @@ class Element:
     # UPS on battery: minimum fault current at the circuit's end (the fault
     # type of the circuit: phase-to-neutral for single-phase loads).
     ups_ik_min_a: float | None = None
+    # Reference picked from the engineer's catalogue, if one was given
+    reference: CatalogueDevice | None = None
     checks: tuple[Check, ...] = ()
     corrections: tuple[Correction, ...] = ()
     unchecked: tuple[str, ...] = ()
@@ -577,6 +607,7 @@ class _Design:
         self.sources: list[Source] = list(RATING_SOURCES)
         self.dwelling: dict[str, DwellingRule] = {}
         self.in_service = project.transformers_min_in_service or project.transformers
+        self.motor_ik: dict[str, float] = {}  # board: share of I"k3 max fed by the motors
 
     # -- structure
 
@@ -595,6 +626,17 @@ class _Design:
             raise InvalidInputError(f"Transformers in parallel: 1 to {MAX_TRANSFORMERS}")
         if not 1 <= self.in_service <= p.transformers:
             raise InvalidInputError("Transformers left in service: 1 to the number installed")
+        for entry in p.catalogue:
+            if entry.kind not in ("mcb", "adjustable"):
+                raise InvalidInputError(f"Catalogue {entry.reference!r}: kind mcb or adjustable")
+            if min(entry.rating_a, entry.breaking_capacity_ka) <= 0:
+                raise InvalidInputError(
+                    f"Catalogue {entry.reference!r}: rating and breaking capacity positive"
+                )
+            if entry.kind == "mcb" and entry.curve not in ("B", "C", "D"):
+                raise InvalidInputError(f"Catalogue {entry.reference!r}: curve B, C or D")
+            if entry.poles is not None and entry.poles not in (1, 2, 3, 4):
+                raise InvalidInputError(f"Catalogue {entry.reference!r}: 1 to 4 poles")
         if p.standard not in STANDARDS:
             raise InvalidInputError(f"Standard: one of {', '.join(STANDARDS)}")
         if p.target_power_factor is not None and not 0 < p.target_power_factor <= 1:
@@ -1291,7 +1333,91 @@ class _Design:
                 lv_tolerance_percent=s.lv_tolerance_percent,
             )
             results[name] = (maximum.ik3.value, minimum.ik3.value)
+        self._motor_contribution(results, origin.impedance_ohm, factors[1].value)
         return results
+
+    def _motors(self) -> list[Load]:
+        """Motors that feed the fault: three-phase loads given Id / In (the
+        engineer's data, the locked-rotor ratio ILR / IrM of IEC 60909)."""
+        return [
+            ld
+            for ld in self.project.loads
+            if ld.phases == 3
+            and ld.starting_current_ratio is not None
+            and not self.cables[ld.name].refused
+        ]
+
+    def _motor_contribution(
+        self, results: dict[str | None, tuple[float, float]], z_source: complex, c_max: float
+    ) -> None:
+        """Adds the asynchronous motors to I"k3 max at every board (IEC 60909-0:
+        ZM = UrM / (√3 · ILR), RM/XM = 0.42 for low-voltage motors, so
+        XM = 0.922 · ZM). Each motor is a source behind its own impedance and
+        its cable; the network is radial, so the impedance seen from a board
+        is the parallel of what lies upstream and what lies downstream of it.
+        Every motor given Id / In is counted (the safer side); I"k3 min is
+        left without motors, as the standard requires."""
+        motors = self._motors()
+        if not motors:
+            return
+        un = self.project.supply.nominal_voltage_v
+        x_over_z = 1 / math.sqrt(1 + MOTOR_R_OVER_X**2)
+
+        def z_cable(cable: _Cable) -> complex:
+            model = self.cable_model(cable)
+            return (
+                complex(model.resistance_ohm_per_km, model.reactance_ohm_per_km)
+                * cable.length_m
+                / 1000
+                / cable.parallel
+            )
+
+        # Admittance of the motors fed from each board, through their cables.
+        shunt: dict[str, complex] = {}
+        for load in motors:
+            cable = self.cables[load.name]
+            rated = design_current(
+                load.power_w, cable.voltage_v, cable.system, load.power_factor
+            ).value
+            assert load.starting_current_ratio is not None
+            zm = un / (math.sqrt(3) * load.starting_current_ratio * rated)
+            z = complex(MOTOR_R_OVER_X * x_over_z * zm, x_over_z * zm) + z_cable(cable)
+            shunt[load.board] = shunt.get(load.board, 0j) + 1 / z
+        boards = [b for b in self.boards if b in results]
+        kids: dict[str | None, list[str]] = {}
+        for b in boards:
+            kids.setdefault(self.cables[b].parent, []).append(b)
+        down: dict[str, complex] = {}  # admittance below a board (its motors)
+        branch: dict[str, complex] = {}  # what a board's cable brings to its parent
+
+        def visit(board: str) -> None:
+            y = shunt.get(board, 0j)
+            for kid in kids.get(board, []):
+                visit(kid)
+                y += branch[kid]
+            down[board] = y
+            branch[board] = 0j if y == 0 else 1 / (z_cable(self.cables[board]) + 1 / y)
+
+        for root in kids.get(None, []):
+            visit(root)
+        up: dict[str, complex] = {}  # impedance above a board
+
+        def descend(board: str, y_above_parent: complex) -> None:
+            up[board] = z_cable(self.cables[board]) + 1 / y_above_parent
+            for kid in kids.get(board, []):
+                descend(kid, 1 / up[board] + down[board] - branch[kid])
+
+        roots = kids.get(None, [])
+        y_origin = 1 / z_source + sum((branch[r] for r in roots), 0j)
+        for root in roots:
+            descend(root, y_origin - branch[root])
+        for board in boards:
+            z = 1 / (1 / up[board] + down[board])
+            ik = c_max * un / (math.sqrt(3) * abs(z))
+            without = results[board][0]
+            if ik > without:
+                self.motor_ik[board] = ik - without
+                results[board] = (ik, results[board][1])
 
     # -- result
 
@@ -1444,6 +1570,52 @@ class _Design:
             )
         )
         return ik3
+
+    def _reference(
+        self, cable: _Cable, device: Device, checks: list[Check], unchecked: list[str]
+    ) -> CatalogueDevice | None:
+        """The catalogue reference that fits the device: same kind, curve and
+        rating (or Ir within its setting range), enough poles, and a breaking
+        capacity at least I"k3 max where it is installed; the smallest such
+        capacity first (the leanest fit), then the catalogue's order."""
+        catalogue = self.project.catalogue
+        if not catalogue:
+            return None
+        needed = device.breaking_capacity_needed_a
+        if needed is None:
+            unchecked.append("catalogue: no reference picked without the fault level")
+            return None
+        single = cable.system is not SystemType.THREE_PHASE
+
+        def fits(entry: CatalogueDevice) -> bool:
+            if entry.kind != device.kind:
+                return False
+            if entry.poles is not None and (entry.poles >= 3) == single:
+                return False
+            if device.kind == "mcb":
+                return entry.curve == device.curve and abs(entry.rating_a - device.rating_a) < 1e-6
+            low = entry.ir_min_a if entry.ir_min_a is not None else entry.rating_a
+            high = entry.ir_max_a if entry.ir_max_a is not None else entry.rating_a
+            return low - 1e-6 <= device.rating_a <= min(high, entry.rating_a) + 1e-6
+
+        candidates = [e for e in catalogue if fits(e)]
+        enough = [e for e in candidates if e.breaking_capacity_ka * 1000 >= needed - 1e-6]
+        if not enough:
+            unchecked.append(
+                "catalogue: no reference matches this device (rating, curve, poles, "
+                "breaking capacity)"
+            )
+            return None
+        chosen = min(enough, key=lambda e: e.breaking_capacity_ka)  # stable: catalogue order
+        checks.append(
+            Check(
+                "breaking_capacity",
+                f"{chosen.reference}: {_fmt(chosen.breaking_capacity_ka)} kA",
+                f'≥ I"k3 max = {needed / 1000:.1f} kA',
+                True,
+            )
+        )
+        return chosen
 
     def _hot_impedance(self, cables: Sequence[_Cable]) -> complex:
         """Phase conductor impedance of ``cables`` in series, hot."""
@@ -1783,6 +1955,7 @@ class _Design:
             )
         backup_ik = self._backup(cable, device, checks, unchecked)
         ups_ik = self._ups(cable, device, checks, unchecked)
+        reference = self._reference(cable, device, checks, unchecked)
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)
         if sc_error:
@@ -1812,10 +1985,12 @@ class _Design:
             if cable.kind == "board"
             else None,
             ik3_max_a=ik[0] if ik else None,
+            ik3_motors_a=self.motor_ik.get(cable.name) if cable.kind == "board" else None,
             ik3_min_a=ik[1] if ik else None,
             **arc,  # type: ignore[arg-type]
             backup_ik3_min_a=backup_ik,
             ups_ik_min_a=ups_ik,
+            reference=reference,
             checks=tuple(checks),
             corrections=tuple(corrections),
             unchecked=tuple(unchecked),

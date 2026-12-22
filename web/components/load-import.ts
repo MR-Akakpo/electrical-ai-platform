@@ -3,6 +3,8 @@
  * converted. A value that cannot be read with certainty is never guessed: the
  * row is flagged and left out until the engineer corrects it. */
 
+import { ifcRows } from "./ifc-import";
+
 export type ColumnField =
   | "name"
   | "label"
@@ -358,7 +360,9 @@ export async function readXlsx(buffer: ArrayBuffer): Promise<string[][]> {
   return Array.from(rows, (r) => r ?? []); // row i is spreadsheet row i + 1
 }
 
-export async function readTableFile(file: File): Promise<string[][]> {
+/** A spreadsheet, a CSV file or a building model (IFC, see ifc-import.ts). */
+export async function readTableFile(file: File, ifcLabels: { source: string; estimated: string } = { source: "IFC", estimated: "(estimée)" }): Promise<string[][]> {
+  if (/\.ifc$/i.test(file.name)) return ifcRows(await file.text(), ifcLabels);
   if (/\.xlsx$/i.test(file.name)) return readXlsx(await file.arrayBuffer());
   if (/\.xls$/i.test(file.name)) throw new Error("xls");
   return parseDelimited(await file.text());

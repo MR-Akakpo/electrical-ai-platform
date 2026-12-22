@@ -17,6 +17,8 @@ import { DiagramFrame, ViewSwitch, savedView, type ViewName } from "./project-vi
 import { useHistory } from "./use-history";
 import { compareProjects, type Baseline } from "./project-compare";
 import { ComparisonTable } from "./project-compare-view";
+import { CataloguePanel } from "./catalogue-panel";
+import { buildDossier, reportHtml } from "./dossier";
 import {
   COLUMN_FIELDS,
   POWER_UNITS,
@@ -324,6 +326,33 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     download(`${projectFileName()}-schema-unifilaire.dxf`, diagramDxf(state, results, header, locale, text), "application/dxf");
   }
 
+  /** Everything the study delivers, in one archive (see dossier.ts). */
+  function exportDossier() {
+    if (!result) return;
+    const base = projectFileName();
+    const archive = buildDossier(
+      {
+        state,
+        result,
+        base,
+        locale,
+        revision: header.revisions.at(-1)?.index ?? null,
+        projectJson: JSON.stringify({ ...state, header }, null, 2),
+        scheduleCsv: scheduleCsv(state, result, locale, text.scheduleHeader),
+        quantitiesCsv: quantitiesCsv(billOfQuantities(state, result), locale, text.quantitiesHeader, (n) => (n === 1 ? text.single : text.three)),
+        dxf: diagramDxf(state, results, header, locale, text),
+        noteHtml: reportHtml(header.project || text.reportTitle, locale),
+      },
+      text.dossier,
+    );
+    const url = URL.createObjectURL(new Blob([archive.slice().buffer], { type: "application/zip" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${base}-${text.dossier.files.archive}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function importJson(file: File) {
     file
       .text()
@@ -446,6 +475,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             {text.exportDxf}
           </button>
         </Menu>
+        <button type="button" onClick={exportDossier} disabled={!result || stale}>
+          {text.exportDossier}
+        </button>
         <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
           {text.print}
         </button>
@@ -521,6 +553,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             onChange={saveHeader}
           />
           <SupplyForm supply={state.supply} boards={boards(state)} onChange={updateSupply} enums={enums} locale={locale} text={text} />
+          <CataloguePanel catalogue={state.catalogue ?? []} onChange={(catalogue) => setState((s) => ({ ...s, catalogue }), "catalogue")} text={text} />
           {item ? (
             <ItemPanel
               key={item.id}
@@ -657,6 +690,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
   const [rows, setRows] = useState<string[][]>([]);
   const [mapping, setMapping] = useState<Mapping | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
+  const [ifc, setIfc] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const load = (table: string[][]) => {
     setRows(table);
@@ -684,7 +718,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
         <input
           ref={file}
           type="file"
-          accept=".xlsx,.csv,.txt,text/csv"
+          accept=".xlsx,.csv,.txt,.ifc,text/csv"
           hidden
           onChange={async (e) => {
             const chosen = e.target.files?.[0];
@@ -692,7 +726,8 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
             if (!chosen) return;
             try {
               setFailure(null);
-              load(await readTableFile(chosen));
+              load(await readTableFile(chosen, { source: text.ifcSource, estimated: text.ifcEstimated }));
+              setIfc(/\.ifc$/i.test(chosen.name));
             } catch (error) {
               setFailure(error instanceof Error && error.message === "xls" ? text.importXls : text.importError);
             }
@@ -709,6 +744,7 @@ function PastePanel({ text, onApply, onCancel }: { text: ProjectText; onApply: (
         }}
         placeholder={"Repère\tTableau\tPuissance (kW)\tcos φ\tPhases\tLongueur (m)\nÉclairage hall\tTD Bureaux\t1,2\t0,9\t1\t25"}
       />
+      {ifc && <p className="hint">{text.ifcNote}</p>}
       {failure && (
         <p className="error" role="alert">
           {failure}
@@ -1628,9 +1664,12 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
       )}`,
     ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
+  if (result.ik3_motors_a) rows.push([text.ik3motors, `${fmt(result.ik3_motors_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.backup_ik3_min_a) rows.push([text.backupIk, `${fmt(result.backup_ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.ups_ik_min_a) rows.push([text.upsIk, `${fmt(result.ups_ik_min_a, locale, 0)} A`]);
+  if (result.reference)
+    rows.push([text.catReference, `${result.reference.manufacturer} ${result.reference.reference} (${fmt(result.reference.breaking_capacity_ka, locale)} kA)`]);
   const arc = result.arc_flash;
   if (arc) {
     rows.push([text.arcEnergy, `${fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm² (${fmt(arc.incident_energy_cal_cm2 * 4.184, locale, 1)} J/cm²)`]);
