@@ -36,16 +36,20 @@ def test_buried_direct_with_dry_soil() -> None:
     assert choice.capacity.value == pytest.approx(160.5)
 
 
-def test_aluminium_skips_untabulated_sizes_but_stops_on_a_disputed_one() -> None:
-    # Below 16 mm² no source lists aluminium (skipped); 16 mm² D2 is disputed
-    # (Prysmian leaves it empty, Eupen gives 64 A), so the choice is refused.
-    inst = Installation("D2", "aluminium", "XLPE", 3)
-    with pytest.raises(DisputedNormativeDataError, match="disputed"):
-        select_section(50, inst)
+def test_aluminium_16_is_confirmed_by_two_sources() -> None:
+    # D2, 16 mm² XLPE: Eupen and Siemens both give 64 A; D2 has nothing smaller.
+    assert select_section(50, Installation("D2", "aluminium", "XLPE", 3)).cross_section_mm2 == 16
+
+
+def test_aluminium_is_never_proposed_below_10_mm2() -> None:
+    # B1 PVC: 2.5 mm² would carry 16.5 A, but no confirmed conductor resistance.
+    choice = select_section(10, Installation("B1", "aluminium", "PVC", 3))
+    assert choice.cross_section_mm2 == 10
+    assert choice.capacity.value == 39
 
 
 def test_unconfirmed_cells_are_refused_not_skipped() -> None:
-    # A1 aluminium XLPE below 16 mm²: one free source only (ABB), so the
+    # A1 aluminium XLPE at 10 mm²: one free source only (ABB), so the
     # walk up the sections stops there instead of skipping the cell.
     inst = Installation("A1", "aluminium", "XLPE", 3)
     with pytest.raises(DisputedNormativeDataError):
@@ -87,9 +91,9 @@ def test_method_e_multicore_and_g_spaced() -> None:
     assert select_section(150, g).cross_section_mm2 == 50  # 152 A
 
 
-def test_method_e_aluminium_16_is_disputed_and_refused() -> None:
-    with pytest.raises(DisputedNormativeDataError):
-        select_section(50, Installation("E", "aluminium", "XLPE", 3))
+def test_method_e_aluminium_16_is_confirmed_by_two_sources() -> None:
+    choice = select_section(50, Installation("E", "aluminium", "XLPE", 3))
+    assert (choice.cross_section_mm2, choice.capacity.value) == (16, 77)  # Eupen, ABB
 
 
 def test_free_air_scope_is_checked() -> None:

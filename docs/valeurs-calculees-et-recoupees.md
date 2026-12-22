@@ -75,10 +75,10 @@ Les tableaux `ampacity_pvc_3_loaded` et `ampacity_xlpe_3_loaded` sont remplis pa
 
 | Tableau | Sources | Cases gardées | Signalées |
 | --- | --- | --- | --- |
-| PVC, 3 chargés | Prysmian ASEAN (tableaux 3.1 à 3.7), Eupen (§ 4.2.3), Schneider EIG (figure G20) | 187 | 2 non confirmées (aluminium 16 mm², A1 et A2 : Schneider seul), 35 non tabulées |
-| PVC, 2 chargés | Prysmian ASEAN (colonnes monophasées), Eupen (§ 4.2.2) | 130 | 52 non confirmées (A1 et A2), 5 contestées, 37 non tabulées |
-| XLPE, 2 chargés | Prysmian ASEAN, Eupen | 130 | Idem |
-| XLPE, 3 chargés | Prysmian ASEAN, Eupen | 130 | 52 non confirmées (A1 et A2 : une seule source gratuite), 5 contestées, 37 non tabulées |
+| PVC, 3 chargés | Prysmian ASEAN (tableaux 3.1 à 3.7), Eupen (§ 4.2.3), Schneider EIG (figure G20), ABB, Siemens | 213 | aucune ; 11 non tabulées |
+| PVC, 2 chargés | Prysmian ASEAN (colonnes monophasées), Eupen (§ 4.2.2), ABB, Siemens | 187 | 10 non confirmées (aluminium 2,5 à 16 mm², A1 et A2 : ABB seul), 27 non tabulées |
+| XLPE, 2 chargés | Prysmian ASEAN, Eupen, ABB, Siemens | 187 | Idem |
+| XLPE, 3 chargés | Prysmian ASEAN, Eupen, ABB, Siemens | 187 | Idem |
 
 Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diffère. Les cases signalées sont refusées par le moteur (erreur 409) tant qu'elles ne sont pas confirmées ou arbitrées. La figure G23 de Schneider (méthode D unique, ancienne édition) n'est pas utilisée. Les copies de la norme qui circulent sans autorisation ne sont pas utilisées non plus.
 
@@ -90,7 +90,7 @@ Sur toutes les cases où plusieurs sources se recouvrent, aucune valeur ne diff�
 | --- | --- | --- | --- |
 | Résistivité thermique du sol (B.52.16) | Eupen, Prysmian ASEAN, Schneider EIG (figure G14) | 14 | aucune |
 | Groupement enterré direct (B.52.18) | Eupen, Prysmian ASEAN, Schneider EIG (figure G18) | 54 | 1 arbitrée : 16 circuits à 0,5 m, Schneider imprime 0,38 contre 0,68 chez les trois autres (Siemens compris) |
-| Groupement sous conduits enterrés (B.52.19) | Eupen, Prysmian ASEAN | 88 | 64 non confirmées (10, 11, 13 à 15 et 17 à 19 circuits : Prysmian ne les donne pas) |
+| Groupement sous conduits enterrés (B.52.19) | Eupen, Prysmian ASEAN, Siemens | 142 | 9 non confirmées et 1 contestée (voir « Recoupement complété le 22/12/2026 ») |
 | Groupement à l'air (B.52.17) | Prysmian ASEAN, Schneider EIG (figure G16), Eupen (lignes 1 et 2) | 60 | Toutes confirmées : au-delà de 9 circuits, lignes 2 à 5, la note de Schneider et d'Eupen donne la valeur à 9 circuits, que Prysmian imprime |
 
 La figure G22 de Schneider n'est pas utilisée : elle reproduit le tableau simplifié C.52.3, et non le B.52.17. La figure G16 du même guide, qui reproduit le B.52.17, est utilisée. Aucune valeur ne diffère entre les sources, là où elles se recouvrent.
@@ -128,8 +128,8 @@ conducteurs chargés, F unipolaire jointif (2 chargés), en trèfle ou en nappe 
 
 - Sources : Eupen (§4.2.4 PVC et §4.2.5 PR) et Prysmian ASEAN (tableaux 3.9 à 3.11).
   Les deux concordent sur **toutes** les valeurs : 182 cases retenues par tableau.
-- Seule réserve : aluminium 16 mm² en méthode E (Eupen le donne, Prysmian commence à
-  25 mm²). Case laissée contestée, donc refusée par le moteur.
+- Aluminium 16 mm² en méthode E : Prysmian commence à 25 mm², mais Eupen et ABB (tableau 8,
+  p. 40) donnent la même valeur. Les 184 cases retenues par tableau comprennent cette section.
 - Dimensionnement : `select_section` accepte E, F et G. Un groupement en E ou F prend les
   lignes 1, 4 ou 5 du tableau B.52.17 (chemin de câbles perforé, échelle, corbeau). Ce
   tableau simplifié est retenu volontairement : pour des circuits unipolaires il est plus
@@ -157,9 +157,19 @@ MOUHAMED avait délégué ces choix (« utilise ton expertise la plus avancée p
 - les méthodes A1 et A2 en PR (XLPE), jusque-là à source unique, sont confirmées (52 cases par tableau) ;
 - l'aluminium 16 mm² en A1 et A2 PVC est confirmé par Schneider et ABB.
 
-**Cases laissées refusées :**
-- **Aluminium 2,5 à 16 mm² en A1 et A2 (PR), 2,5 à 10 mm² (PVC) :** ABB les donne, Prysmian ne les donne pas : une seule source.
-- **Aluminium 16 mm² en XLPE, méthodes B1 à D2 :** une seule source, Eupen. Le calcul IEC 60287 donne 65 A en D2, contre 64 A chez Eupen, ce qui est plausible mais ne remplace pas une seconde source.
+**Recoupement complété le 22/12/2026.** 106 cases de plus sont confirmées par au moins deux sources libres indépendantes, et 47 restent refusées au lieu de 137 :
+- **Aluminium 16 mm²**, méthodes B1, B2, C et E : Eupen et ABB ; méthodes D1 et D2 : Eupen et Siemens (document SIMARIS, tableaux A.1 et A.2).
+- **Aluminium 2,5 à 10 mm², PVC 3 chargés** : ABB et Schneider (A1 à C), Siemens et Schneider (D1). Ces valeurs sont conservées pour référence. La plateforme ne propose jamais d'aluminium sous 10 mm² : c'est un choix de prudence, pas un minimum normatif, car aucune source libre ne donne la résistance de ces âmes.
+- **Conduits enterrés**, 10 à 19 circuits : Eupen et Siemens (tableau A.5).
+- **Logements** : VMC, chauffe-eau, cuisson triphasée, borne 32 A et 8 points lumineux (voir le module NF C 15-100).
+
+Prysmian n'a pas d'aluminium sous 25 mm² : ses lignes absentes ne sont pas comptées comme des cases vides. Les documents Siemens, Hager, ABB France et FFIE ont été lus à travers leur texte extrait ; les cellules dont l'alignement était douteux n'ont pas été utilisées.
+
+**Cases laissées refusées, que seules une autre source libre ou la norme officielle peuvent trancher (47) :**
+- **Aluminium 2,5 à 16 mm² en A1 et A2** (PVC 2 chargés, XLPE 2 et 3 chargés) : 30 cases, ABB seul.
+- **Conduits enterrés** : 10 cases. Conduits jointifs pour câbles unipolaires (10, 11, 13 à 15 et 17 à 19 circuits) et 14 circuits à 1,0 m en multiconducteur : Eupen seul. 14 circuits à 1,0 m en unipolaire : 0,83 chez Eupen, 0,84 chez Siemens.
+- **Résistance de l'aluminium de 1,5 à 6 mm²** : 4 cases, aucune source.
+- **NEC, température ambiante élevée** : 3 cases, une seule source.
 
 ## Protection des personnes en schéma TN : longueur maximale protégée
 
@@ -507,11 +517,11 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
-Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et
-Legrand, infographie NF C 15-100. Ils donnent, par type de circuit, la section minimale de
+Trois tableaux recoupés : Nexans, « Tableau section et calibres », et Legrand, infographie
+NF C 15-100, complétés par les guides Hager (2024), ABB France (2025) et FFIE. Ils donnent, par type de circuit, la section minimale de
 cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
 
-- **Confirmés par les deux sources (9 circuits)** :
+- **Confirmés par Nexans et Legrand (9 circuits)** :
   - éclairage : 1,5 mm², 16 A ;
   - prises sur 1,5 mm² : 16 A, 8 prises au plus ;
   - prises sur 2,5 mm² : 20 A, 12 prises au plus ;
@@ -521,8 +531,12 @@ cuivre, le calibre maximal du disjoncteur et le nombre maximal de points.
   - chauffage jusqu'à 4 500 W : 2,5 mm², 20 A ;
   - cuisson monophasée : 6 mm², 32 A ;
   - prise ou borne de recharge 16 A pour véhicule électrique : 2,5 mm², 20 A.
-- **Source unique, donc refusés** : VMC, chauffe-eau, cuisson triphasée, borne 32 A, et le
-  nombre de points lumineux (8, donné par Legrand seul).
+- **Confirmés par Nexans et au moins un des guides Hager, ABB France et FFIE** :
+  - VMC : 1,5 mm², 2 A (Hager admet jusqu'à 16 A dans des cas particuliers ; 2 A est gardé) ;
+  - chauffe-eau à accumulation : 2,5 mm², 20 A ;
+  - cuisson triphasée : 2,5 mm², 20 A ;
+  - borne de recharge 32 A : 10 mm², 40 A.
+- **Éclairage** : 8 points au plus par circuit (Legrand, Hager, ABB France et FFIE).
 - **Disjoncteurs seulement** : Legrand indique que les fusibles ne sont plus admis dans les
   logements neufs.
 - **Point d'API** : `/calculations/nf-c-15-100/dwelling-circuit`. Le module NF C 15-100 passe en

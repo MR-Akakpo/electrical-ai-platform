@@ -1,4 +1,5 @@
-"""Free sources used to cross-check derived tables. Accessed on 2026-12-18."""
+"""Free sources used to cross-check derived tables, accessed on ``ACCESSED_ON``
+unless a source says otherwise."""
 
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ class FreeSource:
     locator: str
     url: str
     edition: str = "online, undated"
+    accessed_on: str = ACCESSED_ON
 
     def as_json(self) -> dict[str, str]:
         return {
@@ -24,7 +26,7 @@ class FreeSource:
             "edition": self.edition,
             "locator": self.locator,
             "url": self.url,
-            "accessed_on": ACCESSED_ON,
+            "accessed_on": self.accessed_on,
         }
 
 
@@ -104,7 +106,8 @@ _ALL: tuple[FreeSource, ...] = (
         "siemens_simaris_burying",
         "Siemens",
         "Cable sizing with SIMARIS design for cable burying (technical paper 12)",
-        "Tab. A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20",
+        "Tab. A.1 and A.2 (aluminium up to 16 mm², methods D1 and D2), A.5 (buried ducts) "
+        "and A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20",
         "https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/"
         "12-cable-sizing-with-simaris-design-for-cable-burying.pdf",
     ),
@@ -140,6 +143,34 @@ _ALL: tuple[FreeSource, ...] = (
         "room-by-room slides: circuits, sections, breakers, number of points",
         "https://assets.legrand.com/editorial/legrandfr/normes/"
         "infographie-norme-nfc15100-grand-public.pdf",
+    ),
+    FreeSource(
+        "hager_guide_nfc15100_2024",
+        "Hager France",
+        "Installation électrique dans l'habitat, guide réglementaire et normatif",
+        "p. 24 (sections and breakers), p. 20 (lighting points)",
+        "https://assets.sc.hager.com/fr/-/media/project/hagerdeep/france/hager/b2b-france/"
+        "documentation/docs-solutions/hager_guide-nf-c-15-100_qzd218.pdf",
+        edition="NF C 15-100 2024 update",
+        accessed_on="2026-12-22",
+    ),
+    FreeSource(
+        "abb_france_guide_nfc15100_2025",
+        "ABB France",
+        "Guide normatif, norme NF C 15-100",
+        "p. 13 (sections and breakers), p. 24 (lighting points)",
+        "https://media.adeo.com/media/4846409/media.pdf",
+        edition="January 2025",
+        accessed_on="2026-12-22",
+    ),
+    FreeSource(
+        "ffie_guide_t10_logement",
+        "FFIE",
+        "Guide pratique, nouvelles dispositions logement selon la NF C 15-100",
+        "sheet 5 (lighting points), sheet 8 (sections and breakers)",
+        "https://www.perrin-electric.fr/upload/kcfinder/files/"
+        "Guide_T10_Nouvelles_dispositions_logement.pdf",
+        accessed_on="2026-12-22",
     ),
     FreeSource(
         "schneider_eig_neutral_sizing",
@@ -292,7 +323,7 @@ _ALL += (
         "ABB SACE",
         "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
         "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation "
-        "(method A-B-C), p. 38 of the handbook (methods A1 and A2 read)",
+        "(methods A-B-C-E), pp. 38 to 40 of the handbook",
         "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
         edition="2nd edition, 2004",
     ),

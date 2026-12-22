@@ -2416,14 +2416,6 @@
      "at": {
       "arrangement": "E: multi-core, 2 loaded conductors",
       "conductor_material": "aluminium",
-      "cross_section": 16
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "arrangement": "E: multi-core, 2 loaded conductors",
-      "conductor_material": "aluminium",
       "cross_section": 400
      },
      "value": null
@@ -2713,14 +2705,6 @@
       "arrangement": "E: multi-core, 3 loaded conductors",
       "conductor_material": "aluminium",
       "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "arrangement": "E: multi-core, 3 loaded conductors",
-      "conductor_material": "aluminium",
-      "cross_section": 16
      },
      "value": null
     },
@@ -4269,7 +4253,30 @@
      "value": null
     }
    ],
-   "note": "Tables 3.9 to 3.11 and the vertical-spacing table, pp. 28-33 (aluminium from 25 mm² for method E)."
+   "note": "Tables 3.9 to 3.11 and the vertical-spacing table, pp. 28-33 (aluminium from 25 mm² for method E). The catalogue has no aluminium cable below 25 mm²: rows it does not cover are not recorded as empty cells."
+  },
+  {
+   "source": "abb_electrical_devices_2004",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "arrangement": "E: multi-core, 2 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 73.0
+    },
+    {
+     "at": {
+      "arrangement": "E: multi-core, 3 loaded conductors",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 61.0
+    }
+   ],
+   "note": "Method E, 16 mm² aluminium compared; ABB is the only source found for 2.5 to 10 mm²."
   }
  ],
  "excluded": [],
