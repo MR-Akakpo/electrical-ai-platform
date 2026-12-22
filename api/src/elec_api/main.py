@@ -15,7 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from elec_api.routes import calculations, health, project, standards
+from elec_api.routes import calculations, guided, health, project, standards
 from elec_api.settings import get_settings
 
 
@@ -36,6 +36,7 @@ def create_app() -> FastAPI:
     app.include_router(standards.router)
     app.include_router(calculations.router)
     app.include_router(project.router)
+    app.include_router(guided.router)
 
     @app.exception_handler(ElecEngineError)
     async def engine_error(_: Request, error: ElecEngineError) -> JSONResponse:

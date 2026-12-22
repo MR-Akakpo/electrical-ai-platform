@@ -4,7 +4,10 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { Calculators } from "@/components/calculators";
 import { CircuitNote } from "@/components/circuit-note";
+import { GuidedCircuit } from "@/components/guided-circuit";
+import { GuidedSolar } from "@/components/guided-solar";
 import { ProjectEditor } from "@/components/project-editor";
+import { CARDS, HOME, NAV, VIEWS, say, type View } from "@/i18n/guided";
 import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
 
 type Standard = {
@@ -44,7 +47,19 @@ function saveLocale(locale: Locale) {
   window.dispatchEvent(new Event(LOCALE_EVENT));
 }
 
+// The view is in the address (#circuit): links, "back" and bookmarks work.
+function subscribeView(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function readView(): View {
+  const id = window.location.hash.slice(1);
+  return VIEWS.find((view) => view === id) ?? "home";
+}
+
 export function Home() {
+  const view = useSyncExternalStore<View>(subscribeView, readView, () => "home");
   const locale = useSyncExternalStore(subscribeLocale, readLocale, () => defaultLocale);
   const [standards, setStandards] = useState<Standard[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -53,6 +68,10 @@ export function Home() {
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
 
   useEffect(() => {
     fetch(`${API_URL}/standards`)
@@ -65,11 +84,11 @@ export function Home() {
   }, []);
 
   return (
-    <main className="page">
+    <main className="page" data-view={view}>
       <header className="header">
         <div>
           <h1>{t.title}</h1>
-          <p className="tagline">{t.tagline}</p>
+          {view === "home" && <p className="tagline">{t.tagline}</p>}
         </div>
         <label className="language">
           {t.language}
@@ -83,9 +102,35 @@ export function Home() {
         </label>
       </header>
 
+      <nav className="nav" aria-label={say(HOME.nav, locale)}>
+        {VIEWS.map((id) => (
+          <a key={id} href={`#${id}`} aria-current={id === view ? "page" : undefined}>
+            {say(NAV[id], locale)}
+          </a>
+        ))}
+      </nav>
+
+      {/* Every view stays mounted and guided.css hides the others: what the user
+          typed is still there when they come back. */}
+      <section className="start" data-view="home">
+        <h2>{say(HOME.question, locale)}</h2>
+        <p className="g-lead">{say(HOME.lead, locale)}</p>
+        <div className="start-cards">
+          {CARDS.map((card) => (
+            <a key={card.view} href={`#${card.view}`} className="start-card">
+              <strong>{say(card.title, locale)}</strong>
+              <span>{say(card.body, locale)}</span>
+              <small>{say(card.level, locale)}</small>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <GuidedCircuit apiUrl={API_URL} locale={locale} />
+      <GuidedSolar apiUrl={API_URL} locale={locale} />
       <ProjectEditor apiUrl={API_URL} locale={locale} />
 
-      <section>
+      <section data-view="standards">
         <h2>{t.standardsTitle}</h2>
         <p>{t.standardsIntro}</p>
         {failed && <p className="error">{t.apiUnavailable}</p>}
@@ -133,9 +178,11 @@ export function Home() {
       </section>
 
       <Calculators apiUrl={API_URL} locale={locale} t={t} />
-      <CircuitNote apiUrl={API_URL} locale={locale} t={t} />
+      <div data-view="tools">
+        <CircuitNote apiUrl={API_URL} locale={locale} t={t} />
+      </div>
 
-      <section className="principle">
+      <section className="principle" data-view="standards">
         <h2>{t.principleTitle}</h2>
         <p>{t.principle}</p>
       </section>
