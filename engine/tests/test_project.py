@@ -3,6 +3,7 @@ from dataclasses import replace
 
 import pytest
 
+from elec_engine.calculations.arc_flash_ieee1584 import Electrodes, Enclosure, ieee1584_arc_flash
 from elec_engine.calculations.design_current import SystemType
 from elec_engine.calculations.fault_protection import (
     Curve,
@@ -13,6 +14,7 @@ from elec_engine.core.errors import InvalidInputError
 from elec_engine.data.tables import load_table
 from elec_engine.reports.network import Source
 from elec_engine.reports.project import (
+    ArcFlashInput,
     Board,
     Earthing,
     Laying,
@@ -527,3 +529,53 @@ def test_neutral_above_the_phases_sizes_the_feeder() -> None:
     assert td1.neutral_current_a > max(td1.phase_currents_a)
     assert td1.ib_a == pytest.approx(td1.neutral_current_a)
     assert any(c.key == "neutral_current" and c.compliant for c in td1.checks)
+
+
+def test_arc_flash_at_a_board_uses_its_maximum_ik() -> None:
+    data = ArcFlashInput(Electrodes.VCB, 32, 609.6, 60, 250, Enclosure(508, 508, 508))
+    boards = (BOARDS[0], replace(BOARDS[1], arc_flash=data))
+    result = design_project(project(boards=boards))
+    td1 = result.element("TD1")
+    assert td1.arc_flash is not None and td1.arc_flash_refused is None
+    assert td1.ik3_max_a is not None
+    alone = ieee1584_arc_flash(
+        410, td1.ik3_max_a / 1000, 32, 609.6, Electrodes.VCB, 60, 250, Enclosure(508, 508, 508)
+    )
+    assert td1.arc_flash.incident_energy.value == pytest.approx(alone.incident_energy.value)
+    assert td1.arc_flash_ik_case == "max"
+    assert td1.arc_flash_durations_ms == (60, 250)
+    assert not td1.arc_flash_durations_derived
+    assert result.element("TGBT").arc_flash is None
+
+
+def test_arc_flash_durations_derived_from_a_c_curve_mcb() -> None:
+    # TD1 is fed by a C40 MCB (instantaneous from 400 A); the arcing currents
+    # are above it at both Ik, so IEC 60898-1 bounds the clearing time to 0.1 s.
+    data = ArcFlashInput(Electrodes.VCB, 32, 609.6, enclosure=Enclosure(508, 508, 508))
+    boards = (BOARDS[0], replace(BOARDS[1], arc_flash=data))
+    result = design_project(project(boards=boards))
+    td1 = result.element("TD1")
+    assert td1.device is not None and td1.device.kind == "mcb" and td1.device.curve == "C"
+    assert td1.arc_flash is not None
+    assert td1.arc_flash_durations_ms == (100, 100)
+    assert td1.arc_flash_durations_derived
+    assert td1.arc_flash.energy_at_reduced_current is not None
+    assert any("9.10.2" in s.locator for s in result.sources)
+
+
+def test_arc_flash_duration_not_derived_for_an_adjustable_breaker() -> None:
+    data = ArcFlashInput(Electrodes.VCB, 32, 609.6, enclosure=Enclosure(508, 508, 508))
+    boards = (BOARDS[0], replace(BOARDS[1], magnetic_setting_a=400, arc_flash=data))
+    td1 = design_project(project(boards=boards)).element("TD1")
+    assert td1.device is not None and td1.device.kind == "adjustable"
+    assert td1.arc_flash is None
+    assert td1.arc_flash_refused is not None and "clearing time" in td1.arc_flash_refused
+
+
+def test_arc_flash_refusal_stays_on_the_board() -> None:
+    data = ArcFlashInput(Electrodes.VCB, 32, 609.6, 60)  # no enclosure
+    boards = (replace(BOARDS[0], arc_flash=data), BOARDS[1])
+    tgbt = design_project(project(boards=boards)).element("TGBT")
+    assert tgbt.arc_flash is None
+    assert tgbt.arc_flash_refused is not None and "enclosure" in tgbt.arc_flash_refused
+    assert tgbt.compliant

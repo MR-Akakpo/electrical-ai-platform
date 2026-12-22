@@ -11,6 +11,9 @@ import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
 import { useHistory } from "./use-history";
 import {
+  ARC_DEFAULT,
+  ARC_PRESETS,
+  type ArcFlashData,
   METHODS,
   STORAGE_KEY,
   TYPICAL_LOADS,
@@ -834,6 +837,96 @@ function BulkLoads({
   );
 }
 
+const ELECTRODES: ArcFlashData["electrodes"][] = ["VCB", "VCBB", "HCB", "VOA", "HOA"];
+
+function ArcFlashFields({
+  board,
+  locale,
+  text,
+  onChange,
+}: {
+  board: BoardItem;
+  locale: Locale;
+  text: ProjectText;
+  onChange: (value: ArcFlashData | null) => void;
+}) {
+  const value = board.arc_flash ?? null;
+  const set = (change: Partial<ArcFlashData>) => value && onChange({ ...value, ...change });
+  const enclosed = value !== null && value.electrodes !== "VOA" && value.electrodes !== "HOA";
+  return (
+    <details className="advanced" open={value !== null}>
+      <summary>{text.arcTitle}</summary>
+      <label className="check">
+        <input type="checkbox" checked={value !== null} onChange={(e) => onChange(e.target.checked ? { ...ARC_DEFAULT } : null)} />
+        {text.arcEnable}
+      </label>
+      {value && (
+        <div className="fields">
+          <Field label={text.arcPreset}>
+            <select
+              value=""
+              title={text.arcPresetHint}
+              onChange={(e) => {
+                const preset = ARC_PRESETS[e.target.value as keyof typeof ARC_PRESETS];
+                if (preset) set(preset);
+              }}
+            >
+              <option value="">–</option>
+              <option value="switchgear">{text.arcPresetSwitchgear}</option>
+              <option value="panel">{text.arcPresetPanel}</option>
+              <option value="junction">{text.arcPresetJunction}</option>
+            </select>
+          </Field>
+          <Field label={text.arcElectrodes}>
+            <Select
+              value={value.electrodes}
+              options={ELECTRODES.map((e) => ({ value: e, label: pick(VALUES[e], locale) ?? e }))}
+              onChange={(electrodes) => set({ electrodes })}
+            />
+          </Field>
+          <Field label={text.arcGap}>
+            <NumberInput value={value.gap_mm} min={1} max={300} onChange={(v) => v && set({ gap_mm: v })} />
+          </Field>
+          <Field label={text.arcDistance}>
+            <NumberInput value={value.working_distance_mm} min={1} onChange={(v) => v && set({ working_distance_mm: v })} />
+          </Field>
+          <Field label={text.arcDuration}>
+            <NumberInput
+              value={value.arc_duration_ms}
+              min={0.1}
+              optional
+              placeholder={text.arcAutoDuration}
+              onChange={(v) => set({ arc_duration_ms: v })}
+            />
+          </Field>
+          <Field label={text.arcReducedDuration}>
+            <NumberInput
+              value={value.reduced_arc_duration_ms}
+              min={0.1}
+              optional
+              placeholder={text.arcAutoDuration}
+              onChange={(v) => set({ reduced_arc_duration_ms: v })}
+            />
+          </Field>
+          {enclosed && (
+            <>
+              <Field label={text.arcWidth}>
+                <NumberInput value={value.width_mm} min={1} optional onChange={(v) => set({ width_mm: v })} />
+              </Field>
+              <Field label={text.arcHeight}>
+                <NumberInput value={value.height_mm} min={1} optional onChange={(v) => set({ height_mm: v })} />
+              </Field>
+              <Field label={text.arcDepth}>
+                <NumberInput value={value.depth_mm} min={1} optional onChange={(v) => set({ depth_mm: v })} />
+              </Field>
+            </>
+          )}
+        </div>
+      )}
+    </details>
+  );
+}
+
 function ItemPanel({
   item,
   state,
@@ -1020,6 +1113,9 @@ function ItemPanel({
       {item.kind === "board" && (
         <BulkLoads board={item} state={state} enums={enums} locale={locale} text={text} onApply={onApplyToLoads} />
       )}
+      {item.kind === "board" && (
+        <ArcFlashFields board={item} locale={locale} text={text} onChange={(arc_flash) => set({ arc_flash })} />
+      )}
 
       <div className="row">
         {item.kind === "board" ? (
@@ -1124,6 +1220,17 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
     ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
+  const arc = result.arc_flash;
+  if (arc) {
+    rows.push([text.arcEnergy, `${fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm² (${fmt(arc.incident_energy_cal_cm2 * 4.184, locale, 1)} J/cm²)`]);
+    rows.push([text.arcBoundary, `${fmt(arc.flash_boundary_mm, locale, 0)} mm`]);
+    rows.push([text.arcCurrents, `${fmt(arc.arcing_current_ka, locale, 2)} / ${fmt(arc.reduced_arcing_current_ka, locale, 2)} kA`]);
+    rows.push([text.arcIkCase, arc.ik_case === "min" ? text.arcIkMin : text.arcIkMax]);
+    rows.push([
+      text.arcDurations,
+      `${fmt(arc.arc_duration_ms, locale, 0)} / ${arc.reduced_arc_duration_ms === null ? "–" : fmt(arc.reduced_arc_duration_ms, locale, 0)} ms${arc.durations_derived ? ` (${text.arcDerived})` : ""}`,
+    ]);
+  }
   return (
     <div className="result-details">
       <h4>{text.results}</h4>
@@ -1135,6 +1242,12 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
           </div>
         ))}
       </dl>
+      {arc && <p className="hint">{text.arcProvenance}</p>}
+      {result.arc_flash_refused && (
+        <p className="error" role="status">
+          {text.arcRefused} : {result.arc_flash_refused}
+        </p>
+      )}
       <h4>{text.checks}</h4>
       <ul className="checks">
         {result.checks.map((c) => (

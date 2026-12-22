@@ -174,6 +174,7 @@ export function Diagram({
                   <text x={p.x - p.width / 2 + 14} y={endY + 18} className="label">
                     Ik {fmt(result.ik3_max_a / 1000, locale, 1)} kA
                     {result.apparent_kva ? ` · ${fmt(result.apparent_kva, locale, 1)} kVA` : ""}
+                    {result.arc_flash ? ` · ${text.arcShort} ${fmt(result.arc_flash.incident_energy_cal_cm2, locale, 1)} cal/cm²` : ""}
                   </text>
                 ) : null}
                 {item.parent && item.length_m === 0 ? (

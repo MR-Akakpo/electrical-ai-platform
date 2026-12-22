@@ -11,6 +11,55 @@ export type Laying = {
   third_harmonic_percent?: number | null;
 };
 
+/** Arc flash study of a board (IEEE 1584-2018 model): the engineer's data.
+ * An empty clearing time is derived by the engine where IEC 60898-1 bounds it. */
+export type ArcFlashData = {
+  electrodes: "VCB" | "VCBB" | "HCB" | "VOA" | "HOA";
+  gap_mm: number;
+  working_distance_mm: number;
+  arc_duration_ms: number | null;
+  reduced_arc_duration_ms: number | null;
+  width_mm: number | null;
+  height_mm: number | null;
+  depth_mm: number | null;
+};
+
+/** Typical gap and working distance by equipment, where the two free
+ * libraries (jgrimard/arc-flash-calculator, sramharack/OpenArcs) agree; of
+ * 455 and 457.2 mm the shorter distance, the safer one, is kept. Enclosure
+ * sizes disagree between them and are left to the engineer. */
+export const ARC_PRESETS = {
+  switchgear: { gap_mm: 32, working_distance_mm: 609.6 },
+  panel: { gap_mm: 25, working_distance_mm: 455 },
+  junction: { gap_mm: 13, working_distance_mm: 455 },
+} as const;
+
+export const ARC_DEFAULT: ArcFlashData = {
+  electrodes: "VCB",
+  ...ARC_PRESETS.panel,
+  arc_duration_ms: null,
+  reduced_arc_duration_ms: null,
+  width_mm: null,
+  height_mm: null,
+  depth_mm: null,
+};
+
+export type ArcFlashResult = {
+  incident_energy_cal_cm2: number;
+  flash_boundary_mm: number;
+  arcing_current_ka: number;
+  reduced_arcing_current_ka: number;
+  energy_at_arcing_current_cal_cm2: number;
+  energy_at_reduced_current_cal_cm2: number | null;
+  governing_case: "arcing" | "reduced";
+  enclosure_factor: number;
+  ik_case: "max" | "min";
+  arc_duration_ms: number;
+  reduced_arc_duration_ms: number | null;
+  durations_derived: boolean;
+  provenance: string;
+};
+
 export type BoardItem = {
   id: string;
   kind: "board";
@@ -24,6 +73,7 @@ export type BoardItem = {
   magnetic_setting_a: number | null;
   section_mm2: number | null;
   parallel_cables?: number | null;
+  arc_flash?: ArcFlashData | null;
 };
 
 export type LoadItem = {
@@ -105,6 +155,8 @@ export type ElementResult = {
   active_kw?: number | null; // boards, after diversity
   reactive_kvar?: number | null;
   apparent_kva?: number | null;
+  arc_flash?: ArcFlashResult | null; // boards
+  arc_flash_refused?: string | null;
   checks: Check[];
   corrections: { key: string; params: Record<string, string> }[];
   unchecked: string[];
@@ -324,6 +376,18 @@ export function payload(state: ProjectState) {
       magnetic_setting_a: b.magnetic_setting_a,
       section_mm2: b.section_mm2,
       parallel_cables: b.parallel_cables ?? null,
+      arc_flash: b.arc_flash
+        ? {
+            electrodes: b.arc_flash.electrodes,
+            gap_mm: b.arc_flash.gap_mm,
+            working_distance_mm: b.arc_flash.working_distance_mm,
+            arc_duration_ms: b.arc_flash.arc_duration_ms,
+            reduced_arc_duration_ms: b.arc_flash.reduced_arc_duration_ms,
+            enclosure_width_mm: b.arc_flash.width_mm,
+            enclosure_height_mm: b.arc_flash.height_mm,
+            enclosure_depth_mm: b.arc_flash.depth_mm,
+          }
+        : null,
     })),
     loads: loads(state).map((l) => ({
       name: l.name.trim(),

@@ -421,6 +421,40 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Distance de sécurité** : calculée à 1,2 cal/cm² (5,0 J/cm²), seuil de la brûlure au second
   degré, comme dans le modèle.
 
+## Arc électrique sur chaque tableau du projet (ajouté le 22/12/2026)
+
+- **Principe** : pour chaque tableau où le concepteur l'active, le moteur applique le modèle
+  IEEE 1584-2018 de la section précédente. Il reprend :
+  - l'Icc maximal et l'Icc minimal déjà calculés pour ce tableau ;
+  - la tension à vide du transformateur, qui est la tension Voc du modèle.
+- **Les deux Icc** : le moteur calcule l'arc à l'Icc maximal et à l'Icc minimal, et retient
+  l'énergie la plus forte. À l'Icc minimal, l'arc est plus faible, mais la protection peut être
+  plus lente.
+- **Durées de coupure déduites, seulement quand c'est fiable** : une durée laissée vide est
+  bornée à 0,1 s si deux conditions sont réunies :
+  - le tableau est protégé par un disjoncteur modulaire de courbe B ou C ;
+  - le courant d'arc dépasse le seuil de déclenchement instantané (5 In en courbe B, 10 In en
+    courbe C).
+- **Sources de la borne de 0,1 s** (IEC 60898-1, 9.10.2 : déclenchement en moins de 0,1 s) :
+  un rapport d'essai de type publié par un laboratoire, et le catalogue Eaton.
+  - La borne est un maximum, donc l'énergie obtenue est majorée.
+  - En courbe D (20 In), une seule source gratuite a été trouvée : aucune durée n'est déduite.
+- **Disjoncteurs réglables** (IEC 60947-2) et courants d'arc sous le seuil instantané : la durée
+  doit être lue sur la courbe de la protection.
+  - Sans elle, l'arc de ce tableau n'est pas calculé, et le moteur indique le courant d'arc
+    auquel lire la durée.
+  - Le reste du schéma reste calculé.
+- **Valeurs typiques par type d'équipement** : écart entre conducteurs et distance de travail,
+  repris là où les deux bibliothèques libres concordent.
+  - Tableau BT de puissance : 32 mm et 609,6 mm.
+  - Tableau divisionnaire ou armoire de commande moteurs : 25 mm et 455 mm.
+  - Boîte de jonction : 13 mm et 455 mm.
+  - Entre 455 et 457,2 mm, la distance la plus courte (donc la plus sûre) est retenue.
+  - Les dimensions d'armoire typiques diffèrent entre les deux bibliothèques : elles restent à
+    saisir.
+- **Livrables** : l'énergie figure sur le schéma unifilaire, dans le panneau du tableau et dans
+  un tableau dédié de la note de calcul. L'origine des coefficients y est rappelée.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et

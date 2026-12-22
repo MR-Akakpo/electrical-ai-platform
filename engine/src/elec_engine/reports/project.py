@@ -51,6 +51,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from enum import StrEnum
 
+from elec_engine.calculations.arc_flash_ieee1584 import (
+    ArcFlashStudy,
+    Electrodes,
+    Enclosure,
+    ieee1584_arc_flash,
+)
 from elec_engine.calculations.compensation import required_reactive_power, resonance_order
 from elec_engine.calculations.design_current import SystemType, design_current
 from elec_engine.calculations.fault_protection import (
@@ -160,6 +166,41 @@ class Laying:
         )
 
 
+# IEC 60898-1, 9.10.2: a B-curve MCB trips in less than 0.1 s from 5 In, a
+# C-curve one from 10 In (the upper limit of its instantaneous range). Two free
+# sources agree: a type test report to clause 9.10.2, and Eaton's catalogue.
+# For D curves (20 In) only one free source was found: no time is derived.
+INSTANTANEOUS_BOUND_MS = 100.0
+INSTANTANEOUS_BOUND_CURVES = ("B", "C")
+INSTANTANEOUS_BOUND_SOURCES = (
+    Source(
+        "IEC 60898-1 type test report (clause 9.10.2), as published by an accredited lab",
+        "2025",
+        "9.10.2.2 and 9.10.2.3: 5 In (B) and 10 In (C), tripping less than 0.1 s",
+    ),
+    Source(
+        "Eaton, residential wiring accessories and distribution catalogue",
+        "12",
+        "MCB tripping characteristics: 5 In and 10 In, t < 0.1 s",
+    ),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ArcFlashInput:
+    """The engineer's data for the arc flash study of a board (IEEE 1584-2018
+    model). An arc duration left empty is derived only where a reliable bound
+    exists (see ``INSTANTANEOUS_BOUND_MS``); otherwise the engineer reads it on
+    the curve of the board's incoming device."""
+
+    electrodes: Electrodes
+    gap_mm: float
+    working_distance_mm: float
+    arc_duration_ms: float | None = None  # at Iarc
+    reduced_arc_duration_ms: float | None = None  # at Iarc,min
+    enclosure: Enclosure | None = None  # needed for VCB, VCBB and HCB
+
+
 @dataclass(frozen=True, slots=True)
 class Board:
     name: str
@@ -172,6 +213,7 @@ class Board:
     curve: Curve = Curve.C
     section_mm2: float | None = None  # imposed section
     parallel_cables: int | None = None  # imposed number of cables in parallel
+    arc_flash: ArcFlashInput | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -266,6 +308,12 @@ class Element:
     active_kw: float | None = None
     reactive_kvar: float | None = None
     apparent_kva: float | None = None
+    # Boards: arc flash at the board (IEEE 1584-2018 model), or why it was refused
+    arc_flash: ArcFlashStudy | None = None
+    arc_flash_refused: str | None = None
+    arc_flash_ik_case: str | None = None  # "max" or "min": which Ik gave the larger energy
+    arc_flash_durations_ms: tuple[float, float | None] | None = None  # at Iarc, Iarc,min
+    arc_flash_durations_derived: bool = False  # True when a bound of IEC 60898-1 was used
     checks: tuple[Check, ...] = ()
     corrections: tuple[Correction, ...] = ()
     unchecked: tuple[str, ...] = ()
@@ -1049,6 +1097,9 @@ class _Design:
         for cable in self.cables.values():
             for trace in cable.traces:
                 sources.extend(trace.sources)
+        for element in elements:
+            if element.arc_flash is not None:
+                sources.extend(element.arc_flash.incident_energy.sources)
         summary = self._summary(sc)
         unique = tuple(dict.fromkeys(sources))
         return ProjectResult(tuple(elements), unique, summary)
@@ -1106,6 +1157,108 @@ class _Design:
             return None
         self.sources.extend(result.limit.sources)
         return SelectivityResult(cable.parent, result.method, result.limit.value, result.total)
+
+    def _bound_ms(self, device: Device, current_a: float) -> float | None:
+        """Upper bound of the clearing time at ``current_a``, when one is reliable."""
+        if (
+            device.kind == "mcb"
+            and device.curve in INSTANTANEOUS_BOUND_CURVES
+            and current_a >= device.trip_current_a
+        ):
+            return INSTANTANEOUS_BOUND_MS
+        return None
+
+    def _arc_flash(
+        self,
+        cable: _Cable,
+        device: Device,
+        ik: tuple[float, float] | None,
+        unchecked: list[str],
+    ) -> dict[str, object]:
+        """Arc flash at a board, for its maximum and minimum Ik.
+
+        Arc durations the engineer gives apply to the maximum Ik; an empty one,
+        and both at the minimum Ik, are derived from the incoming device only
+        where IEC 60898-1 bounds them. The larger energy is kept.
+        """
+        board = self.boards.get(cable.name) if cable.kind == "board" else None
+        data = board.arc_flash if board is not None else None
+        if data is None:
+            return {}
+        if ik is None:
+            return {"arc_flash_refused": "no short-circuit current at this board"}
+        voltage = self.project.supply.transformer_lv_voltage_v  # no-load: Voc
+
+        def study(ibf_a: float, t: float, t_min: float | None) -> ArcFlashStudy:
+            return ieee1584_arc_flash(
+                voltage,
+                ibf_a / 1000,
+                data.gap_mm,
+                data.working_distance_mm,
+                data.electrodes,
+                t,
+                t_min,
+                data.enclosure,
+            )
+
+        def durations(
+            ibf_a: float, given: tuple[float | None, float | None]
+        ) -> tuple[float | None, float | None, bool]:
+            probe = study(ibf_a, 1.0, 1.0)
+            arcing = probe.arcing_current.value * 1000
+            reduced = probe.reduced_arcing_current.value * 1000
+            t = given[0] if given[0] is not None else self._bound_ms(device, arcing)
+            t_min = given[1] if given[1] is not None else self._bound_ms(device, reduced)
+            derived = (given[0] is None and t is not None) or (
+                given[1] is None and t_min is not None
+            )
+            return t, t_min, derived
+
+        try:
+            t, t_min, derived = durations(
+                ik[0], (data.arc_duration_ms, data.reduced_arc_duration_ms)
+            )
+            if t is None:
+                probe = study(ik[0], 1.0, None)
+                return {
+                    "arc_flash_refused": (
+                        "give the clearing time of the incoming device at the arcing current "
+                        f"Iarc = {probe.arcing_current.value:.2f} kA (read on its curve)"
+                    )
+                }
+            best = study(ik[0], t, t_min)
+        except ElecEngineError as error:
+            return {"arc_flash_refused": str(error)}
+        case, used = "max", (t, t_min)
+        if not math.isnan(ik[1]):
+            try:
+                lt, lt_min, lderived = durations(ik[1], (None, None))
+                if lt is None or lt_min is None:
+                    unchecked.append(
+                        f"arc flash at the minimum Ik ({ik[1] / 1000:.2f} kA): the arc is "
+                        "weaker and the device may be slower; give its clearing times there"
+                    )
+                else:
+                    low = study(ik[1], lt, lt_min)
+                    if low.incident_energy.value > best.incident_energy.value:
+                        best, case, used, derived = low, "min", (lt, lt_min), lderived
+            except ElecEngineError as error:
+                unchecked.append(f"arc flash at the minimum Ik: {error}")
+        lowest = best.reduced_arcing_current.value * 1000
+        if lowest < device.trip_current_a:
+            unchecked.append(
+                f"arc flash: the reduced arcing current ({lowest / 1000:.2f} kA) is below "
+                f"the instantaneous trip of the incoming device ({device.trip_current_a:.0f} A): "
+                "its clearing time is on the inverse-time part of the curve"
+            )
+        if derived:
+            self.sources.extend(INSTANTANEOUS_BOUND_SOURCES)
+        return {
+            "arc_flash": best,
+            "arc_flash_ik_case": case,
+            "arc_flash_durations_ms": used,
+            "arc_flash_durations_derived": derived,
+        }
 
     def _element(
         self,
@@ -1246,6 +1399,7 @@ class _Design:
         selectivity = self._selectivity(cable, device, sc)
         if sc_error:
             unchecked.append(f"short-circuit currents: {sc_error}")
+        arc = self._arc_flash(cable, device, ik, unchecked)
         return Element(
             **base,  # type: ignore[arg-type]
             device=device,
@@ -1271,6 +1425,7 @@ class _Design:
             else None,
             ik3_max_a=ik[0] if ik else None,
             ik3_min_a=ik[1] if ik else None,
+            **arc,  # type: ignore[arg-type]
             checks=tuple(checks),
             corrections=tuple(corrections),
             unchecked=tuple(unchecked),

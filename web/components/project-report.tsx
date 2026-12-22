@@ -83,6 +83,12 @@ export function ProjectReport({
   const head = text.scheduleHeader;
   const quantities = billOfQuantities(state, result);
   const current = header.revisions.at(-1);
+  const arcs = result.elements.flatMap((e) => {
+    const item = state.items.find((i) => i.kind === "board" && i.name.trim() === e.name);
+    const electrodes = item?.kind === "board" ? (item.arc_flash?.electrodes ?? "") : "";
+    return e.arc_flash ? [{ element: e, arc: e.arc_flash, electrodes }] : [];
+  });
+  notes.push(...result.elements.filter((e) => e.arc_flash_refused).map((e) => `${e.name} : ${text.arcRefused} : ${e.arc_flash_refused}`));
 
   return (
     <article className="project-report" aria-hidden="true">
@@ -223,6 +229,44 @@ export function ProjectReport({
             </tbody>
           </table>
           <p className="muted">{text.quantitiesNote}</p>
+        </>
+      )}
+
+      {arcs.length > 0 && (
+        <>
+          <h3>{text.arcTitle}</h3>
+          <table className="schedule">
+            <thead>
+              <tr>
+                {[text.board, text.arcElectrodes, text.arcEnergy, text.arcBoundary, text.arcCurrents, text.arcDurations, text.arcIkCase].map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {arcs.map(({ element: e, arc, electrodes }) => (
+                <tr key={e.name}>
+                  <td>{e.name}</td>
+                  <td>{electrodes}</td>
+                  <td className="num">{fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm²</td>
+                  <td className="num">{fmt(arc.flash_boundary_mm, locale, 0)} mm</td>
+                  <td className="num">
+                    {fmt(arc.arcing_current_ka, locale, 2)} / {fmt(arc.reduced_arcing_current_ka, locale, 2)} kA
+                  </td>
+                  <td className="num">
+                    {fmt(arc.arc_duration_ms, locale, 0)} / {arc.reduced_arc_duration_ms === null ? "–" : fmt(arc.reduced_arc_duration_ms, locale, 0)} ms
+                    {arc.durations_derived ? " *" : ""}
+                  </td>
+                  <td>{arc.ik_case === "min" ? text.arcIkMin : text.arcIkMax}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="muted">
+            {text.arcProvenance}.{arcs.some((a) => a.arc.durations_derived) ? ` * ${text.arcDerived}.` : ""}
+          </p>
         </>
       )}
 
