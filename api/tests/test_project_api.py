@@ -125,3 +125,30 @@ def test_phases_are_returned_and_can_be_imposed() -> None:
     assert data["elements"][2]["phase"] == "L3" and data["elements"][2]["phase_assigned"] is False
     body = {**BODY, "loads": [{**BODY["loads"][0], "phase": "L4"}, BODY["loads"][1]]}  # type: ignore[index, dict-item]
     assert client.post("/projects/design", json=body).status_code == 422
+
+
+def test_project_arc_flash_per_board() -> None:
+    arc = {
+        "electrodes": "VCB",
+        "gap_mm": 32,
+        "working_distance_mm": 609.6,
+        "arc_duration_ms": 60,
+        "reduced_arc_duration_ms": 250,
+        "enclosure_width_mm": 508,
+        "enclosure_height_mm": 508,
+        "enclosure_depth_mm": 508,
+    }
+    boards = [BODY["boards"][0], {**BODY["boards"][1], "arc_flash": arc}]  # type: ignore[index, dict-item]
+    data = client.post("/projects/design", json={**BODY, "boards": boards}).json()
+    td1 = data["elements"][1]
+    assert td1["arc_flash"]["incident_energy_cal_cm2"] > 0
+    assert td1["arc_flash"]["flash_boundary_mm"] > 0
+    assert "not taken from the IEEE 1584-2018 standard" in td1["arc_flash"]["provenance"]
+    assert data["elements"][0]["arc_flash"] is None
+    assert any("1584" in s["document"] for s in data["sources"])
+    assert td1["arc_flash"]["durations_derived"] is False
+    derived = {k: v for k, v in arc.items() if "duration" not in k}
+    boards = [BODY["boards"][0], {**BODY["boards"][1], "arc_flash": derived}]  # type: ignore[index, dict-item]
+    data = client.post("/projects/design", json={**BODY, "boards": boards}).json()
+    assert data["elements"][1]["arc_flash"]["durations_derived"] is True
+    assert data["elements"][1]["arc_flash"]["arc_duration_ms"] == 100

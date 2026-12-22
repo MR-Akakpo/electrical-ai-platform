@@ -60,6 +60,11 @@ h1 {
   color: var(--muted);
 }
 
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .language {
   display: flex;
   gap: 8px;

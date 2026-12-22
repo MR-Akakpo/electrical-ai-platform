@@ -77,6 +77,33 @@ export type ProjectText = {
   ik3max: string;
   ik3min: string;
   boardBalance: string;
+  arcShort: string;
+  arcTitle: string;
+  arcEnable: string;
+  arcPreset: string;
+  arcPresetSwitchgear: string;
+  arcPresetPanel: string;
+  arcPresetJunction: string;
+  arcPresetHint: string;
+  arcElectrodes: string;
+  arcGap: string;
+  arcDistance: string;
+  arcDuration: string;
+  arcReducedDuration: string;
+  arcAutoDuration: string;
+  arcWidth: string;
+  arcHeight: string;
+  arcDepth: string;
+  arcEnergy: string;
+  arcBoundary: string;
+  arcCurrents: string;
+  arcDurations: string;
+  arcDerived: string;
+  arcIkCase: string;
+  arcIkMax: string;
+  arcIkMin: string;
+  arcRefused: string;
+  arcProvenance: string;
   checker: string;
   bulkTitle: string;
   bulkLaying: string;
@@ -225,6 +252,33 @@ const fr: ProjectText = {
   ik3max: "Icc triphasé maximal",
   ik3min: "Icc triphasé minimal",
   boardBalance: "Bilan du tableau (foisonné)",
+  arcShort: "Arc",
+  arcTitle: "Arc électrique (modèle IEEE 1584-2018)",
+  arcEnable: "Calculer l'arc électrique de ce tableau",
+  arcPreset: "Type d'équipement",
+  arcPresetSwitchgear: "Tableau BT de puissance (TGBT)",
+  arcPresetPanel: "Tableau divisionnaire, armoire de commande moteurs",
+  arcPresetJunction: "Boîte de jonction de câbles",
+  arcPresetHint: "Remplit l'écart entre conducteurs et la distance de travail typiques, recoupés entre deux sources libres",
+  arcElectrodes: "Configuration des électrodes",
+  arcGap: "Écart entre conducteurs (mm)",
+  arcDistance: "Distance de travail (mm)",
+  arcDuration: "Durée de coupure à Iarc (ms)",
+  arcReducedDuration: "Durée de coupure à Iarc,min (ms)",
+  arcAutoDuration: "auto (disjoncteur courbe B ou C)",
+  arcWidth: "Largeur de l'armoire (mm)",
+  arcHeight: "Hauteur de l'armoire (mm)",
+  arcDepth: "Profondeur de l'armoire (mm)",
+  arcEnergy: "Énergie incidente (arc)",
+  arcBoundary: "Distance de sécurité à l'arc (1,2 cal/cm²)",
+  arcCurrents: "Courant d'arc Iarc / Iarc,min",
+  arcDurations: "Durées de coupure retenues",
+  arcDerived: "déduites du disjoncteur (IEC 60898-1 : moins de 0,1 s)",
+  arcIkCase: "Cas dimensionnant",
+  arcIkMax: "Icc maximal",
+  arcIkMin: "Icc minimal",
+  arcRefused: "Arc électrique non calculé",
+  arcProvenance: "Coefficients issus de bibliothèques libres recoupées, non de la norme elle-même",
   checker: "Vérifié par",
   bulkTitle: "Modifier ses {n} départs en une fois",
   bulkLaying: "Appliquer cette pose à tous",
@@ -439,6 +493,33 @@ const en: ProjectText = {
   ik3max: "Maximum three-phase fault current",
   ik3min: "Minimum three-phase fault current",
   boardBalance: "Board balance (after diversity)",
+  arcShort: "Arc",
+  arcTitle: "Arc flash (IEEE 1584-2018 model)",
+  arcEnable: "Compute the arc flash at this board",
+  arcPreset: "Equipment type",
+  arcPresetSwitchgear: "LV power switchboard (main board)",
+  arcPresetPanel: "Distribution board, motor control centre",
+  arcPresetJunction: "Cable junction box",
+  arcPresetHint: "Fills in the typical gap and working distance, cross-checked between two free sources",
+  arcElectrodes: "Electrode configuration",
+  arcGap: "Gap between conductors (mm)",
+  arcDistance: "Working distance (mm)",
+  arcDuration: "Clearing time at Iarc (ms)",
+  arcReducedDuration: "Clearing time at Iarc,min (ms)",
+  arcAutoDuration: "auto (B or C curve MCB)",
+  arcWidth: "Enclosure width (mm)",
+  arcHeight: "Enclosure height (mm)",
+  arcDepth: "Enclosure depth (mm)",
+  arcEnergy: "Incident energy (arc flash)",
+  arcBoundary: "Arc flash boundary (1.2 cal/cm²)",
+  arcCurrents: "Arcing current Iarc / Iarc,min",
+  arcDurations: "Clearing times used",
+  arcDerived: "derived from the MCB (IEC 60898-1: under 0.1 s)",
+  arcIkCase: "Governing case",
+  arcIkMax: "maximum fault current",
+  arcIkMin: "minimum fault current",
+  arcRefused: "Arc flash not computed",
+  arcProvenance: "Coefficients from cross-checked free libraries, not from the standard itself",
   checker: "Checked by",
   bulkTitle: "Change its {n} circuits at once",
   bulkLaying: "Apply this installation to all",
@@ -652,6 +733,33 @@ const es: ProjectText = {
   ik3max: "Icc trifásica máxima",
   ik3min: "Icc trifásica mínima",
   boardBalance: "Balance del cuadro (con simultaneidad)",
+  arcShort: "Arco",
+  arcTitle: "Arco eléctrico (modelo IEEE 1584-2018)",
+  arcEnable: "Calcular el arco eléctrico de este cuadro",
+  arcPreset: "Tipo de equipo",
+  arcPresetSwitchgear: "Cuadro general BT de potencia",
+  arcPresetPanel: "Cuadro secundario, centro de control de motores",
+  arcPresetJunction: "Caja de empalme de cables",
+  arcPresetHint: "Rellena la separación y la distancia de trabajo típicas, contrastadas entre dos fuentes libres",
+  arcElectrodes: "Configuración de electrodos",
+  arcGap: "Separación entre conductores (mm)",
+  arcDistance: "Distancia de trabajo (mm)",
+  arcDuration: "Tiempo de corte a Iarc (ms)",
+  arcReducedDuration: "Tiempo de corte a Iarc,min (ms)",
+  arcAutoDuration: "auto (interruptor curva B o C)",
+  arcWidth: "Anchura del armario (mm)",
+  arcHeight: "Altura del armario (mm)",
+  arcDepth: "Profundidad del armario (mm)",
+  arcEnergy: "Energía incidente (arco)",
+  arcBoundary: "Frontera de arco (1,2 cal/cm²)",
+  arcCurrents: "Corriente de arco Iarc / Iarc,min",
+  arcDurations: "Tiempos de corte usados",
+  arcDerived: "deducidos del interruptor (IEC 60898-1: menos de 0,1 s)",
+  arcIkCase: "Caso determinante",
+  arcIkMax: "Icc máxima",
+  arcIkMin: "Icc mínima",
+  arcRefused: "Arco eléctrico no calculado",
+  arcProvenance: "Coeficientes de bibliotecas libres contrastadas, no de la norma misma",
   checker: "Verificado por",
   bulkTitle: "Modificar sus {n} circuitos a la vez",
   bulkLaying: "Aplicar esta instalación a todos",
