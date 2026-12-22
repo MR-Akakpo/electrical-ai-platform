@@ -1,3 +1,4 @@
+import type { DossierText } from "@/components/dossier";
 import type { Locale } from "@/i18n/messages";
 
 export type ProjectText = {
@@ -92,6 +93,7 @@ export type ProjectText = {
   lmax: string;
   ik3max: string;
   ik3min: string;
+  ik3motors: string;
   boardBalance: string;
   arcShort: string;
   arcTitle: string;
@@ -143,6 +145,23 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  exportDossier: string;
+  dossier: DossierText;
+  ifcSource: string;
+  ifcEstimated: string;
+  ifcNote: string;
+  catTitle: string;
+  catCount: string;
+  catEmpty: string;
+  catHint: string;
+  catImport: string;
+  catTemplate: string;
+  catClear: string;
+  catRead: string;
+  catRejected: string;
+  catNoHeader: string;
+  catReference: string;
+  catIssues: Record<string, string>;
   upsEnable: string;
   upsHint: string;
   upsBoard: string;
@@ -337,6 +356,7 @@ const fr: ProjectText = {
   lmax: "Longueur maximale protégée (TN)",
   ik3max: "Icc triphasé maximal",
   ik3min: "Icc triphasé minimal",
+  ik3motors: "dont apport des moteurs (IEC 60909)",
   boardBalance: "Bilan du tableau (foisonné)",
   arcShort: "Arc",
   arcTitle: "Arc électrique (modèle IEEE 1584-2018)",
@@ -405,6 +425,23 @@ const fr: ProjectText = {
   upsHold: "Durée de maintien de ce courant (ms), facultatif",
   upsIk: "Icc min. sur onduleur",
   toEnter: "à renseigner",
+  catTitle: "Catalogue de protections",
+  catCount: "{n} références",
+  catEmpty: "aucun (protections génériques)",
+  catHint: "Importez les références de vos fournisseurs (Excel ou CSV, une ligne par appareil). Pour chaque protection, la plateforme choisit la référence au pouvoir de coupure suffisant le plus juste, et vérifie ce pouvoir de coupure. Aucune référence n'est fournie : les valeurs viennent de vos catalogues.",
+  catImport: "Importer un catalogue (Excel, CSV)",
+  catTemplate: "Télécharger le modèle",
+  catClear: "Vider le catalogue",
+  catRead: "{n} références lues.",
+  catRejected: "Ligne {line} écartée : {issues}.",
+  catNoHeader: "Fichier non reconnu : il faut une ligne de titres avec au moins Référence, Calibre et Pouvoir de coupure.",
+  catReference: "Référence",
+  catIssues: {reference: "référence manquante", kind: "type à préciser (modulaire ou réglable)", rating: "calibre", breaking: "pouvoir de coupure (kA)", curve: "courbe B, C ou D", poles: "pôles", ir: "plage de réglage Ir"},
+  ifcSource: "Propriété IFC lue",
+  ifcEstimated: "(estimée)",
+  ifcNote: "Maquette IFC : récepteurs, tableaux et puissances lus dans le modèle, avec la propriété utilisée. Longueurs estimées en équerre entre l'appareil et son tableau, sans majoration pour le cheminement réel : à vérifier. cos φ et phases absents du modèle sont à compléter.",
+  exportDossier: "Dossier complet (.zip)",
+  dossier: {"files": {"note": "note-de-calcul.html", "diagram": "schema-unifilaire.dxf", "schedule": "carnet-de-cables.csv", "quantities": "metre-des-cables.csv", "devices": "nomenclature-protections.csv", "readme": "LISEZ-MOI.txt", "archive": "dossier-etude.zip"}, "devicesHeader": ["Repère", "Tableau amont", "Type", "Calibre ou réglages", "Pôles", "Pouvoir de coupure requis (kA)", "Fabricant", "Référence", "Pouvoir de coupure de la référence (kA)"], "devicesSummaryHeader": ["Type", "Calibre ou réglages", "Pôles", "Fabricant", "Référence", "Quantité"], "readme": {"title": "Dossier d'étude électrique", "contents": "Contenu :", "describe": {"note": "note de calcul complète, à ouvrir dans un navigateur et à imprimer en PDF", "diagram": "schéma unifilaire, pour AutoCAD, DraftSight ou LibreCAD", "schedule": "carnet de câbles et protections (tableur)", "quantities": "métré des câbles par section et mode de pose (tableur)", "devices": "nomenclature des protections, avec les références du catalogue et les quantités (tableur)", "project": "fichier projet, à rouvrir dans la plateforme ou à comparer à un indice suivant"}, "status": "État de l'étude :", "compliant": "toutes les vérifications sont satisfaites", "notCompliant": "éléments non conformes :", "unchecked": "points non vérifiés faute de données (détail dans la note) :", "revision": "Indice", "date": "Date", "sources": "sources citées dans la note :", "elements": "éléments (tableaux et départs)", "madeWith": "Produit avec"}, "mcb": "Disjoncteur modulaire", "adjustable": "Disjoncteur réglable"},
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -413,6 +450,7 @@ const fr: ProjectText = {
   genHint: "Le moteur vérifie que le groupe tient la charge du tableau secouru et que chaque protection en aval déclenche encore instantanément sur son courant de court-circuit permanent.",
   backupIk: "Icc min. sur groupe",
   checkNames: {
+    breaking_capacity: "Pouvoir de coupure (catalogue)",
     ups_loading: "Charge de l'ASI",
     ups_fault_trip: "Déclenchement sur onduleur (courant limité)",
     ups_hold_time: "Maintien du courant par l'onduleur",
@@ -452,6 +490,8 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catalogue : aucune référence choisie sans le courant de court-circuit",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catalogue : aucune référence ne convient (calibre, courbe, pôles, pouvoir de coupure)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "ASI : l'onduleur doit maintenir son courant de défaut jusqu'au déclenchement (durée sur la fiche ASI, temps de coupure sur la courbe du dispositif)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformateurs en parallèle : même rapport, même couplage et même tension de court-circuit (plaques signalétiques)",
     "dwelling circuit: number of points to give": "Circuit de logement : nombre de points à renseigner",
@@ -499,7 +539,7 @@ const fr: ProjectText = {
   compareHeader: ["Élément", "Modification", "Données modifiées", "Effet sur les résultats"],
   compareFields: { ups: "ASI", standard: "Norme", dwelling: "Circuit de logement", points: "Points", parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
   compareValues: { compliant: "conforme", notCompliant: "non conforme", refused: "refusé", copper: "cuivre", aluminium: "aluminium" },
-  importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
+  importFile: "Ouvrir un fichier Excel (.xlsx), CSV ou une maquette IFC",
   importDetected: "Colonnes reconnues (modifiables)",
   importNone: "non utilisée",
   importUnit: "Unité de puissance",
@@ -667,6 +707,7 @@ const en: ProjectText = {
   lmax: "Maximum protected length (TN)",
   ik3max: "Maximum three-phase fault current",
   ik3min: "Minimum three-phase fault current",
+  ik3motors: "of which fed by the motors (IEC 60909)",
   boardBalance: "Board balance (after diversity)",
   arcShort: "Arc",
   arcTitle: "Arc flash (IEEE 1584-2018 model)",
@@ -735,6 +776,23 @@ const en: ProjectText = {
   upsHold: "How long it holds this current (ms), optional",
   upsIk: "Min. fault current on UPS",
   toEnter: "to enter",
+  catTitle: "Device catalogue",
+  catCount: "{n} references",
+  catEmpty: "none (generic devices)",
+  catHint: "Import your suppliers' references (Excel or CSV, one row per device). For each device, the platform picks the reference with the leanest sufficient breaking capacity and checks that capacity. No reference is supplied: the values come from your catalogues.",
+  catImport: "Import a catalogue (Excel, CSV)",
+  catTemplate: "Download the template",
+  catClear: "Clear the catalogue",
+  catRead: "{n} references read.",
+  catRejected: "Row {line} set aside: {issues}.",
+  catNoHeader: "File not recognised: it needs a header row with at least Reference, Rating and Breaking capacity.",
+  catReference: "Reference",
+  catIssues: {reference: "missing reference", kind: "type to state (modular or adjustable)", rating: "rating", breaking: "breaking capacity (kA)", curve: "curve B, C or D", poles: "poles", ir: "Ir setting range"},
+  ifcSource: "IFC property read",
+  ifcEstimated: "(estimated)",
+  ifcNote: "IFC model: loads, boards and powers read from the model, with the property used. Lengths estimated along right angles between the device and its board, with no allowance for the actual route: to check. cos φ and phases missing from the model are to complete.",
+  exportDossier: "Full design file (.zip)",
+  dossier: {"files": {"note": "calculation-note.html", "diagram": "single-line-diagram.dxf", "schedule": "cable-schedule.csv", "quantities": "cable-quantities.csv", "devices": "protective-devices.csv", "readme": "README.txt", "archive": "design-file.zip"}, "devicesHeader": ["Tag", "Upstream board", "Type", "Rating or settings", "Poles", "Breaking capacity needed (kA)", "Manufacturer", "Reference", "Breaking capacity of the reference (kA)"], "devicesSummaryHeader": ["Type", "Rating or settings", "Poles", "Manufacturer", "Reference", "Quantity"], "readme": {"title": "Electrical design file", "contents": "Contents:", "describe": {"note": "full calculation note, to open in a browser and print to PDF", "diagram": "single-line diagram, for AutoCAD, DraftSight or LibreCAD", "schedule": "cable and protection schedule (spreadsheet)", "quantities": "cable quantities by section and installation method (spreadsheet)", "devices": "list of protective devices, with catalogue references and quantities (spreadsheet)", "project": "project file, to reopen in the platform or compare with a later revision"}, "status": "Status of the study:", "compliant": "every check is met", "notCompliant": "non-compliant elements:", "unchecked": "points not checked for lack of data (details in the note):", "revision": "Revision", "date": "Date", "sources": "sources cited in the note:", "elements": "elements (boards and circuits)", "madeWith": "Made with"}, "mcb": "Miniature circuit-breaker", "adjustable": "Adjustable circuit-breaker"},
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -743,6 +801,7 @@ const en: ProjectText = {
   genHint: "The engine checks that the generator carries the load of the backed-up board and that every device downstream still trips instantaneously on its sustained fault current.",
   backupIk: "Min. fault current on generator",
   checkNames: {
+    breaking_capacity: "Breaking capacity (catalogue)",
     ups_loading: "UPS loading",
     ups_fault_trip: "Tripping on UPS (limited current)",
     ups_hold_time: "Current held by the inverter",
@@ -781,6 +840,8 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catalogue: no reference picked without the fault level",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catalogue: no reference fits (rating, curve, poles, breaking capacity)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "UPS: the inverter must hold its fault current until the device trips (hold time on the UPS data sheet, clearing time on the device curve)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)",
     "dwelling circuit: number of points to give": "Dwelling circuit: number of points to enter",
@@ -828,7 +889,7 @@ const en: ProjectText = {
   compareHeader: ["Item", "Change", "Data changed", "Effect on the results"],
   compareFields: { ups: "UPS", standard: "Standard", dwelling: "Dwelling circuit", points: "Points", parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
   compareValues: { compliant: "compliant", notCompliant: "not compliant", refused: "refused", copper: "copper", aluminium: "aluminium" },
-  importFile: "Open an Excel (.xlsx) or CSV file",
+  importFile: "Open an Excel (.xlsx) or CSV file, or an IFC model",
   importDetected: "Columns recognised (editable)",
   importNone: "not used",
   importUnit: "Power unit",
@@ -996,6 +1057,7 @@ const es: ProjectText = {
   lmax: "Longitud máxima protegida (TN)",
   ik3max: "Icc trifásica máxima",
   ik3min: "Icc trifásica mínima",
+  ik3motors: "de la cual aportan los motores (IEC 60909)",
   boardBalance: "Balance del cuadro (con simultaneidad)",
   arcShort: "Arco",
   arcTitle: "Arco eléctrico (modelo IEEE 1584-2018)",
@@ -1064,6 +1126,23 @@ const es: ProjectText = {
   upsHold: "Duración de esta corriente (ms), opcional",
   upsIk: "Icc mín. con SAI",
   toEnter: "por indicar",
+  catTitle: "Catálogo de protecciones",
+  catCount: "{n} referencias",
+  catEmpty: "ninguno (protecciones genéricas)",
+  catHint: "Importe las referencias de sus proveedores (Excel o CSV, una fila por aparato). Para cada protección, la plataforma elige la referencia con el poder de corte suficiente más ajustado y verifica ese poder de corte. No se suministra ninguna referencia: los valores vienen de sus catálogos.",
+  catImport: "Importar un catálogo (Excel, CSV)",
+  catTemplate: "Descargar la plantilla",
+  catClear: "Vaciar el catálogo",
+  catRead: "{n} referencias leídas.",
+  catRejected: "Fila {line} descartada: {issues}.",
+  catNoHeader: "Archivo no reconocido: necesita una fila de títulos con al menos Referencia, Calibre y Poder de corte.",
+  catReference: "Referencia",
+  catIssues: {reference: "falta la referencia", kind: "tipo por precisar (modular o regulable)", rating: "calibre", breaking: "poder de corte (kA)", curve: "curva B, C o D", poles: "polos", ir: "rango de ajuste Ir"},
+  ifcSource: "Propiedad IFC leída",
+  ifcEstimated: "(estimada)",
+  ifcNote: "Modelo IFC: receptores, cuadros y potencias leídos del modelo, con la propiedad utilizada. Longitudes estimadas en ángulo recto entre el aparato y su cuadro, sin margen para el recorrido real: por verificar. El cos φ y las fases que faltan en el modelo deben completarse.",
+  exportDossier: "Expediente completo (.zip)",
+  dossier: {"files": {"note": "nota-de-calculo.html", "diagram": "esquema-unifilar.dxf", "schedule": "cuadro-de-cables.csv", "quantities": "medicion-de-cables.csv", "devices": "lista-de-protecciones.csv", "readme": "LEAME.txt", "archive": "expediente-estudio.zip"}, "devicesHeader": ["Referencia", "Cuadro aguas arriba", "Tipo", "Calibre o ajustes", "Polos", "Poder de corte requerido (kA)", "Fabricante", "Referencia del catálogo", "Poder de corte de la referencia (kA)"], "devicesSummaryHeader": ["Tipo", "Calibre o ajustes", "Polos", "Fabricante", "Referencia del catálogo", "Cantidad"], "readme": {"title": "Expediente de estudio eléctrico", "contents": "Contenido:", "describe": {"note": "nota de cálculo completa, para abrir en un navegador e imprimir en PDF", "diagram": "esquema unifilar, para AutoCAD, DraftSight o LibreCAD", "schedule": "cuadro de cables y protecciones (hoja de cálculo)", "quantities": "medición de cables por sección y modo de instalación (hoja de cálculo)", "devices": "lista de protecciones, con las referencias del catálogo y las cantidades (hoja de cálculo)", "project": "archivo de proyecto, para reabrir en la plataforma o comparar con una revisión posterior"}, "status": "Estado del estudio:", "compliant": "se cumplen todas las verificaciones", "notCompliant": "elementos no conformes:", "unchecked": "puntos no verificados por falta de datos (detalle en la nota):", "revision": "Revisión", "date": "Fecha", "sources": "fuentes citadas en la nota:", "elements": "elementos (cuadros y salidas)", "madeWith": "Generado con"}, "mcb": "Interruptor modular", "adjustable": "Interruptor regulable"},
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",
@@ -1072,6 +1151,7 @@ const es: ProjectText = {
   genHint: "El motor comprueba que el grupo soporta la carga del cuadro socorrido y que cada protección aguas abajo sigue disparando instantáneamente con su corriente de cortocircuito permanente.",
   backupIk: "Icc mín. con grupo",
   checkNames: {
+    breaking_capacity: "Poder de corte (catálogo)",
     ups_loading: "Carga del SAI",
     ups_fault_trip: "Disparo con SAI (corriente limitada)",
     ups_hold_time: "Mantenimiento de la corriente por el ondulador",
@@ -1111,6 +1191,8 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catálogo: ninguna referencia elegida sin la corriente de cortocircuito",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catálogo: ninguna referencia conviene (calibre, curva, polos, poder de corte)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "SAI: el ondulador debe mantener su corriente de defecto hasta el disparo (duración en la ficha del SAI, tiempo de corte en la curva del dispositivo)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformadores en paralelo: misma relación, mismo grupo de conexión y misma tensión de cortocircuito (placas de características)",
     "dwelling circuit: number of points to give": "Circuito de vivienda: número de puntos por indicar",
@@ -1158,7 +1240,7 @@ const es: ProjectText = {
   compareHeader: ["Elemento", "Cambio", "Datos modificados", "Efecto en los resultados"],
   compareFields: { ups: "SAI", standard: "Norma", dwelling: "Circuito de vivienda", points: "Puntos", parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
   compareValues: { compliant: "conforme", notCompliant: "no conforme", refused: "rechazado", copper: "cobre", aluminium: "aluminio" },
-  importFile: "Abrir un archivo Excel (.xlsx) o CSV",
+  importFile: "Abrir un archivo Excel (.xlsx), CSV o un modelo IFC",
   importDetected: "Columnas reconocidas (modificables)",
   importNone: "no usada",
   importUnit: "Unidad de potencia",

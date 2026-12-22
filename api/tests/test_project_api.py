@@ -205,3 +205,33 @@ def test_project_ups_on_battery() -> None:
     lighting = next(e for e in data["elements"] if e["name"] == "Lighting")
     assert lighting["ups_ik_min_a"] > 0
     assert any(c["key"] == "ups_fault_trip" for c in lighting["checks"])
+
+
+def test_project_catalogue_reference() -> None:
+    catalogue = [
+        {
+            "manufacturer": "Maker",
+            "reference": f"C{r}-{k}",
+            "kind": "mcb",
+            "rating_a": r,
+            "breaking_capacity_ka": k,
+            "curve": "C",
+        }
+        for r in (6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125)
+        for k in (10, 25)
+    ]
+    data = client.post("/projects/design", json={**BODY, "catalogue": catalogue}).json()
+    lighting = next(e for e in data["elements"] if e["name"] == "Lighting")
+    assert lighting["reference"]["reference"].endswith("-10")
+    assert any(c["key"] == "breaking_capacity" for c in lighting["checks"])
+
+
+def test_motor_contribution_to_the_fault_level_is_returned() -> None:
+    motor = {**BODY["loads"][1], "starting_current_ratio": 7}  # type: ignore[index]
+    body = {**BODY, "loads": [BODY["loads"][0], motor]}  # type: ignore[index]
+    data = client.post("/projects/design", json=body).json()
+    plain = client.post("/projects/design", json=BODY).json()
+    tgbt, before = data["elements"][0], plain["elements"][0]
+    assert tgbt["ik3_motors_a"] > 0
+    assert tgbt["ik3_max_a"] > before["ik3_max_a"]
+    assert before["ik3_motors_a"] is None

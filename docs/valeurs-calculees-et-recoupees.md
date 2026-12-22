@@ -556,6 +556,118 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   100 ms des courbes B et C (IEC 60898-1, déjà recoupée). Pour les autres dispositifs, ou sans
   durée renseignée, ce point est signalé comme non vérifié.
 
+## Catalogue de protections de l'ingénieur (ajouté le 22/12/2026)
+
+- **Aucune référence n'est livrée.** L'ingénieur importe les références de ses fournisseurs,
+  depuis un fichier Excel ou CSV, à partir d'un modèle qui ne contient que les titres de
+  colonnes. Le catalogue est enregistré avec le projet, pour qu'un indice soit recalculé avec les
+  mêmes références.
+- **Lecture stricte** : une ligne dont une cellule est douteuse (calibre, pouvoir de coupure,
+  courbe, pôles, plage Ir, type) est écartée et signalée. Elle n'est jamais devinée.
+- **Choix de la référence** : pour chaque protection que le moteur dimensionne, il retient une
+  référence qui remplit toutes ces conditions :
+  - même type d'appareil ;
+  - même courbe et même calibre pour un disjoncteur modulaire, ou Ir dans la plage de réglage
+    pour un disjoncteur réglable ;
+  - le bon nombre de pôles : 1 ou 2 pour un départ monophasé, 3 ou 4 pour un départ triphasé ;
+  - un pouvoir de coupure au moins égal à I"k3 max à l'endroit de l'installation.
+
+  Parmi les références qui conviennent, le moteur prend celle dont le pouvoir de coupure est le
+  plus juste, puis la première dans l'ordre du catalogue.
+- **Vérification** : le pouvoir de coupure de la référence est comparé à I"k3 max. Le courant
+  triphasé est le plus élevé, donc c'est une borne sûre, y compris pour un départ monophasé.
+- **Valeur à saisir** : le pouvoir de coupure assigné à la tension d'emploi, Icn ou Icu, tel que
+  le fabricant le donne.
+- **Cas signalé comme non vérifié** : quand aucune référence ne convient, le départ est signalé.
+  La plateforme ne propose rien à la place.
+
+## Import de la maquette du bâtiment (IFC) (ajouté le 22/12/2026)
+
+- **Lecture dans le navigateur** : la maquette est lue sur le poste de l'ingénieur, sans envoi
+  à un serveur. Les récepteurs lus passent par le même aperçu que l'import de bilan : rien n'est
+  ajouté au projet avant que l'ingénieur ait vérifié et validé les lignes.
+- **Récepteurs** :
+  - les appareils électriques, luminaires, prises et moteurs ;
+  - tout autre équipement technique (pompe, ventilateur, groupe, etc.) qui porte une puissance.
+- **Tableaux** : IfcElectricDistributionBoard (IFC4) et IfcElectricDistributionPoint (IFC2x3).
+- **Tableau d'un récepteur**, déterminé de deux façons :
+  - le circuit ou le système auquel le tableau et le récepteur sont tous deux rattachés
+    (IfcRelAssignsToGroup, comme le prévoit IfcDistributionCircuit) ;
+  - à défaut, une connexion directe entre un port du récepteur et un port du tableau.
+- **Puissance**, cherchée dans cet ordre (la propriété retenue est affichée dans l'aperçu) :
+  1. NominalPowerConsumption de Pset_ElectricalDeviceCommon ;
+  2. Power de ce même jeu de propriétés (borne haute) ;
+  3. une propriété nommée d'après la puissance, avec une mesure de puissance ou une unité W ou kW
+     dans son nom.
+- **Unités** : celles de la maquette (IfcSIUnit, avec leur préfixe).
+- **cos φ et phases** : lus dans PowerFactor, NumberOfPoles ou RatedVoltage. Quand la maquette ne
+  les donne pas, ils restent vides et la ligne est signalée à compléter. Aucune valeur n'est
+  supposée.
+- **Longueur estimée** : trajet en équerre (|Δx| + |Δy| + |Δz|) entre l'appareil et son tableau.
+  - Elle est calculée à partir des placements cumulés, rotations comprises.
+  - C'est un minimum, sans majoration pour le cheminement réel, et l'aperçu l'indique comme
+    estimation à vérifier.
+- **Tests** : web/tests/ifc-import.test.mjs, sur une maquette d'essai écrite pour l'occasion
+  (web/tests/fixtures/sample-electrical.ifc).
+
+## Apport des moteurs asynchrones au courant de court-circuit (ajouté le 22/12/2026)
+
+Dans le projet complet, chaque moteur triphasé dont l'ingénieur donne Id / In
+(rapport ILR / IrM de la plaque ou du catalogue) alimente le défaut, comme le
+demande l'IEC 60909-0 pour le courant maximal :
+
+- **Impédance du moteur :** ZM = UrM / (√3 · ILR), soit
+  ZM = (1 / (ILR / IrM)) · UrM² / SrM. IrM est le courant d'emploi du départ
+  (puissance absorbée, cos φ).
+- **RM/XM = 0,42**, d'où XM = 0,922 · ZM, pour les moteurs BT avec leurs câbles de
+  raccordement. Ces valeurs sont recoupées par deux sources libres indépendantes :
+  [Phase to Phase, Vision : moteur asynchrone](https://www.phasetophase.nl/help/vision/9.8.1/en/asynchrone_motor.htm)
+  et [Industrial Monitor Direct : calcul de l'apport des moteurs selon l'IEC 60909](https://industrialmonitordirect.com/blogs/knowledgebase/short-circuit-motor-contribution-calculation-using-iec-60909)
+  (équation 26).
+- **Réseau :** le moteur est une source derrière son impédance et son câble.
+  Le réseau est radial : l'impédance vue d'un tableau est la mise en parallèle,
+  en complexes, de ce qui est en amont (réseau, transformateurs, autres
+  branches) et de ce qui est en aval (moteurs). On a alors
+  I"k3 = c · Un / (√3 · |Zth|).
+- **Côté sûr :**
+  - tous les moteurs renseignés sont comptés, même s'ils ne tournent pas tous
+    ensemble ;
+  - la règle de l'IEC qui permet de négliger les petits moteurs n'est pas
+    appliquée ;
+  - le courant minimal (I"k3 min) reste sans moteurs, comme le veut la norme.
+- **Effets :** le pouvoir de coupure requis, la sélectivité et l'arc électrique
+  utilisent ce maximum. L'apport des moteurs est affiché pour chaque tableau
+  (« dont apport des moteurs »).
+- **Tests :**
+  - un moteur de 110 kW avec Id/In = 7 ajoute entre 85 % et 100 % de c · ILR à
+    son tableau, la différence venant du câble et de l'addition en phaseurs ;
+  - l'apport reste sous cette borne en amont ;
+  - un récepteur monophasé ou sans Id/In n'apporte rien.
+- **Hors périmètre :** un moteur alimenté par un variateur non réversible
+  n'apporte rien au défaut. Ne lui donnez pas d'Id/In, ou acceptez la marge.
+
+## Dossier d'étude complet en un clic (ajouté le 22/12/2026)
+
+Le bouton « Dossier complet (.zip) » produit, dans le navigateur et sans
+serveur, une archive ZIP de tout ce que l'étude livre, tiré des résultats
+affichés (rien n'est recalculé) :
+
+- la note de calcul en page HTML autonome (styles intégrés), à ouvrir dans
+  n'importe quel navigateur et à imprimer en PDF ;
+- le schéma unifilaire DXF, le carnet de câbles et le métré (les mêmes fichiers
+  que les exports séparés) ;
+- la nomenclature des protections : une ligne par appareil (repère, tableau
+  amont, type, calibre ou réglages, pôles, pouvoir de coupure requis, référence
+  du catalogue et son pouvoir de coupure), puis les quantités par appareil
+  identique ;
+- le fichier projet JSON, à rouvrir ou à comparer à un indice suivant ;
+- un LISEZ-MOI : contenu, date, indice, état de conformité et nombre de points
+  non vérifiés faute de données.
+
+L'archive est écrite sans compression (méthode « stored ») avec un CRC-32
+contrôlé par test (valeur de référence CRC-32 de « 123456789 » = CBF43926) et
+relue par `unzip -t`.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés : Nexans, « Tableau section et calibres », et Legrand, infographie
