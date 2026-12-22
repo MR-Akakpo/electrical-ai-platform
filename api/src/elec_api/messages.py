@@ -245,6 +245,11 @@ CATALOGUE: tuple[tuple[str, str, str], ...] = (
     # Registry
     ("No module requires a table {}", "Aucune norme n'utilise la table {}", "Ninguna norma usa la tabla {}"),
     ("Unknown standard module {}", "Norme inconnue : {}", "Norma desconocida: {}"),
+    # Reasons a project gives on one board or circuit, without raising
+    ("upstream cable {} refused", "Le câble amont {} est refusé", "El cable aguas arriba {} está rechazado"),
+    ("no short-circuit current at this board", "Pas de courant de court-circuit connu à ce tableau", "Sin corriente de cortocircuito conocida en este cuadro"),
+    ("imposed section {} mm² is below the {} mm² needed for Iz ≥ {} A", "La section imposée de {} mm² est inférieure aux {} mm² nécessaires pour Iz ≥ {} A", "La sección impuesta de {} mm² es inferior a los {} mm² necesarios para Iz ≥ {} A"),
+    ("give the clearing time of the incoming device at the arcing current Iarc = {} kA (read on its curve)", "Donnez le temps de coupure du dispositif d'arrivée au courant d'arc Iarc = {} kA (à lire sur sa courbe)", "Indique el tiempo de corte del dispositivo de entrada con la corriente de arco Iarc = {} kA (leído en su curva)"),
 )  # fmt: skip
 
 # Values that are words, not figures or names given by the user.

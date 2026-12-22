@@ -23,7 +23,7 @@ from elec_api.settings import get_settings
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Open electrical design platform API",
+        title="VOLTANOUR API",
         version=engine_version,
         description="IEC core with pluggable national standards. Every result is traced.",
     )

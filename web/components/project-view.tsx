@@ -4,20 +4,21 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { ProjectText } from "@/i18n/project";
 
-export type ViewName = "diagram" | "table";
+export type ViewName = "diagram" | "table" | "review";
 const KEY = "project-view";
 const SMALLEST_READABLE = 0.8; // below it the labels of the diagram cannot be read
 const STEP = 1.25;
 const RANGE = [0.3, 2.5] as const;
 
 export function savedView(): ViewName {
-  return window.localStorage.getItem(KEY) === "table" ? "table" : "diagram";
+  const saved = window.localStorage.getItem(KEY);
+  return saved === "table" || saved === "review" ? saved : "diagram";
 }
 
-export function ViewSwitch({ view, onChange, text }: { view: ViewName; onChange: (view: ViewName) => void; text: ProjectText }) {
+export function ViewSwitch({ view, onChange, review, text }: { view: ViewName; onChange: (view: ViewName) => void; review: string; text: ProjectText }) {
   return (
     <div className="view-switch" role="group" aria-label={text.view}>
-      {(["diagram", "table"] as const).map((v) => (
+      {(["diagram", "table", "review"] as const).map((v) => (
         <button
           key={v}
           type="button"
@@ -27,7 +28,7 @@ export function ViewSwitch({ view, onChange, text }: { view: ViewName; onChange:
             onChange(v);
           }}
         >
-          {v === "diagram" ? text.viewDiagram : text.viewTable}
+          {{ diagram: text.viewDiagram, table: text.viewTable, review }[v]}
         </button>
       ))}
     </div>

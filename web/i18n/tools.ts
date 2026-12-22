@@ -142,6 +142,23 @@ export function fieldLabel(path: (string | number)[], locale: Locale): string {
 
 /** Labels for common enum values. Values without a label are shown as the API gives them. */
 export const VALUES: Record<string, Text> = {
+  "1. bunched in air, on a surface, embedded or enclosed (methods A to F)": ["Groupés en faisceau, à l'air, en surface, encastrés ou sous enveloppe (A à F)", "Bunched in air, on a surface, embedded or enclosed (A to F)", "Agrupados en haz, al aire, en superficie, empotrados o en envolvente (A a F)"],
+  "2. single layer on wall, floor or unperforated tray (method C)": ["Une couche sur mur, plancher ou tablette non perforée (C)", "Single layer on wall, floor or unperforated tray (C)", "Una capa sobre pared, suelo o bandeja no perforada (C)"],
+  "3. single layer fixed directly under a wooden ceiling (method C)": ["Une couche fixée sous un plafond en bois (C)", "Single layer fixed directly under a wooden ceiling (C)", "Una capa fijada bajo un techo de madera (C)"],
+  "4. single layer on perforated horizontal or vertical tray (methods E, F)": ["Une couche sur chemin de câbles perforé, horizontal ou vertical (E, F)", "Single layer on perforated horizontal or vertical tray (E, F)", "Una capa sobre bandeja perforada, horizontal o vertical (E, F)"],
+  "5. single layer on ladder support or cleats (methods E, F)": ["Une couche sur échelle à câbles ou colliers (E, F)", "Single layer on ladder support or cleats (E, F)", "Una capa sobre bandeja de escalera o abrazaderas (E, F)"],
+  "one cable diameter": ["Enterrés, espacés d'un diamètre de câble", "Buried, one cable diameter apart", "Enterrados, separados un diámetro de cable"],
+  "0.125 m": ["Enterrés, espacés de 0,125 m", "Buried, 0.125 m apart", "Enterrados, separados 0,125 m"],
+  "0.25 m": ["Enterrés, espacés de 0,25 m", "Buried, 0.25 m apart", "Enterrados, separados 0,25 m"],
+  "0.5 m": ["Enterrés, espacés de 0,5 m", "Buried, 0.5 m apart", "Enterrados, separados 0,5 m"],
+  "multi-core cables, one per duct: ducts touching": ["Multiconducteurs, un par fourreau : jointifs", "Multi-core, one per duct: touching", "Multiconductores, uno por conducto: en contacto"],
+  "multi-core cables, one per duct: 0.25 m": ["Multiconducteurs, un par fourreau : espacés de 0,25 m", "Multi-core, one per duct: 0.25 m apart", "Multiconductores, uno por conducto: separados 0,25 m"],
+  "multi-core cables, one per duct: 0.5 m": ["Multiconducteurs, un par fourreau : espacés de 0,5 m", "Multi-core, one per duct: 0.5 m apart", "Multiconductores, uno por conducto: separados 0,5 m"],
+  "multi-core cables, one per duct: 1.0 m": ["Multiconducteurs, un par fourreau : espacés de 1 m", "Multi-core, one per duct: 1.0 m apart", "Multiconductores, uno por conducto: separados 1 m"],
+  "single-core cables, non-magnetic ducts: ducts touching": ["Monoconducteurs, fourreaux non magnétiques : jointifs", "Single-core, non-magnetic ducts: touching", "Unipolares, conductos no magnéticos: en contacto"],
+  "single-core cables, non-magnetic ducts: 0.25 m": ["Monoconducteurs, fourreaux non magnétiques : espacés de 0,25 m", "Single-core, non-magnetic ducts: 0.25 m apart", "Unipolares, conductos no magnéticos: separados 0,25 m"],
+  "single-core cables, non-magnetic ducts: 0.5 m": ["Monoconducteurs, fourreaux non magnétiques : espacés de 0,5 m", "Single-core, non-magnetic ducts: 0.5 m apart", "Unipolares, conductos no magnéticos: separados 0,5 m"],
+  "single-core cables, non-magnetic ducts: 1.0 m": ["Monoconducteurs, fourreaux non magnétiques : espacés de 1 m", "Single-core, non-magnetic ducts: 1.0 m apart", "Unipolares, conductos no magnéticos: separados 1 m"],
   VCB: ["VCB : conducteurs verticaux en armoire", "VCB: vertical conductors in a box", "VCB: conductores verticales en envolvente"],
   VCBB: ["VCBB : verticaux sur barrière isolante, en armoire", "VCBB: vertical, terminated in a barrier, in a box", "VCBB: verticales sobre barrera, en envolvente"],
   HCB: ["HCB : conducteurs horizontaux en armoire", "HCB: horizontal conductors in a box", "HCB: conductores horizontales en envolvente"],
