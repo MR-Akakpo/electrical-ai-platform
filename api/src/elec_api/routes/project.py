@@ -177,6 +177,8 @@ class ProjectIn(BaseModel):
     target_power_factor: float | None = Field(default=None, gt=0, le=1)
     generator: ProjectGeneratorIn | None = None
     standard: Literal["iec", "nf_c_15_100"] = "iec"
+    transformers: int = Field(default=1, ge=1, le=4)
+    transformers_min_in_service: int | None = Field(default=None, ge=1, le=4)
 
 
 class ProjectDeviceOut(BaseModel):
@@ -246,6 +248,8 @@ class ProjectSummaryOut(BaseModel):
     transformer_rating_needed_kva: float | None
     compensation_kvar: float | None
     resonance_order: float | None
+    transformers: int
+    transformers_in_service: int
 
 
 class ProjectOut(BaseModel):
@@ -283,6 +287,8 @@ def post_design(body: ProjectIn) -> ProjectOut:
         target_power_factor=body.target_power_factor,
         generator=Generator(**body.generator.model_dump()) if body.generator else None,
         standard=body.standard,
+        transformers=body.transformers,
+        transformers_min_in_service=body.transformers_min_in_service,
     )
     result = design_project(project)
     summary = result.summary
@@ -299,6 +305,8 @@ def post_design(body: ProjectIn) -> ProjectOut:
             transformer_rating_needed_kva=summary.transformer_rating_needed_kva,
             compensation_kvar=summary.compensation_kvar,
             resonance_order=summary.resonance_order,
+            transformers=summary.transformers,
+            transformers_in_service=summary.transformers_in_service,
         ),
         elements=[
             ProjectElementOut(

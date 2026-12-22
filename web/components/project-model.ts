@@ -120,6 +120,8 @@ export type Supply = {
   target_pf?: number | null;
   generator?: GeneratorData | null; // backup supply
   standard?: ProjectStandard; // absent: IEC 60364
+  transformers?: number; // identical units in parallel (absent: 1)
+  transformers_min?: number | null; // fewest left in service (null: all)
 };
 
 export type ProjectStandard = "iec" | "nf_c_15_100";
@@ -186,6 +188,8 @@ export type Summary = {
   power_factor: number;
   transformer_loading_percent: number;
   transformer_rating_needed_kva: number | null;
+  transformers?: number;
+  transformers_in_service?: number;
   compensation_kvar: number | null;
   resonance_order: number | null;
 };
@@ -433,6 +437,8 @@ export function payload(state: ProjectState) {
     earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
     target_power_factor: s.target_pf ?? null,
     standard: s.standard ?? "iec",
+    transformers: s.transformers ?? 1,
+    transformers_min_in_service: (s.transformers ?? 1) > 1 ? (s.transformers_min ?? null) : null,
     generator:
       s.generator && nameOf.get(s.generator.board)
         ? {

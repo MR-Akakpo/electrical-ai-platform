@@ -102,7 +102,7 @@ export function Diagram({
       <circle cx={tx} cy={22} r={13} className="sym" />
       <circle cx={tx} cy={38} r={13} className="sym" />
       <text x={tx + 22} y={34} className="label">
-        {text.transformer} {fmt(state.supply.kva, locale, 0)} kVA · {state.supply.earthing}
+        {text.transformer} {(state.supply.transformers ?? 1) > 1 ? `${state.supply.transformers} × ` : ""}{fmt(state.supply.kva, locale, 0)} kVA · {state.supply.earthing}
       </text>
       <line x1={tx} y1={51} x2={tx} y2={TOP} className="wire" />
       <line x1={busLeft - 10} y1={TOP} x2={busRight + 10} y2={TOP} className="bus" />

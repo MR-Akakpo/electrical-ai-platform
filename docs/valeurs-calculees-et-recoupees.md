@@ -505,6 +505,25 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Refus** : une limite que les deux sources ne confirment pas n'est pas vérifiée et apparaît
   comme telle. Un circuit de logement n'est accepté que dans un projet en NF C 15-100.
 
+## Transformateurs identiques en parallèle (ajouté le 22/12/2026)
+
+- **Données** : l'ingénieur indique le nombre de transformateurs identiques en parallèle (1 à 4)
+  et le nombre minimal qui reste en service dans le mode de marche le plus défavorable, par
+  exemple un transformateur en maintenance.
+- **Méthode (physique, sans nouvelle valeur)** : n transformateurs identiques en parallèle
+  équivalent à un seul de puissance n·Sr et de pertes n·PkrT.
+  - Leurs tensions uk et uR sont inchangées, donc ZT et RT sont divisés par n.
+  - Un test vérifie que 2 × 630 kVA donne exactement les mêmes courants qu'un 1 260 kVA.
+- **Cas retenus, du côté de la sécurité** :
+  - **Icc maximal et pouvoirs de coupure** : tous les transformateurs sont en parallèle.
+  - **Icc minimal, longueurs protégées et protection des personnes** : seul le nombre minimal
+    est en service.
+  - **Charge** : le bilan doit tenir sur le nombre minimal en service. La puissance suffisante
+    est donnée par transformateur.
+- **Non vérifié, et signalé comme tel** : les conditions de couplage en parallèle, c'est-à-dire
+  même rapport, même couplage et même tension de court-circuit. Elles se lisent sur les plaques
+  signalétiques.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés, avec deux sources : Nexans, « Tableau section et calibres », et
