@@ -142,6 +142,19 @@ export type ProjectText = {
   pasteHelp: string;
   pasteApply: string;
   pasteRejected: string;
+  compare: string;
+  compareTitle: string;
+  compareNone: string;
+  compareClear: string;
+  compareFailed: string;
+  compareAdded: string;
+  compareRemoved: string;
+  compareChanged: string;
+  compareSupply: string;
+  compareComputing: string;
+  compareHeader: string[];
+  compareFields: Record<string, string>;
+  compareValues: Record<string, string>;
   importFile: string;
   importDetected: string;
   importNone: string;
@@ -373,6 +386,19 @@ const fr: ProjectText = {
     "Ouvrez un fichier ou collez le bilan copié depuis Excel, avec sa ligne d'en-têtes : les colonnes (repère, tableau, puissance en W, kW ou kVA, cos φ, phases ou tension, longueur, quantité, ku, mode de pose) sont reconnues par leurs titres. Sans en-têtes : repère, tableau, kW, cos φ, phases, longueur. Les tableaux inconnus sont créés.",
   pasteApply: "Ajouter les départs",
   pasteRejected: "Lignes non lues : {lines}.",
+  compare: "Comparer à un indice précédent",
+  compareTitle: "Modifications depuis l'indice {label}",
+  compareNone: "Aucune modification depuis l'indice {label}.",
+  compareClear: "Retirer la comparaison",
+  compareFailed: "Fichier projet illisible pour la comparaison.",
+  compareAdded: "ajouté",
+  compareRemoved: "supprimé",
+  compareChanged: "modifié",
+  compareSupply: "Alimentation",
+  compareComputing: "Recalcul de l'indice précédent…",
+  compareHeader: ["Élément", "Modification", "Données modifiées", "Effet sur les résultats"],
+  compareFields: { parent: "Alimenté par", length: "Longueur", method: "Mode de pose", material: "Âme", insulation: "Isolant", curve: "Courbe", imposedRating: "Calibre imposé", imposedSection: "Section imposée", diversity: "ks", power: "Puissance", powerFactor: "cos φ", phases: "Phases", utilisation: "ku", status: "Conformité", device: "Protection", section: "Section", drop: "Chute depuis l'origine", ik: "Icc max", arc: "Énergie d'arc", transformer: "Transformateur", ukr: "ucc", lvVoltage: "Tension BT à vide", earthing: "Schéma des liaisons à la terre", mvFault: "Icc HTA max / min" },
+  compareValues: { compliant: "conforme", notCompliant: "non conforme", refused: "refusé", copper: "cuivre", aluminium: "aluminium" },
   importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
   importDetected: "Colonnes reconnues (modifiables)",
   importNone: "non utilisée",
@@ -628,6 +654,19 @@ const en: ProjectText = {
     "Open a file or paste the load list copied from Excel, with its header row: columns (tag, board, power in W, kW or kVA, power factor, phases or voltage, length, quantity, ku, installation method) are recognised by their titles. Without headers: tag, board, kW, power factor, phases, length. Unknown boards are created.",
   pasteApply: "Add the circuits",
   pasteRejected: "Lines not read: {lines}.",
+  compare: "Compare with a previous revision",
+  compareTitle: "Changes since revision {label}",
+  compareNone: "No change since revision {label}.",
+  compareClear: "Remove the comparison",
+  compareFailed: "Unreadable project file for the comparison.",
+  compareAdded: "added",
+  compareRemoved: "removed",
+  compareChanged: "changed",
+  compareSupply: "Supply",
+  compareComputing: "Recomputing the previous revision…",
+  compareHeader: ["Item", "Change", "Data changed", "Effect on the results"],
+  compareFields: { parent: "Fed from", length: "Length", method: "Installation method", material: "Conductor", insulation: "Insulation", curve: "Curve", imposedRating: "Imposed rating", imposedSection: "Imposed section", diversity: "ks", power: "Power", powerFactor: "Power factor", phases: "Phases", utilisation: "ku", status: "Compliance", device: "Protection", section: "Section", drop: "Drop from the origin", ik: "Max fault current", arc: "Arc energy", transformer: "Transformer", ukr: "ukr", lvVoltage: "LV no-load voltage", earthing: "Earthing system", mvFault: "MV fault level max / min" },
+  compareValues: { compliant: "compliant", notCompliant: "not compliant", refused: "refused", copper: "copper", aluminium: "aluminium" },
   importFile: "Open an Excel (.xlsx) or CSV file",
   importDetected: "Columns recognised (editable)",
   importNone: "not used",
@@ -884,6 +923,19 @@ const es: ProjectText = {
     "Abra un archivo o pegue el balance copiado desde Excel, con su fila de encabezados: las columnas (referencia, cuadro, potencia en W, kW o kVA, cos φ, fases o tensión, longitud, cantidad, ku, método de instalación) se reconocen por sus títulos. Sin encabezados: referencia, cuadro, kW, cos φ, fases, longitud. Los cuadros desconocidos se crean.",
   pasteApply: "Añadir las salidas",
   pasteRejected: "Líneas no leídas: {lines}.",
+  compare: "Comparar con un índice anterior",
+  compareTitle: "Cambios desde el índice {label}",
+  compareNone: "Ningún cambio desde el índice {label}.",
+  compareClear: "Quitar la comparación",
+  compareFailed: "Archivo de proyecto ilegible para la comparación.",
+  compareAdded: "añadido",
+  compareRemoved: "eliminado",
+  compareChanged: "modificado",
+  compareSupply: "Alimentación",
+  compareComputing: "Recalculando el índice anterior…",
+  compareHeader: ["Elemento", "Cambio", "Datos modificados", "Efecto en los resultados"],
+  compareFields: { parent: "Alimentado por", length: "Longitud", method: "Método de instalación", material: "Conductor", insulation: "Aislamiento", curve: "Curva", imposedRating: "Calibre impuesto", imposedSection: "Sección impuesta", diversity: "ks", power: "Potencia", powerFactor: "cos φ", phases: "Fases", utilisation: "ku", status: "Conformidad", device: "Protección", section: "Sección", drop: "Caída desde el origen", ik: "Icc máx.", arc: "Energía de arco", transformer: "Transformador", ukr: "ucc", lvVoltage: "Tensión BT en vacío", earthing: "Esquema de conexión a tierra", mvFault: "Icc MT máx. / mín." },
+  compareValues: { compliant: "conforme", notCompliant: "no conforme", refused: "rechazado", copper: "cobre", aluminium: "aluminio" },
   importFile: "Abrir un archivo Excel (.xlsx) o CSV",
   importDetected: "Columnas reconocidas (modificables)",
   importNone: "no usada",
