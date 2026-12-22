@@ -58,6 +58,7 @@ def build_web() -> None:
                 text.replace("/_next/", "./app/").replace("/icon.svg", "./icon.svg"),
                 encoding="utf-8",
             )
+    shutil.copy(PREVIEW / "src" / "staticwebapp.config.json", DIST)
     index = DIST / "index.html"
     html = index.read_text(encoding="utf-8")
     if html.count("<head>") != 1:

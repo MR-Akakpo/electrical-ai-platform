@@ -60,7 +60,8 @@ Le premier chargement est plus long, le temps de recevoir le moteur.
 python preview/build.py && node preview/check.mjs   # résultat dans preview/dist
 ```
 
-Le workflow `pages.yml` la met à jour sur GitHub Pages à chaque fusion dans `main`.
+Le workflow `azure.yml` la met en ligne sur Azure à chaque fusion dans `main` : voir
+[docs/azure.md](docs/azure.md).
 Pour changer de version de Pyodide ou de FastAPI, mettez à jour ensemble
 `preview/package.json` et `preview/requirements.txt` (versions et empreintes figées).
 
