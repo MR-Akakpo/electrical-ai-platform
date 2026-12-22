@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-
+import { CircuitScene, type Scene } from "@/components/circuit-scene";
 import {
   Choice,
   Details,
@@ -15,7 +14,7 @@ import {
   localised,
   num,
   parse,
-  useAnswer,
+  type Reply as AnswerReply,
   type Source,
   type Traced,
 } from "@/components/guided-ui";
@@ -24,7 +23,7 @@ import type { Locale } from "@/i18n/messages";
 
 type Message = { key: string; params: Record<string, string>; sources: Source[] };
 type Option = { section_mm2: number; capacity_a: number; drop_percent: number; losses_w: number; max_length_m: number; compliant: boolean };
-type Result = {
+export type Result = {
   compliant: boolean;
   current: Traced;
   device_kind: "mcb" | "adjustable";
@@ -48,18 +47,20 @@ type Result = {
   unchecked: string[];
   sources: Source[];
 };
-type Reply = { needs: Message | null; result: Result | null };
+export type CircuitReply = { needs: Message | null; result: Result | null };
 
 const SECTIONS = [6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300];
 
-const INITIAL = {
+// Opens on a worked example, marked as such until the user types a figure.
+export const INITIAL = {
+  sample: true,
   receiver: "other",
   known: "active",
-  value: "",
+  value: "3",
   unit: "kW",
   phases: "1",
   voltage: "230",
-  length: "",
+  length: "25",
   place: "unknown",
   pf: "",
   eta: "",
@@ -80,8 +81,14 @@ const INITIAL = {
   marked: "",
 };
 type Form = typeof INITIAL;
+export type CircuitProps = {
+  form: Form;
+  set: (change: Partial<Form>) => void;
+  reply: AnswerReply<CircuitReply>;
+  locale: Locale;
+};
 
-function request(f: Form): object | null {
+export function circuitRequest(f: Form): object | null {
   const value = parse(f.value);
   const length = parse(f.length);
   const voltage = parse(f.voltage);
@@ -131,11 +138,34 @@ function cableName(live: number, section: number, pe: number, locale: Locale): s
   return pe === section ? `${live + 1}G${s}` : `${live} × ${s} + PE ${num(pe, locale)}`;
 }
 
-export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Locale }) {
-  const [form, setForm] = useState<Form>(INITIAL);
-  const { answer, stale, retry } = useAnswer<Reply>(`${apiUrl}/guided/circuit`, request(form));
+export function verdictOf(r: Result): "ok" | "warn" | "ko" {
+  return !r.compliant ? "ko" : r.short_circuit ? "ok" : "warn";
+}
+
+export function circuitScene(r: Result, form: Form, locale: Locale): Scene {
+  const three = form.phases === "3";
+  const n = (value: number) => num(value, locale);
+  const unit = UNITS[form.unit].label;
+  return {
+    three,
+    section: r.section_mm2,
+    breaker: r.curve ? `${r.curve}${r.rating_a}` : `${r.rating_a} A`,
+    capacity: r.breaking_capacity_ka === null ? "" : n(r.breaking_capacity_ka * 1000),
+    cable: `${cableName(three ? 4 : 2, r.section_mm2, r.pe_mm2, locale)} mm²`,
+    under: `${form.length} m · ${say(C.drop, locale).toLowerCase()} ${n(r.drop_total_percent)} %`,
+    receiver: form.receiver,
+    load: form.value,
+    labels: {
+      breaker: `${say(C.breaker, locale)} ${n(r.rating_a)}\u00a0A`,
+      load: `${form.value}\u00a0${unit ? say(unit, locale) : form.unit}${form.known === "current" ? "" : `, ${n(r.current.value)}\u00a0A`}`,
+    },
+  };
+}
+
+export function GuidedCircuit({ form, set, reply, locale }: CircuitProps) {
+  const { answer, stale, retry } = reply;
+  const found = answer.state === "done" ? answer.data.result : null;
   const t = (text: Parameters<typeof say>[0], params?: Record<string, string>) => say(text, locale, params);
-  const set = (change: Partial<Form>) => setForm((f) => ({ ...f, ...change }));
   const text = (key: "value" | "length" | "voltage" | "pf" | "eta" | "upstream" | "isc" | "kva" | "inLength" | "marked") => ({
     value: form[key],
     onChange: (v: string) => set({ [key]: v }),
@@ -152,6 +182,14 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
     <section className="guided" data-view="circuit" aria-labelledby="circuit-title">
       <h2 id="circuit-title">{t(C.title)}</h2>
       <p className="g-lead">{t(C.lead)}</p>
+      {form.sample && (
+        <p className="g-sample">
+          {t(C.sample)}
+          <button type="button" onClick={() => set({ value: "", length: "" })}>
+            {t(C.clear)}
+          </button>
+        </p>
+      )}
       <div className="g-layout">
         <form className="g-form" onSubmit={(e) => e.preventDefault()}>
           <Question n={1} title={t(C.q1)}>
@@ -159,7 +197,7 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
               legend={t(C.q1)}
               value={form.receiver}
               onChange={(receiver) => set({ receiver })}
-              options={Object.entries(RECEIVERS).map(([value, label]) => ({ value, label: t(label) }))}
+              options={Object.entries(RECEIVERS).map(([value, label]) => ({ value, label: t(label), icon: value }))}
             />
           </Question>
 
@@ -202,7 +240,7 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
               legend={t(C.place)}
               value={form.place}
               onChange={(place) => set({ place })}
-              options={Object.entries(PLACES).map(([value, p]) => ({ value, label: t(p.name), help: t(p.help) }))}
+              options={Object.entries(PLACES).map(([value, p]) => ({ value, label: t(p.name), help: t(p.help), icon: value }))}
             />
           </Question>
 
@@ -211,7 +249,7 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
               legend={t(C.q4)}
               value={form.origin}
               onChange={(origin) => set({ origin, supply: origin === "transformer" ? "private" : "public" })}
-              options={Object.entries(ORIGINS).map(([value, o]) => ({ value, label: t(o.name), help: t(o.help) }))}
+              options={Object.entries(ORIGINS).map(([value, o]) => ({ value, label: t(o.name), help: t(o.help), icon: value }))}
             />
             {form.origin !== "unknown" && (
               <div className="g-fields">
@@ -267,9 +305,22 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
               {t(C.dwelling)}
             </label>
           </details>
+          {found && (
+            <button
+              type="button"
+              className={stale ? "g-dock stale" : "g-dock"}
+              onClick={() => document.getElementById("circuit-result")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              <span>
+                <strong>{cableName(form.phases === "3" ? 4 : 2, found.section_mm2, found.pe_mm2, locale)} mm²</strong>
+                {t(C.breaker)} {num(found.rating_a, locale)} A
+              </span>
+              <span className={`badge badge-${verdictOf(found)}`}>{t({ ok: C.ok, warn: C.partial, ko: C.ko }[verdictOf(found)])}</span>
+            </button>
+          )}
         </form>
 
-        <div className={stale ? "g-result stale" : "g-result"} aria-live="polite" aria-busy={stale}>
+        <div id="circuit-result" className={stale ? "g-result stale" : "g-result"} aria-live="polite" aria-busy={stale}>
           {answer.state !== "done" ? (
             <Status state={answer.state} locale={locale} waiting={t(C.waiting)} retry={retry} />
           ) : answer.data.needs ? (
@@ -290,7 +341,7 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
   const three = form.phases === "3";
   const metal = t(form.material === "copper" ? C.copper : C.aluminium).toLowerCase();
   const main = cableName(three ? 4 : 2, r.section_mm2, r.pe_mm2, locale);
-  const verdict = !r.compliant ? "ko" : r.short_circuit ? "ok" : "warn";
+  const verdict = verdictOf(r);
   const failed = r.checks.filter((c) => !c.compliant);
   const advice = messages(r.advice, ADVICE);
   const unit = UNITS[form.unit].label;
@@ -321,6 +372,7 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
         <h3>{t(C.use)}</h3>
         <span className={`badge badge-${verdict}`}>{t({ ok: C.ok, warn: C.partial, ko: C.ko }[verdict])}</span>
       </header>
+      <CircuitScene scene={circuitScene(r, form, locale)} />
       {failed.map((c) => (
         <p key={c.key} className="g-problem">
           {t(FAILED_CHECKS[c.key], { value: n(c.value), limit: n(c.limit) })}

@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/messages";
 import { fill, projectText, type ProjectText } from "@/i18n/project";
 import { VALUES, pick } from "@/i18n/tools";
 
+import { Menu } from "./menu";
 import { Diagram, deviceLabel } from "./project-diagram";
 import { diagramDxf } from "./project-dxf";
 import { OriginSummary } from "./project-summary";
@@ -371,27 +372,23 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
   return (
     <>
       <div className="project-toolbar no-print">
-        <button type="button" onClick={undo} disabled={!canUndo} title="Ctrl+Z" aria-keyshortcuts="Control+Z">
-          {text.undo}
-        </button>
-        <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
-          {text.redo}
-        </button>
-        <button type="button" onClick={() => replaceProject(exampleProject())}>
-          {text.example}
-        </button>
-        <button type="button" onClick={() => replaceProject(blankProject())}>
-          {text.blank}
-        </button>
-        <button type="button" onClick={() => setPasting((p) => !p)} aria-expanded={pasting}>
-          {text.paste}
-        </button>
-        <button type="button" onClick={exportJson}>
-          {text.exportJson}
-        </button>
-        <button type="button" onClick={() => fileInput.current?.click()}>
-          {text.importJson}
-        </button>
+        <Menu label={text.menuProject}>
+          <button type="button" onClick={() => replaceProject(blankProject())}>
+            {text.blank}
+          </button>
+          <button type="button" onClick={() => replaceProject(exampleProject())}>
+            {text.example}
+          </button>
+          <button type="button" onClick={() => fileInput.current?.click()}>
+            {text.importJson}
+          </button>
+          <button type="button" onClick={exportJson}>
+            {text.exportJson}
+          </button>
+          <button type="button" onClick={() => baselineInput.current?.click()}>
+            {text.compare}
+          </button>
+        </Menu>
         <input
           ref={fileInput}
           type="file"
@@ -403,9 +400,6 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             e.target.value = "";
           }}
         />
-        <button type="button" onClick={() => baselineInput.current?.click()}>
-          {text.compare}
-        </button>
         <input
           ref={baselineInput}
           type="file"
@@ -417,20 +411,31 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             e.target.value = "";
           }}
         />
-        <button type="button" onClick={exportCsv} disabled={!result || stale}>
-          {text.exportCsv}
+        <button type="button" onClick={() => setPasting((p) => !p)} aria-expanded={pasting}>
+          {text.paste}
         </button>
-        <button type="button" onClick={exportQuantities} disabled={!result || stale}>
-          {text.exportQuantities}
+        <button type="button" onClick={undo} disabled={!canUndo} title="Ctrl+Z" aria-keyshortcuts="Control+Z">
+          {text.undo}
         </button>
-        <button type="button" onClick={exportDxf} disabled={!result || stale}>
-          {text.exportDxf}
+        <button type="button" onClick={redo} disabled={!canRedo} title="Ctrl+Y" aria-keyshortcuts="Control+Y">
+          {text.redo}
         </button>
+        <span className="project-saved">{text.saved}</span>
+        <Menu label={text.menuExport}>
+          <button type="button" onClick={exportCsv} disabled={!result || stale}>
+            {text.exportCsv}
+          </button>
+          <button type="button" onClick={exportQuantities} disabled={!result || stale}>
+            {text.exportQuantities}
+          </button>
+          <button type="button" onClick={exportDxf} disabled={!result || stale}>
+            {text.exportDxf}
+          </button>
+        </Menu>
         <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
           {text.print}
         </button>
       </div>
-      <p className="project-saved no-print">{text.saved}</p>
 
       {pasting && (
         <PastePanel

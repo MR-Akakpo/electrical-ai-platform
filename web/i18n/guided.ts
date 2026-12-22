@@ -24,7 +24,30 @@ export const NAV: Record<View, Text> = {
 
 export const HOME = {
   nav: ["Navigation principale", "Main navigation", "Navegación principal"],
-  question: ["Que voulez-vous faire ?", "What do you want to do?", "¿Qué quiere hacer?"],
+  question: ["Quel câble, quelle protection ?", "Which cable, which breaker?", "¿Qué cable, qué protección?"],
+  draws: ["Mon appareil consomme", "My appliance draws", "Mi aparato consume"],
+  on: ["en", "on", "en"],
+  at: ["à", "at", "a"],
+  metres: ["m du tableau.", "m from the board.", "m del cuadro."],
+  sample: [
+    "Valeurs d'exemple : remplacez-les par les vôtres.",
+    "Example values: replace them with yours.",
+    "Valores de ejemplo: sustitúyalos por los suyos.",
+  ],
+  assumed: [
+    "Ce que vous n'avez pas précisé est remplacé par une hypothèse prudente.",
+    "Anything you have not specified is replaced by a safe assumption.",
+    "Lo que no ha indicado se sustituye por una hipótesis prudente.",
+  ],
+  partial: [
+    "Le pouvoir de coupure du disjoncteur dépend de l'origine de votre alimentation.",
+    "The breaker's breaking capacity depends on where your supply comes from.",
+    "El poder de corte del interruptor depende del origen de su suministro.",
+  ],
+  failed: ["Une vérification n'est pas satisfaite : ouvrez le détail.", "One check is not met: open the details.", "Una comprobación no se cumple: abra el detalle."],
+  refine: ["Voir le détail et affiner", "See details and refine", "Ver el detalle y afinar"],
+  waiting: ["Indiquez la puissance et la distance.", "Enter the power and the distance.", "Indique la potencia y la distancia."],
+  choices: ["Que voulez-vous faire ?", "What do you want to do?", "¿Qué quiere hacer?"],
   lead: [
     "Du simple câble au projet complet : le même moteur de calcul, avec la formule et la source de chaque résultat.",
     "From a single cable to a full project: the same calculation engine, with the formula and source of every result.",
@@ -75,6 +98,30 @@ export const CARDS: { view: View; title: Text; body: Text; level: Text }[] = [
   },
 ];
 
+/** Titles of the API's standards in the interface language, by standard id. */
+export const STANDARD_TEXT: Record<string, { regions: Text[]; documents: Text[] }> = {
+  bs_7671: {
+    regions: [["Royaume-Uni", "United Kingdom", "Reino Unido"], ["Commonwealth", "Commonwealth", "Commonwealth"]],
+    documents: [["BS 7671 (règles de câblage de l'IET)", "BS 7671 (IET Wiring Regulations)", "BS 7671 (reglas de cableado del IET)"]],
+  },
+  iec: {
+    regions: [["International", "International", "Internacional"]],
+    documents: [
+      ["IEC 60364 (installations à basse tension)", "IEC 60364 (low-voltage installations)", "IEC 60364 (instalaciones de baja tensión)"],
+      ["IEC 60909 (courants de court-circuit)", "IEC 60909 (short-circuit currents)", "IEC 60909 (corrientes de cortocircuito)"],
+      ["IEC 60947 (appareillage à basse tension)", "IEC 60947 (low-voltage switchgear)", "IEC 60947 (aparamenta de baja tensión)"],
+    ],
+  },
+  nec: {
+    regions: [["États-Unis", "United States", "Estados Unidos"], ["Amériques", "Americas", "América"]],
+    documents: [["NFPA 70, National Electrical Code", "NFPA 70, National Electrical Code", "NFPA 70, National Electrical Code"]],
+  },
+  nf_c_15_100: {
+    regions: [["France", "France", "Francia"], ["Afrique francophone", "French-speaking Africa", "África francófona"]],
+    documents: [["NF C 15-100 (installations à basse tension)", "NF C 15-100 (low-voltage installations)", "NF C 15-100 (instalaciones de baja tensión)"]],
+  },
+};
+
 // ------------------------------------------------------------- guided circuit
 
 export const C = {
@@ -116,6 +163,12 @@ export const C = {
   breakingUnknown: ["À déterminer", "To be determined", "Por determinar"],
   breakingAsk: ["répondez à la question 4", "answer question 4", "responda a la pregunta 4"],
   partial: ["Reste à vérifier", "One check left", "Falta comprobar"],
+  sample: [
+    "Ces valeurs sont un exemple. Remplacez-les par les vôtres.",
+    "These values are an example. Replace them with yours.",
+    "Estos valores son un ejemplo. Sustitúyalos por los suyos.",
+  ],
+  clear: ["Vider", "Clear", "Vaciar"],
   more: ["Affiner le calcul (facultatif)", "Refine the calculation (optional)", "Afinar el cálculo (opcional)"],
   value: ["Valeur", "Value", "Valor"],
   unit: ["Unité", "Unit", "Unidad"],
@@ -215,12 +268,12 @@ export const C = {
 } satisfies Record<string, Text>;
 
 export const RECEIVERS: Record<string, Text> = {
-  other: ["Autre appareil", "Other appliance", "Otro aparato"],
   motor: ["Moteur, pompe", "Motor, pump", "Motor, bomba"],
   heating: ["Chauffage, résistance", "Heater, resistance", "Calefacción, resistencia"],
   cooking: ["Cuisson", "Cooking", "Cocina"],
   sockets: ["Prises", "Sockets", "Enchufes"],
   lighting: ["Éclairage", "Lighting", "Iluminación"],
+  other: ["Autre appareil", "Other appliance", "Otro aparato"],
 };
 
 export const KNOWN: Record<string, { name: Text; help: Text; units: string[] }> = {
@@ -522,6 +575,7 @@ export const FAILED_CHECKS: Record<string, Text> = {
 // ---------------------------------------------------------------------- solar
 
 export const S = {
+  example: ["Essayer avec un exemple", "Try an example", "Probar con un ejemplo"],
   title: ["Installation solaire autonome", "Off-grid solar system", "Instalación solar autónoma"],
   lead: [
     "Pour un site sans réseau, avec batterie. Listez vos appareils et leur durée d'utilisation par jour.",

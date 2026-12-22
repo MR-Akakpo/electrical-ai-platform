@@ -81,18 +81,47 @@ function request(rows: Row[], f: Form): object | null {
 export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [form, setForm] = useState<Form>(INITIAL);
+  const [sample, setSample] = useState(false);
   const body = request(rows, form);
   const { answer, stale, retry } = useAnswer<Result>(`${apiUrl}/guided/off-grid`, body);
   const t = (text: Parameters<typeof say>[0], params?: Record<string, string>) => say(text, locale, params);
-  const field = (key: keyof Form) => ({ value: form[key], onChange: (v: string) => setForm((f) => ({ ...f, [key]: v })) });
+  const field = (key: keyof Form) => ({
+    value: form[key],
+    onChange: (v: string) => {
+      if (key === "psh") setSample(false); // the one figure that depends on the place
+      setForm((f) => ({ ...f, [key]: v }));
+    },
+  });
   const change = (id: number, patch: Partial<Row>) => setRows((all) => all.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   const add = (row: Omit<Row, "id">) => setRows((all) => [...all, { ...row, id: Math.max(0, ...all.map((r) => r.id)) + 1 }]);
+  const example = () => {
+    setRows(
+      APPLIANCES.slice(0, 4).map((a, i) => ({ id: i + 1, name: t(a.name), w: String(a.w), n: i === 0 ? "4" : "1", h: String(a.h), motor: a.motor ?? false })),
+    );
+    setForm((f) => ({ ...f, psh: f.psh || "4" }));
+    setSample(true);
+  };
   const usesSheet = body !== null && "sheet" in body && body.sheet !== null;
 
   return (
     <section className="guided" data-view="solar" aria-labelledby="solar-title">
       <h2 id="solar-title">{t(S.title)}</h2>
       <p className="g-lead">{t(S.lead)}</p>
+      {sample && (
+        <p className="g-sample">
+          {t(C.sample)}
+          <button
+            type="button"
+            onClick={() => {
+              setRows([]);
+              setForm(INITIAL);
+              setSample(false);
+            }}
+          >
+            {t(C.clear)}
+          </button>
+        </p>
+      )}
       <div className="g-layout">
         <form className="g-form" onSubmit={(e) => e.preventDefault()}>
           <Question n={1} title={t(S.q1)} help={t(S.q1help)}>
@@ -175,7 +204,14 @@ export function GuidedSolar({ apiUrl, locale }: { apiUrl: string; locale: Locale
 
         <div className={stale ? "g-result stale" : "g-result"} aria-live="polite" aria-busy={stale}>
           {answer.state !== "done" ? (
-            <Status state={answer.state} locale={locale} waiting={t(S.waiting)} invalid={usesSheet ? t(S.badPanel) : undefined} retry={retry} />
+            <>
+              <Status state={answer.state} locale={locale} waiting={t(S.waiting)} invalid={usesSheet ? t(S.badPanel) : undefined} retry={retry} />
+              {answer.state === "waiting" && rows.length === 0 && (
+                <button type="button" className="g-example" onClick={example}>
+                  {t(S.example)}
+                </button>
+              )}
+            </>
           ) : (
             <SolarResult r={answer.data} form={form} rows={rows} locale={locale} />
           )}
