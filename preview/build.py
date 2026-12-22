@@ -54,7 +54,10 @@ def build_web() -> None:
     for file in DIST.rglob("*"):
         if file.suffix in {".html", ".js", ".txt"}:
             text = file.read_text(encoding="utf-8")
-            file.write_text(text.replace("/_next/", "./app/"), encoding="utf-8")
+            file.write_text(
+                text.replace("/_next/", "./app/").replace("/icon.svg", "./icon.svg"),
+                encoding="utf-8",
+            )
     index = DIST / "index.html"
     html = index.read_text(encoding="utf-8")
     if html.count("<head>") != 1:
