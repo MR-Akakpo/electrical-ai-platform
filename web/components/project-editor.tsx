@@ -15,6 +15,7 @@ import { useHistory } from "./use-history";
 import { compareProjects, type Baseline } from "./project-compare";
 import { ComparisonTable } from "./project-compare-view";
 import { CataloguePanel } from "./catalogue-panel";
+import { buildDossier, reportHtml } from "./dossier";
 import {
   COLUMN_FIELDS,
   POWER_UNITS,
@@ -312,6 +313,33 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
     download(`${projectFileName()}-schema-unifilaire.dxf`, diagramDxf(state, results, header, locale, text), "application/dxf");
   }
 
+  /** Everything the study delivers, in one archive (see dossier.ts). */
+  function exportDossier() {
+    if (!result) return;
+    const base = projectFileName();
+    const archive = buildDossier(
+      {
+        state,
+        result,
+        base,
+        locale,
+        revision: header.revisions.at(-1)?.index ?? null,
+        projectJson: JSON.stringify({ ...state, header }, null, 2),
+        scheduleCsv: scheduleCsv(state, result, locale, text.scheduleHeader),
+        quantitiesCsv: quantitiesCsv(billOfQuantities(state, result), locale, text.quantitiesHeader, (n) => (n === 1 ? text.single : text.three)),
+        dxf: diagramDxf(state, results, header, locale, text),
+        noteHtml: reportHtml(header.project || text.reportTitle, locale),
+      },
+      text.dossier,
+    );
+    const url = URL.createObjectURL(new Blob([archive.slice().buffer], { type: "application/zip" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${base}-${text.dossier.files.archive}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function importJson(file: File) {
     file
       .text()
@@ -434,6 +462,9 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             {text.exportDxf}
           </button>
         </Menu>
+        <button type="button" onClick={exportDossier} disabled={!result || stale}>
+          {text.exportDossier}
+        </button>
         <button type="button" className="primary" onClick={printReport} disabled={!result || stale}>
           {text.print}
         </button>

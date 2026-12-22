@@ -1,3 +1,4 @@
+import type { DossierText } from "@/components/dossier";
 import type { Locale } from "@/i18n/messages";
 
 export type ProjectText = {
@@ -129,6 +130,8 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  exportDossier: string;
+  dossier: DossierText;
   ifcSource: string;
   ifcEstimated: string;
   ifcNote: string;
@@ -407,6 +410,8 @@ const fr: ProjectText = {
   ifcSource: "Propriété IFC lue",
   ifcEstimated: "(estimée)",
   ifcNote: "Maquette IFC : récepteurs, tableaux et puissances lus dans le modèle, avec la propriété utilisée. Longueurs estimées en équerre entre l'appareil et son tableau, sans majoration pour le cheminement réel : à vérifier. cos φ et phases absents du modèle sont à compléter.",
+  exportDossier: "Dossier complet (.zip)",
+  dossier: {"files": {"note": "note-de-calcul.html", "diagram": "schema-unifilaire.dxf", "schedule": "carnet-de-cables.csv", "quantities": "metre-des-cables.csv", "devices": "nomenclature-protections.csv", "readme": "LISEZ-MOI.txt", "archive": "dossier-etude.zip"}, "devicesHeader": ["Repère", "Tableau amont", "Type", "Calibre ou réglages", "Pôles", "Pouvoir de coupure requis (kA)", "Fabricant", "Référence", "Pouvoir de coupure de la référence (kA)"], "devicesSummaryHeader": ["Type", "Calibre ou réglages", "Pôles", "Fabricant", "Référence", "Quantité"], "readme": {"title": "Dossier d'étude électrique", "contents": "Contenu :", "describe": {"note": "note de calcul complète, à ouvrir dans un navigateur et à imprimer en PDF", "diagram": "schéma unifilaire, pour AutoCAD, DraftSight ou LibreCAD", "schedule": "carnet de câbles et protections (tableur)", "quantities": "métré des câbles par section et mode de pose (tableur)", "devices": "nomenclature des protections, avec les références du catalogue et les quantités (tableur)", "project": "fichier projet, à rouvrir dans la plateforme ou à comparer à un indice suivant"}, "status": "État de l'étude :", "compliant": "toutes les vérifications sont satisfaites", "notCompliant": "éléments non conformes :", "unchecked": "points non vérifiés faute de données (détail dans la note) :", "revision": "Indice", "date": "Date", "sources": "sources citées dans la note :", "elements": "éléments (tableaux et départs)"}, "mcb": "Disjoncteur modulaire", "adjustable": "Disjoncteur réglable"},
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -741,6 +746,8 @@ const en: ProjectText = {
   ifcSource: "IFC property read",
   ifcEstimated: "(estimated)",
   ifcNote: "IFC model: loads, boards and powers read from the model, with the property used. Lengths estimated along right angles between the device and its board, with no allowance for the actual route: to check. cos φ and phases missing from the model are to complete.",
+  exportDossier: "Full design file (.zip)",
+  dossier: {"files": {"note": "calculation-note.html", "diagram": "single-line-diagram.dxf", "schedule": "cable-schedule.csv", "quantities": "cable-quantities.csv", "devices": "protective-devices.csv", "readme": "README.txt", "archive": "design-file.zip"}, "devicesHeader": ["Tag", "Upstream board", "Type", "Rating or settings", "Poles", "Breaking capacity needed (kA)", "Manufacturer", "Reference", "Breaking capacity of the reference (kA)"], "devicesSummaryHeader": ["Type", "Rating or settings", "Poles", "Manufacturer", "Reference", "Quantity"], "readme": {"title": "Electrical design file", "contents": "Contents:", "describe": {"note": "full calculation note, to open in a browser and print to PDF", "diagram": "single-line diagram, for AutoCAD, DraftSight or LibreCAD", "schedule": "cable and protection schedule (spreadsheet)", "quantities": "cable quantities by section and installation method (spreadsheet)", "devices": "list of protective devices, with catalogue references and quantities (spreadsheet)", "project": "project file, to reopen in the platform or compare with a later revision"}, "status": "Status of the study:", "compliant": "every check is met", "notCompliant": "non-compliant elements:", "unchecked": "points not checked for lack of data (details in the note):", "revision": "Revision", "date": "Date", "sources": "sources cited in the note:", "elements": "elements (boards and circuits)"}, "mcb": "Miniature circuit-breaker", "adjustable": "Adjustable circuit-breaker"},
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -1074,6 +1081,8 @@ const es: ProjectText = {
   ifcSource: "Propiedad IFC leída",
   ifcEstimated: "(estimada)",
   ifcNote: "Modelo IFC: receptores, cuadros y potencias leídos del modelo, con la propiedad utilizada. Longitudes estimadas en ángulo recto entre el aparato y su cuadro, sin margen para el recorrido real: por verificar. El cos φ y las fases que faltan en el modelo deben completarse.",
+  exportDossier: "Expediente completo (.zip)",
+  dossier: {"files": {"note": "nota-de-calculo.html", "diagram": "esquema-unifilar.dxf", "schedule": "cuadro-de-cables.csv", "quantities": "medicion-de-cables.csv", "devices": "lista-de-protecciones.csv", "readme": "LEAME.txt", "archive": "expediente-estudio.zip"}, "devicesHeader": ["Referencia", "Cuadro aguas arriba", "Tipo", "Calibre o ajustes", "Polos", "Poder de corte requerido (kA)", "Fabricante", "Referencia del catálogo", "Poder de corte de la referencia (kA)"], "devicesSummaryHeader": ["Tipo", "Calibre o ajustes", "Polos", "Fabricante", "Referencia del catálogo", "Cantidad"], "readme": {"title": "Expediente de estudio eléctrico", "contents": "Contenido:", "describe": {"note": "nota de cálculo completa, para abrir en un navegador e imprimir en PDF", "diagram": "esquema unifilar, para AutoCAD, DraftSight o LibreCAD", "schedule": "cuadro de cables y protecciones (hoja de cálculo)", "quantities": "medición de cables por sección y modo de instalación (hoja de cálculo)", "devices": "lista de protecciones, con las referencias del catálogo y las cantidades (hoja de cálculo)", "project": "archivo de proyecto, para reabrir en la plataforma o comparar con una revisión posterior"}, "status": "Estado del estudio:", "compliant": "se cumplen todas las verificaciones", "notCompliant": "elementos no conformes:", "unchecked": "puntos no verificados por falta de datos (detalle en la nota):", "revision": "Revisión", "date": "Fecha", "sources": "fuentes citadas en la nota:", "elements": "elementos (cuadros y salidas)"}, "mcb": "Interruptor modular", "adjustable": "Interruptor regulable"},
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",

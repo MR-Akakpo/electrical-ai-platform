@@ -610,6 +610,28 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Tests** : web/tests/ifc-import.test.mjs, sur une maquette d'essai écrite pour l'occasion
   (web/tests/fixtures/sample-electrical.ifc).
 
+## Dossier d'étude complet en un clic (ajouté le 22/12/2026)
+
+Le bouton « Dossier complet (.zip) » produit, dans le navigateur et sans
+serveur, une archive ZIP de tout ce que l'étude livre, tiré des résultats
+affichés (rien n'est recalculé) :
+
+- la note de calcul en page HTML autonome (styles intégrés), à ouvrir dans
+  n'importe quel navigateur et à imprimer en PDF ;
+- le schéma unifilaire DXF, le carnet de câbles et le métré (les mêmes fichiers
+  que les exports séparés) ;
+- la nomenclature des protections : une ligne par appareil (repère, tableau
+  amont, type, calibre ou réglages, pôles, pouvoir de coupure requis, référence
+  du catalogue et son pouvoir de coupure), puis les quantités par appareil
+  identique ;
+- le fichier projet JSON, à rouvrir ou à comparer à un indice suivant ;
+- un LISEZ-MOI : contenu, date, indice, état de conformité et nombre de points
+  non vérifiés faute de données.
+
+L'archive est écrite sans compression (méthode « stored ») avec un CRC-32
+contrôlé par test (valeur de référence CRC-32 de « 123456789 » = CBF43926) et
+relue par `unzip -t`.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés : Nexans, « Tableau section et calibres », et Legrand, infographie
