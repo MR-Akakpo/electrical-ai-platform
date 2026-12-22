@@ -16,6 +16,14 @@ def test_guided_circuit() -> None:
     assert result["sources"]
 
 
+def test_guided_circuit_breaking_capacity() -> None:
+    body = {**CIRCUIT, "origin": "transformer", "transformer_kva": 400, "breaker_capacity_ka": 6}
+    result = client.post("/guided/circuit", json=body).json()["result"]
+    assert result["breaking_capacity_ka"] == 20
+    assert not result["compliant"]
+    assert client.post("/guided/circuit", json=CIRCUIT).json()["result"]["short_circuit"] is None
+
+
 def test_guided_circuit_asks_for_the_missing_figure() -> None:
     body = client.post("/guided/circuit", json={**CIRCUIT, "known": "useful"}).json()
     assert body["result"] is None

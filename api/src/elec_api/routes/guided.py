@@ -11,6 +11,7 @@ from elec_engine.reports.guided import (
     Message,
     Needs,
     Option,
+    Origin,
     Place,
     Receiver,
     size_circuit,
@@ -58,6 +59,13 @@ class GuidedCircuitIn(BaseModel):
     earthing: Literal["TT", "TN", "unknown"] = "unknown"
     upstream_drop_percent: float = Field(default=0, ge=0, lt=100)
     dwelling: bool = False
+    origin: Origin = Origin.UNKNOWN
+    short_circuit_ka: float | None = Field(default=None, gt=0, le=200)
+    transformer_kva: float | None = Field(default=None, gt=0, le=10_000)
+    incoming_length_m: float | None = Field(default=None, gt=0, le=10_000)
+    incoming_section_mm2: float | None = Field(default=None, gt=0)
+    incoming_material: Material = "copper"
+    breaker_capacity_ka: float | None = Field(default=None, gt=0, le=200)
 
 
 class OptionOut(BaseModel):
@@ -104,6 +112,8 @@ class GuidedCircuitResult(BaseModel):
     drop_total_percent: float
     drop_limit: TracedOut
     max_length_m: float
+    short_circuit: TracedOut | None
+    breaking_capacity_ka: float | None
     options: list[OptionOut]
     checks: list[GuidedCheckOut]
     assumptions: list[MessageOut]
@@ -141,6 +151,8 @@ def post_guided_circuit(body: GuidedCircuitIn) -> GuidedCircuitOut:
             drop_total_percent=r.drop_total_percent,
             drop_limit=TracedOut.of(r.drop_limit),
             max_length_m=r.max_length_m,
+            short_circuit=TracedOut.of(r.short_circuit) if r.short_circuit else None,
+            breaking_capacity_ka=r.breaking_capacity_ka,
             options=[OptionOut.of(o) for o in r.options],
             checks=[
                 GuidedCheckOut(key=key, value=value, limit=limit, compliant=ok)

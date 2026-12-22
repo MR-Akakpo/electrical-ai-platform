@@ -37,9 +37,9 @@ export const CARDS: { view: View; title: Text; body: Text; level: Text }[] = [
     view: "circuit",
     title: ["Choisir un câble et sa protection", "Choose a cable and its breaker", "Elegir un cable y su protección"],
     body: [
-      "Vous connaissez une seule donnée de l'appareil : son courant ou sa puissance. Répondez à trois questions.",
-      "You know one figure of the appliance: its current or its power. Answer three questions.",
-      "Conoce un solo dato del aparato: su corriente o su potencia. Responda a tres preguntas.",
+      "Vous connaissez une seule donnée de l'appareil : son courant ou sa puissance. Répondez à quatre questions.",
+      "You know one figure of the appliance: its current or its power. Answer four questions.",
+      "Conoce un solo dato del aparato: su corriente o su potencia. Responda a cuatro preguntas.",
     ],
     level: ["Sans connaissance préalable", "No prior knowledge", "Sin conocimientos previos"],
   },
@@ -92,6 +92,30 @@ export const C = {
     "Basta un solo valor. Está en la placa de características o en el manual.",
   ],
   q3: ["Quel trajet fait le câble ?", "Where does the cable run?", "¿Por dónde pasa el cable?"],
+  q4: ["D'où vient l'électricité ?", "Where does the electricity come from?", "¿De dónde viene la electricidad?"],
+  q4help: [
+    "Cela donne la force d'un court-circuit à votre tableau, et donc le disjoncteur capable de le couper sans danger.",
+    "This gives the strength of a short circuit at your board, and so the breaker able to cut it safely.",
+    "Esto da la fuerza de un cortocircuito en su cuadro y, por tanto, el interruptor capaz de cortarlo sin peligro.",
+  ],
+  kva: ["Puissance du transformateur (kVA)", "Transformer rating (kVA)", "Potencia del transformador (kVA)"],
+  isc: ["Courant de court-circuit au tableau (kA)", "Short-circuit current at the board (kA)", "Corriente de cortocircuito en el cuadro (kA)"],
+  inLength: ["Longueur du câble d'arrivée (m)", "Incoming cable length (m)", "Longitud del cable de llegada (m)"],
+  inSection: ["Section du câble d'arrivée (mm²)", "Incoming cable size (mm²)", "Sección del cable de llegada (mm²)"],
+  inMaterial: ["Métal du câble d'arrivée", "Incoming cable metal", "Metal del cable de llegada"],
+  inHelp: [
+    "C'est le câble qui arrive au tableau. Comptez seulement la longueur dont vous êtes sûr, toute de cette section : plus court est plus prudent.",
+    "This is the cable that reaches the board. Count only the length you are sure of, all of this size: shorter is safer.",
+    "Es el cable que llega al cuadro. Cuente solo la longitud de la que esté seguro, toda de esta sección: más corto es más prudente.",
+  ],
+  optional: ["facultatif", "optional", "opcional"],
+  marked: ["Disjoncteur déjà en place : valeur dans le rectangle (A)", "Breaker already there: figure in the rectangle (A)", "Interruptor ya instalado: valor en el rectángulo (A)"],
+  markedHelp: ["Par exemple 6000. Laissez vide pour un disjoncteur à acheter.", "For example 6000. Leave empty for a breaker to buy.", "Por ejemplo 6000. Déjelo vacío para un interruptor por comprar."],
+  breaking: ["Pouvoir de coupure", "Breaking capacity", "Poder de corte"],
+  breakingNote: ["court-circuit au tableau : {x} kA au plus", "short circuit at the board: {x} kA at most", "cortocircuito en el cuadro: {x} kA como máximo"],
+  breakingUnknown: ["À déterminer", "To be determined", "Por determinar"],
+  breakingAsk: ["répondez à la question 4", "answer question 4", "responda a la pregunta 4"],
+  partial: ["Reste à vérifier", "One check left", "Falta comprobar"],
   more: ["Affiner le calcul (facultatif)", "Refine the calculation (optional)", "Afinar el cálculo (opcional)"],
   value: ["Valeur", "Value", "Valor"],
   unit: ["Unité", "Unit", "Unidad"],
@@ -270,6 +294,22 @@ export const PLACES: Record<string, { name: Text; help: Text }> = {
   },
 };
 
+export const ORIGINS: Record<string, { name: Text; help: Text }> = {
+  unknown: { name: ["Je ne sais pas", "I don't know", "No lo sé"], help: ["Le résultat le signalera", "The result will say so", "El resultado lo indicará"] },
+  grid: {
+    name: ["Réseau public", "Public network", "Red pública"],
+    help: ["Je connais le câble qui arrive au tableau", "I know the cable that reaches the board", "Conozco el cable que llega al cuadro"],
+  },
+  transformer: {
+    name: ["Transformateur", "Transformer", "Transformador"],
+    help: ["Je connais sa puissance en kVA", "I know its rating in kVA", "Conozco su potencia en kVA"],
+  },
+  known: {
+    name: ["Je connais l'Icc", "I know the short-circuit current", "Conozco la Icc"],
+    help: ["Donné par le distributeur ou une étude", "Given by the distributor or a study", "Dada por la distribuidora o un estudio"],
+  },
+};
+
 export const NEEDS: Record<string, Text> = {
   efficiency: [
     "La puissance utile ne suffit pas sans le rendement. Saisissez le rendement ci-contre, ou choisissez « Puissance électrique » si la valeur est celle que l'appareil consomme.",
@@ -324,6 +364,21 @@ export const ASSUMPTIONS: Record<string, Text> = {
     "Chute de tension calculée pour le cos φ le plus défavorable.",
     "Voltage drop calculated for the least favourable cos φ.",
     "Caída de tensión calculada para el cos φ más desfavorable.",
+  ],
+  sc_transformer: [
+    "Court-circuit calculé avec un réseau amont sans limite et un transformateur à 4 % d'impédance, la plus faible des valeurs usuelles : le courant réel est plus bas.",
+    "Short circuit calculated with an unlimited upstream network and a 4 % impedance transformer, the lowest usual value: the real current is lower.",
+    "Cortocircuito calculado con una red aguas arriba sin límite y un transformador del 4 % de impedancia, el valor usual más bajo: la corriente real es menor.",
+  ],
+  sc_at_transformer: [
+    "Câble d'arrivée non précisé : le tableau est supposé collé au transformateur. Indiquez ce câble pour un résultat moins sévère.",
+    "Incoming cable not given: the board is assumed right next to the transformer. Give this cable for a less severe result.",
+    "Cable de llegada no indicado: se supone el cuadro junto al transformador. Indique ese cable para un resultado menos severo.",
+  ],
+  sc_cable_only: [
+    "Court-circuit limité par le seul câble d'arrivée, comme si le réseau était sans limite : le courant réel est plus bas.",
+    "Short circuit limited by the incoming cable alone, as if the network had no limit: the real current is lower.",
+    "Cortocircuito limitado solo por el cable de llegada, como si la red no tuviera límite: la corriente real es menor.",
   ],
   from_main_board: [
     "Le câble part du tableau principal. S'il part d'un tableau secondaire, indiquez la chute déjà perdue en amont.",
@@ -435,9 +490,9 @@ export const ADVICE: Record<string, Text> = {
 
 export const UNCHECKED: Record<string, Text> = {
   breaking_capacity: [
-    "Le pouvoir de coupure du disjoncteur : il dépend du courant de court-circuit au tableau, à demander à l'électricien ou à calculer dans « Projet complet ».",
-    "The breaker's breaking capacity: it depends on the short-circuit current at the board, to ask an electrician or calculate in “Full project”.",
-    "El poder de corte del interruptor: depende de la corriente de cortocircuito en el cuadro, que debe pedir al electricista o calcular en «Proyecto completo».",
+    "Le pouvoir de coupure du disjoncteur. Trop faible, il peut exploser lors d'un court-circuit. Complétez la question 4, ou demandez l'Icc au distributeur d'électricité.",
+    "The breaker's breaking capacity. If too low, the breaker can explode in a short circuit. Complete question 4, or ask the electricity distributor for the short-circuit current.",
+    "El poder de corte del interruptor. Si es demasiado bajo, puede explotar en un cortocircuito. Complete la pregunta 4 o pida la Icc a la distribuidora eléctrica.",
   ],
   thermal_stress: [
     "La tenue du câble pendant un court-circuit : elle demande une donnée du fabricant du disjoncteur.",
@@ -452,6 +507,11 @@ export const UNCHECKED: Record<string, Text> = {
 };
 
 export const FAILED_CHECKS: Record<string, Text> = {
+  breaking_capacity: [
+    "Ne gardez pas ce disjoncteur : il coupe au plus {limit} kA, alors qu'un court-circuit peut atteindre {value} kA ici. Remplacez-le, ou faites vérifier par un électricien si l'appareil en amont le protège (filiation).",
+    "Do not keep this breaker: it cuts at most {limit} kA, while a short circuit can reach {value} kA here. Replace it, or have an electrician check whether the upstream device protects it (cascading).",
+    "No conserve este interruptor: corta como máximo {limit} kA y aquí un cortocircuito puede alcanzar {value} kA. Sustitúyalo, o haga comprobar por un electricista si el aparato aguas arriba lo protege (filiación).",
+  ],
   dwelling_breaker: [
     "Dans un logement, ce circuit est limité à un disjoncteur de {limit} A ; il en faudrait {value} A.",
     "In a dwelling, this circuit is limited to a {limit} A breaker; it would need {value} A.",

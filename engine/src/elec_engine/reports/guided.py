@@ -13,6 +13,14 @@ cable runs. The module chains the checks of the engine:
 4. for a French dwelling, the minimum section and largest breaker of
    NF C 15-100 for the circuit.
 
+5. the breaking capacity: the three-phase short-circuit current at the board
+   (IEC 60909-0), from what the user knows: the current itself, the rating of
+   the transformer, or only the incoming cable. Whatever is unknown is left out
+   of the impedance, which can only raise the current: network upstream without
+   limit, transformer without losses and with 4 % impedance (the lowest of the
+   usual values), and no transformer at all when only the cable is known. With
+   none of these the check is not made, and ``unchecked`` says so.
+
 What the user does not know is never hidden. Either no value is needed (without
 a power factor, the voltage drop uses its upper bound |Z| · I), or a value on
 the safe side is used and listed in ``assumptions`` with its origin, or the
@@ -64,6 +72,7 @@ from elec_engine.standards.iec.cable_sizing import (
     select_section,
 )
 from elec_engine.standards.iec.protective_conductor import simplified_pe_section
+from elec_engine.standards.iec.short_circuit import Cable, lv_three_phase_max
 from elec_engine.standards.iec.voltage_drop import (
     DEFAULT_REACTANCE_MOHM_PER_M,
     VoltageDropCheck,
@@ -72,6 +81,11 @@ from elec_engine.standards.iec.voltage_drop import (
 
 MAX_SECTION = 240.0
 PRUDENT_POWER_FACTOR = 0.8
+TRANSFORMER_UKR_PERCENT = 4.0
+UNLIMITED_POWER_VA = 1e12
+UNLIMITED_FEEDER_A = 1e9
+# Usual breaking capacities to IEC 60898-1, whose scope stops at 25 kA.
+ICN_STEPS_KA = (4.5, 6, 10, 15, 20, 25)
 MOTOR_MAGNETIC_MULTIPLE = 13.0  # adjustable breakers above 125 A, as motor breakers
 BUNCHED = "1. bunched in air, on a surface, embedded or enclosed (methods A to F)"
 DUCTS_TOUCHING = "multi-core cables, one per duct: ducts touching"
@@ -96,6 +110,16 @@ MOTOR_SOURCES = (
 MOTOR_BREAKER_SOURCES = (
     Source("ABB, Manual motor starters", "9AKK106354A1394", "MS116, MS132: Ii up to 15 · In"),
     Source("Siemens, 3RV2021-4BA10", "online", "N-release 260 A for a 13 to 20 A range"),
+)
+TRANSFORMER_SOURCE = Source(
+    "Schneider Electric, Electrical Installation Guide",
+    "wiki edition",
+    "Fig. G33: Usc 4 % (oil-immersed, 50 to 750 kVA), 6 % for the others",
+)
+ICN_SOURCE = Source(
+    "Schneider Electric blog, IEC 60898-1 and IEC 60947-2: tale of two standards",
+    "2014-02-06",
+    "Icn up to 25 kA, marked in amperes in a rectangle",
 )
 RCD_SOURCE = Source(
     "Schneider Electric, Electrical Installation Guide",
@@ -146,6 +170,15 @@ class Receiver(StrEnum):
     OTHER = "other"
 
 
+class Origin(StrEnum):
+    """What the user knows of the supply, for the short-circuit current."""
+
+    UNKNOWN = "unknown"
+    GRID = "grid"  # the incoming cable
+    TRANSFORMER = "transformer"  # its rating, and the incoming cable if known
+    KNOWN = "known"  # the short-circuit current at the board
+
+
 class Place(StrEnum):
     """Where the cable runs, in plain words, and its reference method."""
 
@@ -193,6 +226,13 @@ class GuidedRequest:
     earthing: str = "unknown"  # TT, TN or unknown
     upstream_drop_percent: float = 0.0
     dwelling: bool = False  # French dwelling, NF C 15-100
+    origin: Origin = Origin.UNKNOWN
+    short_circuit_ka: float | None = None  # at the board
+    transformer_kva: float | None = None
+    incoming_length_m: float | None = None
+    incoming_section_mm2: float | None = None
+    incoming_material: str = "copper"
+    breaker_capacity_ka: float | None = None  # marked on a breaker already there
 
 
 @dataclass(frozen=True, slots=True)
@@ -232,6 +272,8 @@ class GuidedResult:
     drop_total_percent: float
     drop_limit: Traced[float]
     max_length_m: float
+    short_circuit: Traced[float] | None  # kA at the board; None: not enough data
+    breaking_capacity_ka: float | None  # to buy at least
     options: tuple[Option, ...]
     checks: tuple[tuple[str, float, float, bool], ...]  # key, value, limit, holds
     assumptions: tuple[Message, ...]
@@ -277,6 +319,15 @@ def _validate(r: GuidedRequest) -> None:
         raise InvalidInputError("Unknown supply or earthing system")
     if not 0 <= r.upstream_drop_percent < 100:
         raise InvalidInputError("The upstream voltage drop is a percentage")
+    for x in (
+        r.short_circuit_ka,
+        r.transformer_kva,
+        r.incoming_length_m,
+        r.incoming_section_mm2,
+        r.breaker_capacity_ka,
+    ):
+        if x is not None and not (math.isfinite(x) and x > 0):
+            raise InvalidInputError("The figures of the supply are positive")
 
 
 def _current(r: GuidedRequest, assumptions: list[Message]) -> Traced[float] | Needs:
@@ -336,6 +387,68 @@ def _current(r: GuidedRequest, assumptions: list[Message]) -> Traced[float] | Ne
             ("η", _g(r.efficiency)),
         ),
     )
+
+
+def _short_circuit(r: GuidedRequest, assumptions: list[Message]) -> Traced[float] | None:
+    """Largest three-phase short-circuit current at the board (kA), or None.
+
+    Also kept for a single-phase circuit: its phase-to-neutral fault is weaker
+    along a cable, where the loop counts both conductors.
+    """
+    if r.origin is Origin.KNOWN and r.short_circuit_ka is not None:
+        return Traced(r.short_circuit_ka, "kA", "Ik given for the board")
+    cable = None
+    if r.incoming_length_m is not None and r.incoming_section_mm2 is not None:
+        table = load_table("iec_60228.conductor_resistance")
+        r20 = table.lookup(
+            conductor_material=r.incoming_material, cross_section=r.incoming_section_mm2
+        )
+        cable = Cable(r20, DEFAULT_REACTANCE_MOHM_PER_M, r.incoming_length_m)
+    if r.origin is Origin.TRANSFORMER and r.transformer_kva is not None:
+        power = r.transformer_kva * 1000
+        assumptions.append(Message("sc_transformer", sources=(TRANSFORMER_SOURCE,)))
+        if cable is None:
+            assumptions.append(Message("sc_at_transformer"))
+    elif r.origin is Origin.GRID and cable is not None:
+        power = UNLIMITED_POWER_VA
+        assumptions.append(Message("sc_cable_only"))
+    else:
+        return None
+    un = r.voltage_v if r.phases == 3 else r.voltage_v * math.sqrt(3)
+    result, factors = lv_three_phase_max(
+        20_000,
+        UNLIMITED_FEEDER_A,
+        power,
+        un,
+        TRANSFORMER_UKR_PERCENT,
+        0.0,
+        un,
+        cables=(cable,) if cable else (),
+    )
+    inputs = [("U", f"{_g(un)} V")]
+    if r.origin is Origin.TRANSFORMER:
+        inputs += [("S", f"{_g(power / 1000)} kVA"), ("ukr", f"{TRANSFORMER_UKR_PERCENT:g} %")]
+    if cable is not None:
+        inputs.append(
+            ("cable", f"{r.incoming_length_m:g} m, {r.incoming_section_mm2:g} mm² per phase")
+        )
+    sources = result.ik3.sources + tuple(s for f in factors for s in f.sources)
+    return Traced(
+        result.ik3.value / 1000,
+        "kA",
+        result.ik3.formula,
+        tuple(dict.fromkeys(sources)),
+        tuple(inputs),
+    )
+
+
+def _breaking_capacity(ik_ka: float, mcb: bool) -> float:
+    """Smallest usual rating that covers ``ik_ka``; beyond them, the next whole kA."""
+    if mcb:
+        step = next((s for s in ICN_STEPS_KA if s >= ik_ka - 1e-9), None)
+        if step is not None:
+            return step
+    return float(math.ceil(ik_ka - 1e-9))
 
 
 def _installation(r: GuidedRequest) -> Installation:
@@ -474,7 +587,11 @@ def size_circuit(request: GuidedRequest) -> GuidedResult | Needs:
         trip = trip_current_iec_60947(setting)
 
     minimum = 0.0
-    unchecked = ["breaking_capacity", "thermal_stress"]
+    unchecked = ["thermal_stress"]
+    ik = _short_circuit(r, assumptions)
+    breaking = None if ik is None else _breaking_capacity(ik.value, mcb)
+    if ik is None:
+        unchecked.insert(0, "breaking_capacity")
     dwelling_breaker: Traced[float] | None = None
     if r.dwelling:
         circuit = DWELLING_CIRCUIT.get(r.receiver)
@@ -528,6 +645,10 @@ def size_circuit(request: GuidedRequest) -> GuidedResult | Needs:
         limit = dwelling_breaker.value
         checks.append(("dwelling_breaker", rating, limit, rating <= limit))
 
+    if ik is not None and r.breaker_capacity_ka is not None:
+        marked = r.breaker_capacity_ka
+        checks.append(("breaking_capacity", ik.value, marked, ik.value <= marked + 1e-9))
+
     # The section just below and the one above, for comparison.
     options = [option]
     below = [s for s in SECTIONS if s < section]
@@ -547,6 +668,7 @@ def size_circuit(request: GuidedRequest) -> GuidedResult | Needs:
     sources = (
         *(RATING_SOURCES if mcb else ()),
         *current.sources,
+        *((ICN_SOURCE, *ik.sources) if ik else ()),
         *capacity.sources,
         *found.vd.drop.volts.sources,
         *found.sources,
@@ -567,6 +689,8 @@ def size_circuit(request: GuidedRequest) -> GuidedResult | Needs:
         drop_total_percent=option.drop_percent,
         drop_limit=found.vd.limit,
         max_length_m=option.max_length_m,
+        short_circuit=ik,
+        breaking_capacity_ka=breaking,
         options=tuple(options),
         checks=tuple(checks),
         assumptions=tuple(assumptions),
