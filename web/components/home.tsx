@@ -8,8 +8,10 @@ import { GuidedCircuit, INITIAL, circuitRequest, type CircuitReply } from "@/com
 import { GuidedSolar } from "@/components/guided-solar";
 import { useAnswer } from "@/components/guided-ui";
 import { Icon } from "@/components/icons";
+import { Logo } from "@/components/logo";
 import { ProjectEditor } from "@/components/project-editor";
 import { QuickStart } from "@/components/quick-start";
+import { APP_NAME } from "@/i18n/brand";
 import { CARDS, HOME, NAV, STANDARD_TEXT, VIEWS, say, type View } from "@/i18n/guided";
 import { defaultLocale, isLocale, locales, messages, type Locale } from "@/i18n/messages";
 
@@ -103,11 +105,11 @@ export function Home() {
     <main className="page" data-view={view}>
       <header className="topbar">
         <a className="brand" href="#home">
-          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <rect width="32" height="32" rx="7" className="brand-ground" />
-            <path d="M16 3v7M16 22v7M10 10h12v12H10zM12.5 12.5l7 7" className="brand-line" />
-          </svg>
-          {t.title}
+          <Logo />
+          <span>
+            {APP_NAME}
+            <small>{t.title}</small>
+          </span>
         </a>
         <nav className="nav" aria-label={say(HOME.nav, locale)}>
           {VIEWS.map((id) => (

@@ -4,12 +4,10 @@
  * reopen or compare a later revision) and a summary of what remains to check.
  * Everything is built from the current results: nothing is recomputed here. */
 
+import { APP_NAME } from "@/i18n/brand";
 import type { ElementResult, ProjectResult, ProjectState } from "./project-model";
 import { devicesCsv } from "./device-list";
 import { zip, type ZipEntry } from "./zip";
-
-/** The platform's name, as the archive and the note credit it. */
-export const PRODUCT = "VOLTANOUR";
 
 export type DossierText = {
   files: Record<"note" | "diagram" | "schedule" | "quantities" | "devices" | "readme" | "archive", string>;
@@ -52,7 +50,7 @@ export function reportHtml(title: string, lang: string): string | null {
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="${PRODUCT}">
+<meta name="generator" content="${APP_NAME}">
 <title>${escape(title)}</title>
 <style>
 ${css.join("\n")}
@@ -83,7 +81,7 @@ function readme(
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date());
   const lines = [
     r.title,
-    `${r.madeWith} ${PRODUCT}`,
+    `${r.madeWith} ${APP_NAME}`,
     "",
     `${r.date} : ${date}`,
     ...(revision ? [`${r.revision} : ${revision}`] : []),

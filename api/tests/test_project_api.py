@@ -207,6 +207,16 @@ def test_project_ups_on_battery() -> None:
     assert any(c["key"] == "ups_fault_trip" for c in lighting["checks"])
 
 
+def test_a_refused_circuit_says_why_in_three_languages() -> None:
+    pump = {**BODY["loads"][1], "section_mm2": 1.5}  # type: ignore[index]
+    data = client.post("/projects/design", json={**BODY, "loads": [BODY["loads"][0], pump]}).json()  # type: ignore[index]
+    refused = data["elements"][3]
+    assert "below" in refused["refused"]
+    assert "inférieure" in refused["refused_translations"]["fr"]
+    assert "inferior" in refused["refused_translations"]["es"]
+    assert data["elements"][0]["refused_translations"] == {}
+
+
 def test_project_catalogue_reference() -> None:
     catalogue = [
         {

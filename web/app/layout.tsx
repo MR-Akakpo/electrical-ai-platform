@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { APP_NAME } from "@/i18n/brand";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./guided.css";
 import "./theme.css";
 
 export const metadata: Metadata = {
-  title: "Plateforme ouverte de calcul électrique",
+  title: `${APP_NAME} : calcul et conception électriques`,
   description: "Câbles, protections, solaire et projets complets : chaque résultat affiche sa formule et sa source.",
 };
 

@@ -4,18 +4,24 @@
   const API = "https://moteur.local";
   const TEXT = {
     fr: {
+      updated: "Une nouvelle version est disponible.",
+      update: "Mettre à jour",
       loading: "Préparation du moteur de calcul",
       starting: "Démarrage du moteur de calcul…",
       failed: "Le moteur de calcul n'a pas pu démarrer. Rechargez la page, de préférence dans une version récente de Chrome, Edge, Firefox ou Safari.",
       print: "L'impression et l'export PDF ne sont pas possibles dans cet aperçu.",
     },
     en: {
+      updated: "A new version is available.",
+      update: "Update",
       loading: "Preparing the calculation engine",
       starting: "Starting the calculation engine…",
       failed: "The calculation engine could not start. Reload the page, preferably in a recent Chrome, Edge, Firefox or Safari.",
       print: "Printing and PDF export are not available in this preview.",
     },
     es: {
+      updated: "Hay una nueva versión disponible.",
+      update: "Actualizar",
       loading: "Preparando el motor de cálculo",
       starting: "Iniciando el motor de cálculo…",
       failed: "El motor de cálculo no pudo iniciarse. Recargue la página, preferiblemente en una versión reciente de Chrome, Edge, Firefox o Safari.",
@@ -25,7 +31,7 @@
   const text = () => TEXT[document.documentElement.lang] ?? TEXT.fr;
 
   // A discreet note in the corner: the page can be read and filled in meanwhile.
-  let note;
+  let note, bar;
   function show(message, ratio) {
     if (!note) {
       note = document.createElement("div");
@@ -35,15 +41,16 @@
         "position:fixed;right:16px;bottom:16px;z-index:1000;max-width:min(360px,calc(100vw - 32px));" +
         "padding:12px 16px;border-radius:10px;color:#fff;background:#13151b;" +
         "font:500 14px/1.4 Archivo Variable,system-ui,sans-serif;box-shadow:0 6px 24px rgb(0 0 0/.25)";
-      note.append(document.createElement("span"), document.createElement("div"));
-      note.lastChild.style.cssText =
+      bar = document.createElement("div");
+      note.append(document.createElement("span"), bar);
+      bar.style.cssText =
         "height:3px;margin-top:8px;border-radius:2px;background:#9db0ff;transform-origin:left;transition:transform .2s";
       document.documentElement.append(note);
     }
     note.hidden = false;
     note.firstChild.textContent = message;
-    note.lastChild.hidden = ratio === undefined;
-    note.lastChild.style.transform = `scaleX(${ratio ?? 0})`;
+    bar.hidden = ratio === undefined;
+    bar.style.transform = `scaleX(${ratio ?? 0})`;
   }
 
   const pending = new Map();
@@ -81,6 +88,7 @@
       else show(`${text().loading} : ${Math.floor(data.ratio * 100)} %`, data.ratio);
     } else if (data.type === "ready") {
       if (note) note.hidden = true;
+      keepOffline();
     } else if (data.type === "failed") {
       console.error(data.message);
       fail();
@@ -95,6 +103,37 @@
         request.resolve(answer(data.status, data.body));
       }
     }
+  }
+
+  // Once everything has arrived, sw.js keeps a copy: the site then opens without
+  // a connection. A new version waits until the visitor accepts it, so that a
+  // page never mixes two versions.
+  async function keepOffline() {
+    if (!navigator.serviceWorker) return;
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      const offer = () => registration.waiting && navigator.serviceWorker.controller && showUpdate(registration);
+      offer();
+      registration.addEventListener("updatefound", () => {
+        registration.installing?.addEventListener("statechange", offer);
+      });
+    } catch (error) {
+      console.info("offline copy unavailable:", error);
+    }
+  }
+
+  function showUpdate(registration) {
+    show(text().updated);
+    if (note.querySelector("button")) return;
+    const button = document.createElement("button");
+    button.textContent = text().update;
+    button.style.cssText =
+      "margin-top:8px;padding:8px 14px;border:0;border-radius:8px;font:inherit;color:#13151b;background:#fff;cursor:pointer";
+    button.onclick = () => {
+      navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+      registration.waiting?.postMessage("activate");
+    };
+    note.append(button);
   }
 
   const networkFetch = window.fetch.bind(window);
