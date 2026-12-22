@@ -24,7 +24,30 @@ export const NAV: Record<View, Text> = {
 
 export const HOME = {
   nav: ["Navigation principale", "Main navigation", "Navegación principal"],
-  question: ["Que voulez-vous faire ?", "What do you want to do?", "¿Qué quiere hacer?"],
+  question: ["Quel câble, quelle protection ?", "Which cable, which breaker?", "¿Qué cable, qué protección?"],
+  draws: ["Mon appareil consomme", "My appliance draws", "Mi aparato consume"],
+  on: ["en", "on", "en"],
+  at: ["à", "at", "a"],
+  metres: ["m du tableau.", "m from the board.", "m del cuadro."],
+  sample: [
+    "Valeurs d'exemple : remplacez-les par les vôtres.",
+    "Example values: replace them with yours.",
+    "Valores de ejemplo: sustitúyalos por los suyos.",
+  ],
+  assumed: [
+    "Ce que vous n'avez pas précisé est remplacé par une hypothèse prudente.",
+    "Anything you have not specified is replaced by a safe assumption.",
+    "Lo que no ha indicado se sustituye por una hipótesis prudente.",
+  ],
+  partial: [
+    "Le pouvoir de coupure du disjoncteur dépend de l'origine de votre alimentation.",
+    "The breaker's breaking capacity depends on where your supply comes from.",
+    "El poder de corte del interruptor depende del origen de su suministro.",
+  ],
+  failed: ["Une vérification n'est pas satisfaite : ouvrez le détail.", "One check is not met: open the details.", "Una comprobación no se cumple: abra el detalle."],
+  refine: ["Voir le détail et affiner", "See details and refine", "Ver el detalle y afinar"],
+  waiting: ["Indiquez la puissance et la distance.", "Enter the power and the distance.", "Indique la potencia y la distancia."],
+  choices: ["Que voulez-vous faire ?", "What do you want to do?", "¿Qué quiere hacer?"],
   lead: [
     "Du simple câble au projet complet : le même moteur de calcul, avec la formule et la source de chaque résultat.",
     "From a single cable to a full project: the same calculation engine, with the formula and source of every result.",
@@ -75,6 +98,30 @@ export const CARDS: { view: View; title: Text; body: Text; level: Text }[] = [
   },
 ];
 
+/** Titles of the API's standards in the interface language, by standard id. */
+export const STANDARD_TEXT: Record<string, { regions: Text[]; documents: Text[] }> = {
+  bs_7671: {
+    regions: [["Royaume-Uni", "United Kingdom", "Reino Unido"], ["Commonwealth", "Commonwealth", "Commonwealth"]],
+    documents: [["BS 7671 (règles de câblage de l'IET)", "BS 7671 (IET Wiring Regulations)", "BS 7671 (reglas de cableado del IET)"]],
+  },
+  iec: {
+    regions: [["International", "International", "Internacional"]],
+    documents: [
+      ["IEC 60364 (installations à basse tension)", "IEC 60364 (low-voltage installations)", "IEC 60364 (instalaciones de baja tensión)"],
+      ["IEC 60909 (courants de court-circuit)", "IEC 60909 (short-circuit currents)", "IEC 60909 (corrientes de cortocircuito)"],
+      ["IEC 60947 (appareillage à basse tension)", "IEC 60947 (low-voltage switchgear)", "IEC 60947 (aparamenta de baja tensión)"],
+    ],
+  },
+  nec: {
+    regions: [["États-Unis", "United States", "Estados Unidos"], ["Amériques", "Americas", "América"]],
+    documents: [["NFPA 70, National Electrical Code", "NFPA 70, National Electrical Code", "NFPA 70, National Electrical Code"]],
+  },
+  nf_c_15_100: {
+    regions: [["France", "France", "Francia"], ["Afrique francophone", "French-speaking Africa", "África francófona"]],
+    documents: [["NF C 15-100 (installations à basse tension)", "NF C 15-100 (low-voltage installations)", "NF C 15-100 (instalaciones de baja tensión)"]],
+  },
+};
+
 // ------------------------------------------------------------- guided circuit
 
 export const C = {
@@ -116,6 +163,12 @@ export const C = {
   breakingUnknown: ["À déterminer", "To be determined", "Por determinar"],
   breakingAsk: ["répondez à la question 4", "answer question 4", "responda a la pregunta 4"],
   partial: ["Reste à vérifier", "One check left", "Falta comprobar"],
+  sample: [
+    "Ces valeurs sont un exemple. Remplacez-les par les vôtres.",
+    "These values are an example. Replace them with yours.",
+    "Estos valores son un ejemplo. Sustitúyalos por los suyos.",
+  ],
+  clear: ["Vider", "Clear", "Vaciar"],
   more: ["Affiner le calcul (facultatif)", "Refine the calculation (optional)", "Afinar el cálculo (opcional)"],
   value: ["Valeur", "Value", "Valor"],
   unit: ["Unité", "Unit", "Unidad"],
@@ -215,12 +268,12 @@ export const C = {
 } satisfies Record<string, Text>;
 
 export const RECEIVERS: Record<string, Text> = {
-  other: ["Autre appareil", "Other appliance", "Otro aparato"],
   motor: ["Moteur, pompe", "Motor, pump", "Motor, bomba"],
   heating: ["Chauffage, résistance", "Heater, resistance", "Calefacción, resistencia"],
   cooking: ["Cuisson", "Cooking", "Cocina"],
   sockets: ["Prises", "Sockets", "Enchufes"],
   lighting: ["Éclairage", "Lighting", "Iluminación"],
+  other: ["Autre appareil", "Other appliance", "Otro aparato"],
 };
 
 export const KNOWN: Record<string, { name: Text; help: Text; units: string[] }> = {
@@ -522,6 +575,7 @@ export const FAILED_CHECKS: Record<string, Text> = {
 // ---------------------------------------------------------------------- solar
 
 export const S = {
+  example: ["Essayer avec un exemple", "Try an example", "Probar con un ejemplo"],
   title: ["Installation solaire autonome", "Off-grid solar system", "Instalación solar autónoma"],
   lead: [
     "Pour un site sans réseau, avec batterie. Listez vos appareils et leur durée d'utilisation par jour.",
@@ -549,10 +603,36 @@ export const S = {
   q2: ["Quel ensoleillement ?", "How much sun?", "¿Cuánto sol?"],
   psh: ["Heures de plein soleil par jour, le pire mois", "Peak sun hours per day, worst month", "Horas de sol pico al día, el peor mes"],
   pshHelp: [
-    "C'est l'ensoleillement en kWh/m² par jour du mois le moins favorable, dans le plan des panneaux. Il dépend de votre ville, donc nous ne le devinons pas. Relevez-le gratuitement sur",
-    "This is the sunshine in kWh/m² per day of the worst month, in the plane of the panels. It depends on your town, so we do not guess it. Look it up for free on",
-    "Es la irradiación en kWh/m² al día del peor mes, en el plano de los paneles. Depende de su ciudad, así que no la adivinamos. Consúltela gratis en",
+    "Autre source : relevez l'ensoleillement en kWh/m² par jour du mois le moins favorable, dans le plan des panneaux, sur",
+    "Another source: look up the sunshine in kWh/m² per day of the worst month, in the plane of the panels, on",
+    "Otra fuente: consulte la irradiación en kWh/m² al día del peor mes, en el plano de los paneles, en",
   ],
+  town: ["Votre ville", "Your town", "Su ciudad"],
+  townExample: ["Ex. : Dakar", "e.g. Dakar", "Ej.: Dakar"],
+  townHelp: [
+    "Si elle n'est pas dans la liste, prenez la ville la plus proche au même climat.",
+    "If it is not in the list, take the nearest town with the same climate.",
+    "Si no está en la lista, tome la ciudad más cercana con el mismo clima.",
+  ],
+  townNone: ["Ville introuvable. Essayez une ville voisine, ou saisissez les heures ci-dessous.", "Town not found. Try a nearby town, or enter the hours below.", "Ciudad no encontrada. Pruebe una cercana o introduzca las horas abajo."],
+  townOffline: ["La recherche de ville ne répond pas. Saisissez les heures ci-dessous.", "The town search is not answering. Enter the hours below.", "La búsqueda de ciudades no responde. Introduzca las horas abajo."],
+  siteFound: ["{h} h de plein soleil par jour en {month}, le mois le plus faible.", "{h} peak sun hours per day in {month}, the weakest month.", "{h} horas de sol pico al día en {month}, el mes más débil."],
+  siteDark: [
+    "Il n'y a presque pas de soleil en {month} : le solaire seul ne suffit pas toute l'année. Prévoyez un groupe électrogène, ou saisissez les heures du mois le plus faible où vous utilisez l'installation.",
+    "There is almost no sun in {month}: solar alone cannot last the year. Plan a generator, or enter the hours of the weakest month in which you use the installation.",
+    "Casi no hay sol en {month}: la solar sola no basta todo el año. Prevea un grupo electrógeno, o introduzca las horas del mes más débil en que use la instalación.",
+  ],
+  siteSouth: [
+    "Panneaux inclinés de {t}° vers le sud, sans ombre. Moyenne 2001-2020 de la NASA sur une zone de 110 km.",
+    "Panels tilted {t}° facing south, unshaded. NASA mean for 2001-2020 over a 110 km area.",
+    "Paneles inclinados {t}° hacia el sur, sin sombras. Media 2001-2020 de la NASA en una zona de 110 km.",
+  ],
+  siteNorth: [
+    "Panneaux inclinés de {t}° vers le nord, sans ombre. Moyenne 2001-2020 de la NASA sur une zone de 110 km.",
+    "Panels tilted {t}° facing north, unshaded. NASA mean for 2001-2020 over a 110 km area.",
+    "Paneles inclinados {t}° hacia el norte, sin sombras. Media 2001-2020 de la NASA en una zona de 110 km.",
+  ],
+  siteChange: ["Changer", "Change", "Cambiar"],
   or: ["ou", "or", "o"],
   q3: ["Quelle batterie et quels panneaux ?", "Which battery and panels?", "¿Qué batería y qué paneles?"],
   battery: ["Batterie", "Battery", "Batería"],

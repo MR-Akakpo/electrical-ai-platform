@@ -67,6 +67,11 @@ BURIED_METHODS = ("D1", "D2")
 INSULATION_KEY = {"PVC": "PVC", "XLPE": "XLPE/EPR", "EPR": "XLPE/EPR"}
 SECTIONS = (1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300)
 EFG_SECTIONS = SECTIONS + (400, 500, 630)
+# Smallest aluminium conductor proposed. A prudent choice of the platform, not a
+# normative minimum: the two free IEC 60228 sources list no aluminium class 2
+# conductor below 10 mm², so its resistance, hence its voltage drop, is unknown.
+# The smaller sizes of the ampacity tables are kept for reference only.
+ALUMINIUM_MIN_SECTION_MM2 = 10.0
 
 
 class ProtectiveDevice(StrEnum):
@@ -266,7 +271,7 @@ def select_section(
 
     ``minimum_section_mm2`` skips smaller sections, for a section raised for
     another reason (voltage drop, fault protection): Iz is then the chosen
-    section's own capacity.
+    section's own capacity. Aluminium is never proposed below 10 mm².
     """
     if rated_current_a <= 0:
         raise InvalidInputError("Rated current must be positive")
@@ -293,6 +298,8 @@ def select_section(
         )
         sections = SECTIONS
         position = {"installation_method": inst.method}
+    if inst.conductor_material == "aluminium":
+        minimum_section_mm2 = max(minimum_section_mm2, ALUMINIUM_MIN_SECTION_MM2)
     for section in sections:
         if section < minimum_section_mm2:
             continue

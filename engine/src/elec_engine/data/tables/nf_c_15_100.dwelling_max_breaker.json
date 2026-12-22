@@ -41,10 +41,10 @@
   20.0,
   32.0,
   20.0,
-  null,
-  null,
-  null,
-  null
+  2.0,
+  20.0,
+  20.0,
+  40.0
  ],
  "derivation": {
   "kind": "cross_checked_consensus",
@@ -86,41 +86,51 @@
      "url": "https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 13,
-    "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table)."
+    "cells_compared": 9,
+    "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table). VMC, water heater, three-phase hob and 32 A charging point: not covered by these slides, so not recorded as empty cells."
+   },
+   {
+    "source": {
+     "id": "hager_guide_nfc15100_2024",
+     "publisher": "Hager France",
+     "title": "Installation électrique dans l'habitat, guide réglementaire et normatif",
+     "edition": "NF C 15-100 2024 update",
+     "locator": "p. 24 (sections and breakers), p. 20 (lighting points)",
+     "url": "https://assets.sc.hager.com/fr/-/media/project/hagerdeep/france/hager/b2b-france/documentation/docs-solutions/hager_guide-nf-c-15-100_qzd218.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 3,
+    "note": "Only cells missing from Nexans or Legrand are compared. VMC: 2 A, which the guide allows to raise to 16 A in special cases; the 32 A charging point breaker could not be read with certainty and is not used."
+   },
+   {
+    "source": {
+     "id": "abb_france_guide_nfc15100_2025",
+     "publisher": "ABB France",
+     "title": "Guide normatif, norme NF C 15-100",
+     "edition": "January 2025",
+     "locator": "p. 13 (sections and breakers), p. 24 (lighting points)",
+     "url": "https://media.adeo.com/media/4846409/media.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 3,
+    "note": "Only cells missing from Nexans or Legrand are compared. The VMC row could not be read with certainty and is not used."
+   },
+   {
+    "source": {
+     "id": "ffie_guide_t10_logement",
+     "publisher": "FFIE",
+     "title": "Guide pratique, nouvelles dispositions logement selon la NF C 15-100",
+     "edition": "online, undated",
+     "locator": "sheet 5 (lighting points), sheet 8 (sections and breakers)",
+     "url": "https://www.perrin-electric.fr/upload/kcfinder/files/Guide_T10_Nouvelles_dispositions_logement.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 4,
+    "note": "Only cells missing from Nexans or Legrand are compared, where the guide states them explicitly."
    }
   ],
   "excluded_sources": [],
-  "flags": [
-   {
-    "at": {
-     "circuit_type": "ventilation (VMC)"
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: nexans_sections_calibres: 2; legrand_infographie_nfc15100: empty"
-   },
-   {
-    "at": {
-     "circuit_type": "non-instantaneous water heater"
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty"
-   },
-   {
-    "at": {
-     "circuit_type": "cooking hob or cooker, three-phase"
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty"
-   },
-   {
-    "at": {
-     "circuit_type": "electric vehicle charging point 32 A"
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: nexans_sections_calibres: 40; legrand_infographie_nfc15100: empty"
-   }
-  ],
+  "flags": [],
   "rulings": []
  }
 }

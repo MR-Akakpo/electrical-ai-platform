@@ -20,7 +20,10 @@ export function OriginSummary({ summary, locale, text }: { summary: Summary; loc
     [i.pf, fmt(summary.power_factor, locale, 3)],
     [i.loading, `${fmt(summary.transformer_loading_percent, locale, 0)} %`, summary.transformer_loading_percent > 100],
   ];
-  if (summary.transformer_rating_needed_kva) tiles.push([i.needed, `${fmt(summary.transformer_rating_needed_kva, locale, 0)} kVA`]);
+  const units = summary.transformers ?? 1;
+  if (units > 1) tiles.push([i.units, fill(i.unitsValue, { n: units, m: summary.transformers_in_service ?? units }, locale)]);
+  if (summary.transformer_rating_needed_kva)
+    tiles.push([(summary.transformers ?? 1) > 1 ? i.neededPer : i.needed, `${fmt(summary.transformer_rating_needed_kva, locale, 0)} kVA`]);
   if (summary.compensation_kvar !== null) tiles.push([i.bank, `${fmt(summary.compensation_kvar, locale)} kvar`]);
   if (summary.resonance_order !== null) tiles.push([i.h0, fmt(summary.resonance_order, locale, 1)]);
   return (

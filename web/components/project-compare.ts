@@ -81,7 +81,7 @@ export function compareProjects(baseline: Baseline, state: ProjectState, result:
   const s0 = baseline.state.supply;
   const s1 = state.supply;
   const supplyOf = (s: typeof s0) => ({
-    transformer: `${num(s.kva, locale, 0)} kVA`,
+    transformer: `${(s.transformers ?? 1) > 1 ? `${s.transformers} × ` : ""}${num(s.kva, locale, 0)} kVA${(s.transformers ?? 1) > 1 ? ` (min. ${s.transformers_min ?? s.transformers})` : ""}`,
     ukr: `${num(s.ukr, locale)} %`,
     lvVoltage: `${num(s.lv_v, locale, 0)} V`,
     earthing: s.earthing,

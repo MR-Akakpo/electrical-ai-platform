@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./guided.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
-  title: "Open electrical design platform",
-  description: "IEC core with pluggable national standards. Every result cites its source.",
+  title: "Plateforme ouverte de calcul électrique",
+  description: "Câbles, protections, solaire et projets complets : chaque résultat affiche sa formule et sa source.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

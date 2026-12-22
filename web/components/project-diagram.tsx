@@ -102,7 +102,7 @@ export function Diagram({
       <circle cx={tx} cy={22} r={13} className="sym" />
       <circle cx={tx} cy={38} r={13} className="sym" />
       <text x={tx + 22} y={34} className="label">
-        {text.transformer} {fmt(state.supply.kva, locale, 0)} kVA · {state.supply.earthing}
+        {text.transformer} {(state.supply.transformers ?? 1) > 1 ? `${state.supply.transformers} × ` : ""}{fmt(state.supply.kva, locale, 0)} kVA · {state.supply.earthing}
       </text>
       <line x1={tx} y1={51} x2={tx} y2={TOP} className="wire" />
       <line x1={busLeft - 10} y1={TOP} x2={busRight + 10} y2={TOP} className="bus" />
@@ -150,7 +150,7 @@ export function Diagram({
             aria-pressed={interactive ? isSelected : undefined}
           >
             {isSelected && (
-              <rect x={p.x - COLUMN / 2 + 4} y={parentY + 4} width={COLUMN - 8} height={endY - parentY + 30} rx={8} className="highlight" />
+              <rect x={p.x - 56} y={parentY + 4} width={COLUMN - 2} height={endY - parentY + 30} rx={8} className="highlight" />
             )}
             <rect x={p.x - COLUMN / 2 + 4} y={parentY + 2} width={COLUMN - 8} height={endY - parentY + 30} fill="transparent" />
             <line x1={p.x} y1={parentY} x2={p.x} y2={endY} stroke={stroke} strokeWidth={isSelected ? 4 : 2.5} />
@@ -167,11 +167,11 @@ export function Diagram({
             {item.kind === "board" ? (
               <>
                 <line x1={p.x - p.width / 2 + 12} y1={endY} x2={p.x + p.width / 2 - 12} y2={endY} className="bus" stroke={stroke} />
-                <text x={p.x - p.width / 2 + 14} y={endY - 8} className="label strong name">
+                <text x={p.x - p.width / 2 + 14} y={endY - (result?.ik3_max_a ? 23 : 8)} className="label strong name">
                   {item.name}
                 </text>
                 {result?.ik3_max_a ? (
-                  <text x={p.x - p.width / 2 + 14} y={endY + 18} className="label">
+                  <text x={p.x - p.width / 2 + 14} y={endY - 8} className="label">
                     Ik {fmt(result.ik3_max_a / 1000, locale, 1)} kA
                     {result.apparent_kva ? ` · ${fmt(result.apparent_kva, locale, 1)} kVA` : ""}
                     {result.arc_flash ? ` · ${text.arcShort} ${fmt(result.arc_flash.incident_energy_cal_cm2, locale, 1)} cal/cm²` : ""}

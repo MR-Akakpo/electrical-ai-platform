@@ -5,6 +5,8 @@ export type ProjectText = {
   intro: string;
   example: string;
   blank: string;
+  menuProject: string;
+  menuExport: string;
   exportJson: string;
   importJson: string;
   importFailed: string;
@@ -128,6 +130,9 @@ export type ProjectText = {
   genTitle: string;
   genEnable: string;
   standard: string;
+  transformers: string;
+  transformersMin: string;
+  transformersHint: string;
   standardIec: string;
   standardNf: string;
   dwellingCircuit: string;
@@ -223,6 +228,8 @@ const fr: ProjectText = {
     "Saisissez vos tableaux et vos récepteurs : la plateforme propose le schéma dimensionné (protections, sections, chutes de tension, courants de court-circuit, protection des personnes) et le recalcule à chaque modification. Cliquez sur un élément du schéma pour le modifier.",
   example: "Exemple",
   blank: "Nouveau projet",
+  menuProject: "Projet",
+  menuExport: "Exporter",
   exportJson: "Enregistrer (fichier)",
   importJson: "Ouvrir un fichier",
   importFailed: "Ce fichier n'est pas un projet valide.",
@@ -344,6 +351,9 @@ const fr: ProjectText = {
   ok: "conforme",
   ko: "non conforme",
   genTitle: "Groupe électrogène de secours",
+  transformers: "Transformateurs identiques en parallèle",
+  transformersMin: "Transformateurs en service au minimum",
+  transformersHint: "Icc maximal et pouvoirs de coupure : tous les transformateurs en parallèle. Icc minimal, protection des personnes et charge : le nombre minimal en service.",
   standard: "Norme du projet",
   standardIec: "IEC 60364",
   standardNf: "NF C 15-100",
@@ -395,6 +405,7 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformateurs en parallèle : même rapport, même couplage et même tension de court-circuit (plaques signalétiques)",
     "dwelling circuit: number of points to give": "Circuit de logement : nombre de points à renseigner",
     "dwelling circuit: minimum section not confirmed by two sources": "Circuit de logement : section minimale non confirmée par deux sources, non vérifiée",
     "dwelling circuit: maximum breaker rating not confirmed by two sources": "Circuit de logement : calibre maximal non confirmé par deux sources, non vérifié",
@@ -493,8 +504,11 @@ const fr: ProjectText = {
     q: "Q",
     s: "S",
     pf: "cos φ",
+    units: "Transformateurs",
+    unitsValue: "{n} en parallèle, {m} au minimum",
     loading: "Charge du transformateur",
     needed: "Transformateur suffisant",
+    neededPer: "Transformateur suffisant (chacun)",
     bank: "Batterie de condensateurs",
     h0: "Rang de résonance",
   },
@@ -519,6 +533,8 @@ const en: ProjectText = {
     "Enter your boards and loads: the platform proposes the sized diagram (protective devices, cross-sections, voltage drops, short-circuit currents, fault protection) and recalculates it at every change. Click an element of the diagram to edit it.",
   example: "Example",
   blank: "New project",
+  menuProject: "Project",
+  menuExport: "Export",
   exportJson: "Save (file)",
   importJson: "Open a file",
   importFailed: "This file is not a valid project.",
@@ -639,6 +655,9 @@ const en: ProjectText = {
   ok: "compliant",
   ko: "not compliant",
   genTitle: "Backup generator set",
+  transformers: "Identical transformers in parallel",
+  transformersMin: "Fewest transformers in service",
+  transformersHint: "Maximum fault current and breaking capacities: all transformers in parallel. Minimum fault current, protection of persons and loading: the fewest in service.",
   standard: "Project standard",
   standardIec: "IEC 60364",
   standardNf: "NF C 15-100",
@@ -689,6 +708,7 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)",
     "dwelling circuit: number of points to give": "Dwelling circuit: number of points to enter",
     "dwelling circuit: minimum section not confirmed by two sources": "Dwelling circuit: minimum section not confirmed by two sources, not checked",
     "dwelling circuit: maximum breaker rating not confirmed by two sources": "Dwelling circuit: maximum breaker rating not confirmed by two sources, not checked",
@@ -787,8 +807,11 @@ const en: ProjectText = {
     q: "Q",
     s: "S",
     pf: "Power factor",
+    units: "Transformers",
+    unitsValue: "{n} in parallel, {m} at least",
     loading: "Transformer loading",
     needed: "Sufficient transformer",
+    neededPer: "Sufficient transformer (each)",
     bank: "Capacitor bank",
     h0: "Resonance order",
   },
@@ -813,6 +836,8 @@ const es: ProjectText = {
     "Introduzca sus cuadros y receptores: la plataforma propone el esquema dimensionado (protecciones, secciones, caídas de tensión, corrientes de cortocircuito, protección de las personas) y lo recalcula en cada cambio. Haga clic en un elemento del esquema para modificarlo.",
   example: "Ejemplo",
   blank: "Proyecto nuevo",
+  menuProject: "Proyecto",
+  menuExport: "Exportar",
   exportJson: "Guardar (archivo)",
   importJson: "Abrir un archivo",
   importFailed: "Este archivo no es un proyecto válido.",
@@ -933,6 +958,9 @@ const es: ProjectText = {
   ok: "conforme",
   ko: "no conforme",
   genTitle: "Grupo electrógeno de emergencia",
+  transformers: "Transformadores idénticos en paralelo",
+  transformersMin: "Transformadores en servicio como mínimo",
+  transformersHint: "Icc máxima y poderes de corte: todos los transformadores en paralelo. Icc mínima, protección de personas y carga: el número mínimo en servicio.",
   standard: "Norma del proyecto",
   standardIec: "IEC 60364",
   standardNf: "NF C 15-100",
@@ -984,6 +1012,7 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformadores en paralelo: misma relación, mismo grupo de conexión y misma tensión de cortocircuito (placas de características)",
     "dwelling circuit: number of points to give": "Circuito de vivienda: número de puntos por indicar",
     "dwelling circuit: minimum section not confirmed by two sources": "Circuito de vivienda: sección mínima no confirmada por dos fuentes, no verificada",
     "dwelling circuit: maximum breaker rating not confirmed by two sources": "Circuito de vivienda: calibre máximo no confirmado por dos fuentes, no verificado",
@@ -1082,8 +1111,11 @@ const es: ProjectText = {
     q: "Q",
     s: "S",
     pf: "cos φ",
+    units: "Transformadores",
+    unitsValue: "{n} en paralelo, {m} como mínimo",
     loading: "Carga del transformador",
     needed: "Transformador suficiente",
+    neededPer: "Transformador suficiente (cada uno)",
     bank: "Batería de condensadores",
     h0: "Orden de resonancia",
   },

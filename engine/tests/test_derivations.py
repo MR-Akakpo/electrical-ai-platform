@@ -111,7 +111,7 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
         xlpe.lookup(installation_method="A2", conductor_material="aluminium", cross_section=240)
         == 273
     )
-    # Small aluminium sections: ABB alone gives them, Prysmian leaves them empty.
+    # Small aluminium sections in A1/A2 XLPE: ABB alone gives them.
     with pytest.raises(DisputedNormativeDataError, match="unconfirmed|disputed"):
         xlpe.lookup(installation_method="A1", conductor_material="aluminium", cross_section=10)
     pvc = load_table("iec_60364_5_52.ampacity_pvc_3_loaded")
@@ -127,6 +127,25 @@ def test_ampacity_tables_keep_agreeing_cells_and_flag_single_source_ones() -> No
     assert (
         pvc.lookup(installation_method="A1", conductor_material="aluminium", cross_section=16) == 43
     )
+
+
+def test_cells_confirmed_by_a_second_source_on_2026_12_22() -> None:
+    def rating(table: str, method: str, section: float) -> float:
+        return load_table(f"iec_60364_5_52.ampacity_{table}").lookup(
+            installation_method=method, conductor_material="aluminium", cross_section=section
+        )
+
+    assert rating("xlpe_3_loaded", "D1", 16) == 59  # Eupen, Siemens
+    assert rating("xlpe_2_loaded", "B2", 16) == 72  # Eupen, ABB
+    assert rating("pvc_3_loaded", "A2", 10) == 31  # ABB, Schneider
+    ducts = load_table("iec_60364_5_52.grouping_buried_ducts")
+    assert (
+        ducts.lookup(number_of_circuits=10, spacing="multi-core cables, one per duct: 0.25 m")
+        == 0.72
+    )
+    # Eupen 0.83, Siemens 0.84: kept refused, not averaged.
+    with pytest.raises(DisputedNormativeDataError, match="disputed"):
+        ducts.lookup(number_of_circuits=14, spacing="single-core cables, non-magnetic ducts: 1.0 m")
 
 
 def test_grouping_and_soil_factors() -> None:

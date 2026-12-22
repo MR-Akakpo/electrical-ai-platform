@@ -274,6 +274,7 @@ class Generator:
 
 
 STANDARDS = ("iec", "nf_c_15_100")
+MAX_TRANSFORMERS = 4
 NF_SUPPLY: dict[str, nf_voltage_drop.Supply] = {v: k for k, v in nf_voltage_drop.IEC_KEYS.items()}
 DWELLING_LIMITS = {
     "min_section": "minimum section",
@@ -340,6 +341,10 @@ class Project:
     target_power_factor: float | None = None  # for the compensation bank
     generator: Generator | None = None  # backup supply
     standard: str = "iec"  # "iec" (IEC 60364) or "nf_c_15_100"
+    # Identical transformers in parallel at the origin (each as ``supply``),
+    # and the fewest left in service in the worst operating mode (None: all).
+    transformers: int = 1
+    transformers_min_in_service: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -428,9 +433,11 @@ class Summary:
     apparent_kva: float
     power_factor: float
     transformer_loading_percent: float
-    transformer_rating_needed_kva: float | None  # smallest R10 rating ≥ S
+    transformer_rating_needed_kva: float | None  # per unit: smallest R10 ≥ S / in service
     compensation_kvar: float | None  # to reach the target power factor
     resonance_order: float | None  # bank against the supply, h0 = √(Ssc / Qc)
+    transformers: int = 1  # identical units in parallel
+    transformers_in_service: int = 1  # fewest in service: loading and Ik min
 
 
 @dataclass(frozen=True, slots=True)
@@ -550,6 +557,7 @@ class _Design:
         self.resistance = load_table(RESISTANCE_TABLE)
         self.sources: list[Source] = list(RATING_SOURCES)
         self.dwelling: dict[str, DwellingRule] = {}
+        self.in_service = project.transformers_min_in_service or project.transformers
 
     # -- structure
 
@@ -564,6 +572,10 @@ class _Design:
             names.add(load.name)
         if not p.boards:
             raise InvalidInputError("The project needs at least one board")
+        if not 1 <= p.transformers <= MAX_TRANSFORMERS:
+            raise InvalidInputError(f"Transformers in parallel: 1 to {MAX_TRANSFORMERS}")
+        if not 1 <= self.in_service <= p.transformers:
+            raise InvalidInputError("Transformers left in service: 1 to the number installed")
         if p.standard not in STANDARDS:
             raise InvalidInputError(f"Standard: one of {', '.join(STANDARDS)}")
         if p.target_power_factor is not None and not 0 < p.target_power_factor <= 1:
@@ -1218,14 +1230,19 @@ class _Design:
         return Cable(r20, DEFAULT_REACTANCE_MOHM_PER_M, cable.length_m, cable.parallel)
 
     def short_circuits(self) -> dict[str | None, tuple[float, float]]:
+        """I"k3 max with every transformer in parallel, I"k3 min with the fewest
+        left in service. n identical units in parallel are one unit of n·Sr and
+        n·PkrT: same uk and uR, so ZT/n and RT/n (exact for identical units)."""
         s = self.project.supply
+        n = self.project.transformers
+        m = self.in_service
         args = (
             s.feeder_voltage_v,
             s.feeder_sc_max_a,
-            s.transformer_power_va,
+            n * s.transformer_power_va,
             s.transformer_lv_voltage_v,
             s.transformer_ukr_percent,
-            s.transformer_losses_w,
+            n * s.transformer_losses_w,
             s.nominal_voltage_v,
         )
         results: dict[str | None, tuple[float, float]] = {}
@@ -1245,10 +1262,10 @@ class _Design:
             minimum, _ = lv_three_phase_min(
                 s.feeder_voltage_v,
                 s.feeder_sc_min_a,
-                s.transformer_power_va,
+                m * s.transformer_power_va,
                 s.transformer_lv_voltage_v,
                 s.transformer_ukr_percent,
-                s.transformer_losses_w,
+                m * s.transformer_losses_w,
                 s.nominal_voltage_v,
                 cables=cables,
                 end_temperature_c=hottest,
@@ -1291,9 +1308,10 @@ class _Design:
         active = math.fsum(c.p_w for c in roots) / 1000
         reactive = math.fsum(c.q_var for c in roots) / 1000
         apparent = math.hypot(active, reactive)
-        rated = p.supply.transformer_power_va / 1000
+        # The fewest transformers left in service carry the whole load.
+        rated = self.in_service * p.supply.transformer_power_va / 1000
         try:
-            needed: float | None = standard_transformer_rating(apparent)
+            needed: float | None = standard_transformer_rating(apparent / self.in_service)
         except ElecEngineError:
             needed = None
         bank = resonance = None
@@ -1312,6 +1330,8 @@ class _Design:
             transformer_rating_needed_kva=needed,
             compensation_kvar=bank,
             resonance_order=resonance,
+            transformers=p.transformers,
+            transformers_in_service=self.in_service,
         )
 
     def _breaker(self, device: Device) -> Breaker:
@@ -1657,6 +1677,11 @@ class _Design:
             corrections.append(alternative)
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
         self._dwelling_checks(cable, device, checks, unchecked)
+        if cable.kind == "board" and cable.parent is None and p.transformers > 1:
+            unchecked.append(
+                "transformers in parallel: same ratio, vector group and short-circuit voltage "
+                "(rating plates)"
+            )
         backup_ik = self._backup(cable, device, checks, unchecked)
         ik = sc.get(cable.name) if cable.kind == "board" else None
         selectivity = self._selectivity(cable, device, sc)

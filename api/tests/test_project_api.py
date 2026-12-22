@@ -186,3 +186,12 @@ def test_project_nf_c_15_100_dwelling_circuit() -> None:
     assert not points["compliant"]
     iec = client.post("/projects/design", json={**body, "standard": "iec"})
     assert iec.status_code == 422
+
+
+def test_project_transformers_in_parallel() -> None:
+    body = {**BODY, "transformers": 2, "transformers_min_in_service": 1}
+    data = client.post("/projects/design", json=body).json()
+    assert data["summary"]["transformers"] == 2
+    assert data["summary"]["transformers_in_service"] == 1
+    bad = client.post("/projects/design", json={**body, "transformers_min_in_service": 3})
+    assert bad.status_code == 422

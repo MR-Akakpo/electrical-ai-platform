@@ -25,7 +25,7 @@ power factor 0.8 of the appliances, starting power of a motor or compressor
 battery efficiency for lithium too.
 
 The peak sun hours of the worst month are asked for: they depend on the site
-and no default is right.
+and no default is right. The module sunshine gives them for a town.
 """
 
 from __future__ import annotations

@@ -10,23 +10,23 @@ Every value is **computed and cross-checked, pending comparison with the officia
 | `iec_60364_5_52.ground_temperature_correction` | 22 | 4 | 0 | 0 | 4 |
 | `iec_60364_4_43.k_values` | 8 | 4 | 0 | 0 | 0 |
 | `iec_60909_0.voltage_factor_c` | 6 | 2 | 0 | 0 | 0 |
-| `iec_60364_5_52.ampacity_pvc_2_loaded` | 182 | 0 | 15 | 0 | 27 |
-| `iec_60364_5_52.ampacity_xlpe_2_loaded` | 182 | 0 | 15 | 0 | 27 |
-| `iec_60364_5_52.ampacity_pvc_3_loaded` | 189 | 0 | 8 | 0 | 27 |
-| `iec_60364_5_52.ampacity_xlpe_3_loaded` | 182 | 0 | 15 | 0 | 27 |
+| `iec_60364_5_52.ampacity_pvc_2_loaded` | 187 | 0 | 0 | 10 | 27 |
+| `iec_60364_5_52.ampacity_xlpe_2_loaded` | 187 | 0 | 0 | 10 | 27 |
+| `iec_60364_5_52.ampacity_pvc_3_loaded` | 213 | 0 | 0 | 0 | 11 |
+| `iec_60364_5_52.ampacity_xlpe_3_loaded` | 187 | 0 | 0 | 10 | 27 |
 | `iec_60364_5_52.harmonic_reduction` | 4 | 0 | 0 | 0 | 4 |
 | `nec.ampacity_raceway` | 161 | 4 | 0 | 0 | 3 |
 | `nec.ambient_correction` | 36 | 0 | 0 | 3 | 9 |
 | `nec.adjustment_factors` | 6 | 0 | 0 | 0 | 0 |
-| `nf_c_15_100.dwelling_min_section` | 9 | 0 | 4 | 0 | 0 |
-| `nf_c_15_100.dwelling_max_breaker` | 9 | 0 | 4 | 0 | 0 |
-| `nf_c_15_100.dwelling_max_points` | 3 | 0 | 1 | 0 | 9 |
-| `iec_60364_5_52.ampacity_pvc_methods_efg` | 182 | 0 | 2 | 0 | 82 |
-| `iec_60364_5_52.ampacity_xlpe_methods_efg` | 182 | 0 | 2 | 0 | 82 |
+| `nf_c_15_100.dwelling_min_section` | 13 | 0 | 0 | 0 | 0 |
+| `nf_c_15_100.dwelling_max_breaker` | 13 | 0 | 0 | 0 | 0 |
+| `nf_c_15_100.dwelling_max_points` | 4 | 0 | 0 | 0 | 9 |
+| `iec_60364_5_52.ampacity_pvc_methods_efg` | 184 | 0 | 0 | 0 | 82 |
+| `iec_60364_5_52.ampacity_xlpe_methods_efg` | 184 | 0 | 0 | 0 | 82 |
 | `iec_60364_5_52.soil_resistivity_correction` | 14 | 0 | 0 | 0 | 0 |
 | `iec_60364_5_52.grouping_in_air` | 60 | 0 | 0 | 0 | 0 |
 | `iec_60364_5_52.grouping_buried_direct` | 54 | 1 | 0 | 0 | 0 |
-| `iec_60364_5_52.grouping_buried_ducts` | 88 | 0 | 0 | 64 | 0 |
+| `iec_60364_5_52.grouping_buried_ducts` | 142 | 0 | 1 | 9 | 0 |
 | `iec_60364_5_52.voltage_drop_limits` | 4 | 0 | 0 | 0 | 0 |
 | `iec_60364_5_52.voltage_drop_resistivity` | 2 | 0 | 0 | 0 | 0 |
 | `iec_60228.conductor_resistance` | 34 | 0 | 0 | 4 | 0 |
@@ -56,68 +56,42 @@ Every value is **computed and cross-checked, pending comparison with the officia
 
 ## `iec_60364_5_52.ampacity_pvc_2_loaded`
 
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 14.5
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 20
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 26
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 36
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 48
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 14.5
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 20
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 25
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 33
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 44
-- **disputed** (installation_method = B1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 60
-- **disputed** (installation_method = B2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 54
-- **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 66
-- **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 61
-- **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 63
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 14.5)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 20)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 26)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 36)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 48)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 14.5)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 20)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 25)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 33)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 44)
 
 ## `iec_60364_5_52.ampacity_xlpe_2_loaded`
 
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 20
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 27
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 35
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 48
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 64
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 19.5
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 26
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 33
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 45
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 60
-- **disputed** (installation_method = B1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 79
-- **disputed** (installation_method = B2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 72
-- **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 84
-- **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 71
-- **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
-
-## `iec_60364_5_52.ampacity_pvc_3_loaded`
-
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 14
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 18.5
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 24
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 32
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 13.5
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 17.5
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 23
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 31
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 20)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 27)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 35)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 48)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 64)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 19.5)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 26)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 33)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 45)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 60)
 
 ## `iec_60364_5_52.ampacity_xlpe_3_loaded`
 
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 19
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 25
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 32
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 44
-- **disputed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 58
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 18
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 24
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 31
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 41
-- **disputed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 55
-- **disputed** (installation_method = B1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 71
-- **disputed** (installation_method = B2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
-- **disputed** (installation_method = C, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 76
-- **disputed** (installation_method = D1, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 59
-- **disputed** (installation_method = D2, conductor_material = aluminium, cross_section = 16): consensus; observations: prysmian_asean_lv_electrical: empty; eupen_lv_2022: 64
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 19)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 25)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 32)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 44)
+- **unconfirmed** (installation_method = A1, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 58)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 2.5): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 18)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 4): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 24)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 6): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 31)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 10): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 41)
+- **unconfirmed** (installation_method = A2, conductor_material = aluminium, cross_section = 16): consensus; only 1 source(s) give this cell (abb_electrical_devices_2004: 55)
 
 ## `nec.ampacity_raceway`
 
@@ -132,104 +106,22 @@ Every value is **computed and cross-checked, pending comparison with the officia
 - **unconfirmed** (temperature_rating = 90, ambient_upper_c = 65): computed 0.6455 (rounded 0.65); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.65)
 - **unconfirmed** (temperature_rating = 90, ambient_upper_c = 75): computed 0.5000 (rounded 0.5); only 1 source(s) give this cell (elliott_nec_2020_ambient: 0.5)
 
-## `nf_c_15_100.dwelling_min_section`
-
-- **disputed** (circuit_type = ventilation (VMC)): consensus; observations: nexans_sections_calibres: 1.5; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = non-instantaneous water heater): consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = cooking hob or cooker, three-phase): consensus; observations: nexans_sections_calibres: 2.5; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = electric vehicle charging point 32 A): consensus; observations: nexans_sections_calibres: 10; legrand_infographie_nfc15100: empty
-
-## `nf_c_15_100.dwelling_max_breaker`
-
-- **disputed** (circuit_type = ventilation (VMC)): consensus; observations: nexans_sections_calibres: 2; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = non-instantaneous water heater): consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = cooking hob or cooker, three-phase): consensus; observations: nexans_sections_calibres: 20; legrand_infographie_nfc15100: empty
-- **disputed** (circuit_type = electric vehicle charging point 32 A): consensus; observations: nexans_sections_calibres: 40; legrand_infographie_nfc15100: empty
-
-## `nf_c_15_100.dwelling_max_points`
-
-- **disputed** (circuit_type = lighting): consensus; observations: nexans_sections_calibres: empty; legrand_infographie_nfc15100: 8
-
-## `iec_60364_5_52.ampacity_pvc_methods_efg`
-
-- **disputed** (arrangement = E: multi-core, 2 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 73; prysmian_asean_lv_electrical: empty
-- **disputed** (arrangement = E: multi-core, 3 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 61; prysmian_asean_lv_electrical: empty
-
-## `iec_60364_5_52.ampacity_xlpe_methods_efg`
-
-- **disputed** (arrangement = E: multi-core, 2 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 91; prysmian_asean_lv_electrical: empty
-- **disputed** (arrangement = E: multi-core, 3 loaded conductors, conductor_material = aluminium, cross_section = 16): consensus; observations: eupen_lv_2022: 77; prysmian_asean_lv_electrical: empty
-
 ## `iec_60364_5_52.grouping_buried_direct`
 
 - **ruled 0.68** (number_of_circuits = 16, spacing = 0.5 m) by Claude (Anthropic), on delegation from MOUHAMED (project owner) on 2026-12-20, rule: Coquille manifeste écartée (obvious misprint set aside). Three sources give 0.68: Eupen, Prysmian and Siemens (SIMARIS technical paper, Tab. A.6). Schneider's 0.38 breaks its own column, which must decrease steadily with the number of circuits (0.71 at 12, 0.66 at 20), and it equals the 'one cable diameter' value of the same row (0.38): a value copied from the neighbouring column, not a disagreement. Settled: disputed: consensus; observations: eupen_lv_2022: 0.68; prysmian_asean_lv_electrical: 0.68; schneider_eig_cable_sizing: 0.38; siemens_simaris_burying: 0.68. **Validated by M R AKAKPO (Ingénieur en Génie Electrique) on 2026-12-20.**
 
 ## `iec_60364_5_52.grouping_buried_ducts`
 
-- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)
-- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
-- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.76)
-- **unconfirmed** (number_of_circuits = 10, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)
 - **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.45)
-- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.59)
-- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
-- **unconfirmed** (number_of_circuits = 10, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
-- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.47)
-- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
-- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.75)
-- **unconfirmed** (number_of_circuits = 11, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.86)
 - **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.43)
-- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.57)
-- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
-- **unconfirmed** (number_of_circuits = 11, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
-- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.44)
-- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
-- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.73)
-- **unconfirmed** (number_of_circuits = 13, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.85)
 - **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.39)
-- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.54)
-- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
-- **unconfirmed** (number_of_circuits = 13, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
-- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.42)
-- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
-- **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
 - **unconfirmed** (number_of_circuits = 14, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
 - **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)
-- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.53)
-- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.68)
-- **unconfirmed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
-- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.41)
-- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)
-- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.72)
-- **unconfirmed** (number_of_circuits = 15, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.84)
+- **disputed** (number_of_circuits = 14, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; observations: eupen_lv_2022: 0.83; siemens_simaris_burying: 0.84
 - **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)
-- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.52)
-- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.67)
-- **unconfirmed** (number_of_circuits = 15, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
-- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.38)
-- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
-- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
-- **unconfirmed** (number_of_circuits = 17, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
 - **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.33)
-- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.5)
-- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
-- **unconfirmed** (number_of_circuits = 17, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
-- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.37)
-- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
-- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.7)
-- **unconfirmed** (number_of_circuits = 18, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.83)
 - **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.31)
-- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.49)
-- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.65)
-- **unconfirmed** (number_of_circuits = 18, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
-- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.35)
-- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)
-- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.69)
-- **unconfirmed** (number_of_circuits = 19, spacing = multi-core cables, one per duct: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
 - **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: ducts touching): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.3)
-- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 0.25 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.48)
-- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 0.5 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.64)
-- **unconfirmed** (number_of_circuits = 19, spacing = single-core cables, non-magnetic ducts: 1.0 m): consensus; only 1 source(s) give this cell (eupen_lv_2022: 0.82)
 
 ## `iec_60228.conductor_resistance`
 
@@ -389,11 +281,14 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `mikeholt_nec_2026_310_16`: Mike Holt Enterprises, *Commentary on Table 310.16, 2026 National Electrical Code (1st printing)* (NEC 2026), Table 310.16, 16 AWG to 500 kcmil. <https://www.mikeholt.com/instructor2/img/product/pdf/1769017155.pdf>
 - `mdp_electrical_310_16`: MDP Electrical, *Table 310.16 Ampacities of Insulated Conductors* (online, undated), Table 310.16, up to 750 kcmil. <https://s3.amazonaws.com/mdpelectrical.com/tables/table310-16.html>
 - `inchcalculator_ampacity`: Inch Calculator, *Wire Ampacity Calculator (table from NEC Table 310.16)* (online, undated), Table 310.16 reproduced under the calculator. <https://www.inchcalculator.com/wire-ampacity-calculator/>
-- `siemens_simaris_burying`: Siemens, *Cable sizing with SIMARIS design for cable burying (technical paper 12)* (online, undated), Tab. A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20. <https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/12-cable-sizing-with-simaris-design-for-cable-burying.pdf>
+- `siemens_simaris_burying`: Siemens, *Cable sizing with SIMARIS design for cable burying (technical paper 12)* (online, undated), Tab. A.1 and A.2 (aluminium up to 16 mm², methods D1 and D2), A.5 (buried ducts) and A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20. <https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/12-cable-sizing-with-simaris-design-for-cable-burying.pdf>
 - `border_states_nec_1996`: Border States, *Allowable Ampacities of Insulated Conductors* (NEC 1996), Table 310-16, reproduced from NEC 1996. <https://solutions.borderstates.com/resources/allowable-ampacities-insulated-conductors/>
 - `schneider_nec_2017_ampacity`: Schneider Electric, *Conductor Ampacity Based on the 2017 National Electrical Code (data bulletin)* (NEC 2017), NEC 2017 Table 310.15(B)(16). <https://productinfo.se.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/ConductorAmpacityBasedOnThe2017Nati-F20AB318>
 - `nexans_sections_calibres`: Nexans France, *Tableau section et calibres (NF C 15-100)* (file dated 2022-03), single-page table of circuits, sections and maximum breaker ratings. <https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf>
 - `legrand_infographie_nfc15100`: Legrand France, *Infographie norme NF C 15-100 (grand public)* (online, undated), room-by-room slides: circuits, sections, breakers, number of points. <https://assets.legrand.com/editorial/legrandfr/normes/infographie-norme-nfc15100-grand-public.pdf>
+- `hager_guide_nfc15100_2024`: Hager France, *Installation électrique dans l'habitat, guide réglementaire et normatif* (NF C 15-100 2024 update), p. 24 (sections and breakers), p. 20 (lighting points). <https://assets.sc.hager.com/fr/-/media/project/hagerdeep/france/hager/b2b-france/documentation/docs-solutions/hager_guide-nf-c-15-100_qzd218.pdf>
+- `abb_france_guide_nfc15100_2025`: ABB France, *Guide normatif, norme NF C 15-100* (January 2025), p. 13 (sections and breakers), p. 24 (lighting points). <https://media.adeo.com/media/4846409/media.pdf>
+- `ffie_guide_t10_logement`: FFIE, *Guide pratique, nouvelles dispositions logement selon la NF C 15-100* (online, undated), sheet 5 (lighting points), sheet 8 (sections and breakers). <https://www.perrin-electric.fr/upload/kcfinder/files/Guide_T10_Nouvelles_dispositions_logement.pdf>
 - `schneider_eig_neutral_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), Sizing the neutral conductor* (online, undated), Figure G67 (citing IEC 60364-5-52 Table E.52.1). <https://www.electrical-installation.org/enwiki/Sizing_the_neutral_conductor>
 - `baggini_neutral_sizing`: Angelo Baggini, University of Bergamo (Leonardo Energy), *Neutral sizing in harmonic rich installations* (online, undated), slide on reduction factors for four-core and five-core cables (citing IEC 60364-5-52 Annex D, 2001 edition, same values). <https://www.slideshare.net/slideshow/neutral-sizing-power-cable/150038938>
 - `schneider_eig_cable_sizing`: Schneider Electric, *Electrical Installation Guide (wiki), General method for cable sizing* (online, undated), Figures G12 and G13 (citing IEC 60364-5-52 Tables B.52.14 and B.52.15). <https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing>
@@ -412,7 +307,7 @@ Assumptions: Trefoil touching: the catalogue gives trefoil group factors but doe
 - `buyawg_thermal_resistivity`: buyawg.com, *Appendix: thermal resistivity of materials (IEC 60287 values)* (online, undated), PVC up to 3 kV 5.0, XLPE 3.5 K·m/W. <https://www.buyawg.com/item/tegories-appendix-thermal-resistivity-of-materials/vity-of-materials-thermal-resistivity-of-materials/23650>
 - `lindstrom_kth_2011`: KTH Royal Institute of Technology, *L. Lindström, Evaluating impact on ampacity according to IEC-60287 (master thesis)* (November 2011), Eqs. 4.2-4.3, skin and proximity effect formulas. <https://www.diva-portal.org/smash/get/diva2:511556/fulltext01.pdf>
 - `karlstrand_jicable_2023`: Jicable'23, *J. Karlstrand, M. Hatlo, M. Hovde, Evaluation of thermal resistances T3 and T4 for touching formations in IEC 60287-2-1, paper P3-5* (June 2023), Eqs. 2 and 4 (trefoil T4 with δ = 0.630, T3 factor 1.6). <https://usercontent.one/wp/www.cablegrid.com/wp-content/uploads/2024/10/2023-P3-5.pdf>
-- `abb_electrical_devices_2004`: ABB SACE, *Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)* (2nd edition, 2004), Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (method A-B-C), p. 38 of the handbook (methods A1 and A2 read). <https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf>
+- `abb_electrical_devices_2004`: ABB SACE, *Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)* (2nd edition, 2004), Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (methods A-B-C-E), pp. 38 to 40 of the handbook. <https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf>
 - `bicc_power_cables_2025`: BICC (Egypt), *Power Cables Catalogue 2025* (June 2025), p. 67, Stranded Copper Single Core XLPE Insulated 0.6/1 kV; conditions p. 21 and p. 67. <https://bicccables.com/wp-content/uploads/2025/07/Power-Cable-EN-Catalogue_June25_digital.pdf>
 - `alfanar_lv_power_cables`: alfanar, *Low Voltage Power and Control Cables Technical Catalogue* (online, undated), p. 38 (Cu/XLPE/PVC single core) and p. 40 (Al/XLPE/PVC single core), with their laying conditions. <https://media.alfanar.com/catalogs/cables_wires/LV_power_cables.pdf>
 - `prysmian_asean_lv_electrical`: Prysmian Group (ASEAN), *Electrical Information for Low Voltage Cables* (file dated 2024-12-18), Tables 2.5 to 2.7 (factors), 3.1 to 3.7 (methods A1 to D2, pp. 20-26) and 3.9 to 3.11 (methods E, F, G, pp. 28-33), non-armoured cables. <https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf>
