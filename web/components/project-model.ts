@@ -119,6 +119,7 @@ export type Supply = {
   ra_ohm: number | null;
   target_pf?: number | null;
   generator?: GeneratorData | null; // backup supply
+  ups?: UpsData | null; // inverter-fed board
   standard?: ProjectStandard; // absent: IEC 60364
   transformers?: number; // identical units in parallel (absent: 1)
   transformers_min?: number | null; // fewest left in service (null: all)
@@ -129,6 +130,11 @@ export type ProjectStandard = "iec" | "nf_c_15_100";
 /** Backup generator set, from its data sheet: the sustained short-circuit
  * current is entered as a multiple of its rated current (excitation system). */
 export type GeneratorData = { board: string; kva: number; ik_multiple: number; xd_percent: number | null };
+
+/** UPS on battery, from its data sheet: the inverter's fault current limit as
+ * a multiple of its rated current, and how long it holds it. Nothing assumed:
+ * the UPS is sent to the engine only once its power and limit are given. */
+export type UpsData = { board: string; kva: number | null; ik_multiple: number | null; hold_ms: number | null };
 
 /** Nominal LV voltage the engine works with (Supply.nominal_voltage_v). */
 export const NOMINAL_LV_V = 400;
@@ -176,6 +182,7 @@ export type ElementResult = {
   arc_flash?: ArcFlashResult | null; // boards
   arc_flash_refused?: string | null;
   backup_ik3_min_a?: number | null;
+  ups_ik_min_a?: number | null;
   checks: Check[];
   corrections: { key: string; params: Record<string, string> }[];
   unchecked: string[];
@@ -436,6 +443,15 @@ export function payload(state: ProjectState) {
     rcd_residual_current_a: s.earthing === "TT" && s.rcd_ma ? s.rcd_ma / 1000 : null,
     earth_resistance_ohm: s.earthing === "TT" ? s.ra_ohm : null,
     target_power_factor: s.target_pf ?? null,
+    ups:
+      s.ups && s.ups.kva && s.ups.ik_multiple && nameOf.get(s.ups.board)
+        ? {
+            board: nameOf.get(s.ups.board),
+            rated_power_va: s.ups.kva * 1000,
+            sc_current_a: (s.ups.ik_multiple * s.ups.kva * 1000) / (Math.sqrt(3) * NOMINAL_LV_V),
+            sc_duration_ms: s.ups.hold_ms,
+          }
+        : null,
     standard: s.standard ?? "iec",
     transformers: s.transformers ?? 1,
     transformers_min_in_service: (s.transformers ?? 1) > 1 ? (s.transformers_min ?? null) : null,
