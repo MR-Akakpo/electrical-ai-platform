@@ -8,6 +8,7 @@ from elec_engine.reports.guided import (
     GuidedResult,
     Known,
     Needs,
+    Origin,
     Place,
     Receiver,
     size_circuit,
@@ -165,6 +166,46 @@ def test_every_place_and_supply_works() -> None:
                     circuits_together=together,
                 )
                 assert result.compliant
+
+
+def test_breaking_capacity_from_the_transformer() -> None:
+    # 400 kVA, 4 %, 400 V, no loss, no network impedance: X = 16 mΩ, and
+    # KT = 0.95 · 1.1 / (1 + 0.6 · 0.04) = 1.0205. Ik = 1.1 · 400 / (√3 · 16.33 mΩ) = 15.56 kA.
+    result = solve(origin=Origin.TRANSFORMER, transformer_kva=400, phases=3, voltage_v=400.0)
+    assert result.short_circuit is not None
+    assert result.short_circuit.value == pytest.approx(15.56, abs=0.02)
+    assert result.breaking_capacity_ka == 20
+    assert "breaking_capacity" not in result.unchecked
+    assert "sc_at_transformer" in keys(result.assumptions)
+    # the same board seen from a single-phase circuit
+    single = solve(origin=Origin.TRANSFORMER, transformer_kva=400, voltage_v=400 / math.sqrt(3))
+    assert single.short_circuit is not None
+    assert single.short_circuit.value == pytest.approx(result.short_circuit.value)
+
+
+def test_cable_alone_bounds_every_transformer() -> None:
+    cable = {"incoming_length_m": 30, "incoming_section_mm2": 16}
+    bound = solve(origin=Origin.GRID, **cable).short_circuit
+    assert bound is not None
+    # |Z| = 30 · (1.15 ; 0.08) mΩ = 34.6 mΩ, U = 398.4 V
+    assert bound.value == pytest.approx(1.1 * 230 / 34.58, rel=1e-3)
+    for kva in (50, 400, 2500):
+        real = solve(origin=Origin.TRANSFORMER, transformer_kva=kva, **cable).short_circuit
+        assert real is not None and real.value < bound.value
+
+
+def test_marked_breaker_is_checked() -> None:
+    weak = solve(origin=Origin.KNOWN, short_circuit_ka=7, breaker_capacity_ka=6)
+    assert not weak.compliant and weak.breaking_capacity_ka == 10
+    assert solve(origin=Origin.KNOWN, short_circuit_ka=6, breaker_capacity_ka=6).compliant
+    assert solve(origin=Origin.KNOWN, short_circuit_ka=31.2).breaking_capacity_ka == 32
+
+
+@pytest.mark.parametrize("origin", [Origin.UNKNOWN, Origin.GRID, Origin.TRANSFORMER, Origin.KNOWN])
+def test_breaking_capacity_is_never_guessed(origin: Origin) -> None:
+    result = solve(origin=origin, breaker_capacity_ka=6)
+    assert result.short_circuit is None and result.breaking_capacity_ka is None
+    assert "breaking_capacity" in result.unchecked
 
 
 def test_above_125_a_adjustable_breaker() -> None:

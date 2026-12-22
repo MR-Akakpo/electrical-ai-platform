@@ -54,7 +54,8 @@ niveau. Deux écrans ne demandent aucune connaissance préalable :
 
 - **J'ai une charge** : une seule donnée de l'appareil suffit (courant, puissance
   active, puissance apparente ou puissance utile), puis l'alimentation, la
-  longueur et la pose du câble en langage courant. Résultat : câble, disjoncteur,
+  longueur, la pose du câble et l'origine de l'électricité en langage courant. Résultat : câble, disjoncteur et son
+  pouvoir de coupure (ou celui d'un disjoncteur déjà en place, contrôlé),
   chute de tension, longueur maximale, raison de la section, comparaison avec les
   sections voisines et conseils. API : `POST /guided/circuit`.
 - **Solaire autonome** : la liste des appareils et l'ensoleillement du pire mois

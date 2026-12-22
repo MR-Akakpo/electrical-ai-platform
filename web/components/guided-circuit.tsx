@@ -19,7 +19,7 @@ import {
   type Source,
   type Traced,
 } from "@/components/guided-ui";
-import { ADVICE, ASSUMPTIONS, C, FAILED_CHECKS, KNOWN, NEEDS, PLACES, REASONS, RECEIVERS, UNCHECKED, UNITS, say } from "@/i18n/guided";
+import { ADVICE, ASSUMPTIONS, C, FAILED_CHECKS, KNOWN, NEEDS, ORIGINS, PLACES, REASONS, RECEIVERS, UNCHECKED, UNITS, say } from "@/i18n/guided";
 import type { Locale } from "@/i18n/messages";
 
 type Message = { key: string; params: Record<string, string>; sources: Source[] };
@@ -38,6 +38,8 @@ type Result = {
   drop_total_percent: number;
   drop_limit: Traced;
   max_length_m: number;
+  short_circuit: Traced | null;
+  breaking_capacity_ka: number | null;
   options: Option[];
   checks: { key: string; value: number; limit: number; compliant: boolean }[];
   assumptions: Message[];
@@ -47,6 +49,8 @@ type Result = {
   sources: Source[];
 };
 type Reply = { needs: Message | null; result: Result | null };
+
+const SECTIONS = [6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300];
 
 const INITIAL = {
   receiver: "other",
@@ -67,6 +71,13 @@ const INITIAL = {
   earthing: "unknown",
   upstream: "",
   dwelling: false,
+  origin: "unknown",
+  isc: "",
+  kva: "",
+  inLength: "",
+  inSection: "16",
+  inMaterial: "copper",
+  marked: "",
 };
 type Form = typeof INITIAL;
 
@@ -79,6 +90,13 @@ function request(f: Form): object | null {
   const upstream = parse(f.upstream) ?? 0;
   if (!value || !length || !voltage || !(value > 0 && length > 0 && voltage > 0)) return null;
   if ((pf !== null && !(pf > 0 && pf <= 1)) || (eta !== null && !(eta > 0 && eta <= 100)) || !(upstream >= 0 && upstream < 100)) return null;
+  // A figure of question 4 that is still being typed leaves that check open.
+  const positive = (text: string, max: number) => {
+    const n = parse(text);
+    return n !== null && n > 0 && n <= max ? n : null;
+  };
+  const incoming = f.origin === "grid" || f.origin === "transformer" ? positive(f.inLength, 10000) : null;
+  const marked = positive(f.marked, 200000);
   return {
     known: f.known,
     value: value * UNITS[f.unit].factor,
@@ -97,6 +115,13 @@ function request(f: Form): object | null {
     earthing: f.earthing,
     upstream_drop_percent: upstream,
     dwelling: f.dwelling,
+    origin: f.origin,
+    short_circuit_ka: f.origin === "known" ? positive(f.isc, 200) : null,
+    transformer_kva: f.origin === "transformer" ? positive(f.kva, 10000) : null,
+    incoming_length_m: incoming,
+    incoming_section_mm2: incoming === null ? null : Number(f.inSection),
+    incoming_material: f.inMaterial,
+    breaker_capacity_ka: marked === null ? null : marked / 1000,
   };
 }
 
@@ -111,11 +136,11 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
   const { answer, stale, retry } = useAnswer<Reply>(`${apiUrl}/guided/circuit`, request(form));
   const t = (text: Parameters<typeof say>[0], params?: Record<string, string>) => say(text, locale, params);
   const set = (change: Partial<Form>) => setForm((f) => ({ ...f, ...change }));
-  const text = (key: "value" | "length" | "voltage" | "pf" | "eta" | "upstream") => ({
+  const text = (key: "value" | "length" | "voltage" | "pf" | "eta" | "upstream" | "isc" | "kva" | "inLength" | "marked") => ({
     value: form[key],
     onChange: (v: string) => set({ [key]: v }),
   });
-  const select = (key: "ambient" | "together" | "material" | "insulation" | "supply" | "earthing") => ({
+  const select = (key: "ambient" | "together" | "material" | "insulation" | "supply" | "earthing" | "inSection") => ({
     value: form[key],
     onChange: (v: string) => set({ [key]: v }),
   });
@@ -181,6 +206,44 @@ export function GuidedCircuit({ apiUrl, locale }: { apiUrl: string; locale: Loca
             />
           </Question>
 
+          <Question n={4} title={t(C.q4)} help={t(C.q4help)}>
+            <Choice
+              legend={t(C.q4)}
+              value={form.origin}
+              onChange={(origin) => set({ origin, supply: origin === "transformer" ? "private" : "public" })}
+              options={Object.entries(ORIGINS).map(([value, o]) => ({ value, label: t(o.name), help: t(o.help) }))}
+            />
+            {form.origin !== "unknown" && (
+              <div className="g-fields">
+                {form.origin === "known" && <NumberField label={t(C.isc)} max={200} strict {...text("isc")} />}
+                {form.origin === "transformer" && <NumberField label={t(C.kva)} max={10000} strict {...text("kva")} />}
+                {form.origin !== "known" && (
+                  <>
+                    <NumberField
+                      label={form.origin === "transformer" ? `${t(C.inLength)}, ${t(C.optional)}` : t(C.inLength)}
+                      help={t(C.inHelp)}
+                      max={10000}
+                      strict
+                      {...text("inLength")}
+                    />
+                    <SelectField
+                      label={t(C.inSection)}
+                      {...select("inSection")}
+                      options={SECTIONS.filter((s) => form.inMaterial === "copper" || s >= 10).map((s) => [String(s), num(s, locale)])}
+                    />
+                    <SelectField
+                      label={t(C.inMaterial)}
+                      value={form.inMaterial}
+                      onChange={(m) => set({ inMaterial: m, inSection: m === "aluminium" && form.inSection === "6" ? "10" : form.inSection })}
+                      options={[["copper", t(C.copper)], ["aluminium", t(C.aluminium)]]}
+                    />
+                  </>
+                )}
+                <NumberField label={t(C.marked)} help={t(C.markedHelp)} max={200000} strict {...text("marked")} />
+              </div>
+            )}
+          </Question>
+
           <details className="g-question g-more">
             <summary>{t(C.more)}</summary>
             <div className="g-fields">
@@ -227,6 +290,7 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
   const three = form.phases === "3";
   const metal = t(form.material === "copper" ? C.copper : C.aluminium).toLowerCase();
   const main = cableName(three ? 4 : 2, r.section_mm2, r.pe_mm2, locale);
+  const verdict = !r.compliant ? "ko" : r.short_circuit ? "ok" : "warn";
   const failed = r.checks.filter((c) => !c.compliant);
   const advice = messages(r.advice, ADVICE);
   const unit = UNITS[form.unit].label;
@@ -241,6 +305,11 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
     ...(form.pf ? [`cos φ ${form.pf}`] : []),
     ...(form.eta ? [`η ${form.eta} %`] : []),
     ...(form.dwelling ? ["NF C 15-100"] : []),
+    ...(form.origin === "unknown" ? [] : [t(ORIGINS[form.origin].name)]),
+    ...(form.origin === "known" && form.isc ? [`${form.isc} kA`] : []),
+    ...(form.origin === "transformer" && form.kva ? [`${form.kva} kVA`] : []),
+    ...(form.origin !== "known" && form.origin !== "unknown" && form.inLength ? [`${form.inLength} m × ${form.inSection} mm²`] : []),
+    ...(form.marked ? [`${t(C.breaking)} : ${form.marked} A`] : []),
   ];
 
   return (
@@ -250,7 +319,7 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
       </p>
       <header className="g-result-head">
         <h3>{t(C.use)}</h3>
-        <span className={r.compliant ? "badge badge-ok" : "badge badge-ko"}>{t(r.compliant ? C.ok : C.ko)}</span>
+        <span className={`badge badge-${verdict}`}>{t({ ok: C.ok, warn: C.partial, ko: C.ko }[verdict])}</span>
       </header>
       {failed.map((c) => (
         <p key={c.key} className="g-problem">
@@ -267,6 +336,11 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
           label={t(C.breaker)}
           value={`${n(r.rating_a)} A`}
           note={r.curve ? t(C.curve, { c: r.curve }) : t(C.adjustable, { a: n(r.rating_a) })}
+        />
+        <Fact
+          label={t(C.breaking)}
+          value={r.breaking_capacity_ka === null ? t(C.breakingUnknown) : `≥ ${n(r.breaking_capacity_ka)} kA`}
+          note={r.short_circuit ? t(C.breakingNote, { x: n(r.short_circuit.value) }) : t(C.breakingAsk)}
         />
         <Fact label={t(C.drop)} value={`${n(r.drop_total_percent)} %`} note={t(C.dropLimit, { x: n(r.drop_limit.value) })} />
         <Fact label={t(C.maxLength)} value={`${n(Math.floor(r.max_length_m))} m`} note={t(C.yours, { x: n(parse(form.length) ?? 0) })} />
@@ -312,6 +386,7 @@ function CircuitResult({ r, form, locale }: { r: Result; form: Form; locale: Loc
           [t(C.current), r.current],
           [`${t(C.capacity)} (${t(C.method).toLowerCase()} ${r.method})`, r.capacity],
           [t(C.drop), r.drop],
+          ...(r.short_circuit ? [[t(C.breaking), r.short_circuit] as [string, Traced]] : []),
         ]}
       />
       <p className="g-notice">{t(C.notice)}</p>
