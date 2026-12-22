@@ -70,6 +70,8 @@ jobs:
         run: |
           az storage blob service-properties update --static-website \
             --index-document index.html --404-document 404.html --output none
-          az storage blob upload-batch --source site --destination '$web' --overwrite --output none
+          # no-cache: browsers keep the files but check that they are current.
+          az storage blob upload-batch --source site --destination '$web' --overwrite \
+            --content-cache-control no-cache --no-progress --output none
       - if: env.STATIC_WEB_APP != 'true' && env.STORAGE != 'true'
         run: echo "::notice::Site built, not deployed - no Azure secret yet (see docs/azure.md)"

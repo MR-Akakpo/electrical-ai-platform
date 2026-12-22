@@ -53,34 +53,47 @@ Au-delà, le plan gratuit ne facture pas de dépassement : il n'en propose pas.
 
 ## Si toutes les régions sont refusées (« policy », « RequestDisallowedByAzure »)
 
-Le site passe alors par un compte de stockage, disponible dans toutes les régions et payé
-sur le crédit. Dans Cloud Shell :
+C'est le cas du compte utilisé pour ce projet (constaté le 22 décembre 2026). Le site passe
+alors par un compte de stockage, payé sur le crédit. Ce bloc lit les régions autorisées, crée
+le compte, affiche l'adresse du site et envoie la chaîne de connexion à GitHub sans l'afficher
+(secret `AZURE_STORAGE_CONNECTION_STRING`). GitHub demande une connexion : ouvrir le lien
+proposé et saisir le code. Le relancer réutilise le compte déjà créé.
 
 ```bash
-G=rg-plateforme-be
-S=plateformebe$RANDOM$RANDOM
-az provider register -n Microsoft.Storage --wait
-REGIONS=$(az policy assignment list -o tsv \
-  --query "[].[parameters.allowedLocations.value, parameters.listOfAllowedLocations.value][][]")
-for R in ${REGIONS:-francecentral westeurope swedencentral italynorth spaincentral germanywestcentral}; do
-  echo "Essai : $R"
-  [ "$(az group exists -n $G)" = true ] || az group create -n $G -l $R -o none || continue
-  az storage account create -n $S -g $G -l $R --sku Standard_LRS --kind StorageV2 \
-    --min-tls-version TLS1_2 --allow-blob-public-access false -o none && break
-done
-az storage blob service-properties update --account-name $S --static-website \
-  --index-document index.html --404-document 404.html -o none
-az storage account show -n $S -g $G --query primaryEndpoints.web -o tsv
-az storage account show-connection-string -n $S -g $G --query connectionString -o tsv
+mettre_en_ligne() {
+  local G=rg-plateforme-be D=MR-Akakpo/electrical-ai-platform S REGIONS R CLE
+  az provider register -n Microsoft.Storage --wait
+  REGIONS=$(az policy assignment list -o tsv --query "[].[parameters.allowedLocations.value, parameters.listOfAllowedLocations.value][][]")
+  echo "Régions autorisées :" ${REGIONS:-non lues, essai des plus courantes}
+  S=$(az storage account list -g $G --query "[?starts_with(name,'plateformebe')].name | [0]" -o tsv)
+  if [ -z "$S" ]; then
+    for R in ${REGIONS:-francecentral swedencentral italynorth spaincentral germanywestcentral norwayeast uksouth switzerlandnorth polandcentral eastus westus3 canadacentral southafricanorth uaenorth}; do
+      echo "Essai : $R"
+      S=plateformebe$RANDOM$RANDOM
+      az storage account create -n $S -g $G -l $R --sku Standard_LRS --kind StorageV2 --min-tls-version TLS1_2 --allow-blob-public-access false -o none && break
+      S=
+    done
+  fi
+  [ -n "$S" ] || { echo "ÉCHEC : toutes les régions sont refusées."; return 1; }
+  CLE=$(az storage account show-connection-string -n $S -g $G --query connectionString -o tsv)
+  az storage blob service-properties update --connection-string "$CLE" --static-website --index-document index.html --404-document 404.html -o none || return 1
+  echo "ADRESSE DU SITE : $(az storage account show -n $S -g $G --query primaryEndpoints.web -o tsv)"
+  gh auth status >/dev/null 2>&1 || gh auth login -h github.com -p https -w || return 1
+  printf %s "$CLE" | gh secret set AZURE_STORAGE_CONNECTION_STRING -R $D && echo "TERMINÉ : fusionnez la PR 23."
+}
+mettre_en_ligne
 ```
 
-L'avant-dernière ligne affichée est l'adresse du site. La dernière est la chaîne de connexion :
-la coller dans le secret GitHub `AZURE_STORAGE_CONNECTION_STRING`, et nulle part ailleurs (elle
-donne accès au compte de stockage). Relancer ensuite le workflow « Azure ».
+Fusionner ensuite dans `main`, ou relancer le workflow « Azure ».
+
+Coût : quelques centimes par mois au plus tant que le trafic sortant reste sous 100 Go, la
+part gratuite d'Azure (environ 2 700 premières visites). Au-delà, de 0,087 à 0,12 $ par Go
+selon la région. Fixer une alerte de budget dans le portail si le site devient public.
 
 ## Sources
 
 - [Offre Azure for Students](https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p)
   et sa [FAQ](https://azure.microsoft.com/en-us/free/free-account-students-faq/)
 - [Quotas de Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/quotas)
+- [Prix du trafic sortant](https://azure.microsoft.com/en-us/pricing/details/bandwidth/)
 - [Refus de région sur un compte étudiant](https://learn.microsoft.com/en-us/answers/questions/5657990/deployment-of-static-web-app-fails-with-policy-vio)
