@@ -53,7 +53,11 @@ Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && np
 Le dossier `preview/` produit une version faite uniquement de fichiers statiques :
 le moteur Python et l'API tournent dans le navigateur du visiteur (Pyodide). Rien
 n'est envoyé à un serveur, et n'importe quel hébergement de fichiers convient.
-Le premier chargement est plus long, le temps de recevoir le moteur.
+Le premier chargement reçoit environ 12 Mo : le moteur, compressé et déjà compilé par
+`preview/bundle.mjs`. Pendant ce temps, les exemples de la page s'affichent avec des
+réponses calculées à la construction (`preview/first-answers.mjs`).
+
+Il faut Node.js, pip et Chrome (ou `CHROME_PATH`).
 
 ```bash
 (cd web && npm ci) && (cd preview && npm ci --ignore-scripts)

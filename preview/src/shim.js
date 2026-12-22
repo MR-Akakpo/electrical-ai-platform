@@ -4,19 +4,19 @@
   const API = "https://moteur.local";
   const TEXT = {
     fr: {
-      loading: "Chargement du moteur de calcul",
+      loading: "Préparation du moteur de calcul",
       starting: "Démarrage du moteur de calcul…",
       failed: "Le moteur de calcul n'a pas pu démarrer. Rechargez la page, de préférence dans une version récente de Chrome, Edge, Firefox ou Safari.",
       print: "L'impression et l'export PDF ne sont pas possibles dans cet aperçu.",
     },
     en: {
-      loading: "Loading the calculation engine",
+      loading: "Preparing the calculation engine",
       starting: "Starting the calculation engine…",
       failed: "The calculation engine could not start. Reload the page, preferably in a recent Chrome, Edge, Firefox or Safari.",
       print: "Printing and PDF export are not available in this preview.",
     },
     es: {
-      loading: "Cargando el motor de cálculo",
+      loading: "Preparando el motor de cálculo",
       starting: "Iniciando el motor de cálculo…",
       failed: "El motor de cálculo no pudo iniciarse. Recargue la página, preferiblemente en una versión reciente de Chrome, Edge, Firefox o Safari.",
       print: "La impresión y la exportación a PDF no están disponibles en esta vista previa.",
@@ -24,24 +24,28 @@
   };
   const text = () => TEXT[document.documentElement.lang] ?? TEXT.fr;
 
-  let bar;
+  // A discreet note in the corner: the page can be read and filled in meanwhile.
+  let note;
   function show(message, ratio) {
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.setAttribute("role", "status");
-      bar.className = "no-print";
-      bar.style.cssText =
-        "position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px 16px;color:#fff;" +
-        "background:#14304f;font:15px/1.4 system-ui,sans-serif;text-align:center";
-      document.documentElement.append(bar);
+    if (!note) {
+      note = document.createElement("div");
+      note.setAttribute("role", "status");
+      note.className = "no-print";
+      note.style.cssText =
+        "position:fixed;right:16px;bottom:16px;z-index:1000;max-width:min(360px,calc(100vw - 32px));" +
+        "padding:12px 16px;border-radius:10px;color:#fff;background:#13151b;" +
+        "font:500 14px/1.4 Archivo Variable,system-ui,sans-serif;box-shadow:0 6px 24px rgb(0 0 0/.25)";
+      note.append(document.createElement("span"), document.createElement("div"));
+      note.lastChild.style.cssText =
+        "height:3px;margin-top:8px;border-radius:2px;background:#9db0ff;transform-origin:left;transition:transform .2s";
+      document.documentElement.append(note);
     }
-    bar.hidden = false;
-    bar.textContent = message;
-    bar.style.backgroundImage =
-      ratio === undefined ? "none" : `linear-gradient(90deg,#1f6f5c ${ratio * 100}%,transparent 0)`;
+    note.hidden = false;
+    note.firstChild.textContent = message;
+    note.lastChild.hidden = ratio === undefined;
+    note.lastChild.style.transform = `scaleX(${ratio ?? 0})`;
   }
 
-  const worker = new Worker("./moteur/worker.mjs", { type: "module" });
   const pending = new Map();
   let failed = false;
   let nextId = 1;
@@ -53,16 +57,30 @@
     pending.clear();
   }
 
-  worker.onerror = fail;
-  worker.onmessage = ({ data }) => {
+  // Answers prepared at build time for what the page asks when it opens.
+  const first = fetch("./moteur/first-answers.json")
+    .then((response) => (response.ok ? response.json() : {}))
+    .catch(() => ({}));
+
+  // The engine is heavy: it starts once the page itself has arrived.
+  let worker;
+  const outbox = [];
+  const post = (message) => (worker ? worker.postMessage(message) : outbox.push(message));
+  function startWorker() {
+    worker = new Worker("./moteur/worker.mjs", { type: "module" });
+    worker.onerror = fail;
+    worker.onmessage = receive;
+    for (const message of outbox) worker.postMessage(message);
+  }
+  if (document.readyState === "complete") startWorker();
+  else window.addEventListener("load", startWorker, { once: true });
+
+  function receive({ data }) {
     if (data.type === "progress") {
-      const mb = (bytes) => (bytes / 1e6).toFixed(0);
-      if (data.received >= data.total) show(text().starting);
-      else {
-        show(`${text().loading} (${mb(data.received)} / ${mb(data.total)} Mo)`, data.received / data.total);
-      }
+      if (data.ratio >= 1) show(text().starting, 1);
+      else show(`${text().loading} : ${Math.floor(data.ratio * 100)} %`, data.ratio);
     } else if (data.type === "ready") {
-      if (bar) bar.hidden = true;
+      if (note) note.hidden = true;
     } else if (data.type === "failed") {
       console.error(data.message);
       fail();
@@ -74,40 +92,44 @@
         console.error(data.error);
         request.reject(new TypeError(data.error));
       } else {
-        request.resolve(
-          new Response(data.body, {
-            status: data.status,
-            headers: { "Content-Type": "application/json" },
-          }),
-        );
+        request.resolve(answer(data.status, data.body));
       }
     }
-  };
+  }
 
   const networkFetch = window.fetch.bind(window);
   window.fetch = (input, init = {}) => {
     const url = String(input?.url ?? input);
     if (!url.startsWith(API)) return networkFetch(input, init);
+    const message = {
+      id: nextId++,
+      method: init.method ?? "GET",
+      path: url.slice(API.length),
+      body: init.body ?? "",
+    };
+    return first.then((known) => {
+      const body = known[`${message.method} ${message.path} ${message.body}`];
+      init.signal?.throwIfAborted();
+      return body === undefined ? ask(message, init.signal) : answer(200, body);
+    });
+  };
+
+  const answer = (status, body) =>
+    new Response(body, { status, headers: { "Content-Type": "application/json" } });
+
+  function ask(message, signal) {
+    const { id } = message;
     return new Promise((resolve, reject) => {
-      const { signal } = init;
-      const aborted = () => new DOMException("Aborted", "AbortError");
       if (failed) return reject(new TypeError("engine unavailable"));
-      if (signal?.aborted) return reject(aborted());
-      const id = nextId++;
       pending.set(id, { resolve, reject });
       signal?.addEventListener("abort", () => {
         if (!pending.delete(id)) return;
-        worker.postMessage({ type: "cancel", id });
-        reject(aborted());
+        post({ type: "cancel", id });
+        reject(signal.reason);
       });
-      worker.postMessage({
-        id,
-        method: init.method ?? "GET",
-        path: url.slice(API.length),
-        body: init.body ?? "",
-      });
+      post(message);
     });
-  };
+  }
 
   // Inside a claude.ai preview, direct downloads and printing are blocked:
   // files go through the viewer's own save dialog, and printing says so.
@@ -138,6 +160,6 @@
   window.print = () => {
     if (!inViewer()) return print();
     show(text().print);
-    setTimeout(() => (bar.hidden = true), 6000);
+    setTimeout(() => (note.hidden = true), 6000);
   };
 })();
