@@ -49,7 +49,7 @@ function collect(data: unknown, locale: Locale, t: Messages) {
     } else if (typeof value === "number") {
       rows.push({ label: name, value: number(value, locale), refs: [] });
     } else if (typeof value === "string") {
-      if (name !== "markdown" && name !== "csv") rows.push({ label: name, value, refs: [] });
+      if (name !== "markdown" && name !== "csv") rows.push({ label: name, value: pick(VALUES[value], locale) ?? value, refs: [] });
     } else if (Array.isArray(value)) {
       value.forEach((item) => {
         if (Array.isArray(item) && item.length === 2) {

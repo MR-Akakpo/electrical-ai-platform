@@ -377,11 +377,49 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Domaine** : d'après l'OSHA (29 CFR 1926, sous-partie V, annexe E, tableau 3), la méthode
   de Lee est acceptable pour un arc à l'air libre jusqu'à 15 kV, et non pour un arc triphasé en
   enveloppe.
-  - Les arcs en enveloppe (tableaux, armoires) relèvent de l'IEEE 1584-2018. Ses coefficients ne
-    sont pas recoupés par deux sources gratuites : le moteur refuse ces cas au lieu de les
-    estimer.
+  - Les arcs en enveloppe (tableaux, armoires) relèvent de l'IEEE 1584-2018 : voir la section
+    suivante. La méthode de Lee continue de les refuser.
 - **Limite de la zone d'arc** : l'énergie seuil est saisie par le concepteur. Le moteur
   n'impose aucune valeur par défaut.
+
+## Arc électrique en armoire : modèle IEEE 1584-2018 (ajouté le 21/12/2026)
+
+- **Origine des coefficients, affichée dans chaque résultat** : ils ne viennent pas de la norme
+  elle-même (payante, non utilisée). Ce sont les transcriptions publiées par deux bibliothèques
+  libres indépendantes sous licence MIT :
+  - jgrimard/arc-flash-calculator, version 1.0.2 ;
+  - sramharack/OpenArcs (paquet arc_flash_studio).
+- **Recoupement des coefficients (tableaux 1, 3, 4, 5 et 7)** : 360 coefficients sur 363 sont
+  identiques dans les deux bibliothèques.
+- **Les 3 écarts** ont été tranchés par une troisième source indépendante : les 144 000
+  résultats de référence du tableur de calcul IEEE 1584-2018, publiés avec
+  arc-flash-calculator. Une seule lecture de chaque coefficient les reproduit, et c'est elle qui
+  est retenue :
+  - tableau 1, VCBB 600 V, k6 = −5,767·10⁻⁹ (OpenArcs : −5,567·10⁻⁹) ;
+  - tableau 1, VCBB 2 700 V, k3 = −0,0125 (OpenArcs : −0,01215) ;
+  - tableau 7, VCB peu profonde, b2 = −0,02556 (OpenArcs : −0,025556).
+- **Tableau 2 (variation du courant d'arc)** : seule OpenArcs le donne.
+  - Pour VCB, VCBB, HCB et VOA, il reproduit les courants d'arc réduits des 144 000 résultats de
+    référence à 10⁻¹⁵ près : deux sources concordent.
+  - Pour HOA, il ne les reproduit pas : les résultats de référence impliquent k6 = −0,1599 là où
+    OpenArcs donne −0,15999. Ce coefficient est contesté, donc **la configuration HOA est
+    refusée** (erreur 409) au lieu d'être estimée.
+- **Validation du calcul** : sur les 115 200 cas de référence hors HOA (576 000 valeurs :
+  Iarc, Iarc,min, énergie aux deux courants, distance de sécurité), l'écart relatif maximal est
+  de 7·10⁻¹⁵. Un échantillon de 1 000 cas est rejoué à chaque test. L'exemple de l'annexe D.1
+  (4,16 kV, 15 kA, VCB) est aussi retrouvé : Iarc = 12,979 kA, CF = 1,284, E = 12,152 J/cm².
+- **Domaine refusé hors limites du modèle** : 208 V à 15 kV ; Ibf de 0,5 à 106 kA jusqu'à
+  600 V, de 0,2 à 65 kA au-delà ; écart entre conducteurs de 6,35 à 76,2 mm jusqu'à 600 V, de
+  19,05 à 254 mm au-delà ; distance de travail d'au moins 305 mm.
+- **Données du concepteur, sans valeur par défaut** :
+  - la configuration des électrodes, l'écart et les dimensions de l'enveloppe ;
+  - les deux durées d'arc, lues sur la courbe de la protection, à Iarc et à Iarc,min.
+- **Cas dimensionnant** : le moteur retient l'énergie la plus élevée des deux cas. Sans la
+  durée à Iarc,min, le cas du courant réduit est signalé comme non vérifié, car une protection
+  plus lente à ce courant peut donner l'énergie la plus forte. Une durée de plus de 2 s est
+  signalée.
+- **Distance de sécurité** : calculée à 1,2 cal/cm² (5,0 J/cm²), seuil de la brûlure au second
+  degré, comme dans le modèle.
 
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 

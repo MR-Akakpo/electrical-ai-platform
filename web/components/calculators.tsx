@@ -177,7 +177,7 @@ function Result({
     return (
       <div className="result-row">
         <span>{label}</span>
-        <strong>{typeof data === "number" ? formatNumber(data, locale) : data}</strong>
+        <strong>{typeof data === "number" ? formatNumber(data, locale) : (pick(VALUES[data], locale) ?? data)}</strong>
       </div>
     );
   }

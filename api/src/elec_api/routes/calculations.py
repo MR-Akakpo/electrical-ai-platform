@@ -3,6 +3,7 @@ from typing import Any, Literal
 
 from elec_engine.calculations import SystemType, design_current, voltage_drop
 from elec_engine.calculations.arc_flash import lee_flash_boundary, lee_incident_energy
+from elec_engine.calculations.arc_flash_ieee1584 import Electrodes, Enclosure, ieee1584_arc_flash
 from elec_engine.calculations.compensation import (
     correction_effect,
     required_reactive_power,
@@ -798,6 +799,66 @@ def post_arc_flash(body: ArcFlashIn) -> ArcFlashOut:
             )
         )
     return ArcFlashOut(incident_energy=TracedOut.of(energy), flash_boundary=boundary)
+
+
+class ArcFlash1584In(BaseModel):
+    voltage_v: float = Field(ge=208, le=15_000)
+    bolted_fault_ka: float = Field(gt=0)
+    electrodes: Electrodes
+    gap_mm: float = Field(gt=0)
+    working_distance_mm: float = Field(gt=0)
+    arc_duration_ms: float = Field(gt=0)
+    reduced_arc_duration_ms: float | None = Field(default=None, gt=0)
+    enclosure_width_mm: float | None = Field(default=None, gt=0)
+    enclosure_height_mm: float | None = Field(default=None, gt=0)
+    enclosure_depth_mm: float | None = Field(default=None, gt=0)
+
+
+class ArcFlash1584Out(BaseModel):
+    incident_energy: TracedOut
+    flash_boundary: TracedOut
+    arcing_current: TracedOut
+    reduced_arcing_current: TracedOut
+    energy_at_arcing_current: TracedOut
+    energy_at_reduced_current: TracedOut | None
+    governing_case: Literal["arcing", "reduced"]
+    enclosure_factor: float
+    shallow_enclosure: bool
+    provenance: str
+    unchecked: list[str]
+
+
+@router.post("/arc-flash-ieee-1584")
+def post_arc_flash_1584(body: ArcFlash1584In) -> ArcFlash1584Out:
+    dims = (body.enclosure_width_mm, body.enclosure_height_mm, body.enclosure_depth_mm)
+    enclosure = None
+    if all(d is not None for d in dims):
+        width, height, depth = (float(d or 0) for d in dims)
+        enclosure = Enclosure(width, height, depth)
+    study = ieee1584_arc_flash(
+        body.voltage_v,
+        body.bolted_fault_ka,
+        body.gap_mm,
+        body.working_distance_mm,
+        body.electrodes,
+        body.arc_duration_ms,
+        body.reduced_arc_duration_ms,
+        enclosure,
+    )
+    reduced = study.energy_at_reduced_current
+    return ArcFlash1584Out(
+        incident_energy=TracedOut.of(study.incident_energy),
+        flash_boundary=TracedOut.of(study.flash_boundary),
+        arcing_current=TracedOut.of(study.arcing_current),
+        reduced_arcing_current=TracedOut.of(study.reduced_arcing_current),
+        energy_at_arcing_current=TracedOut.of(study.energy_at_arcing_current),
+        energy_at_reduced_current=TracedOut.of(reduced) if reduced else None,
+        governing_case="reduced" if study.governing_case == "reduced" else "arcing",
+        enclosure_factor=study.enclosure_factor,
+        shallow_enclosure=study.shallow_enclosure,
+        provenance=study.provenance,
+        unchecked=list(study.unchecked),
+    )
 
 
 class DwellingIn(BaseModel):

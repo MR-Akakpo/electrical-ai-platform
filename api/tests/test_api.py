@@ -480,3 +480,30 @@ def test_unknown_material_is_rejected_at_the_edge() -> None:
         "loaded_conductors": 3,
     }
     assert client.post("/calculations/iec/cable-section", json=body).status_code == 422
+
+
+def test_arc_flash_ieee_1584() -> None:
+    body = {
+        "voltage_v": 4160,
+        "bolted_fault_ka": 15,
+        "electrodes": "VCB",
+        "gap_mm": 104,
+        "working_distance_mm": 914.4,
+        "arc_duration_ms": 197,
+        "enclosure_width_mm": 762,
+        "enclosure_height_mm": 1143,
+        "enclosure_depth_mm": 762,
+    }
+    out = client.post("/calculations/arc-flash-ieee-1584", json=body).json()
+    assert abs(out["arcing_current"]["value"] - 12.979) < 0.001
+    assert abs(out["incident_energy"]["value"] * 4.184 - 12.152) < 0.001
+    assert out["energy_at_reduced_current"] is None
+    assert "not taken from the IEEE 1584-2018 standard" in out["provenance"]
+    assert (
+        client.post(
+            "/calculations/arc-flash-ieee-1584", json={**body, "electrodes": "HOA"}
+        ).status_code
+        == 409
+    )
+    no_box = {k: v for k, v in body.items() if not k.startswith("enclosure")}
+    assert client.post("/calculations/arc-flash-ieee-1584", json=no_box).status_code == 422
