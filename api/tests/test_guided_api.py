@@ -55,3 +55,12 @@ def test_off_grid() -> None:
     assert result["panels"] >= 1
     assert result["layout"]["max_voltage_v"] < 150
     assert client.post("/guided/off-grid", json={**body, "appliances": []}).status_code == 422
+
+
+def test_sunshine_of_a_town() -> None:
+    dakar = client.get("/guided/sunshine", params={"q": "dakar"}).json()[0]
+    assert dakar["country"] == "SN" and len(dakar["monthly"]) == 12
+    assert dakar["peak_sun_hours"] == min(dakar["monthly"])
+    assert [s["document"] for s in dakar["sources"]]
+    assert client.get("/guided/sunshine", params={"q": "d"}).json() == []
+    assert client.get("/guided/sunshine").status_code == 422

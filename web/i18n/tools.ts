@@ -134,6 +134,12 @@ export const FIELDS: Record<string, Text> = {
   working_distance_mm: ["Distance de travail (mm)", "Working distance (mm)", "Distancia de trabajo (mm)"],
 };
 
+/** Label of a form field, from its path in the request: the last named part. */
+export function fieldLabel(path: (string | number)[], locale: Locale): string {
+  const key = String(path.findLast((part) => typeof part === "string") ?? "");
+  return pick(FIELDS[key], locale) ?? key.replaceAll("_", " ");
+}
+
 /** Labels for common enum values. Values without a label are shown as the API gives them. */
 export const VALUES: Record<string, Text> = {
   VCB: ["VCB : conducteurs verticaux en armoire", "VCB: vertical conductors in a box", "VCB: conductores verticales en envolvente"],

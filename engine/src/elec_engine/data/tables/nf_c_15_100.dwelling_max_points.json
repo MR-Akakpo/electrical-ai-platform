@@ -32,7 +32,7 @@
   }
  ],
  "values": [
-  null,
+  8.0,
   8.0,
   12.0,
   6.0,
@@ -73,8 +73,8 @@
      "url": "https://home.nexans.fr/app/uploads/2022/03/Tableau-section-et-calibres.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 13,
-    "note": "Empty: the source does not state it."
+    "cells_compared": 12,
+    "note": "Empty: the source does not state it. Lighting points: not stated in this document, so not recorded as an empty cell."
    },
    {
     "source": {
@@ -88,17 +88,49 @@
     },
     "cells_compared": 13,
     "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table)."
+   },
+   {
+    "source": {
+     "id": "hager_guide_nfc15100_2024",
+     "publisher": "Hager France",
+     "title": "Installation électrique dans l'habitat, guide réglementaire et normatif",
+     "edition": "NF C 15-100 2024 update",
+     "locator": "p. 24 (sections and breakers), p. 20 (lighting points)",
+     "url": "https://assets.sc.hager.com/fr/-/media/project/hagerdeep/france/hager/b2b-france/documentation/docs-solutions/hager_guide-nf-c-15-100_qzd218.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 1,
+    "note": "Only cells missing from Nexans or Legrand are compared. VMC: 2 A, which the guide allows to raise to 16 A in special cases; the 32 A charging point breaker could not be read with certainty and is not used."
+   },
+   {
+    "source": {
+     "id": "abb_france_guide_nfc15100_2025",
+     "publisher": "ABB France",
+     "title": "Guide normatif, norme NF C 15-100",
+     "edition": "January 2025",
+     "locator": "p. 13 (sections and breakers), p. 24 (lighting points)",
+     "url": "https://media.adeo.com/media/4846409/media.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 1,
+    "note": "Only cells missing from Nexans or Legrand are compared. The VMC row could not be read with certainty and is not used."
+   },
+   {
+    "source": {
+     "id": "ffie_guide_t10_logement",
+     "publisher": "FFIE",
+     "title": "Guide pratique, nouvelles dispositions logement selon la NF C 15-100",
+     "edition": "online, undated",
+     "locator": "sheet 5 (lighting points), sheet 8 (sections and breakers)",
+     "url": "https://www.perrin-electric.fr/upload/kcfinder/files/Guide_T10_Nouvelles_dispositions_logement.pdf",
+     "accessed_on": "2026-12-22"
+    },
+    "cells_compared": 1,
+    "note": "Only cells missing from Nexans or Legrand are compared, where the guide states them explicitly."
    }
   ],
   "excluded_sources": [],
   "flags": [
-   {
-    "at": {
-     "circuit_type": "lighting"
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: nexans_sections_calibres: empty; legrand_infographie_nfc15100: 8"
-   },
    {
     "at": {
      "circuit_type": "dedicated appliance circuit (dishwasher, washing machine, dryer, oven, freezer)"

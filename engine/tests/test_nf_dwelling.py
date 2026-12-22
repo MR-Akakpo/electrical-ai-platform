@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import pytest
 
 from elec_engine.core.errors import DisputedNormativeDataError, InvalidInputError
@@ -16,11 +18,20 @@ def test_sockets_and_hob() -> None:
     assert not check_dwelling_circuit("cooking hob or cooker, single-phase", 4, 32).compliant
 
 
-def test_single_source_cells_are_refused() -> None:
+def test_circuits_confirmed_by_several_manufacturers() -> None:
+    assert check_dwelling_circuit("ventilation (VMC)", 1.5, 2).compliant
+    assert not check_dwelling_circuit("ventilation (VMC)", 1.5, 10).compliant
+    assert check_dwelling_circuit("non-instantaneous water heater", 2.5, 20).compliant
+    assert check_dwelling_circuit("cooking hob or cooker, three-phase", 2.5, 20).compliant
+    assert check_dwelling_circuit("electric vehicle charging point 32 A", 10, 40).compliant
+    assert check_dwelling_circuit("lighting", 1.5, 16, points=8).compliant
+    assert not check_dwelling_circuit("lighting", 1.5, 16, points=9).compliant
+
+
+def test_unconfirmed_cells_are_refused(unconfirm: Callable[[str, str], None]) -> None:
+    unconfirm("nf_c_15_100.dwelling_max_breaker", "ventilation (VMC)")
     with pytest.raises(DisputedNormativeDataError):
         check_dwelling_circuit("ventilation (VMC)", 1.5, 2)
-    with pytest.raises(DisputedNormativeDataError):
-        check_dwelling_circuit("lighting", 1.5, 16, points=6)  # 8 points: Legrand only
 
 
 def test_points_required_where_limited() -> None:
@@ -51,7 +62,10 @@ def test_nf_voltage_drop_matches_iec_limits() -> None:
     assert result.limit.value == 3
 
 
-def test_unconfirmed_points_limit_does_not_block_section_and_breaker() -> None:
+def test_unconfirmed_points_limit_does_not_block_section_and_breaker(
+    unconfirm: Callable[[str, str], None],
+) -> None:
+    unconfirm("nf_c_15_100.dwelling_max_points", "lighting")
     result = check_dwelling_circuit("lighting", 1.5, 20)
     assert not result.compliant  # 20 A > 16 A
     assert result.max_points is None

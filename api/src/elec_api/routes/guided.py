@@ -1,9 +1,10 @@
 """Guided sizing, for users who are not electrical designers: one circuit from a
 single figure of its load, and a stand-alone solar system from its appliances."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from elec_engine.calculations.off_grid import Appliance, DcCable, PanelSheet, size_off_grid
+from elec_engine.calculations.sunshine import find_cities, sunshine
 from elec_engine.core import Source
 from elec_engine.reports.guided import (
     GuidedRequest,
@@ -16,7 +17,7 @@ from elec_engine.reports.guided import (
     Receiver,
     size_circuit,
 )
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
 from elec_api.routes.calculations import Material, SourceOut, TracedOut
@@ -275,3 +276,34 @@ def post_off_grid(body: OffGridIn) -> OffGridOut:
         layout=layout,
         sources=_sources(s.sources),
     )
+
+
+class SunshineOut(BaseModel):
+    names: list[str]  # one for all, or French, English, Spanish and maybe the local one
+    country: str
+    latitude: float
+    longitude: float
+    tilt_deg: int
+    monthly: list[float]
+    worst_month: int
+    peak_sun_hours: float
+    sources: list[SourceOut]
+
+
+@router.get("/sunshine")
+def get_sunshine(q: Annotated[str, Query(max_length=80)]) -> list[SunshineOut]:
+    """Towns whose name matches, with the peak sun hours of their worst month."""
+    return [
+        SunshineOut(
+            names=list(s.city.names),
+            country=s.city.country,
+            latitude=s.city.latitude,
+            longitude=s.city.longitude,
+            tilt_deg=s.tilt_deg,
+            monthly=list(s.monthly),
+            worst_month=s.worst_month,
+            peak_sun_hours=s.peak_sun_hours,
+            sources=_sources(s.sources),
+        )
+        for s in map(sunshine, find_cities(q))
+    ]

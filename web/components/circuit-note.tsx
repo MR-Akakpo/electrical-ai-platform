@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 
+import { refusal } from "@/i18n/errors";
 import type { Locale, Messages } from "@/i18n/messages";
+import { fieldLabel } from "@/i18n/tools";
 
 type Check = { key: string; value: string; requirement: string; compliant: boolean };
 type Note = { cross_section_mm2: number; compliant: boolean; checks: Check[]; markdown: string };
@@ -110,8 +112,7 @@ export function CircuitNote({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
       });
       const payload = await response.json();
       if (!response.ok) {
-        const detail = typeof payload.detail === "string" ? payload.detail : c.invalid;
-        setError(`${c.refused} ${detail}`);
+        setError(`${c.refused} ${refusal(payload, locale, (path) => fieldLabel(path, locale)) ?? c.invalid}`);
       } else {
         setNote(payload as Note);
       }

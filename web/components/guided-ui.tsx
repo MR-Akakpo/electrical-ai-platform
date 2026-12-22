@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 
+import { Icon } from "@/components/icons";
 import { C, say } from "@/i18n/guided";
 import type { Locale } from "@/i18n/messages";
 
@@ -106,7 +107,7 @@ export function Choice({
   legend: string;
   value: string;
   onChange: (value: string) => void;
-  options: { value: string; label: string; help?: string }[];
+  options: { value: string; label: string; help?: string; icon?: string }[];
   compact?: boolean;
 }) {
   const name = useId();
@@ -117,8 +118,11 @@ export function Choice({
         {options.map((o) => (
           <label key={o.value} className={o.value === value ? "g-tile on" : "g-tile"}>
             <input type="radio" name={name} value={o.value} checked={o.value === value} onChange={() => onChange(o.value)} />
-            <span>{o.label}</span>
-            {o.help && <small>{o.help}</small>}
+            {o.icon && <Icon name={o.icon} />}
+            <span className="g-tile-text">
+              <span>{o.label}</span>
+              {o.help && <small>{o.help}</small>}
+            </span>
           </label>
         ))}
       </div>
@@ -142,9 +146,11 @@ export function Question({ n, title, help, children }: { n: number; title: strin
 
 export type Answer<T> = { state: "waiting" | "busy" | "offline" | "invalid" | "refused" } | { state: "done"; data: T };
 
+export type Reply<T> = { answer: Answer<T>; stale: boolean; retry: () => void };
+
 /** Posts the form each time it changes and settles; null: not enough answers yet.
  * The last result stays on screen (stale) while the next one is computed. */
-export function useAnswer<T>(url: string, body: object | null): { answer: Answer<T>; stale: boolean; retry: () => void } {
+export function useAnswer<T>(url: string, body: object | null): Reply<T> {
   const key = body ? JSON.stringify(body) : null;
   const [last, setLast] = useState<{ key: string; answer: Answer<T> } | null>(null);
   const [attempt, setAttempt] = useState(0);

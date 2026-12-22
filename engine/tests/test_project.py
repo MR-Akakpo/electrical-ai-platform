@@ -1,4 +1,5 @@
 import math
+from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
@@ -661,7 +662,10 @@ def test_dwelling_circuit_needs_nf_standard_and_a_known_type() -> None:
         design_project(project(standard="bs"))
 
 
-def test_nf_unconfirmed_dwelling_limit_is_reported_unchecked() -> None:
+def test_nf_unconfirmed_dwelling_limit_is_reported_unchecked(
+    unconfirm: Callable[[str, str], None],
+) -> None:
+    unconfirm("nf_c_15_100.dwelling_min_section", "electric vehicle charging point 32 A")
     ev = Load(
         "EV", "TD1", 7_000, 1.0, 1, 20, B1, dwelling_circuit="electric vehicle charging point 32 A"
     )

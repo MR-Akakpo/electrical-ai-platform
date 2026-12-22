@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import type { Locale, Messages } from "@/i18n/messages";
+import { Icon } from "@/components/icons";
 import { Report } from "@/components/report";
-import { CATEGORIES, FIELDS, RESULTS, TOOLS, VALUES, pick, type Tool } from "@/i18n/tools";
+import { refusal } from "@/i18n/errors";
+import { CATEGORIES, FIELDS, RESULTS, TOOLS, VALUES, fieldLabel, pick, type Tool } from "@/i18n/tools";
 
 // --- OpenAPI (only what the forms need) -------------------------------------
 
@@ -232,17 +234,12 @@ function Result({
   return null;
 }
 
-type Failure = { status: number; message: string };
-
-function errorMessage(detail: unknown): string {
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail)) {
-    return detail
-      .map((d: { loc?: (string | number)[]; msg?: string }) => `${(d.loc ?? []).slice(1).join(".")}: ${d.msg ?? ""}`)
-      .join(" ; ");
-  }
-  return JSON.stringify(detail);
+/** Lower case without accents, so that "energie" finds "énergie". */
+function plain(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
+
+type Failure = { status: number; message: string };
 
 // --- Component -------------------------------------------------------------------
 
@@ -255,6 +252,8 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
   const [sent, setSent] = useState<Record<string, unknown>>({});
   const [failure, setFailure] = useState<Failure | null>(null);
   const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState("");
+  const main = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch(`${apiUrl}/openapi.json`)
@@ -273,7 +272,17 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
   const tool = available.find((x) => x.path === path) ?? available[0];
   const fields = useMemo(() => (api && tool ? (fieldsOf(tool, api) ?? []) : []), [api, tool]);
 
+  const wanted = plain(query.trim());
+  const groups = (Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[])
+    .map((category) => ({
+      category,
+      items: available.filter((x) => x.category === category && plain(`${pick(x.name, locale)} ${pick(CATEGORIES[category], locale)}`).includes(wanted)),
+    }))
+    .filter((group) => group.items.length > 0);
+
   function choose(next: string) {
+    // On a narrow screen the form is below the list: bring it into view.
+    if (window.matchMedia("(max-width: 1000px)").matches) main.current?.scrollIntoView({ behavior: "smooth" });
     setPath(next);
     setValues({});
     setResult(null);
@@ -306,8 +315,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
       });
       const data: unknown = await response.json();
       if (!response.ok) {
-        const detail = (data as { detail?: unknown }).detail;
-        setFailure({ status: response.status, message: errorMessage(detail) });
+        setFailure({ status: response.status, message: refusal(data, locale, (path) => fieldLabel(path, locale)) ?? "" });
       } else {
         setSent(body);
         setResult(data);
@@ -326,35 +334,46 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
   };
 
   return (
-    <section className="card calculators">
-      <h2>{t.calculators.title}</h2>
-      <p>{t.calculators.intro}</p>
+    <section className="calculators">
+      <header className="calculators-head">
+        <h1>{t.calculators.title}</h1>
+        <p className="g-lead">{t.calculators.intro}</p>
+      </header>
       {unavailable && <p className="error">{t.apiUnavailable}</p>}
       {!api && !unavailable && <p>{t.loading}</p>}
       {tool && (
-        <>
-          <label className="tool-picker">
-            {t.calculators.choose}
-            <select value={tool.path} onChange={(e) => choose(e.target.value)}>
-              {(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map((category) => {
-                const items = available.filter((x) => x.category === category);
-                if (items.length === 0) return null;
-                return (
-                  <optgroup key={category} label={pick(CATEGORIES[category], locale)}>
-                    {items.map((x) => (
-                      <option key={x.path} value={x.path}>
-                        {pick(x.name, locale)}
-                      </option>
-                    ))}
-                  </optgroup>
-                );
-              })}
-            </select>
+        <nav className="tool-list no-print" aria-label={t.calculators.choose}>
+          <label className="tool-search">
+            <Icon name="search" size={18} />
+            <input type="search" value={query} placeholder={t.calculators.search} aria-label={t.calculators.search} onChange={(e) => setQuery(e.target.value)} />
           </label>
+          <div className="tool-groups">
+            {groups.map(({ category, items }) => (
+              <section key={category}>
+                <h2>{pick(CATEGORIES[category], locale)}</h2>
+                {items.map((x) => (
+                  <button key={x.path} type="button" aria-pressed={x.path === tool.path} onClick={() => choose(x.path)}>
+                    {pick(x.name, locale)}
+                  </button>
+                ))}
+              </section>
+            ))}
+            {groups.length === 0 && <p className="g-help">{t.calculators.none}</p>}
+          </div>
+        </nav>
+      )}
+      {tool && (
+        <div className="tool-main" ref={main}>
+          <h2>{pick(tool.name, locale)}</h2>
+          <p className="g-help">{pick(CATEGORIES[tool.category], locale)}</p>
           <form className="tool-form" onSubmit={submit}>
             {fields.map((field) => {
               const label = pick(FIELDS[field.name], locale) ?? humanize(field.name);
               const id = `field-${field.name}`;
+              // Optional in the API because direct current has none; needed otherwise.
+              const required =
+                field.required ||
+                (tool.path === "/calculations/design-current" && field.name === "power_factor" && fields.some((f) => f.name === "system" && valueOf(f) !== "dc"));
               if (field.kind === "boolean") {
                 return (
                   <label key={field.name} className="check" htmlFor={id}>
@@ -372,7 +391,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
                 <label key={field.name} htmlFor={id}>
                   <span>
                     {label}
-                    {!field.required && <small> ({t.calculators.optional})</small>}
+                    {!required && <small> ({t.calculators.optional})</small>}
                   </span>
                   {field.kind === "select" ? (
                     <select
@@ -396,7 +415,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
                       step={field.step}
                       min={field.min}
                       max={field.max}
-                      required={field.required}
+                      required={required}
                       value={String(valueOf(field))}
                       onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
                     />
@@ -416,7 +435,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
           {result != null && (
             <div className="result" aria-live="polite">
               <h3>{t.calculators.result}</h3>
-              <Result data={result} locale={locale} t={t} />
+              <Result data={result} locale={locale} t={t} label={isTraced(result) ? pick(tool.name, locale) : ""} />
             </div>
           )}
           {result != null && (
@@ -428,7 +447,7 @@ export function Calculators({ apiUrl, locale, t }: { apiUrl: string; locale: Loc
               t={t}
             />
           )}
-        </>
+        </div>
       )}
     </section>
   );
