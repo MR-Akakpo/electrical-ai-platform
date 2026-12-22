@@ -17,6 +17,7 @@ from elec_engine.reports.network import Source
 from elec_engine.reports.project import (
     ArcFlashInput,
     Board,
+    CatalogueDevice,
     Earthing,
     Generator,
     Laying,
@@ -739,3 +740,42 @@ def test_ups_hold_time_is_checked_only_with_a_reliable_bound() -> None:
     assert any(u.startswith("UPS: the inverter") for u in unknown.element("Desk").unchecked)
     with pytest.raises(InvalidInputError, match="unknown board"):
         design_project(project(ups=Ups("X", 40_000, 150)))
+
+
+def _catalogue() -> tuple[CatalogueDevice, ...]:
+    mcbs = [
+        CatalogueDevice("Maker", f"C{r:g}-{icn}", "mcb", r, icn, curve="C", poles=p)
+        for r in (6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125)
+        for icn in (6, 10, 25)
+        for p in (2, 4)
+    ]
+    mccb = CatalogueDevice("Maker", "MCCB250-36", "adjustable", 250, 36, ir_min_a=100)
+    return (*mcbs, mccb)
+
+
+def test_catalogue_picks_the_leanest_reference_with_enough_breaking_capacity() -> None:
+    result = design_project(project(catalogue=_catalogue()))
+    for element in result.elements:
+        ref = element.reference
+        assert ref is not None and element.device is not None
+        needed = element.device.breaking_capacity_needed_a
+        assert needed is not None and ref.breaking_capacity_ka * 1000 >= needed
+        check = next(c for c in element.checks if c.key == "breaking_capacity")
+        assert check.compliant and ref.reference in check.value
+        if element.device.kind == "mcb":
+            assert ref.rating_a == element.device.rating_a
+            # The leanest capacity that holds the fault level is taken.
+            assert ref.breaking_capacity_ka == min(c for c in (6, 10, 25) if c * 1000 >= needed)
+    lighting = result.element("Lighting")
+    assert lighting.reference is not None and lighting.reference.poles == 2
+    motor = result.element("Motor")
+    assert motor.reference is not None and motor.reference.poles == 4
+
+
+def test_catalogue_without_a_fitting_reference_is_reported() -> None:
+    only_b = (CatalogueDevice("Maker", "B16", "mcb", 16, 6, curve="B"),)
+    lighting = design_project(project(catalogue=only_b)).element("Lighting")
+    assert lighting.reference is None
+    assert any(u.startswith("catalogue: no reference matches") for u in lighting.unchecked)
+    with pytest.raises(InvalidInputError, match="curve B, C or D"):
+        design_project(project(catalogue=(CatalogueDevice("M", "X", "mcb", 16, 6),)))

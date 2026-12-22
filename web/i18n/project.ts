@@ -129,6 +129,18 @@ export type ProjectText = {
   ko: string;
   genTitle: string;
   genEnable: string;
+  catTitle: string;
+  catCount: string;
+  catEmpty: string;
+  catHint: string;
+  catImport: string;
+  catTemplate: string;
+  catClear: string;
+  catRead: string;
+  catRejected: string;
+  catNoHeader: string;
+  catReference: string;
+  catIssues: Record<string, string>;
   upsEnable: string;
   upsHint: string;
   upsBoard: string;
@@ -377,6 +389,18 @@ const fr: ProjectText = {
   upsHold: "Durée de maintien de ce courant (ms), facultatif",
   upsIk: "Icc min. sur onduleur",
   toEnter: "à renseigner",
+  catTitle: "Catalogue de protections",
+  catCount: "{n} références",
+  catEmpty: "aucun (protections génériques)",
+  catHint: "Importez les références de vos fournisseurs (Excel ou CSV, une ligne par appareil). Pour chaque protection, la plateforme choisit la référence au pouvoir de coupure suffisant le plus juste, et vérifie ce pouvoir de coupure. Aucune référence n'est fournie : les valeurs viennent de vos catalogues.",
+  catImport: "Importer un catalogue (Excel, CSV)",
+  catTemplate: "Télécharger le modèle",
+  catClear: "Vider le catalogue",
+  catRead: "{n} références lues.",
+  catRejected: "Ligne {line} écartée : {issues}.",
+  catNoHeader: "Fichier non reconnu : il faut une ligne de titres avec au moins Référence, Calibre et Pouvoir de coupure.",
+  catReference: "Référence",
+  catIssues: {reference: "référence manquante", kind: "type à préciser (modulaire ou réglable)", rating: "calibre", breaking: "pouvoir de coupure (kA)", curve: "courbe B, C ou D", poles: "pôles", ir: "plage de réglage Ir"},
   genEnable: "Prévoir un groupe électrogène de secours",
   genBoard: "Tableau secouru",
   genKva: "Puissance du groupe (kVA)",
@@ -385,6 +409,7 @@ const fr: ProjectText = {
   genHint: "Le moteur vérifie que le groupe tient la charge du tableau secouru et que chaque protection en aval déclenche encore instantanément sur son courant de court-circuit permanent.",
   backupIk: "Icc min. sur groupe",
   checkNames: {
+    breaking_capacity: "Pouvoir de coupure (catalogue)",
     ups_loading: "Charge de l'ASI",
     ups_fault_trip: "Déclenchement sur onduleur (courant limité)",
     ups_hold_time: "Maintien du courant par l'onduleur",
@@ -424,6 +449,8 @@ const fr: ProjectText = {
       "Longueur supérieure à Lmax : ajouter un DDR, une liaison équipotentielle supplémentaire ou réduire la longueur.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catalogue : aucune référence choisie sans le courant de court-circuit",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catalogue : aucune référence ne convient (calibre, courbe, pôles, pouvoir de coupure)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "ASI : l'onduleur doit maintenir son courant de défaut jusqu'au déclenchement (durée sur la fiche ASI, temps de coupure sur la courbe du dispositif)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformateurs en parallèle : même rapport, même couplage et même tension de court-circuit (plaques signalétiques)",
     "dwelling circuit: number of points to give": "Circuit de logement : nombre de points à renseigner",
@@ -693,6 +720,18 @@ const en: ProjectText = {
   upsHold: "How long it holds this current (ms), optional",
   upsIk: "Min. fault current on UPS",
   toEnter: "to enter",
+  catTitle: "Device catalogue",
+  catCount: "{n} references",
+  catEmpty: "none (generic devices)",
+  catHint: "Import your suppliers' references (Excel or CSV, one row per device). For each device, the platform picks the reference with the leanest sufficient breaking capacity and checks that capacity. No reference is supplied: the values come from your catalogues.",
+  catImport: "Import a catalogue (Excel, CSV)",
+  catTemplate: "Download the template",
+  catClear: "Clear the catalogue",
+  catRead: "{n} references read.",
+  catRejected: "Row {line} set aside: {issues}.",
+  catNoHeader: "File not recognised: it needs a header row with at least Reference, Rating and Breaking capacity.",
+  catReference: "Reference",
+  catIssues: {reference: "missing reference", kind: "type to state (modular or adjustable)", rating: "rating", breaking: "breaking capacity (kA)", curve: "curve B, C or D", poles: "poles", ir: "Ir setting range"},
   genEnable: "Provide a backup generator set",
   genBoard: "Board supplied in backup",
   genKva: "Generator rating (kVA)",
@@ -701,6 +740,7 @@ const en: ProjectText = {
   genHint: "The engine checks that the generator carries the load of the backed-up board and that every device downstream still trips instantaneously on its sustained fault current.",
   backupIk: "Min. fault current on generator",
   checkNames: {
+    breaking_capacity: "Breaking capacity (catalogue)",
     ups_loading: "UPS loading",
     ups_fault_trip: "Tripping on UPS (limited current)",
     ups_hold_time: "Current held by the inverter",
@@ -739,6 +779,8 @@ const en: ProjectText = {
       "Length above Lmax: add an RCD, supplementary bonding or shorten the circuit.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catalogue: no reference picked without the fault level",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catalogue: no reference fits (rating, curve, poles, breaking capacity)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "UPS: the inverter must hold its fault current until the device trips (hold time on the UPS data sheet, clearing time on the device curve)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)",
     "dwelling circuit: number of points to give": "Dwelling circuit: number of points to enter",
@@ -1008,6 +1050,18 @@ const es: ProjectText = {
   upsHold: "Duración de esta corriente (ms), opcional",
   upsIk: "Icc mín. con SAI",
   toEnter: "por indicar",
+  catTitle: "Catálogo de protecciones",
+  catCount: "{n} referencias",
+  catEmpty: "ninguno (protecciones genéricas)",
+  catHint: "Importe las referencias de sus proveedores (Excel o CSV, una fila por aparato). Para cada protección, la plataforma elige la referencia con el poder de corte suficiente más ajustado y verifica ese poder de corte. No se suministra ninguna referencia: los valores vienen de sus catálogos.",
+  catImport: "Importar un catálogo (Excel, CSV)",
+  catTemplate: "Descargar la plantilla",
+  catClear: "Vaciar el catálogo",
+  catRead: "{n} referencias leídas.",
+  catRejected: "Fila {line} descartada: {issues}.",
+  catNoHeader: "Archivo no reconocido: necesita una fila de títulos con al menos Referencia, Calibre y Poder de corte.",
+  catReference: "Referencia",
+  catIssues: {reference: "falta la referencia", kind: "tipo por precisar (modular o regulable)", rating: "calibre", breaking: "poder de corte (kA)", curve: "curva B, C o D", poles: "polos", ir: "rango de ajuste Ir"},
   genEnable: "Prever un grupo electrógeno de emergencia",
   genBoard: "Cuadro socorrido",
   genKva: "Potencia del grupo (kVA)",
@@ -1016,6 +1070,7 @@ const es: ProjectText = {
   genHint: "El motor comprueba que el grupo soporta la carga del cuadro socorrido y que cada protección aguas abajo sigue disparando instantáneamente con su corriente de cortocircuito permanente.",
   backupIk: "Icc mín. con grupo",
   checkNames: {
+    breaking_capacity: "Poder de corte (catálogo)",
     ups_loading: "Carga del SAI",
     ups_fault_trip: "Disparo con SAI (corriente limitada)",
     ups_hold_time: "Mantenimiento de la corriente por el ondulador",
@@ -1055,6 +1110,8 @@ const es: ProjectText = {
       "Longitud superior a Lmax: añadir un diferencial, una conexión equipotencial suplementaria o acortar.",
   },
   uncheckedText: {
+    "catalogue: no reference picked without the fault level": "Catálogo: ninguna referencia elegida sin la corriente de cortocircuito",
+    "catalogue: no reference matches this device (rating, curve, poles, breaking capacity)": "Catálogo: ninguna referencia conviene (calibre, curva, polos, poder de corte)",
     "UPS: the inverter must hold its fault current until the device trips (hold time on the data sheet, clearing time on the device curve)": "SAI: el ondulador debe mantener su corriente de defecto hasta el disparo (duración en la ficha del SAI, tiempo de corte en la curva del dispositivo)",
     "transformers in parallel: same ratio, vector group and short-circuit voltage (rating plates)": "Transformadores en paralelo: misma relación, mismo grupo de conexión y misma tensión de cortocircuito (placas de características)",
     "dwelling circuit: number of points to give": "Circuito de vivienda: número de puntos por indicar",

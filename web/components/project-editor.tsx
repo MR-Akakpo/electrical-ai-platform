@@ -14,6 +14,7 @@ import { OriginSummary } from "./project-summary";
 import { useHistory } from "./use-history";
 import { compareProjects, type Baseline } from "./project-compare";
 import { ComparisonTable } from "./project-compare-view";
+import { CataloguePanel } from "./catalogue-panel";
 import {
   COLUMN_FIELDS,
   POWER_UNITS,
@@ -492,6 +493,7 @@ function Editor({ apiUrl, locale, text }: { apiUrl: string; locale: Locale; text
             onChange={saveHeader}
           />
           <SupplyForm supply={state.supply} boards={boards(state)} onChange={updateSupply} enums={enums} locale={locale} text={text} />
+          <CataloguePanel catalogue={state.catalogue ?? []} onChange={(catalogue) => setState((s) => ({ ...s, catalogue }), "catalogue")} text={text} />
           {item ? (
             <ItemPanel
               key={item.id}
@@ -1602,6 +1604,8 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.backup_ik3_min_a) rows.push([text.backupIk, `${fmt(result.backup_ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.ups_ik_min_a) rows.push([text.upsIk, `${fmt(result.ups_ik_min_a, locale, 0)} A`]);
+  if (result.reference)
+    rows.push([text.catReference, `${result.reference.manufacturer} ${result.reference.reference} (${fmt(result.reference.breaking_capacity_ka, locale)} kA)`]);
   const arc = result.arc_flash;
   if (arc) {
     rows.push([text.arcEnergy, `${fmt(arc.incident_energy_cal_cm2, locale, 2)} cal/cm² (${fmt(arc.incident_energy_cal_cm2 * 4.184, locale, 1)} J/cm²)`]);

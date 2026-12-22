@@ -556,6 +556,31 @@ un tableau alimenté deux fois ou une boucle sont refusés.
   100 ms des courbes B et C (IEC 60898-1, déjà recoupée). Pour les autres dispositifs, ou sans
   durée renseignée, ce point est signalé comme non vérifié.
 
+## Catalogue de protections de l'ingénieur (ajouté le 22/12/2026)
+
+- **Aucune référence n'est livrée.** L'ingénieur importe les références de ses fournisseurs,
+  depuis un fichier Excel ou CSV, à partir d'un modèle qui ne contient que les titres de
+  colonnes. Le catalogue est enregistré avec le projet, pour qu'un indice soit recalculé avec les
+  mêmes références.
+- **Lecture stricte** : une ligne dont une cellule est douteuse (calibre, pouvoir de coupure,
+  courbe, pôles, plage Ir, type) est écartée et signalée. Elle n'est jamais devinée.
+- **Choix de la référence** : pour chaque protection que le moteur dimensionne, il retient une
+  référence qui remplit toutes ces conditions :
+  - même type d'appareil ;
+  - même courbe et même calibre pour un disjoncteur modulaire, ou Ir dans la plage de réglage
+    pour un disjoncteur réglable ;
+  - le bon nombre de pôles : 1 ou 2 pour un départ monophasé, 3 ou 4 pour un départ triphasé ;
+  - un pouvoir de coupure au moins égal à I"k3 max à l'endroit de l'installation.
+
+  Parmi les références qui conviennent, le moteur prend celle dont le pouvoir de coupure est le
+  plus juste, puis la première dans l'ordre du catalogue.
+- **Vérification** : le pouvoir de coupure de la référence est comparé à I"k3 max. Le courant
+  triphasé est le plus élevé, donc c'est une borne sûre, y compris pour un départ monophasé.
+- **Valeur à saisir** : le pouvoir de coupure assigné à la tension d'emploi, Icn ou Icu, tel que
+  le fabricant le donne.
+- **Cas signalé comme non vérifié** : quand aucune référence ne convient, le départ est signalé.
+  La plateforme ne propose rien à la place.
+
 ## Module NF C 15-100 : circuits des logements (partie 7-771)
 
 Trois tableaux recoupés : Nexans, « Tableau section et calibres », et Legrand, infographie
