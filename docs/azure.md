@@ -33,21 +33,50 @@ Au-delà, le plan gratuit ne facture pas de dépassement : il n'en propose pas.
 ## Étapes
 
 1. Créer le compte sur <https://azure.microsoft.com/free/students> avec l'adresse universitaire.
-2. Ouvrir <https://portal.azure.com/#create/Microsoft.StaticApp> et choisir : un nouveau
-   groupe de ressources, un nom, le plan **Free**, la source de déploiement **Other**. Créer.
-3. Dans la ressource créée, cliquer sur **Manage deployment token** et copier le jeton.
-4. Sur GitHub, *Settings > Secrets and variables > Actions > New repository secret* :
+2. Ouvrir <https://shell.azure.com>, choisir **Bash**, et coller :
+
+   ```bash
+   az provider register -n Microsoft.Web --wait
+   az group create -n rg-plateforme-be -l westeurope -o none
+   for R in westeurope eastus2 centralus westus2 eastasia; do
+     echo "Essai : $R"
+     az staticwebapp create -n plateforme-be -g rg-plateforme-be -l $R --sku Free -o none && break
+   done
+   az staticwebapp show -n plateforme-be -g rg-plateforme-be --query defaultHostname -o tsv
+   az staticwebapp secrets list -n plateforme-be -g rg-plateforme-be --query properties.apiKey -o tsv
+   ```
+
+   L'avant-dernière ligne affichée est l'adresse du site, la dernière est le jeton.
+3. Sur GitHub, *Settings > Secrets and variables > Actions > New repository secret* :
    nom `AZURE_STATIC_WEB_APPS_API_TOKEN`, valeur : le jeton. Ne le coller nulle part ailleurs.
-5. Fusionner dans `main`, ou relancer le workflow « Azure » (*Actions > Azure > Run workflow*).
-   L'adresse du site est affichée dans la ressource Azure (`...azurestaticapps.net`).
+4. Fusionner dans `main`, ou relancer le workflow « Azure » (*Actions > Azure > Run workflow*).
 
-## Si la région est refusée (« policy », « RequestDisallowedByAzure »)
+## Si toutes les régions sont refusées (« policy », « RequestDisallowedByAzure »)
 
-1. Dans le portail, *Policy > Assignments > Allowed resource deployment regions* donne les
-   régions autorisées. Si l'une d'elles est proposée par Static Web Apps, la choisir.
-2. Sinon, créer un **compte de stockage** (Standard, LRS) dans une région autorisée, copier sa
-   chaîne de connexion (*Access keys*) dans le secret `AZURE_STORAGE_CONNECTION_STRING`, puis
-   relancer le workflow. L'adresse est dans *Static website* (`...web.core.windows.net`).
+Le site passe alors par un compte de stockage, disponible dans toutes les régions et payé
+sur le crédit. Dans Cloud Shell :
+
+```bash
+G=rg-plateforme-be
+S=plateformebe$RANDOM$RANDOM
+az provider register -n Microsoft.Storage --wait
+REGIONS=$(az policy assignment list -o tsv \
+  --query "[].[parameters.allowedLocations.value, parameters.listOfAllowedLocations.value][][]")
+for R in ${REGIONS:-francecentral westeurope swedencentral italynorth spaincentral germanywestcentral}; do
+  echo "Essai : $R"
+  [ "$(az group exists -n $G)" = true ] || az group create -n $G -l $R -o none || continue
+  az storage account create -n $S -g $G -l $R --sku Standard_LRS --kind StorageV2 \
+    --min-tls-version TLS1_2 --allow-blob-public-access false -o none && break
+done
+az storage blob service-properties update --account-name $S --static-website \
+  --index-document index.html --404-document 404.html -o none
+az storage account show -n $S -g $G --query primaryEndpoints.web -o tsv
+az storage account show-connection-string -n $S -g $G --query connectionString -o tsv
+```
+
+L'avant-dernière ligne affichée est l'adresse du site. La dernière est la chaîne de connexion :
+la coller dans le secret GitHub `AZURE_STORAGE_CONNECTION_STRING`, et nulle part ailleurs (elle
+donne accès au compte de stockage). Relancer ensuite le workflow « Azure ».
 
 ## Sources
 
