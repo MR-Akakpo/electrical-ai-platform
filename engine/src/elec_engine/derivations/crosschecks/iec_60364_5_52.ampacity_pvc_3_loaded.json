@@ -991,38 +991,6 @@
     },
     {
      "at": {
-      "installation_method": "A1",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A1",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A1",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A1",
-      "conductor_material": "aluminium",
-      "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
       "installation_method": "A2",
       "conductor_material": "aluminium",
       "cross_section": 25
@@ -1106,38 +1074,6 @@
       "installation_method": "A2",
       "conductor_material": "aluminium",
       "cross_section": 1.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A2",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A2",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A2",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "A2",
-      "conductor_material": "aluminium",
-      "cross_section": 10
      },
      "value": null
     },
@@ -1231,38 +1167,6 @@
     },
     {
      "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
       "installation_method": "B2",
       "conductor_material": "aluminium",
       "cross_section": 25
@@ -1346,38 +1250,6 @@
       "installation_method": "B2",
       "conductor_material": "aluminium",
       "cross_section": 1.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 10
      },
      "value": null
     },
@@ -1471,38 +1343,6 @@
     },
     {
      "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
       "installation_method": "D1",
       "conductor_material": "aluminium",
       "cross_section": 25
@@ -1586,38 +1426,6 @@
       "installation_method": "D1",
       "conductor_material": "aluminium",
       "cross_section": 1.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 10
      },
      "value": null
     },
@@ -1742,7 +1550,7 @@
      "value": null
     }
    ],
-   "note": "Tables 3.1 to 3.7 (non-armoured cables, three-phase columns). The catalogue does not say it reproduces IEC 60364-5-52; it states D1/D2 at 0.8 m depth. The catalogue has no 16 mm² aluminium cable (its aluminium rows start at 25 mm²): it does not cover that row, which is therefore not recorded as an empty cell."
+   "note": "Tables 3.1 to 3.7 (non-armoured cables, three-phase columns). The catalogue does not say it reproduces IEC 60364-5-52; it states D1/D2 at 0.8 m depth. The catalogue has no aluminium cable below 25 mm²: rows it does not cover are not recorded as empty cells."
   },
   {
    "source": "eupen_lv_2022",
@@ -2486,38 +2294,6 @@
     },
     {
      "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B1",
-      "conductor_material": "aluminium",
-      "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
       "installation_method": "B2",
       "conductor_material": "aluminium",
       "cross_section": 16
@@ -2609,38 +2385,6 @@
       "installation_method": "B2",
       "conductor_material": "aluminium",
       "cross_section": 1.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "B2",
-      "conductor_material": "aluminium",
-      "cross_section": 10
      },
      "value": null
     },
@@ -2742,38 +2486,6 @@
     },
     {
      "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "C",
-      "conductor_material": "aluminium",
-      "cross_section": 10
-     },
-     "value": null
-    },
-    {
-     "at": {
       "installation_method": "D1",
       "conductor_material": "aluminium",
       "cross_section": 16
@@ -2865,38 +2577,6 @@
       "installation_method": "D1",
       "conductor_material": "aluminium",
       "cross_section": 1.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 2.5
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 4
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 6
-     },
-     "value": null
-    },
-    {
-     "at": {
-      "installation_method": "D1",
-      "conductor_material": "aluminium",
-      "cross_section": 10
      },
      "value": null
     },
@@ -3029,7 +2709,7 @@
      "value": null
     }
    ],
-   "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns)."
+   "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns). No aluminium cable below 16 mm²: those rows are not recorded as empty cells."
   },
   {
    "source": "schneider_eig_cable_sizing",
@@ -4546,9 +4226,201 @@
       "cross_section": 300
      },
      "value": 282.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 16.5
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 39.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 15.5
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 21.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 27.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 36.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 32.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 44.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 14.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 24.0
+    },
+    {
+     "at": {
+      "installation_method": "A1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 32.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 13.5
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 17.5
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 23.0
+    },
+    {
+     "at": {
+      "installation_method": "A2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 31.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 24.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 39.0
     }
    ],
-   "note": "Figure G20 (IEC table B.52.4). Aluminium rows below 16 mm² print six values for seven columns and are not used."
+   "note": "Figure G20 (IEC table B.52.4). Aluminium rows below 16 mm² print six values for seven columns; ABB (A1 to C) and Siemens (D1) show that the missing one is D2."
   },
   {
    "source": "abb_electrical_devices_2004",
@@ -5049,8 +4921,191 @@
       "cross_section": 300
      },
      "value": 298.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 16.5
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 22.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 28.0
+    },
+    {
+     "at": {
+      "installation_method": "B1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 39.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 15.5
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 21.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 27.0
+    },
+    {
+     "at": {
+      "installation_method": "B2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 36.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 25.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 32.0
+    },
+    {
+     "at": {
+      "installation_method": "C",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 44.0
     }
    ]
+  },
+  {
+   "source": "siemens_simaris_burying",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": 18.5
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": 24.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": 30.0
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": 39.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 2.5
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 4
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 6
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 10
+     },
+     "value": null
+    },
+    {
+     "at": {
+      "installation_method": "D1",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 50.0
+    },
+    {
+     "at": {
+      "installation_method": "D2",
+      "conductor_material": "aluminium",
+      "cross_section": 16
+     },
+     "value": 53.0
+    }
+   ],
+   "note": "Tab. A.1, aluminium up to 16 mm² compared; D2 is blank below 16 mm²."
   }
  ],
  "excluded": [],

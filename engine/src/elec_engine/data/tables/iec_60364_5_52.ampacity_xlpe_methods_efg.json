@@ -87,7 +87,7 @@
     null,
     null,
     null,
-    null,
+    91.0,
     108.0,
     135.0,
     164.0,
@@ -131,7 +131,7 @@
     null,
     null,
     null,
-    null,
+    77.0,
     97.0,
     120.0,
     146.0,
@@ -408,8 +408,21 @@
      "url": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 266,
-    "note": "Tables 3.9 to 3.11 and the vertical-spacing table, pp. 28-33 (aluminium from 25 mm² for method E)."
+    "cells_compared": 264,
+    "note": "Tables 3.9 to 3.11 and the vertical-spacing table, pp. 28-33 (aluminium from 25 mm² for method E). The catalogue has no aluminium cable below 25 mm²: rows it does not cover are not recorded as empty cells."
+   },
+   {
+    "source": {
+     "id": "abb_electrical_devices_2004",
+     "publisher": "ABB SACE",
+     "title": "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
+     "edition": "2nd edition, 2004",
+     "locator": "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (methods A-B-C-E), pp. 38 to 40 of the handbook",
+     "url": "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 2,
+    "note": "Method E, 16 mm² aluminium compared; ABB is the only source found for 2.5 to 10 mm²."
    }
   ],
   "excluded_sources": [],
@@ -490,15 +503,6 @@
     "at": {
      "arrangement": "E: multi-core, 2 loaded conductors",
      "conductor_material": "aluminium",
-     "cross_section": 16
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: eupen_lv_2022: 91; prysmian_asean_lv_electrical: empty"
-   },
-   {
-    "at": {
-     "arrangement": "E: multi-core, 2 loaded conductors",
-     "conductor_material": "aluminium",
      "cross_section": 400
     },
     "reason": "not_tabulated",
@@ -593,15 +597,6 @@
     },
     "reason": "not_tabulated",
     "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "arrangement": "E: multi-core, 3 loaded conductors",
-     "conductor_material": "aluminium",
-     "cross_section": 16
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: eupen_lv_2022: 77; prysmian_asean_lv_electrical: empty"
    },
    {
     "at": {

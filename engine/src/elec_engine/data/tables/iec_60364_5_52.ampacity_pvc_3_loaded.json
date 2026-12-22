@@ -77,10 +77,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    14.0,
+    18.5,
+    24.0,
+    32.0,
     43.0,
     57.0,
     70.0,
@@ -115,10 +115,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    13.5,
+    17.5,
+    23.0,
+    31.0,
     41.0,
     53.0,
     65.0,
@@ -153,10 +153,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    16.5,
+    22.0,
+    28.0,
+    39.0,
     53.0,
     70.0,
     86.0,
@@ -191,10 +191,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    15.5,
+    21.0,
+    27.0,
+    36.0,
     48.0,
     62.0,
     77.0,
@@ -229,10 +229,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    18.5,
+    25.0,
+    32.0,
+    44.0,
     59.0,
     73.0,
     90.0,
@@ -267,10 +267,10 @@
    ],
    [
     null,
-    null,
-    null,
-    null,
-    null,
+    18.5,
+    24.0,
+    30.0,
+    39.0,
     50.0,
     64.0,
     77.0,
@@ -350,8 +350,8 @@
      "url": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Electrical%20Information%20for%20Low%20Voltage%20Cables.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 217,
-    "note": "Tables 3.1 to 3.7 (non-armoured cables, three-phase columns). The catalogue does not say it reproduces IEC 60364-5-52; it states D1/D2 at 0.8 m depth. The catalogue has no 16 mm² aluminium cable (its aluminium rows start at 25 mm²): it does not cover that row, which is therefore not recorded as an empty cell."
+    "cells_compared": 193,
+    "note": "Tables 3.1 to 3.7 (non-armoured cables, three-phase columns). The catalogue does not say it reproduces IEC 60364-5-52; it states D1/D2 at 0.8 m depth. The catalogue has no aluminium cable below 25 mm²: rows it does not cover are not recorded as empty cells."
    },
    {
     "source": {
@@ -363,8 +363,8 @@
      "url": "https://www.eupen.com/cable/wp-content/uploads/sites/2/EUPEN_Technical_Data_for_Low_Voltage_Power_and_Control_cable_06-1kV_Ed_05_2022.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 160,
-    "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns)."
+    "cells_compared": 144,
+    "note": "Section 4.2.3, p. 17 (methods B1 to D2 only; no A1/A2 columns). No aluminium cable below 16 mm²: those rows are not recorded as empty cells."
    },
    {
     "source": {
@@ -376,8 +376,8 @@
      "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 189,
-    "note": "Figure G20 (IEC table B.52.4). Aluminium rows below 16 mm² print six values for seven columns and are not used."
+    "cells_compared": 213,
+    "note": "Figure G20 (IEC table B.52.4). Aluminium rows below 16 mm² print six values for seven columns; ABB (A1 to C) and Siemens (D1) show that the missing one is D2."
    },
    {
     "source": {
@@ -385,11 +385,24 @@
      "publisher": "ABB SACE",
      "title": "Electrical installation handbook, Volume 2, Electrical devices (1SDC010001D0202)",
      "edition": "2nd edition, 2004",
-     "locator": "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (method A-B-C), p. 38 of the handbook (methods A1 and A2 read)",
+     "locator": "Table 8, Current carrying capacity of cables with PVC or EPR/XLPE insulation (methods A-B-C-E), pp. 38 to 40 of the handbook",
      "url": "https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf",
      "accessed_on": "2026-12-18"
     },
-    "cells_compared": 62
+    "cells_compared": 74
+   },
+   {
+    "source": {
+     "id": "siemens_simaris_burying",
+     "publisher": "Siemens",
+     "title": "Cable sizing with SIMARIS design for cable burying (technical paper 12)",
+     "edition": "online, undated",
+     "locator": "Tab. A.1 and A.2 (aluminium up to 16 mm², methods D1 and D2), A.5 (buried ducts) and A.6 (IEC 60364-5-52 Table B.52.18), rows 2 to 9, 12, 16, 20",
+     "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:67a80dedb6ca9bf3a87bc00b8128cc9759955257/12-cable-sizing-with-simaris-design-for-cable-burying.pdf",
+     "accessed_on": "2026-12-18"
+    },
+    "cells_compared": 10,
+    "note": "Tab. A.1, aluminium up to 16 mm² compared; D2 is blank below 16 mm²."
    }
   ],
   "excluded_sources": [],
@@ -405,42 +418,6 @@
    },
    {
     "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 14"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 18.5"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 24"
-   },
-   {
-    "at": {
-     "installation_method": "A1",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 32"
-   },
-   {
-    "at": {
      "installation_method": "A2",
      "conductor_material": "aluminium",
      "cross_section": 1.5
@@ -450,81 +427,9 @@
    },
    {
     "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 13.5"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 17.5"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 23"
-   },
-   {
-    "at": {
-     "installation_method": "A2",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "disputed",
-    "detail": "consensus; observations: prysmian_asean_lv_electrical: empty; abb_electrical_devices_2004: 31"
-   },
-   {
-    "at": {
      "installation_method": "B1",
      "conductor_material": "aluminium",
      "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B1",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B1",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B1",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B1",
-     "conductor_material": "aluminium",
-     "cross_section": 10
     },
     "reason": "not_tabulated",
     "detail": "sources leave this cell empty"
@@ -540,42 +445,6 @@
    },
    {
     "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "B2",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
      "installation_method": "C",
      "conductor_material": "aluminium",
      "cross_section": 1.5
@@ -585,81 +454,9 @@
    },
    {
     "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "C",
-     "conductor_material": "aluminium",
-     "cross_section": 10
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
      "installation_method": "D1",
      "conductor_material": "aluminium",
      "cross_section": 1.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 2.5
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 4
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 6
-    },
-    "reason": "not_tabulated",
-    "detail": "sources leave this cell empty"
-   },
-   {
-    "at": {
-     "installation_method": "D1",
-     "conductor_material": "aluminium",
-     "cross_section": 10
     },
     "reason": "not_tabulated",
     "detail": "sources leave this cell empty"

@@ -143,33 +143,90 @@
       "circuit_type": "electric vehicle socket or 16 A charging point"
      },
      "value": 20
-    },
+    }
+   ],
+   "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table). VMC, water heater, three-phase hob and 32 A charging point: not covered by these slides, so not recorded as empty cells."
+  },
+  {
+   "source": "hager_guide_nfc15100_2024",
+   "decimals": 1,
+   "cells": [
     {
      "at": {
       "circuit_type": "ventilation (VMC)"
      },
-     "value": null
+     "value": 2
     },
     {
      "at": {
       "circuit_type": "non-instantaneous water heater"
      },
-     "value": null
+     "value": 20
     },
     {
      "at": {
       "circuit_type": "cooking hob or cooker, three-phase"
      },
-     "value": null
+     "value": 20
+    }
+   ],
+   "note": "Only cells missing from Nexans or Legrand are compared. VMC: 2 A, which the guide allows to raise to 16 A in special cases; the 32 A charging point breaker could not be read with certainty and is not used."
+  },
+  {
+   "source": "abb_france_guide_nfc15100_2025",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "circuit_type": "non-instantaneous water heater"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, three-phase"
+     },
+     "value": 20
     },
     {
      "at": {
       "circuit_type": "electric vehicle charging point 32 A"
      },
-     "value": null
+     "value": 40
     }
    ],
-   "note": "Legrand also states that fuses are no longer allowed in new dwelling installations; lighting is shown at 10 or 16 A in one slide (16 A kept, as in its circuit table)."
+   "note": "Only cells missing from Nexans or Legrand are compared. The VMC row could not be read with certainty and is not used."
+  },
+  {
+   "source": "ffie_guide_t10_logement",
+   "decimals": 1,
+   "cells": [
+    {
+     "at": {
+      "circuit_type": "ventilation (VMC)"
+     },
+     "value": 2
+    },
+    {
+     "at": {
+      "circuit_type": "non-instantaneous water heater"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "cooking hob or cooker, three-phase"
+     },
+     "value": 20
+    },
+    {
+     "at": {
+      "circuit_type": "electric vehicle charging point 32 A"
+     },
+     "value": 40
+    }
+   ],
+   "note": "Only cells missing from Nexans or Legrand are compared, where the guide states them explicitly."
   }
  ],
  "excluded": [],
