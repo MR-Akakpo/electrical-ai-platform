@@ -142,6 +142,21 @@ export type ProjectText = {
   pasteHelp: string;
   pasteApply: string;
   pasteRejected: string;
+  importFile: string;
+  importDetected: string;
+  importNone: string;
+  importUnit: string;
+  importUnitPower: string;
+  importAllReady: string;
+  importReady: string;
+  importApply: string;
+  importXls: string;
+  importError: string;
+  importLine: string;
+  importStatus: string;
+  importOk: string;
+  importFields: Record<string, string>;
+  importIssues: Record<string, string>;
   cancel: string;
   exportCsv: string;
   exportQuantities: string;
@@ -353,11 +368,26 @@ const fr: ProjectText = {
   verdict: "Verdict",
   element: "Repère",
   duplicate: "Dupliquer",
-  paste: "Coller un bilan depuis Excel",
+  paste: "Importer un bilan (Excel, CSV)",
   pasteHelp:
-    "Une ligne par départ, colonnes copiées depuis Excel : repère, tableau, puissance (kW), cos φ, phases (1 ou 3), longueur (m), puis facultatifs : « éclairage » et le mode de pose. Les tableaux inconnus sont créés.",
+    "Ouvrez un fichier ou collez le bilan copié depuis Excel, avec sa ligne d'en-têtes : les colonnes (repère, tableau, puissance en W, kW ou kVA, cos φ, phases ou tension, longueur, quantité, ku, mode de pose) sont reconnues par leurs titres. Sans en-têtes : repère, tableau, kW, cos φ, phases, longueur. Les tableaux inconnus sont créés.",
   pasteApply: "Ajouter les départs",
   pasteRejected: "Lignes non lues : {lines}.",
+  importFile: "Ouvrir un fichier Excel (.xlsx) ou CSV",
+  importDetected: "Colonnes reconnues (modifiables)",
+  importNone: "non utilisée",
+  importUnit: "Unité de puissance",
+  importUnitPower: "Puissance unitaire (× quantité)",
+  importAllReady: "{n} départs prêts à importer",
+  importReady: "{n} départs prêts, {m} lignes à corriger : complétez-les ci-dessous ou elles ne seront pas importées",
+  importApply: "Ajouter les {n} départs",
+  importXls: "Format .xls ancien : enregistrez le fichier en .xlsx ou en CSV.",
+  importError: "Fichier illisible.",
+  importLine: "Ligne",
+  importStatus: "État",
+  importOk: "prêt",
+  importFields: { name: "Repère", label: "Désignation", board: "Tableau", power: "Puissance", pf: "cos φ", phases: "Phases", voltage: "Tension", length: "Longueur", use: "Type (éclairage)", method: "Mode de pose", ku: "ku", quantity: "Quantité" },
+  importIssues: { noName: "repère absent", noBoard: "tableau absent", noPower: "puissance absente ou illisible", powerUnit: "unité de puissance à préciser", noPf: "cos φ absent", badPf: "cos φ hors de 0 à 1", kvaNeedsPf: "cos φ nécessaire pour convertir les kVA", noPhases: "nombre de phases absent", badPhases: "phases ou tension non reconnues", noLength: "longueur absente", badKu: "ku hors de 0 à 1", badQuantity: "quantité illisible" },
   cancel: "Annuler",
   exportCsv: "Carnet de câbles (Excel)",
   exportQuantities: "Métré des câbles (Excel)",
@@ -593,11 +623,26 @@ const en: ProjectText = {
   verdict: "Verdict",
   element: "Tag",
   duplicate: "Duplicate",
-  paste: "Paste a load list from Excel",
+  paste: "Import a load list (Excel, CSV)",
   pasteHelp:
-    "One line per circuit, columns copied from Excel: tag, board, power (kW), power factor, phases (1 or 3), length (m), then optionally “lighting” and the installation method. Unknown boards are created.",
+    "Open a file or paste the load list copied from Excel, with its header row: columns (tag, board, power in W, kW or kVA, power factor, phases or voltage, length, quantity, ku, installation method) are recognised by their titles. Without headers: tag, board, kW, power factor, phases, length. Unknown boards are created.",
   pasteApply: "Add the circuits",
   pasteRejected: "Lines not read: {lines}.",
+  importFile: "Open an Excel (.xlsx) or CSV file",
+  importDetected: "Columns recognised (editable)",
+  importNone: "not used",
+  importUnit: "Power unit",
+  importUnitPower: "Power per unit (× quantity)",
+  importAllReady: "{n} circuits ready to import",
+  importReady: "{n} circuits ready, {m} lines to correct: complete them below or they will not be imported",
+  importApply: "Add the {n} circuits",
+  importXls: "Old .xls format: save the file as .xlsx or CSV.",
+  importError: "Unreadable file.",
+  importLine: "Line",
+  importStatus: "Status",
+  importOk: "ready",
+  importFields: { name: "Tag", label: "Description", board: "Board", power: "Power", pf: "Power factor", phases: "Phases", voltage: "Voltage", length: "Length", use: "Type (lighting)", method: "Installation method", ku: "ku", quantity: "Quantity" },
+  importIssues: { noName: "no tag", noBoard: "no board", noPower: "power missing or unreadable", powerUnit: "power unit to state", noPf: "no power factor", badPf: "power factor outside 0 to 1", kvaNeedsPf: "power factor needed to convert kVA", noPhases: "number of phases missing", badPhases: "phases or voltage not recognised", noLength: "no length", badKu: "ku outside 0 to 1", badQuantity: "unreadable quantity" },
   cancel: "Cancel",
   exportCsv: "Cable schedule (Excel)",
   exportQuantities: "Cable quantities (Excel)",
@@ -834,11 +879,26 @@ const es: ProjectText = {
   verdict: "Veredicto",
   element: "Referencia",
   duplicate: "Duplicar",
-  paste: "Pegar un balance desde Excel",
+  paste: "Importar un balance (Excel, CSV)",
   pasteHelp:
-    "Una línea por salida, columnas copiadas desde Excel: referencia, cuadro, potencia (kW), cos φ, fases (1 o 3), longitud (m) y, opcionales, «alumbrado» y el método de instalación. Los cuadros desconocidos se crean.",
+    "Abra un archivo o pegue el balance copiado desde Excel, con su fila de encabezados: las columnas (referencia, cuadro, potencia en W, kW o kVA, cos φ, fases o tensión, longitud, cantidad, ku, método de instalación) se reconocen por sus títulos. Sin encabezados: referencia, cuadro, kW, cos φ, fases, longitud. Los cuadros desconocidos se crean.",
   pasteApply: "Añadir las salidas",
   pasteRejected: "Líneas no leídas: {lines}.",
+  importFile: "Abrir un archivo Excel (.xlsx) o CSV",
+  importDetected: "Columnas reconocidas (modificables)",
+  importNone: "no usada",
+  importUnit: "Unidad de potencia",
+  importUnitPower: "Potencia unitaria (× cantidad)",
+  importAllReady: "{n} circuitos listos para importar",
+  importReady: "{n} circuitos listos, {m} líneas por corregir: complételas abajo o no se importarán",
+  importApply: "Añadir los {n} circuitos",
+  importXls: "Formato .xls antiguo: guarde el archivo en .xlsx o CSV.",
+  importError: "Archivo ilegible.",
+  importLine: "Línea",
+  importStatus: "Estado",
+  importOk: "listo",
+  importFields: { name: "Referencia", label: "Designación", board: "Cuadro", power: "Potencia", pf: "cos φ", phases: "Fases", voltage: "Tensión", length: "Longitud", use: "Tipo (alumbrado)", method: "Método de instalación", ku: "ku", quantity: "Cantidad" },
+  importIssues: { noName: "sin referencia", noBoard: "sin cuadro", noPower: "potencia ausente o ilegible", powerUnit: "unidad de potencia por indicar", noPf: "sin cos φ", badPf: "cos φ fuera de 0 a 1", kvaNeedsPf: "cos φ necesario para convertir los kVA", noPhases: "número de fases ausente", badPhases: "fases o tensión no reconocidas", noLength: "sin longitud", badKu: "ku fuera de 0 a 1", badQuantity: "cantidad ilegible" },
   cancel: "Cancelar",
   exportCsv: "Lista de cables (Excel)",
   exportQuantities: "Medición de cables (Excel)",

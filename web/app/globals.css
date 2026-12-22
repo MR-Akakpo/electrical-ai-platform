@@ -933,3 +933,19 @@ dd {
 .fields.revision > button {
   justify-self: start;
 }
+
+.import-preview {
+  max-height: 320px;
+  overflow: auto;
+  margin: 8px 0;
+}
+
+.import-preview .row-flagged td {
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.import-preview .cell-edit {
+  width: 100%;
+  min-width: 4em;
+  padding: 2px 4px;
+}
