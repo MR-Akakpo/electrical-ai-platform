@@ -47,9 +47,29 @@ cd web && npm ci && npm run dev               # Interface sur :3000
 
 Tests : `cd engine && pytest`, `cd api && pytest`, `cd web && npm run lint && npm run build`.
 
+## Écrans guidés : ouverts à tous
+
+L'accueil demande « Que voulez-vous faire ? » et propose un parcours selon le
+niveau. Deux écrans ne demandent aucune connaissance préalable :
+
+- **J'ai une charge** : une seule donnée de l'appareil suffit (courant, puissance
+  active, puissance apparente ou puissance utile), puis l'alimentation, la
+  longueur et la pose du câble en langage courant. Résultat : câble, disjoncteur,
+  chute de tension, longueur maximale, raison de la section, comparaison avec les
+  sections voisines et conseils. API : `POST /guided/circuit`.
+- **Solaire autonome** : la liste des appareils et l'ensoleillement du pire mois
+  donnent les panneaux, la batterie, l'onduleur, le régulateur et les câbles.
+  API : `POST /guided/off-grid`.
+
+Ce que l'utilisateur ignore est remplacé par une hypothèse prudente, toujours
+affichée ; quand aucune n'est défendable (moteur monophasé, ensoleillement),
+l'écran demande la donnée et dit où la lire. Les sources et les choix de la
+plateforme sont listés en tête de `engine/src/elec_engine/reports/guided.py` et
+de `engine/src/elec_engine/calculations/off_grid.py`.
+
 ## Projet : schéma unifilaire calculé en direct
 
-L'écran principal. L'ingénieur saisit ses tableaux et ses récepteurs, ou importe
+L'écran des bureaux d'études. L'ingénieur saisit ses tableaux et ses récepteurs, ou importe
 son bilan de puissance tel quel (fichier .xlsx ou CSV, ou copier-coller) : les
 colonnes sont reconnues par leurs en-têtes, les unités converties (W, kW, VA,
 kVA, puissance unitaire × quantité, tension 230/400 V vers phases), et les lignes
