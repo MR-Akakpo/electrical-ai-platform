@@ -1,12 +1,11 @@
 """Build the browser-only edition: the web interface plus the real API in WebAssembly.
 
-Usage: python preview/build.py   (needs Node.js and pip; output in preview/dist)
+Usage: python preview/build.py   (needs Node.js, pip and Chrome; output in preview/dist)
 
 The result is a folder of static files. No server runs any calculation: the
 visitor's browser does, with the same Python code as the API.
 """
 
-import json
 import os
 import shutil
 import subprocess
@@ -18,22 +17,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PREVIEW = ROOT / "preview"
 DIST = PREVIEW / "dist"
-RUNTIME_FILES = [
-    "pyodide.mjs",
-    "pyodide.asm.mjs",
-    "pyodide.asm.wasm",
-    "pyodide-lock.json",
-]
-PYDANTIC_CORE = "pydantic_core/_pydantic_core.cpython-314-wasm32-emscripten.so"
+CITIES = "elec_engine/data/sunshine/cities.json"
+# Development tools and rare encodings that the engine never imports.
+UNUSED_STDLIB = (
+    "_pyrepl/", "unittest/", "pydoc_data/", "doctest.py", "pdb.py", "pydoc.py", "pickletools.py",
+    "encodings/big5", "encodings/euc_", "encodings/gb", "encodings/hz", "encodings/iso2022",
+    "encodings/johab", "encodings/shift_", "encodings/mac_", "encodings/koi8",
+)  # fmt: skip
 
 
 def read_archive(path: Path) -> dict[str, bytes]:
     with zipfile.ZipFile(path) as archive:
-        return {name: archive.read(name) for name in archive.namelist() if not name.endswith("/")}
+        return {
+            name: archive.read(name)
+            for name in archive.namelist()
+            if not name.endswith("/")
+        }
 
 
-def write_json(path: Path, content: dict[str, str] | dict[str, int]) -> None:
-    path.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+def write_archive(path: Path, files: dict[str, bytes]) -> None:
+    with zipfile.ZipFile(path, "w") as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
 
 
 def run(*command: str, cwd: Path, **env: str) -> None:
@@ -70,8 +75,7 @@ def build_web() -> None:
 def build_engine() -> None:
     target = DIST / "moteur"
     target.mkdir()
-    for name in RUNTIME_FILES:
-        shutil.copy(PREVIEW / "node_modules" / "pyodide" / name, target / name)
+    shutil.copy(PREVIEW / "node_modules" / "pyodide" / "pyodide.mjs", target)
     for file in (PREVIEW / "src").glob("*.*js"):
         shutil.copy(file, target / file.name)
 
@@ -85,32 +89,36 @@ def build_engine() -> None:
             "--dest", folder, "-r", str(PREVIEW / "requirements.txt"),
             cwd=ROOT,
         )  # fmt: skip
-        packages: dict[str, str] = {}
+        packages: dict[str, bytes] = {}
         for wheel in sorted(wheels.glob("*.whl")):
-            for name, content in read_archive(wheel).items():
-                if name == PYDANTIC_CORE:
-                    (target / "pydantic_core.wasm").write_bytes(content)
-                else:
-                    packages[name] = content.decode("utf-8")
+            packages |= read_archive(wheel)
+        for source in (ROOT / "engine" / "src", ROOT / "api" / "src"):
+            for file in sorted(source.rglob("*")):
+                if file.is_file() and "__pycache__" not in file.parts:
+                    packages[file.relative_to(source).as_posix()] = file.read_bytes()
+        bridge = PREVIEW / "src" / "browser_bridge.py"
+        packages[bridge.name] = bridge.read_bytes()
 
-    for source in (ROOT / "engine" / "src", ROOT / "api" / "src"):
-        for file in sorted(source.rglob("*")):
-            if file.is_file() and "__pycache__" not in file.parts:
-                packages[file.relative_to(source).as_posix()] = file.read_text(encoding="utf-8")
+        # A quarter of the packages, and only the solar screen asks for it: sent apart.
+        (wheels / "cities.json").write_bytes(packages.pop(CITIES))
 
-    bridge = PREVIEW / "src" / "browser_bridge.py"
-    packages[bridge.name] = bridge.read_text(encoding="utf-8")
-
-    stdlib = read_archive(PREVIEW / "node_modules" / "pyodide" / "python_stdlib.zip")
-    write_json(target / "stdlib.json", {name: data.decode() for name, data in stdlib.items()})
-    write_json(target / "packages.json", packages)
-
-    names = ["pyodide.asm.wasm", "stdlib.json", "packages.json", "pydantic_core.wasm"]
-    write_json(target / "sizes.json", {name: (target / name).stat().st_size for name in names})
+        stdlib = read_archive(
+            PREVIEW / "node_modules" / "pyodide" / "python_stdlib.zip"
+        )
+        used = {
+            name: data
+            for name, data in stdlib.items()
+            if not name.startswith(UNUSED_STDLIB)
+        }
+        write_archive(wheels / "packages.zip", packages)
+        write_archive(wheels / "stdlib.zip", used)
+        run("node", "bundle.mjs", folder, cwd=PREVIEW)
 
 
 if __name__ == "__main__":
     build_web()
     build_engine()
+    # The answers to what the page asks when it opens, so that it does not wait.
+    run("node", "first-answers.mjs", cwd=PREVIEW)
     size = sum(file.stat().st_size for file in DIST.rglob("*") if file.is_file())
     print(f"{DIST} ({size / 1e6:.1f} MB)")

@@ -831,10 +831,296 @@ section[data-view="standards"] > h2 + p {
   max-width: 62%;
 }
 
+/* The check mark carries the colour: long green lines are hard to read. */
+.result-details ul.checks .status-ok {
+  color: var(--fg);
+  font-weight: 400;
+}
+
+.result-details ul.checks .status-ok > span {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+/* What is being edited comes first, the settings of the whole project after. */
+.item-panel {
+  order: -1;
+}
+
+.project > p {
+  margin-block: 0 16px;
+}
+
+.project-status {
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.view-switch,
+.zoom {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+:is(.view-switch, .zoom) button {
+  min-height: 38px;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.view-switch button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+:is(.view-switch, .zoom) button:focus-visible {
+  outline-offset: -3px;
+}
+
+.diagram-box {
+  position: relative;
+  min-width: 0;
+}
+
+.zoom {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 18px;
+}
+
+.zoom button {
+  min-width: 40px;
+  padding-inline: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom button:hover {
+  background: var(--panel);
+}
+
+.diagram {
+  display: block;
+  margin-inline: auto;
+}
+
+.origin-summary {
+  margin-bottom: 12px;
+}
+
+.project > .origin-summary h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.project > .origin-summary .tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  padding: 8px 14px;
+}
+
+.project > .origin-summary dd {
+  font-size: 1.05rem;
+}
+
+.circuit-table {
+  min-width: 0;
+}
+
+.circuit-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.circuit-filter input[type="search"] {
+  flex: 0 1 260px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--field);
+  border-radius: 8px;
+}
+
+.circuit-filter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circuit-scroll {
+  max-height: 80vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.circuit-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.circuit-scroll thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 10px 8px;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--muted);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.circuit-scroll thead th.num,
+.circuit-scroll td.num {
+  text-align: right;
+}
+
+.circuit-scroll tbody :is(th, td) {
+  padding: 2px 8px;
+  height: 40px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.circuit-scroll tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.circuit-scroll tr.board {
+  background: var(--panel);
+}
+
+.circuit-scroll tr.board th input {
+  font-weight: 700;
+}
+
+.circuit-scroll.stale .result {
+  opacity: 0.45;
+}
+
+.circuit-scroll :is(input, select) {
+  width: 100%;
+  min-width: 4.5em;
+  height: 32px;
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.circuit-scroll th input {
+  min-width: 11em;
+  font-weight: 500;
+}
+
+.circuit-scroll select {
+  min-width: 8em;
+}
+
+.circuit-scroll input.num {
+  text-align: right;
+}
+
+.circuit-scroll tr:hover :is(input, select) {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.circuit-scroll :is(input, select):focus {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+.circuit-scroll input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+/* The name stays in sight while the results scroll under it. */
+.circuit-scroll :is(tbody, thead) tr > th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--card);
+}
+
+.circuit-scroll thead tr > th:first-child {
+  z-index: 2;
+}
+
+.circuit-scroll tbody tr.board > th:first-child {
+  background: var(--panel);
+}
+
+.circuit-scroll tbody tr.selected > :is(th:first-child, td) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+}
+
+.board-power {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.board-power button {
+  min-height: 32px;
+  padding: 4px 12px;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.status-warn {
+  color: var(--warn);
+}
+
 @media (min-width: 901px) {
-  .diagram-frame {
+  :is(.diagram-box, .circuit-table) {
     position: sticky;
     top: 76px;
+  }
+
+  .diagram-frame,
+  .circuit-scroll {
+    max-height: calc(100vh - 96px);
+  }
+
+  .circuit-scroll {
+    max-height: calc(100vh - 170px);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1300px) {
+  .project-layout:has(.circuit-table) {
+    grid-template-columns: minmax(0, 1fr) 300px;
   }
 }
 
@@ -958,6 +1244,14 @@ section[data-view="standards"] .grid {
 
   .tool-main {
     padding: 18px;
+  }
+
+  .project-toolbar .project-saved {
+    display: none;
+  }
+
+  .circuit-scroll th input {
+    min-width: 9.8em;
   }
 
   .project-toolbar > :is(button, .menu, .menu > summary) {
