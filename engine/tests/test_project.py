@@ -779,3 +779,51 @@ def test_catalogue_without_a_fitting_reference_is_reported() -> None:
     assert any(u.startswith("catalogue: no reference matches") for u in lighting.unchecked)
     with pytest.raises(InvalidInputError, match="curve B, C or D"):
         design_project(project(catalogue=(CatalogueDevice("M", "X", "mcb", 16, 6),)))
+
+
+# -- asynchronous motors feeding the fault (IEC 60909-0)
+
+
+def _motor(board: str, ratio: float | None = 7, phases: int = 3) -> Load:
+    return Load(
+        "M", board, 110_000, 0.86, phases, 5, C, curve=Curve.D, starting_current_ratio=ratio
+    )
+
+
+def test_a_motor_adds_close_to_its_locked_rotor_current_at_its_board() -> None:
+    without = design_project(
+        project(boards=BOARDS[:1], loads=(replace(_motor("TGBT"), starting_current_ratio=None),))
+    )
+    with_motor = design_project(project(boards=BOARDS[:1], loads=(_motor("TGBT"),)))
+    before, after = without.element("TGBT"), with_motor.element("TGBT")
+    assert before.ik3_max_a is not None and after.ik3_max_a is not None
+    assert before.ik3_motors_a is None
+    rated = 110_000 / (math.sqrt(3) * 400 * 0.86)
+    bound = 1.1 * 7 * rated  # c · ILR: the motor alone, without its cable
+    added = after.ik3_max_a - before.ik3_max_a
+    assert after.ik3_motors_a == pytest.approx(added)
+    # behind 5 m of cable and added as phasors: a little less than c · ILR
+    assert 0.85 * bound < added < bound
+    # the minimum current is left without motors
+    assert after.ik3_min_a == pytest.approx(before.ik3_min_a)
+    # the breaking capacity needed follows the maximum current
+    device = with_motor.element("M").device
+    assert device is not None and device.breaking_capacity_needed_a == pytest.approx(
+        after.ik3_max_a
+    )
+
+
+def test_a_motor_on_a_sub_board_feeds_every_board_upstream() -> None:
+    result = design_project(project(loads=(_motor("TD1"),)))
+    bound = 1.1 * 7 * 110_000 / (math.sqrt(3) * 400 * 0.86)
+    for name in ("TD1", "TGBT"):
+        added = result.element(name).ik3_motors_a
+        # what the motor adds stays below c · ILR (phasors, cables in between)
+        assert added is not None and 0 < added < bound
+
+
+def test_only_three_phase_motors_given_id_in_feed_the_fault() -> None:
+    single = replace(_motor("TGBT"), power_w=3_000, phases=1)
+    for load in (_motor("TGBT", ratio=None), single):
+        result = design_project(project(boards=BOARDS[:1], loads=(load,)))
+        assert result.element("TGBT").ik3_motors_a is None

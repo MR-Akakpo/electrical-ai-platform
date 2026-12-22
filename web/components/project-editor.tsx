@@ -1662,6 +1662,7 @@ function ResultDetails({ result, locale, text }: { result: ElementResult; locale
       )}`,
     ]);
   if (result.ik3_max_a !== null) rows.push([text.ik3max, `${fmt(result.ik3_max_a / 1000, locale, 2)} kA`]);
+  if (result.ik3_motors_a) rows.push([text.ik3motors, `${fmt(result.ik3_motors_a / 1000, locale, 2)} kA`]);
   if (result.ik3_min_a !== null) rows.push([text.ik3min, `${fmt(result.ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.backup_ik3_min_a) rows.push([text.backupIk, `${fmt(result.backup_ik3_min_a / 1000, locale, 2)} kA`]);
   if (result.ups_ik_min_a) rows.push([text.upsIk, `${fmt(result.ups_ik_min_a, locale, 0)} A`]);

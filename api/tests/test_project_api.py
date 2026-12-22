@@ -224,3 +224,14 @@ def test_project_catalogue_reference() -> None:
     lighting = next(e for e in data["elements"] if e["name"] == "Lighting")
     assert lighting["reference"]["reference"].endswith("-10")
     assert any(c["key"] == "breaking_capacity" for c in lighting["checks"])
+
+
+def test_motor_contribution_to_the_fault_level_is_returned() -> None:
+    motor = {**BODY["loads"][1], "starting_current_ratio": 7}  # type: ignore[index]
+    body = {**BODY, "loads": [BODY["loads"][0], motor]}  # type: ignore[index]
+    data = client.post("/projects/design", json=body).json()
+    plain = client.post("/projects/design", json=BODY).json()
+    tgbt, before = data["elements"][0], plain["elements"][0]
+    assert tgbt["ik3_motors_a"] > 0
+    assert tgbt["ik3_max_a"] > before["ik3_max_a"]
+    assert before["ik3_motors_a"] is None

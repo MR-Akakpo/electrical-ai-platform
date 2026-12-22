@@ -257,6 +257,9 @@ class ProjectElementOut(BaseModel):
     selectivity: ProjectSelectivityOut | None
     ik3_max_a: float | None
     ik3_min_a: float | None
+    ik3_motors_a: float | None = Field(
+        None, description='Boards: share of I"k3 max fed by the motors (IEC 60909)'
+    )
     phase: str | None
     phase_assigned: bool
     phase_currents_a: tuple[float, float, float] | None
@@ -384,6 +387,7 @@ def post_design(body: ProjectIn) -> ProjectOut:
                 ),
                 ik3_max_a=e.ik3_max_a,
                 ik3_min_a=e.ik3_min_a,
+                ik3_motors_a=e.ik3_motors_a,
                 phase=e.phase,
                 phase_assigned=e.phase_assigned,
                 phase_currents_a=e.phase_currents_a,

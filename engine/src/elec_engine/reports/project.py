@@ -138,6 +138,11 @@ DEFAULT_MAGNETIC_MULTIPLE = 10.0  # adjustable breakers: Im = 10 · Ir unless im
 RESISTANCE_TABLE = "iec_60228.conductor_resistance"
 MAX_STEPS = 200
 TN_METHOD_MAX_SECTION = 240.0
+# Asynchronous motors feeding a fault (IEC 60909-0): RM/XM of low-voltage
+# motors with their connection cables. Phase to Phase (Vision) and the IEC
+# 60909 walkthrough of Industrial Monitor Direct give the same value.
+MOTOR_R_OVER_X = 0.42
+
 # Automatic sizing: at most 240 mm² per cable (the protection length checks
 # are not given above), then cables in parallel, up to eight.
 MAX_AUTO_SECTION = TN_METHOD_MAX_SECTION
@@ -433,6 +438,7 @@ class Element:
     selectivity: SelectivityResult | None = None
     ik3_max_a: float | None = None
     ik3_min_a: float | None = None
+    ik3_motors_a: float | None = None  # boards: share of I"k3 max fed by the motors
     phase: str | None = None  # single-phase loads
     phase_assigned: bool = False  # True when the platform chose the phase
     phase_currents_a: tuple[float, float, float] | None = None  # boards
@@ -601,6 +607,7 @@ class _Design:
         self.sources: list[Source] = list(RATING_SOURCES)
         self.dwelling: dict[str, DwellingRule] = {}
         self.in_service = project.transformers_min_in_service or project.transformers
+        self.motor_ik: dict[str, float] = {}  # board: share of I"k3 max fed by the motors
 
     # -- structure
 
@@ -1326,7 +1333,91 @@ class _Design:
                 lv_tolerance_percent=s.lv_tolerance_percent,
             )
             results[name] = (maximum.ik3.value, minimum.ik3.value)
+        self._motor_contribution(results, origin.impedance_ohm, factors[1].value)
         return results
+
+    def _motors(self) -> list[Load]:
+        """Motors that feed the fault: three-phase loads given Id / In (the
+        engineer's data, the locked-rotor ratio ILR / IrM of IEC 60909)."""
+        return [
+            ld
+            for ld in self.project.loads
+            if ld.phases == 3
+            and ld.starting_current_ratio is not None
+            and not self.cables[ld.name].refused
+        ]
+
+    def _motor_contribution(
+        self, results: dict[str | None, tuple[float, float]], z_source: complex, c_max: float
+    ) -> None:
+        """Adds the asynchronous motors to I"k3 max at every board (IEC 60909-0:
+        ZM = UrM / (√3 · ILR), RM/XM = 0.42 for low-voltage motors, so
+        XM = 0.922 · ZM). Each motor is a source behind its own impedance and
+        its cable; the network is radial, so the impedance seen from a board
+        is the parallel of what lies upstream and what lies downstream of it.
+        Every motor given Id / In is counted (the safer side); I"k3 min is
+        left without motors, as the standard requires."""
+        motors = self._motors()
+        if not motors:
+            return
+        un = self.project.supply.nominal_voltage_v
+        x_over_z = 1 / math.sqrt(1 + MOTOR_R_OVER_X**2)
+
+        def z_cable(cable: _Cable) -> complex:
+            model = self.cable_model(cable)
+            return (
+                complex(model.resistance_ohm_per_km, model.reactance_ohm_per_km)
+                * cable.length_m
+                / 1000
+                / cable.parallel
+            )
+
+        # Admittance of the motors fed from each board, through their cables.
+        shunt: dict[str, complex] = {}
+        for load in motors:
+            cable = self.cables[load.name]
+            rated = design_current(
+                load.power_w, cable.voltage_v, cable.system, load.power_factor
+            ).value
+            assert load.starting_current_ratio is not None
+            zm = un / (math.sqrt(3) * load.starting_current_ratio * rated)
+            z = complex(MOTOR_R_OVER_X * x_over_z * zm, x_over_z * zm) + z_cable(cable)
+            shunt[load.board] = shunt.get(load.board, 0j) + 1 / z
+        boards = [b for b in self.boards if b in results]
+        kids: dict[str | None, list[str]] = {}
+        for b in boards:
+            kids.setdefault(self.cables[b].parent, []).append(b)
+        down: dict[str, complex] = {}  # admittance below a board (its motors)
+        branch: dict[str, complex] = {}  # what a board's cable brings to its parent
+
+        def visit(board: str) -> None:
+            y = shunt.get(board, 0j)
+            for kid in kids.get(board, []):
+                visit(kid)
+                y += branch[kid]
+            down[board] = y
+            branch[board] = 0j if y == 0 else 1 / (z_cable(self.cables[board]) + 1 / y)
+
+        for root in kids.get(None, []):
+            visit(root)
+        up: dict[str, complex] = {}  # impedance above a board
+
+        def descend(board: str, y_above_parent: complex) -> None:
+            up[board] = z_cable(self.cables[board]) + 1 / y_above_parent
+            for kid in kids.get(board, []):
+                descend(kid, 1 / up[board] + down[board] - branch[kid])
+
+        roots = kids.get(None, [])
+        y_origin = 1 / z_source + sum((branch[r] for r in roots), 0j)
+        for root in roots:
+            descend(root, y_origin - branch[root])
+        for board in boards:
+            z = 1 / (1 / up[board] + down[board])
+            ik = c_max * un / (math.sqrt(3) * abs(z))
+            without = results[board][0]
+            if ik > without:
+                self.motor_ik[board] = ik - without
+                results[board] = (ik, results[board][1])
 
     # -- result
 
@@ -1894,6 +1985,7 @@ class _Design:
             if cable.kind == "board"
             else None,
             ik3_max_a=ik[0] if ik else None,
+            ik3_motors_a=self.motor_ik.get(cable.name) if cable.kind == "board" else None,
             ik3_min_a=ik[1] if ik else None,
             **arc,  # type: ignore[arg-type]
             backup_ik3_min_a=backup_ik,

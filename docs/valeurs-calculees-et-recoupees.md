@@ -610,6 +610,42 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Tests** : web/tests/ifc-import.test.mjs, sur une maquette d'essai écrite pour l'occasion
   (web/tests/fixtures/sample-electrical.ifc).
 
+## Apport des moteurs asynchrones au courant de court-circuit (ajouté le 22/12/2026)
+
+Dans le projet complet, chaque moteur triphasé dont l'ingénieur donne Id / In
+(rapport ILR / IrM de la plaque ou du catalogue) alimente le défaut, comme le
+demande l'IEC 60909-0 pour le courant maximal :
+
+- **Impédance du moteur :** ZM = UrM / (√3 · ILR), soit
+  ZM = (1 / (ILR / IrM)) · UrM² / SrM. IrM est le courant d'emploi du départ
+  (puissance absorbée, cos φ).
+- **RM/XM = 0,42**, d'où XM = 0,922 · ZM, pour les moteurs BT avec leurs câbles de
+  raccordement. Ces valeurs sont recoupées par deux sources libres indépendantes :
+  [Phase to Phase, Vision : moteur asynchrone](https://www.phasetophase.nl/help/vision/9.8.1/en/asynchrone_motor.htm)
+  et [Industrial Monitor Direct : calcul de l'apport des moteurs selon l'IEC 60909](https://industrialmonitordirect.com/blogs/knowledgebase/short-circuit-motor-contribution-calculation-using-iec-60909)
+  (équation 26).
+- **Réseau :** le moteur est une source derrière son impédance et son câble.
+  Le réseau est radial : l'impédance vue d'un tableau est la mise en parallèle,
+  en complexes, de ce qui est en amont (réseau, transformateurs, autres
+  branches) et de ce qui est en aval (moteurs). On a alors
+  I"k3 = c · Un / (√3 · |Zth|).
+- **Côté sûr :**
+  - tous les moteurs renseignés sont comptés, même s'ils ne tournent pas tous
+    ensemble ;
+  - la règle de l'IEC qui permet de négliger les petits moteurs n'est pas
+    appliquée ;
+  - le courant minimal (I"k3 min) reste sans moteurs, comme le veut la norme.
+- **Effets :** le pouvoir de coupure requis, la sélectivité et l'arc électrique
+  utilisent ce maximum. L'apport des moteurs est affiché pour chaque tableau
+  (« dont apport des moteurs »).
+- **Tests :**
+  - un moteur de 110 kW avec Id/In = 7 ajoute entre 85 % et 100 % de c · ILR à
+    son tableau, la différence venant du câble et de l'addition en phaseurs ;
+  - l'apport reste sous cette borne en amont ;
+  - un récepteur monophasé ou sans Id/In n'apporte rien.
+- **Hors périmètre :** un moteur alimenté par un variateur non réversible
+  n'apporte rien au défaut. Ne lui donnez pas d'Id/In, ou acceptez la marge.
+
 ## Dossier d'étude complet en un clic (ajouté le 22/12/2026)
 
 Le bouton « Dossier complet (.zip) » produit, dans le navigateur et sans

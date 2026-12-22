@@ -175,6 +175,7 @@ export type ElementResult = {
   selectivity: { upstream: string; method: string; limit_a: number; total: boolean } | null;
   ik3_max_a: number | null;
   ik3_min_a: number | null;
+  ik3_motors_a?: number | null; // boards: share of the maximum fed by the motors
   phase?: string | null; // single-phase loads
   phase_assigned?: boolean;
   phase_currents_a?: [number, number, number] | null; // boards
