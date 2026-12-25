@@ -19,6 +19,7 @@ type Props = {
   result: ProjectResult | null; // null: none, or out of date
   locale: Locale;
   onApply: (next: ProjectState) => void;
+  onReplace: (next: ProjectState) => void; // puts the open project away first
 };
 
 /** Folded under the project toolbar. It proposes entries and explains results;
@@ -102,7 +103,7 @@ function useAi() {
 
 type Proposal = { draft: Draft; leftOut: string[]; unread: string[]; origin: string | null };
 
-function Reader({ state, locale, onApply, text, settings }: Props & { text: AssistantText; settings: Settings }) {
+function Reader({ state, locale, onApply, onReplace, text, settings }: Props & { text: AssistantText; settings: Settings }) {
   const [content, setContent] = useState("");
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
@@ -200,7 +201,9 @@ function Reader({ state, locale, onApply, text, settings }: Props & { text: Assi
             const base = blankProject();
             const from = replace ? { ...base, items: base.items.filter((i) => i.kind === "board") } : state;
             const count = proposal.draft.loads.filter((l) => l.keep).flatMap(loadsOf).length;
-            onApply(applyDraft(from, proposal.draft, takeSupply));
+            const next = applyDraft(from, proposal.draft, takeSupply);
+            if (replace) return onReplace(next);
+            onApply(next);
             setProposal(null);
             setMessage({ error: false, text: fill(text.applied, { n: count }) });
           }}

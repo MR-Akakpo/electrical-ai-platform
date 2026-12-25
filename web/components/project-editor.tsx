@@ -507,7 +507,7 @@ function Editor({ apiUrl, locale, text, onSwitch }: { apiUrl: string; locale: Lo
           {text.print}
         </button>
       </div>
-      <AssistantPanel state={state} result={stale || busy ? null : result} locale={locale} onApply={setState} />
+      <AssistantPanel state={state} result={stale || busy ? null : result} locale={locale} onApply={setState} onReplace={replaceProject} />
 
       {library && (
         <LibraryDialog
