@@ -26,6 +26,11 @@ try {
   console.log(`home page: ${(await page.locator(".hero-result svg").first().textContent()).trim()}`);
 
   await page.goto(new URL("#project", site).href);
+  await page.locator(".assistant > summary").click();
+  await page.getByRole("button", { name: "Exemple", exact: true }).and(page.locator(".assistant button")).click();
+  await page.getByRole("button", { name: "Lire sans IA" }).click();
+  await page.getByRole("button", { name: "Ajouter 5 départs au projet" }).click();
+  console.log("assistant: example read and added");
   const report = page.getByRole("button", { name: /Note de calcul du projet/ });
   await report.and(page.locator(":enabled")).click();
   await page.waitForFunction(() => window.printing);

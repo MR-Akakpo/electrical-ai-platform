@@ -5,6 +5,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./guided.css";
 import "./theme.css";
+import "./assistant.css";
 
 export const metadata: Metadata = {
   title: `${APP_NAME} : calcul et conception électriques`,

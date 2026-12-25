@@ -1,0 +1,21 @@
+{
+  "name": "elec-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/function.mjs",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "build": "esbuild src/function.ts --bundle --platform=node --format=esm --target=node22 --external:@azure/functions-core --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --outfile=dist/function.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@azure/functions": "^4.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
