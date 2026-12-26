@@ -105,7 +105,7 @@ def test_iz_is_the_capacity_of_the_chosen_section() -> None:
 
 def test_long_circuit_raised_for_fault_protection_in_tn() -> None:
     pump = design_project(project()).element("Pump")
-    keys = {c.key for c in pump.corrections}
+    keys = {c.key for c in pump.corrections if not c.key.startswith("alternative_")}
     assert keys <= {"section_raised_fault_protection", "section_raised_short_circuit"}
     assert keys
     assert pump.max_length_m is not None and pump.length_m <= pump.max_length_m
@@ -827,3 +827,29 @@ def test_only_three_phase_motors_given_id_in_feed_the_fault() -> None:
     for load in (_motor("TGBT", ratio=None), single):
         result = design_project(project(boards=BOARDS[:1], loads=(load,)))
         assert result.element("TGBT").ik3_motors_a is None
+
+
+# -- residual current device instead of copper for the TN length
+
+
+def test_an_rcd_is_offered_instead_of_copper_added_for_the_tn_length() -> None:
+    pump = design_project(project()).element("Pump")
+    assert pump.section_mm2 == 70 and pump.device is not None
+    rcd = next(c for c in pump.corrections if c.key == "alternative_rcd")
+    params = dict(rcd.params)
+    assert params["section"] == "50" and params["idn"] == "300"
+    ia = pump.device.trip_current_a
+    # at 50 mm² the breaker still clears the minimum short circuit...
+    assert short_circuit_max_length(50, ia, "copper", 230).value >= 250
+    # ...but the conventional TN length is too short: only the RCD fits
+    tn = tn_max_length(50, simplified_pe_section(50).value, ia).value
+    assert tn < 250
+    assert int(params["fault"]) == round(ia * tn / 250)
+    assert int(params["fault"]) >= 7 * 0.3
+
+
+def test_no_rcd_variant_outside_tn_or_when_copper_was_added_for_short_circuits() -> None:
+    tt = design_project(project(earthing=Earthing.TT)).element("Pump")
+    assert all(c.key != "alternative_rcd" for c in tt.corrections)
+    motor = design_project(project()).element("Motor")  # raised for the short circuit alone
+    assert all(c.key != "alternative_rcd" for c in motor.corrections)

@@ -610,6 +610,37 @@ un tableau alimenté deux fois ou une boucle sont refusés.
 - **Tests** : web/tests/ifc-import.test.mjs, sur une maquette d'essai écrite pour l'occasion
   (web/tests/fixtures/sample-electrical.ifc).
 
+## Variante « dispositif différentiel » en schéma TN (ajouté le 26/12/2026)
+
+Quand la section d'un circuit terminal a été augmentée pour respecter la
+longueur maximale du schéma TN (contacts indirects), le projet propose de
+garder une section plus petite et de confier la protection contre les
+contacts indirects à un dispositif différentiel. C'est permis par
+l'IEC 60364-4-41, 411.4.5 : Ia est alors le courant différentiel qui assure
+la coupure dans le temps requis.
+
+- **Section proposée :** la plus petite, entre la première section et la
+  section retenue, telle que :
+  - le court-circuit minimal fait toujours déclencher le disjoncteur, car le
+    différentiel ne protège pas contre les courts-circuits ;
+  - les chutes de tension en aval restent conformes.
+- **Condition de coupure :** le courant de défaut à cette section,
+  If = Ia · LTN / L, doit atteindre 7 · IΔn. Ce seuil se justifie ainsi :
+  - à 5 · IΔn, un différentiel de type général coupe en 0,04 s et un sélectif
+    (S) en 0,15 s ;
+  - le type A atteint ces temps à 1,4 fois le courant, d'où le facteur 7 ;
+  - deux sources libres le confirment :
+    [ABB, guide technique des DDR](https://library.e.abb.com/public/9f0e99de3bc740288bc41ab95667f72f/RCD%20Technical%20Guide%20EN.pdf)
+    et
+    [Siemens, manuel technique des DDR](https://assets.new.siemens.com/siemens/assets/api/uuid:565b1cfb-520e-44d1-91f3-65e3d16c5e39/manual-tecnico-dr-2016-en.pdf) ;
+  - 0,15 s est inférieur aux 0,2 s et 0,4 s du tableau 41.1.
+- **Limites :**
+  - la variante est proposée jusqu'à IΔn = 300 mA, sur les circuits terminaux
+    seulement ;
+  - le schéma doit être TN-S en aval : pas de différentiel sur un conducteur
+    PEN (TN-C), ce que la source Siemens rappelle aussi ;
+  - le texte de la variante le signale à l'ingénieur.
+
 ## Apport des moteurs asynchrones au courant de court-circuit (ajouté le 22/12/2026)
 
 Dans le projet complet, chaque moteur triphasé dont l'ingénieur donne Id / In
