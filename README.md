@@ -1,4 +1,4 @@
-# Plateforme ouverte de calcul électrique
+# VOLTANOUR
 
 *[English below](#english)*
 
@@ -56,6 +56,8 @@ n'est envoyé à un serveur, et n'importe quel hébergement de fichiers convient
 Le premier chargement reçoit environ 12 Mo : le moteur, compressé et déjà compilé par
 `preview/bundle.mjs`. Pendant ce temps, les exemples de la page s'affichent avec des
 réponses calculées à la construction (`preview/first-answers.mjs`).
+Le site s'ouvre ensuite sans connexion (`preview/src/sw.js`) ; une nouvelle version attend
+l'accord du visiteur.
 
 Il faut Node.js, pip et Chrome (ou `CHROME_PATH`).
 

@@ -6,6 +6,9 @@ The result is a folder of static files. No server runs any calculation: the
 visitor's browser does, with the same Python code as the API.
 """
 
+import base64
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -28,11 +31,7 @@ UNUSED_STDLIB = (
 
 def read_archive(path: Path) -> dict[str, bytes]:
     with zipfile.ZipFile(path) as archive:
-        return {
-            name: archive.read(name)
-            for name in archive.namelist()
-            if not name.endswith("/")
-        }
+        return {name: archive.read(name) for name in archive.namelist() if not name.endswith("/")}
 
 
 def write_archive(path: Path, files: dict[str, bytes]) -> None:
@@ -77,6 +76,8 @@ def build_engine() -> None:
     target.mkdir()
     shutil.copy(PREVIEW / "node_modules" / "pyodide" / "pyodide.mjs", target)
     for file in (PREVIEW / "src").glob("*.*js"):
+        if file.name == "sw.js":
+            continue
         shutil.copy(file, target / file.name)
 
     with tempfile.TemporaryDirectory() as folder:
@@ -102,17 +103,27 @@ def build_engine() -> None:
         # A quarter of the packages, and only the solar screen asks for it: sent apart.
         (wheels / "cities.json").write_bytes(packages.pop(CITIES))
 
-        stdlib = read_archive(
-            PREVIEW / "node_modules" / "pyodide" / "python_stdlib.zip"
-        )
-        used = {
-            name: data
-            for name, data in stdlib.items()
-            if not name.startswith(UNUSED_STDLIB)
-        }
+        stdlib = read_archive(PREVIEW / "node_modules" / "pyodide" / "python_stdlib.zip")
+        used = {name: data for name, data in stdlib.items() if not name.startswith(UNUSED_STDLIB)}
         write_archive(wheels / "packages.zip", packages)
         write_archive(wheels / "stdlib.zip", used)
         run("node", "bundle.mjs", folder, cwd=PREVIEW)
+
+
+def write_offline() -> None:
+    """The list of files that sw.js keeps for use without a connection."""
+    digests = {
+        f"./{file.relative_to(DIST).as_posix()}": hashlib.sha256(file.read_bytes()).digest()
+        for file in sorted(DIST.rglob("*"))
+        if file.is_file() and file.name != "staticwebapp.config.json"
+    }
+    files = {
+        name: f"sha256-{base64.b64encode(digest).decode()}" for name, digest in digests.items()
+    }
+    version = hashlib.sha256(json.dumps(files).encode()).hexdigest()[:16]
+    head = f'const VERSION = "{version}";\nconst FILES = {json.dumps(files)};\n'
+    worker = (PREVIEW / "src" / "sw.js").read_text(encoding="utf-8")
+    (DIST / "sw.js").write_text(head + worker, encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -120,5 +131,6 @@ if __name__ == "__main__":
     build_engine()
     # The answers to what the page asks when it opens, so that it does not wait.
     run("node", "first-answers.mjs", cwd=PREVIEW)
+    write_offline()
     size = sum(file.stat().st_size for file in DIST.rglob("*") if file.is_file())
     print(f"{DIST} ({size / 1e6:.1f} MB)")
