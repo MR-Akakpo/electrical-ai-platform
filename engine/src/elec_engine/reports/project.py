@@ -143,6 +143,13 @@ TN_METHOD_MAX_SECTION = 240.0
 # 60909 walkthrough of Industrial Monitor Direct give the same value.
 MOTOR_R_OVER_X = 0.42
 
+# RCD as fault protection in TN: at 5 IΔn, general RCDs break within 0.04 s
+# and selective (S) ones within 0.15 s (IEC 61008 / 61009, ABB RCD technical
+# guide and Siemens RCD technical manual agree); type A RCDs reach those
+# times at 1.4 times the current, hence 7 IΔn for both AC and A types.
+RCD_TRIP_MULTIPLE = 7.0
+RCD_LARGEST_IDN_A = 0.3  # the variant is offered up to IΔn = 300 mA
+
 # Automatic sizing: at most 240 mm² per cable (the protection length checks
 # are not given above), then cables in parallel, up to eight.
 MAX_AUTO_SECTION = TN_METHOD_MAX_SECTION
@@ -1206,6 +1213,53 @@ class _Design:
         best = max(fitting, key=lambda c: CURVE_MULTIPLE[c])
         return Correction("alternative_curve", (("section", label), ("curve", best.value)))
 
+    def _rcd_alternative(self, cable: _Cable) -> Correction | None:
+        """In TN, a residual current device as the fault protection of a final
+        circuit (IEC 60364-4-41, 411.4.5: Ia is then the residual current that
+        trips within the required time), instead of copper added for the
+        conventional length. The section offered is the smallest one, between
+        the first size and the chosen one, at which the minimum short-circuit
+        current still trips the breaker (the RCD does not protect against
+        short circuits) and the drops below still hold. The fault current
+        there, Ia · LTN / L, must reach RCD_TRIP_MULTIPLE · IΔn, at which
+        general and selective RCDs, AC and A, trip within 0.15 s, below the
+        0.2 s and 0.4 s of Table 41.1. The engineer checks that the circuit is
+        TN-S downstream (no RCD on a PEN conductor)."""
+        p = self.project
+        if p.earthing is not Earthing.TN or cable.kind != "load" or cable.length_m == 0:
+            return None
+        if cable.first_size is None or cable.device is None or cable.lmax is None:
+            return None
+        n, first = cable.first_size
+        if n != cable.parallel or first >= cable.section:
+            return None
+        if cable.section > TN_METHOD_MAX_SECTION:
+            return None
+        trip = cable.device.trip_current_a
+        material = cable.laying.conductor_material
+        for section in (x for x in _sections(cable.laying) if first <= x < cable.section):
+            sc = n * short_circuit_max_length(section, trip, material, p.u0_v).value
+            if sc < cable.length_m or not self._drops_hold_with(cable, n, section):
+                continue
+            pe = simplified_pe_section(section).value
+            tn = tn_max_length(
+                section, n * pe, trip, material, p.u0_v, parallel_phase_conductors=n
+            ).value
+            if tn >= cable.length_m:
+                return None  # the section was not raised for the TN length
+            fault = trip * tn / cable.length_m
+            if fault < RCD_TRIP_MULTIPLE * RCD_LARGEST_IDN_A:
+                return None
+            return Correction(
+                "alternative_rcd",
+                (
+                    ("section", _label(n, section)),
+                    ("fault", f"{fault:.0f}"),
+                    ("idn", f"{RCD_LARGEST_IDN_A * 1000:.0f}"),
+                ),
+            )
+        return None
+
     def _largest_child_trip(self, cable: _Cable) -> float:
         trips = [
             child.device.trip_current_a
@@ -1946,6 +2000,9 @@ class _Design:
         alternative = self._device_alternative(cable, device)
         if alternative is not None:
             corrections.append(alternative)
+        rcd = self._rcd_alternative(cable)
+        if rcd is not None:
+            corrections.append(rcd)
         unchecked.append("thermal withstand: I²t of the device (manufacturer data)")
         self._dwelling_checks(cable, device, checks, unchecked)
         if cable.kind == "board" and cable.parent is None and p.transformers > 1:

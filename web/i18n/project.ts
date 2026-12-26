@@ -477,6 +477,8 @@ const fr: ProjectText = {
       "Variante sans cuivre supplémentaire : garder {section} mm² avec un seuil magnétique Im ≤ {im} A (vérifier la plage de réglage du disjoncteur, la sélectivité et les pointes de courant).",
     alternative_curve:
       "Variante sans cuivre supplémentaire : garder {section} mm² avec la courbe {curve} (vérifier les pointes de courant du récepteur et la sélectivité).",
+    alternative_rcd:
+      "Variante sans cuivre supplémentaire : garder {section} mm² et protéger contre les contacts indirects par un dispositif différentiel IΔn ≤ {idn} mA (courant de défaut {fault} A, coupure en moins de 0,15 s). Le disjoncteur reste la protection contre les courts-circuits ; schéma TN-S obligatoire en aval (pas de différentiel sur un PEN).",
     section_raised_short_circuit:
       "Section portée de {from} à {to} mm² pour que le court-circuit minimal fasse déclencher la protection.",
     short_circuit_unresolved:
@@ -828,6 +830,8 @@ const en: ProjectText = {
       "Option without extra copper: keep {section} mm² with an instantaneous setting Im ≤ {im} A (check the breaker's setting range, selectivity and inrush currents).",
     alternative_curve:
       "Option without extra copper: keep {section} mm² with curve {curve} (check the load's inrush current and selectivity).",
+    alternative_rcd:
+      "Option without extra copper: keep {section} mm² and provide fault protection by a residual current device IΔn ≤ {idn} mA (fault current {fault} A, disconnection within 0.15 s). The breaker remains the short-circuit protection; TN-S required downstream (no RCD on a PEN conductor).",
     section_raised_short_circuit:
       "Cross-section raised from {from} to {to} mm² so that the minimum short-circuit current trips the device.",
     short_circuit_unresolved:
@@ -1178,6 +1182,8 @@ const es: ProjectText = {
       "Variante sin cobre adicional: mantener {section} mm² con un umbral magnético Im ≤ {im} A (verificar el rango de ajuste del interruptor, la selectividad y las puntas de corriente).",
     alternative_curve:
       "Variante sin cobre adicional: mantener {section} mm² con la curva {curve} (verificar las puntas de corriente del receptor y la selectividad).",
+    alternative_rcd:
+      "Variante sin cobre adicional: mantener {section} mm² y proteger contra los contactos indirectos con un diferencial IΔn ≤ {idn} mA (corriente de defecto {fault} A, corte en menos de 0,15 s). El interruptor sigue siendo la protección contra cortocircuitos; esquema TN-S obligatorio aguas abajo (ningún diferencial sobre un PEN).",
     section_raised_short_circuit:
       "Sección aumentada de {from} a {to} mm² para que el cortocircuito mínimo haga disparar la protección.",
     short_circuit_unresolved:
